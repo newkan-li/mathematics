@@ -110,6 +110,7 @@
       });
       if (m.read) { var s = document.createElement("span"); s.className = "chip"; s.textContent = "已读"; host.appendChild(s); }
     });
+    if (window.MathMotiv) window.MathMotiv.update();
   }
 
   /* ---------- 首页看板 ---------- */
