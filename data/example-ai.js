@@ -8365,3 +8365,74 @@ window.EXAMPLE_AI["jc08_s0|例13"] = { html: String.raw`
 <div class="ex-ans">答案：\(x=A^{-1}b\) 是唯一解</div>
 <div class="ex-warn"><b>易错点</b>必须先说明A可逆；左右乘顺序。</div>
 <div class="notes"><b>检验/另解</b>逆矩阵定义。</div>` };
+/* 零基础 jc08_s0 最后10题 */
+window.EXAMPLE_AI["jc08_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>秩1扰动矩阵求逆参数；展开AB=E。</div>
+<div class="ex-hint"><b>思路提示</b>αᵀα=1/2；AB=E+(a/2-1)ααᵀ=E ⇒a=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：αᵀα。</b>1/4+1/4=1/2。</p><p class="ai-step"><b>第2步：展开。</b>E+(a-1-a/2)ααᵀ=E ⇒a=2。</p></div>
+<div class="ex-ans">答案：\(a=2\)</div>
+<div class="ex-warn"><b>易错点</b>ααᵀ平方=α(αᵀα)αᵀ；αᵀα=1/2。</div>
+<div class="notes"><b>检验/另解</b>Sherman-Morrison。</div>` };
+window.EXAMPLE_AI["jc08_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程因式分解求X；先化(A-B)X(A-B)=E。</div>
+<div class="ex-hint"><b>思路提示</b>X=[(A-B)^{-1}]²；A-B上三角单位，逆[[1,1,2],[0,1,1],[0,0,1]]；平方[[1,2,5],[0,1,2],[0,0,1]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：因式分解。</b>(A-B)X(A-B)=E。</p><p class="ai-step"><b>第2步：逆。</b>求A-B逆。</p><p class="ai-step"><b>第3步：平方。</b>得X。</p></div>
+<div class="ex-ans">答案：\(X=\begin{pmatrix}1&2&5\\0&1&2\\0&0&1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>X=逆矩阵的平方；上三角乘法。</div>
+<div class="notes"><b>检验/另解</b>乘回验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等行变换矩阵表示；左乘初等矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>先换1,2行(P1)，再把第1行加到第3行(P2)：B=P1P2A（选B）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换行。</b>P1交换1,2行。</p><p class="ai-step"><b>第2步：加行。</b>P2把第1行加到第3行。</p><p class="ai-step"><b>第3步：顺序。</b>B=P1P2A。</p></div>
+<div class="ex-ans">答案：B（\(B=P_1P_2A\)）</div>
+<div class="ex-warn"><b>易错点</b>行变换左乘；先作P2再P1？按B行结果顺序：P2 A加第1行到第3行，再P1交换1,2行？B第3行=原R3+R1；若先P2后P1，第3行不受P1影响，正确；故B=P1(P2A)=P1P2A。</div>
+<div class="notes"><b>检验/另解</b>逐行核对。</div>` };
+window.EXAMPLE_AI["jc08_s0|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由初等变换结果反求A；P1AP2=C，逆变换。</div>
+<div class="ex-hint"><b>思路提示</b>P1换1,3行；P2把第2列-1加到第3列；A=P1^{-1}CP2^{-1}=P1 C P2^{-1}。得[[1,2,3],[4,5,6],[7,8,9]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：P1。</b>交换C第1,3行。</p><p class="ai-step"><b>第2步：P2^{-1}。</b>把第2列加到第3列。</p><p class="ai-step"><b>第3步：结果。</b>1,2,3行顺序。</p></div>
+<div class="ex-ans">答案：\(A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>逆变换顺序反转；P1自逆，P2^{-1}把第2列加到第3列。</div>
+<div class="notes"><b>检验/另解</b>正向验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>化行最简形并求行变换矩阵P；对(A|E)行变换。</div>
+<div class="ex-hint"><b>思路提示</b>对(A,E)同一行变换，A→F时E→P；F为A的行最简形。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：消元。</b>R2-2R1,R3-3R1。</p><p class="ai-step"><b>第2步：继续。</b>消去第二列后化主元为1。</p><p class="ai-step"><b>第3步：读P。</b>右侧3x3块为P，满足PA=F。</p></div>
+<div class="ex-ans">答案：\(F=\operatorname{rref}(A)\)，\(P\) 为 \((A|E)\to(F|P)\) 的右侧块</div>
+<div class="ex-warn"><b>易错点</b>只能行变换；不能列变换，否则左乘P不成立。</div>
+<div class="notes"><b>检验/另解</b>验算PA=F。</div>` };
+window.EXAMPLE_AI["jc08_s0|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵等价求参数；等价⇔同秩。</div>
+<div class="ex-hint"><b>思路提示</b>r(B)=2（R2=2R1? R3=3R1? R2=(2,3,5)非比例；R3=3R1；rank2）；|A|=(a+2)(a-1)²=0；a=1时A秩1，舍；a=-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：r(B)。</b>2。</p><p class="ai-step"><b>第2步：detA。</b>0 ⇒a=-2 or1。</p><p class="ai-step"><b>第3步：取舍。</b>a=1秩1，故a=-2。</p></div>
+<div class="ex-ans">答案：\(a=-2\)</div>
+<div class="ex-warn"><b>易错点</b>a=1时A全为1，秩1不等于2，舍。</div>
+<div class="notes"><b>检验/另解</b>r(A)=2。</div>` };
+window.EXAMPLE_AI["jc08_s0|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块对角矩阵求逆证明；分块乘法。</div>
+<div class="ex-hint"><b>思路提示</b>行列式|B||C|≠0；乘积分块得E；验证对角块逆。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：可逆。</b>det=|B||C|≠0。</p><p class="ai-step"><b>第2步：验证。</b>diag(B,C)diag(B^{-1},C^{-1})=E。</p></div>
+<div class="ex-ans">答案：\(\begin{pmatrix}B^{-1}&O\\O&C^{-1}\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>分块只能同位置乘；非对角块不参与。</div>
+<div class="notes"><b>检验/另解</b>分块对角乘法。</div>` };
+window.EXAMPLE_AI["jc08_s0|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块矩阵乘法求X=ABA；块对称结构。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[E,C],[C,-E]]，B=[[0,C],[C,0]]；A²=2E；计算ABA=diag(2I,-2I)?</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：AB。</b>[[I,C],[-C,I]]。</p><p class="ai-step"><b>第2步：乘A。</b>得diag(2E,-2E)。</p></div>
+<div class="ex-ans">答案：\(X=\begin{pmatrix}2&0&0&0\\0&2&0&0\\0&0&-2&0\\0&0&0&-2\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>C²=E；分块乘法注意符号。</div>
+<div class="notes"><b>检验/另解</b>直接乘验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随/逆矩阵行列式；逐条用公式。</div>
+<div class="ex-hint"><b>思路提示</b>|2A*B^{-1}|=2^n|A|^{n-1}|B|^{-1}=2^n*2^{n-1}*(-1/3)=-2^{2n-1}/3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：数乘。</b>2^n。</p><p class="ai-step"><b>第2步：伴随。</b>|A*|=2^{n-1}。</p><p class="ai-step"><b>第3步：逆。</b>|B^{-1}|=-1/3。</p></div>
+<div class="ex-ans">答案：\(-\frac{2^{2n-1}}3\)</div>
+<div class="ex-warn"><b>易错点</b>|2A*|的2^n；|A*|指数n-1。</div>
+<div class="notes"><b>检验/另解</b>取n=2验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随与逆组合行列式；先合并矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>A*=|A|A^{-1}=(-2/3)A^{-1}；3A*+4A^{-1}=(-2+4)A^{-1}=2A^{-1}；|2A^{-1}|=2^4/|A|=-24。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：代换。</b>3A*=-2A^{-1}。</p><p class="ai-step"><b>第2步：合并。</b>2A^{-1}。</p><p class="ai-step"><b>第3步：行列式。</b>2^4*(-3/2)=-24。</p></div>
+<div class="ex-ans">答案：\(-24\)</div>
+<div class="ex-warn"><b>易错点</b>n=4，数乘行列式因子2^4；|A^{-1}|=-3/2。</div>
+<div class="notes"><b>检验/另解</b>公式法。</div>` };
