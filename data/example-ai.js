@@ -4151,3 +4151,221 @@ window.EXAMPLE_AI["gs01_s1|例4#7"] = { html: String.raw`
 <div class="ex-ans">答案：\(\alpha=2019,\lambda=\frac{1}{2019}\)</div>
 <div class="ex-warn"><b>易错点</b>差分阶是 α-1 次，不是 α；λ 别写成2019；α需实数。</div>
 <div class="notes"><b>检验/另解</b>用二项式展开或中值定理。</div>` };
+/* 第二十一批：gs01_s1 剩余8个 + gs01_s2 8个 + gs02_s0 例1前4个 */
+window.EXAMPLE_AI["gs01_s1|例4#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数与 \(\tan x\) 的高阶无穷小比较；展开 \(\tan x\) 到 x³ 比较系数。</div>
+<div class="ex-hint"><b>思路提示</b>\(\tan x=x+x³/3+o(x³)\)；p-\tan x=o(x³)要求各低次系数全匹配。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>tan x=x+x³/3+o(x³)。</p>
+<p class="ai-step"><b>第2步：比较。</b>a=0,b=1,c=0,d=1/3。</p>
+<p class="ai-step"><b>第3步：错误项。</b>D 说 d=1/6，错误，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（应为 \(d=1/3\)）</div>
+<div class="ex-warn"><b>易错点</b>\(\tan x\) 的 x³ 系数是 1/3，不是 \(\sin x\) 的 -1/6；题问“错误”的结论。</div>
+<div class="notes"><b>检验/另解</b>p=tan 的 Taylor 截断。</div>` };
+window.EXAMPLE_AI["gs01_s1|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正项级数部分和 \(\sum a_n\) 有界与通项 \(a_n\to0\) 的逻辑关系。</div>
+<div class="ex-hint"><b>思路提示</b>\(a_n>0\) 时 \(S_n\) 单调增；有界⇒\(S_n\)收敛⇒\(a_n=S_n-S_{n-1}\to0\)，但 \(a_n\to0\) 不一定使级数收敛。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：充分。</b>S_n有界且单调增→S_n收敛，a_n=S_n-S_{n-1}→0。</p>
+<p class="ai-step"><b>第2步：不必要。</b>取 \(a_n=1\)，a_n→0? 不，取1不收敛；需 a_n→0 but S_n无界：a_n=1/n→0, S_n~ln n无界。</p>
+<p class="ai-step"><b>第3步：选择。</b>充分非必要，选 B。</p>
+</div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>反例要用 \(a_n=1/n\) 而非常数1；级数收敛通项必→0，反之不成立。</div>
+<div class="notes"><b>检验/另解</b>正项级数收敛 ⇔ 部分和有界。</div>` };
+window.EXAMPLE_AI["gs01_s1|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指分母的 0/0 极限；先等价代换分母，再洛必达/展开分子。</div>
+<div class="ex-hint"><b>思路提示</b>\((1+x)^x-1=e^{x\ln(1+x)}-1\sim x\ln(1+x)\sim x²\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分母。</b>分母~x²。</p>
+<p class="ai-step"><b>第2步：分子。</b>\(xe^x-\sin x=(x+x²+\frac12x³+\cdots)-(x-\frac16x³+\cdots)\sim x²\)。</p>
+<p class="ai-step"><b>第3步：比值。</b>极限1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>\((1+x)^x\) 不能当 \((1+x)^{1/x}\)；取对数得 \(x\ln(1+x)\sim x²\)。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次也可。</div>` };
+window.EXAMPLE_AI["gs01_s1|例5#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等差乘等比求和极限；级数 \(\sum n/2^{n-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\sum_{n\ge1}nx^{n-1}=1/(1-x)^2\)，取 x=1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：公式。</b>\(S(x)=\sum nx^{n-1}=\frac1{(1-x)^2}\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(x=1/2\Rightarrow S=4\)。</p>
+</div>
+<div class="ex-ans">答案：\(4\)</div>
+<div class="ex-warn"><b>易错点</b>错位相减也可；注意分母是 \(2^{n-1}\)，对应 x=1/2 的幂级数。</div>
+<div class="notes"><b>检验/另解</b>有限和公式取极限。</div>` };
+window.EXAMPLE_AI["gs01_s1|例5#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等价无穷小求 n,a；两函数展开到首次非零项。</div>
+<div class="ex-hint"><b>思路提示</b>\(e^{-x²}=1-x²+x⁴/2-\cdots\)；\(\cos\sqrt2x=1-x²+x⁴/6-\cdots\)；差~x⁴/3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>系数 x² 均为 -1 抵消。</p>
+<p class="ai-step"><b>第2步：x⁴ 项。</b>\(1/2-1/6=1/3\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>n=4,a=1/3。</p>
+</div>
+<div class="ex-ans">答案：\(n=4,a=\frac13\)</div>
+<div class="ex-warn"><b>易错点</b>\(\cos√2x\) 的 x⁴ 系数是 \((√2)^4/24=4/24=1/6\)，符号正；不是 1/2。</div>
+<div class="notes"><b>检验/另解</b>取极限比值为1。</div>` };
+window.EXAMPLE_AI["gs01_s1|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对数不等式与调和级数部分和收敛证明；拉格朗日中值定理或积分放缩。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln(1+1/n)=\ln(n+1)-\ln n=1/\xi,\xi\in(n,n+1)\)，故介于 1/(n+1) 与 1/n。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：中值。</b>存在 ξ∈(n,n+1) 使 \(\ln((n+1)/n)=1/ξ\)。</p>
+<p class="ai-step"><b>第2步：不等式。</b>由 \(n<ξ<n+1\) 得所证。</p>
+<p class="ai-step"><b>第3步：部分和。</b>\(a_{n+1}-a_n=1/(n+1)-\ln(1+1/n)<0\)，故 a_n 单调减；又由不等式 \(a_n>1+\ln? \) 有下界，收敛。</p>
+</div>
+<div class="ex-ans">答案：不等式成立；数列 \(a_n\) 单调减有下界，故收敛于欧拉常数</div>
+<div class="ex-warn"><b>易错点</b>证 a_n 收敛需同时单调+有界；由 ln 不等式可得下界 >0。</div>
+<div class="notes"><b>检验/另解</b>几何面积放缩：1/(k+1)<∫_k^{k+1}dx/x<1/k。</div>` };
+window.EXAMPLE_AI["gs01_s1|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 cos 与 e 的 0/0 极限；泰勒展开到 x⁴。</div>
+<div class="ex-hint"><b>思路提示</b>\(\cos x-e^{-x²/2}=(1-x²/2+x⁴/24)-(1-x²/2+x⁴/8)\sim -x⁴/12\)；分母 x²[x+ln(1-x)]~-x⁴/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分子。</b>cos 与 exp 的 x² 抵消，x⁴ 项差 \(1/24-1/8=-1/12\)。</p>
+<p class="ai-step"><b>第2步：分母。</b>\(x+\ln(1-x)=x+(-x-x²/2-x³/3...)\sim -x²/2\)，乘 x² 得 -x⁴/2。</p>
+<p class="ai-step"><b>第3步：比值。</b>\((-1/12)/(-1/2)=1/6\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac16\)</div>
+<div class="ex-warn"><b>易错点</b>两展开的 x² 项相同需展开到 x⁴；分母符号负。</div>
+<div class="notes"><b>检验/另解</b>洛必达四次也可但繁。</div>` };
+window.EXAMPLE_AI["gs01_s1|例6#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 次根号下指数和极限；夹逼到最大项。</div>
+<div class="ex-hint"><b>思路提示</b>设 M=max a_i，则 \(M\le(\sum a_i^n)^{1/n}\le m^{1/n}M\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：夹逼。</b>\(M^n\le\sum a_i^n\le mM^n\)。</p>
+<p class="ai-step"><b>第2步：开 n 次。</b>\(M\le y_n\le m^{1/n}M\to M\)。</p>
+<p class="ai-step"><b>第3步：应用。</b>1) max{1,2,3}=3；2) max{a^{-1},b^{-1}}=1/a；3) max{1,x,x²/2}。</p>
+</div>
+<div class="ex-ans">答案：极限为 \(\max a_i\)；小问：1) \(3\)；2) \(1/a\)；3) \(\max\{1,x,x^2/2\}\)</div>
+<div class="ex-warn"><b>易错点</b>2) 0<a<b 故 1/a>1/b；3) 需按 x 范围比较三个量的大小。</div>
+<div class="notes"><b>检验/另解</b>这是“ℓ_p 范数趋于 ℓ_∞”的离散版。</div>` };
+window.EXAMPLE_AI["gs01_s2|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由连续性与 \(x\to-\infty\) 极限求参数；分母不能为零，且需分母趋于无穷快于 x。</div>
+<div class="ex-hint"><b>思路提示</b>\(x\to-\infty\) 时若 b<0，则 e^{bx}→+∞，\(f\sim x/e^{bx}\to0\)；且需 a+e^{bx}>0 恒成立 ⇒ a≥0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极限。</b>要 f→0，分母需随 x→-∞ 增长快于 |x|，故 b<0。</p>
+<p class="ai-step"><b>第2步：连续。</b>分母 a+e^{bx} 无零点；e^{bx}∈(0,+∞)（b<0 时 x∈R 取遍 (0,∞)），需 a≥0。</p>
+<p class="ai-step"><b>第3步：选择。</b>a≥0,b<0，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\(a\ge0,b<0\)）</div>
+<div class="ex-warn"><b>易错点</b>b<0 时 x→-∞ 才使 bx→+∞、e^{bx}→∞；a=0 也可（分母正）。</div>
+<div class="notes"><b>检验/另解</b>取 a=0,b=-1：f=x e^{x}? f=x/e^{-x}=xe^x→0 (x→-∞)，连续。</div>` };
+window.EXAMPLE_AI["gs01_s2|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连续函数几何平均介值定理；用最值定理+介值定理。</div>
+<div class="ex-hint"><b>思路提示</b>f 非负连续，令 m=min f,M=max f；则 \(m^n\le\prod f(x_i)\le M^n\)，开 n 次在 [m,M] 内，由介值定理找 ξ。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：最值。</b>在包含 x_i 的闭区间上 f 有最小 m、最大 M。</p>
+<p class="ai-step"><b>第2步：夹逼。</b>几何平均 \(g=\sqrt[n]{\prod f(x_i)}\in[m,M]\)。</p>
+<p class="ai-step"><b>第3步：介值。</b>存在 ξ 使 f(ξ)=g（若 m=M 则任意/极限显然）。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(f(\xi)=\sqrt[n]{f(x_1)\cdots f(x_n)}\)</div>
+<div class="ex-warn"><b>易错点</b>需说明 f 在包含点的闭区间连续；非负保证根号有意义；m,M 由最值定理。</div>
+<div class="notes"><b>检验/另解</b>先几何平均介于 min/max，再用介值。</div>` };
+window.EXAMPLE_AI["gs01_s2|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合/四则函数连续性命题；用连续函数四则运算反证/反例。</div>
+<div class="ex-hint"><b>思路提示</b>若 φ/f 连续，而 f 连续且非零，则 φ=f·(φ/f) 连续，矛盾；故 D 必有间断点。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：D 正确。</b>反证：若 φ/f 连续，则 φ=f·(φ/f) 连续，矛盾。</p>
+<p class="ai-step"><b>第2步：其余不一定。</b>φ 间断但 φ² 可能连续、f∘φ 可磨平、φ∘f 也可；构造反例排除。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>\(f(x)\ne0\) 且连续使 \(1/f\) 连续，这是关键；平方可能消去符号跳跃。</div>
+<div class="notes"><b>检验/另解</b>取 φ=sign x 间断但 φ²=1 连续，排除 B。</div>` };
+window.EXAMPLE_AI["gs01_s2|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连续函数平移相等点证明；构造 F(x)=f(x+l)-f(x) 用零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>F(0)=f(l)-f(0)≥0；F(1-l)=f(1)-f(1-l)≤0（因 f(0)=f(1)=0）；有等号直接取，否则零点定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>\(F(x)=f(x+l)-f(x)\) 在 [0,1-l] 连续。</p>
+<p class="ai-step"><b>第2步：端点。</b>F(0)≥0，F(1-l)≤0。</p>
+<p class="ai-step"><b>第3步：结论。</b>若端点有零取端点；否则由零点定理存在 ξ 使 F(ξ)=0，即平移相等。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in[0,1]\) 使 \(f(\xi+l)=f(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>F 定义域必须限制为 [0,1-l] 才能保证 x+l∈[0,1]；等号情形不能忽略。</div>
+<div class="notes"><b>检验/另解</b>这是“圆周上连续函数等距两点”思想。</div>` };
+window.EXAMPLE_AI["gs01_s2|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等函数连续性与间断点分类；分母为零点与 arctan 跳跃点。</div>
+<div class="ex-hint"><b>思路提示</b>无定义点 x=1 及 sin(πx/2)=0 即 x=2k；分别求左右极限。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义域。</b>除 x=1, x=2k 外连续。</p>
+<p class="ai-step"><b>第2步：x=1。</b>arctan(1/(x-1)) 左右极限 ±π/2，f 左右极限异号有限，跳跃间断点（第一类）。</p>
+<p class="ai-step"><b>第3步：x=2k。</b>x=0 时左右极限 -1/2（可去）；x=2k(k≠0) 分子非零、分母→0，无穷间断点（第二类）。</p>
+</div>
+<div class="ex-ans">答案：x=1 跳跃间断点；x=0 可去间断点；x=2k(k≠0) 无穷间断点</div>
+<div class="ex-warn"><b>易错点</b>x=0 也是分母 sin0=0 的点，但分子也→0，要算极限为-1/2；arctan 在 1/(x-1) 处左右跳。</div>
+<div class="notes"><b>检验/另解</b>画 arctan 符号/值域 (-π/2,π/2)。</div>` };
+window.EXAMPLE_AI["gs01_s2|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>周期平移等式证明；构造 F=f(x+1/4)-f(x) 并利用 F 的四段和为0。</div>
+<div class="ex-hint"><b>思路提示</b>F(0)+F(1/4)+F(1/2)+F(3/4)=f(1)-f(0)=0；四项和0，若有正有负则零点；若全0直接得。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>\(F(x)=f(x+1/4)-f(x)\) 在 [0,3/4] 连续。</p>
+<p class="ai-step"><b>第2步：求和。</b>\(F(0)+F(1/4)+F(1/2)+F(3/4)=f(1)-f(0)=0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>若四项全0则取对应点；否则存在正、负两项，由零点定理在两点之间有零点 ξ，使 F(ξ)=0，即 f(ξ+1/4)=f(ξ)。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in[0,1]\) 使 \(f(\xi+\frac14)=f(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>需要用到 f(0)=f(1)；F 只用四段拼接（1/4间隔）；零点位于0到3/4之间，ξ+1/4≤1。</div>
+<div class="notes"><b>检验/另解</b>这是“圆周上 n 等分点”的经典抽屉/介值法。</div>` };
+window.EXAMPLE_AI["gs01_s2|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求间断点并分类；找对数/分母无定义点，算左右极限。</div>
+<div class="ex-hint"><b>思路提示</b>无定义点 x=0 和 x=1；x→0：ln|x|·sin x ~ x ln|x|→0；x→1：分子~ (x-1)sin1，分母~|x-1|。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x=0。</b>\(\lim f=\lim \ln|x|\sin x =0\)，可去。</p>
+<p class="ai-step"><b>第2步：x=1。</b>左右极限分别为 \(-\sin1? \) 与 sin1，符号相反，跳跃。</p>
+</div>
+<div class="ex-ans">答案：x=0 可去间断点；x=1 跳跃间断点</div>
+<div class="ex-warn"><b>易错点</b>\(\ln|x|\) 在 x=0 无定义，但乘 sin x→0 后可极限为0；x=1 分母绝对值导致左右符号相反。</div>
+<div class="notes"><b>检验/另解</b>用等价 \(\ln|x|\sim x-1? \) 在 x=1 附近 ln x~x-1。</div>` };
+window.EXAMPLE_AI["gs01_s2|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 f(ξ)+ξ=0；构造 F=f(x)+x，用无穷远极限变号+零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>条件 f(x)/x→0 ⇒ F(x)/x→1；故 x→+∞ 时 F>0，x→-∞ 时 F<0（因除以 x 变号）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极限。</b>F(x)/x=f(x)/x+1→1。</p>
+<p class="ai-step"><b>第2步：符号。</b>存在 X 使 |x|>X 时 F(x)/x>0；x>X 得 F>0，x<-X 得 F<0。</p>
+<p class="ai-step"><b>第3步：零点。</b>F 连续，在 [-X,X]（或更大区间）两端异号，零点定理存在 ξ 使 F(ξ)=0，即 f(ξ)=-ξ。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(-\infty,+\infty)\) 使 \(f(\xi)+\xi=0\)</div>
+<div class="ex-warn"><b>易错点</b>F/x→1，x<0 时 F 与 x 同号为负；不要误判 F 在两侧都正。</div>
+<div class="notes"><b>检验/另解</b>等价于 g(x)=f(x)+x 有零点。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由导数定义求极限；注意复合变量增量与分母不匹配需配系数。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(2-3x=-1+3(1-x)\)；当 x→1 时 \(3(1-x)\to0\)，导数定义乘系数 -3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：凑定义。</b>\(f(2-3x)-f(-1)\sim f'(-1)\cdot3(1-x)\)。</p>
+<p class="ai-step"><b>第2步：分母。</b>\(x-1=-(1-x)\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(f'(-1)\cdot3(1-x)/(-(1-x))=-3f'(-1)=-6\)。</p>
+</div>
+<div class="ex-ans">答案：\(-6\)</div>
+<div class="ex-warn"><b>易错点</b>变量增量是 \(3(1-x)=-3(x-1)\)，系数 -3；注意题目极限过程应使括号内趋于 -1。</div>
+<div class="notes"><b>检验/另解</b>用 \(f(t)=f(-1)+f'(-1)(t+1)+o\) 展开，t=2-3x。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>乘积函数在 0 的导数；因 f(0)=0 可用导数定义化为 f(x)/x 极限。</div>
+<div class="ex-hint"><b>思路提示</b>仅第 k=1 因子在 x=0 为零；其余因子值 \(1-k\)；f'(0)=∏_{k=2}^n(1-k)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义。</b>\(f'(0)=\lim f(x)/x=\lim\frac{e^x-1}{x}\prod_{k=2}^n(e^{kx}-k)\)。</p>
+<p class="ai-step"><b>第2步：各自极限。</b>第一因子比→1；其余在 x=0 为 \(1-k\)。</p>
+<p class="ai-step"><b>第3步：乘积。</b>\(\prod_{k=2}^n(1-k)=\prod_{j=1}^{n-1}(-j)=(-1)^{n-1}(n-1)!\)，选 A。</p>
+</div>
+<div class="ex-ans">答案：A（\((-1)^{n-1}(n-1)!\)）</div>
+<div class="ex-warn"><b>易错点</b>不是对每个因子求导相加（x=0 时其他因子可能非零但零因子唯一）；注意符号个数 n-1。</div>
+<div class="notes"><b>检验/另解</b>乘积求导法则在0处只有 k=1 项非零。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限存在判断 f(0),f'(0)；用连续性+导数定义找反例。</div>
+<div class="ex-hint"><b>思路提示</b>A/B/C 均正确；D 只有差商对称部分极限存在，无法推出导数存在，反例 f(x)=|x|。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A/B。</b>极限存在且分母→0 ⇒ 分子→0；连续性给 f(0)=0（B 中 f(0)+f(0)=0）。</p>
+<p class="ai-step"><b>第2步：C。</b>f(x)/x→f'(0)（因 f(0)=0）。</p>
+<p class="ai-step"><b>第3步：D 错。</b>f=|x|：f(x)-f(-x)=0 极限0存在，但 f'(0)不存在。选 D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>\(\frac{f(x)-f(-x)}x\) 是中心差分，不能推出单侧导数；f 必须连续但不必可导。</div>
+<div class="notes"><b>检验/另解</b>中心差分只控制对称部分。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数曲线在一点的切线方程；隐式求导得 y'(0)。</div>
+<div class="ex-hint"><b>思路提示</b>对 \(\tan(x+y+π/4)=e^y\) 求导：\(\sec²(...)(1+y')=e^y y'\)，代 (0,0) 解 y'。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：代点。</b>在 (0,0)，\(\tan(π/4)=1=\sec²(π/4)\)，e^0=1。</p>
+<p class="ai-step"><b>第2步：方程。</b>\(2(1+y')=y'\Rightarrow y'=-2\)。</p>
+<p class="ai-step"><b>第3步：切线。</b>y=-2x（过原点）。</p>
+</div>
+<div class="ex-ans">答案：\(y=-2x\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sec²(π/4)=2\)，不是1；右边 e^y y' 别忘了链式 y'；切线过 (0,0)。</div>
+<div class="notes"><b>检验/另解</b>隐函数公式 \(y'=-F_x/F_y\)。</div>` };
