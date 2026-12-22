@@ -1386,3 +1386,220 @@ window.EXAMPLE_AI["la06_s0|例6.15"] = { html: String.raw`
 <div class="ex-ans">答案：\(\alpha_1,\dots,\alpha_s\) 线性无关</div>
 <div class="ex-warn"><b>易错点</b>用的是 \(A\)-内积，不是普通点积；正定性保证 \(\alpha_j^TA\alpha_j>0\)。</div>
 <div class="notes"><b>检验/另解</b>这是“正定内积空间中正交组线性无关”的结论。</div>` };
+/* 第八批人工精讲 */
+window.EXAMPLE_AI["gs03_s1|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分上限函数再积分：\(\int_0^\pi f(x)dx\)，其中 \(f(x)=\int_0^x\frac{\sin t}{\pi-t}dt\)；用分部积分交换积分次序。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(dx\) 看成 \(d(x-\pi)\)，分部后消去分母 \(\pi-x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>\(I=\int_0^\pi f(x)d(x-\pi)=(x-\pi)f(x)|_0^\pi-\int_0^\pi(x-\pi)f'(x)dx\)。</p>
+<p class="ai-step"><b>第2步：边界项。</b>\(x=\pi\) 时 \(x-\pi=0\)；\(x=0\) 时 \(f(0)=0\)，边界项为 0。</p>
+<p class="ai-step"><b>第3步：化简。</b>\(I=-\int_0^\pi(x-\pi)\frac{\sin x}{\pi-x}dx=\int_0^\pi\sin x\,dx=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>\(f(0)=0\) 和 \(x=\pi\) 边界项要检查；\((x-\pi)/(\pi-x)=-1\)。</div>
+<div class="notes"><b>检验/另解</b>换元/交换积分次序也可得到 \(\int_0^\pi\sin tdt=2\)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数定积分；先换元把 \(f(x-1)\) 化为 \(f(t)\)，再按分段点分成两个积分。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(t=x-1\)，\(x\in[0,2]\Rightarrow t\in[-1,1]\)；\(t<0\) 用 \(1/(1+e^t)\)，\(t\ge0\) 用 \(1/(1+t)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>\(I=\int_{-1}^1f(t)dt=\int_{-1}^0\frac{dt}{1+e^t}+\int_0^1\frac{dt}{1+t}\)。</p>
+<p class="ai-step"><b>第2步：负半段。</b>对 \(t<0\) 用 \(1/(1+e^t)=e^{-t}/(1+e^{-t})\)，积分得 \(-\ln(1+e^{-t})|_{-1}^0\)。</p>
+<p class="ai-step"><b>第3步：正半段。</b>\(\int_0^1\frac{dt}{1+t}=\ln2\)，合并得 \(\ln(1+e)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\ln(1+e)\)</div>
+<div class="ex-warn"><b>易错点</b>分段点 \(t=0\) 要拆开；负半段用 \(e^t\) 直接凑微分较绕，取倒数更简单。</div>
+<div class="notes"><b>检验/另解</b>把答案 \(\ln(1+e)=\ln(1+1/e)+\ln(2e?)\) 可验证分段贡献。</div>` };
+window.EXAMPLE_AI["gs06_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>全平面二重积分，含 \(\min\{x,y\}\)；用直线 \(y=x\) 分区域，利用对称性。</div>
+<div class="ex-hint"><b>思路提示</b>\(D_1=\{x\le y\}\) 上 min=x，\(D_2=\{x\ge y\}\) 上 min=y；两区域由对称性积分相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对称。</b>原积分 \(=2\iint_{x\le y}x e^{-(x^2+y^2)}d\sigma\)。</p>
+<p class="ai-step"><b>第2步：先对 x。</b>固定 y，\(x\in(-\infty,y]\)：\(\int_{-\infty}^y x e^{-x^2}dx=-\frac12e^{-y^2}\)。</p>
+<p class="ai-step"><b>第3步：再对 y。</b>\(2\int_{-\infty}^{\infty}(-\frac12e^{-y^2})e^{-y^2}dy=-\int e^{-2y^2}dy=-\sqrt{\pi/2}\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\sqrt{\frac{\pi}{2}}\)</div>
+<div class="ex-warn"><b>易错点</b>min 分区域后不要漏对称因子 2；先对 x 积分得到负值，结果合理因为 min 可负。</div>
+<div class="notes"><b>检验/另解</b>用高斯积分 \(\int e^{-2y^2}dy=\sqrt{\pi/2}\) 计算。</div>` };
+window.EXAMPLE_AI["gs06_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含未知函数 f 的二重积分，已知 \(\int_0^1f(x)dx=A\)；利用交换 x,y 与对称性。</div>
+<div class="ex-hint"><b>思路提示</b>\(I=\int_0^1\int_x^1f(x)f(y)dy dx\)；正方形区域被 y=x 分成两半，交换 x,y 得另一个相等积分。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换。</b>由对称性 \(I=\int_0^1\int_0^y f(x)f(y)dx dy\)。</p>
+<p class="ai-step"><b>第2步：相加。</b>\(2I=\int_0^1\int_0^1 f(x)f(y)dxdy=(\int_0^1f(x)dx)^2=A^2\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(I=\frac12A^2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{A^2}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接把 \(f(x)f(y)\) 分离后漏掉区域限制；利用对称性把三角形补成正方形。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=1\)，\(A=1\)，左边 \(\int_0^1(1-x)dx=1/2\)，符合。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(x\) 的 \(n\) 阶行列式；用逐行倍数相加，化出上三角或递推结构。</div>
+<div class="ex-hint"><b>思路提示</b>第一行乘 \(x\) 加到第二行，第二行乘 \(x\) 加到第三行，依次进行，消去次对角线的 \(-1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：逐行消元。</b>依次用第 \(i\) 行乘 \(x\) 加到下一行，得到第一列下方出现累积多项式。</p>
+<p class="ai-step"><b>第2步：展开。</b>行列式化为上三角/按最后一列展开，结果为 \(a_1x^3+a_2x^2+a_3x+a_4\)。</p>
+</div>
+<div class="ex-ans">答案：\(a_1x^3+a_2x^2+a_3x+a_4\)</div>
+<div class="ex-warn"><b>易错点</b>逐行相加要按从下到上或从上到下保持已消元素不被破坏；系数 \(a_i x^{4-i}\) 的顺序不要写反。</div>
+<div class="notes"><b>检验/另解</b>取 \(x=0\)，行列式为 \(a_4\)，公式给出 \(a_4\)，符合。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>“爪型”行列式：第一行/列全为 1，其余为对角加第一列/行；提取对角元化为上三角。</div>
+<div class="ex-hint"><b>思路提示</b>提取 \(2\cdot3\cdot4\) 后，用第一列消去第一行其他列的 1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提对角元。</b>\(D=24\begin{vmatrix}1&1&1&1\\1/2&1&0&0\\1/3&0&1&0\\1/4&0&0&1\end{vmatrix}\)。</p>
+<p class="ai-step"><b>第2步：消元。</b>将第一列各元素的 \(-1\) 倍加到对应列，化为上三角，主对角第一项为 \(1-\frac12-\frac13-\frac14\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(D=24(1-\frac12-\frac13-\frac14)=24\cdot(-\frac1{12})=-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>提取对角元后第一列分量变成倒数；爪型矩阵消元方向不要反。</div>
+<div class="notes"><b>检验/另解</b>直接按第一行展开也可验证。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三对角行列式；按第一列展开得递推式 \(D_n=4D_{n-1}-3D_{n-2}\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(D_1=4,D_2=13\)，再用递推求 \(D_5\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：递推。</b>\(D_n=4D_{n-1}-3D_{n-2}\)。</p>
+<p class="ai-step"><b>第2步：逐项。</b>\(D_3=4\cdot13-3\cdot4=40\)，\(D_4=4\cdot40-3\cdot13=121\)，\(D_5=4\cdot121-3\cdot40=364\)。</p>
+</div>
+<div class="ex-ans">答案：B（364）</div>
+<div class="ex-warn"><b>易错点</b>递推初值 \(D_1,D_2\) 要算对；不要漏掉系数 3。</div>
+<div class="notes"><b>检验/另解</b>递推特征方程 \(r^2-4r+3=0\) 也可求通项。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(n\) 阶矩阵主对角 0、其余全 1 的行列式；行和相等，先提取公因式再化三角。</div>
+<div class="ex-hint"><b>思路提示</b>把所有行加到第一行，第一行全为 \(n-1\)，提出后第一行全 1，再消去其他行的 1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提公因式。</b>所有行加到第1行，得每项 \(n-1\)，故提出 \(n-1\)。</p>
+<p class="ai-step"><b>第2步：化三角。</b>第一行全1，其他行只有对角为 -1；用第一行消去其余行的 1，行列式变为 \((-1)^{n-1}\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(|A|=(n-1)(-1)^{n-1}\)。</p>
+</div>
+<div class="ex-ans">答案：\((n-1)(-1)^{n-1}\)</div>
+<div class="ex-warn"><b>易错点</b>提公因式后第一行全为1；剩余行列式是上三角/下三角，符号为 \((-1)^{n-1}\)。</div>
+<div class="notes"><b>检验/另解</b>\(n=2\) 时矩阵 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 行列式 -1，公式 \((1)(-1)^1=-1\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>4 个 4 维向量线性相关求参数 \(a\)；计算以向量为列的行列式，令其为 0。</div>
+<div class="ex-hint"><b>思路提示</b>先观察 \(\alpha_4\) 与 \(\alpha_1,\alpha_2\) 是否已有线性关系；再按行列式含 \(a\) 的情况判断。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：找现成关系。</b>\(\alpha_1+2\alpha_2=(3,4,7,-1)=\alpha_4\)，所以这组向量对任意 \(a\) 都线性相关。</p>
+<p class="ai-step"><b>第2步：行列式验证。</b>以 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 为列的行列式按原化简含因子 0，恒为 0。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(a\) 可取任意实数；若原题实际要求“线性无关”，则题目条件/向量需核对。</p>
+</div>
+<div class="ex-ans">答案：任意 \(a\)（原题这组向量本来就线性相关）</div>
+<div class="ex-warn"><b>易错点</b>先观察向量间明显关系，可能比硬算行列式更快；线性相关时参数不一定唯一。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha_4=\alpha_1+2\alpha_2\) 直接给出非零线性关系。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂零向量链线性无关证明；已知 \(A^{m-1}\alpha\ne0,A^m\alpha=0\)，证 \(\alpha,A\alpha,\dots,A^{m-1}\alpha\) 线性无关。</div>
+<div class="ex-hint"><b>思路提示</b>设线性组合为 0，依次左乘 \(A^{m-1},A^{m-2},\dots,A^0\)，逐个消去后面的项。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设关系。</b>\(k_1\alpha+k_2A\alpha+\cdots+k_mA^{m-1}\alpha=0\)。</p>
+<p class="ai-step"><b>第2步：左乘 \(A^{m-1}\)。</b>除第一项外都含 \(A^m\alpha=0\)，得 \(k_1A^{m-1}\alpha=0\)。因 \(A^{m-1}\alpha\ne0\)，得 \(k_1=0\)。</p>
+<p class="ai-step"><b>第3步：重复。</b>再左乘 \(A^{m-2}\) 得 \(k_2=0\)，依次得所有 \(k_i=0\)，故线性无关。</p>
+</div>
+<div class="ex-ans">答案：向量组线性无关</div>
+<div class="ex-warn"><b>易错点</b>左乘幂次要递减；要用到 \(A^m\alpha=0\Rightarrow A^{m+1}\alpha=0\) 等高次为零。</div>
+<div class="notes"><b>检验/另解</b>这是循环子空间/幂零指数为 m 的标准证明。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的线性方程组无解；化增广矩阵，令 \(r(A)\ne r(\bar A)\)。</div>
+<div class="ex-hint"><b>思路提示</b>消元后最后一行为 \((0,0,a^2-2a-3\mid a-3)\)（按原题化简）；令系数为 0 且右端非 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>消元得最后一行系数被因式分解为 \((a-3)(a+1)\)，右端含 \(a-3\)。</p>
+<p class="ai-step"><b>第2步：无解条件。</b>当 \(a=-1\) 时，系数 \(=0\)、右端 \(=-4\ne0\)，矛盾，无解；\(a=3\) 时右端也为 0，有解。</p>
+</div>
+<div class="ex-ans">答案：\(a=-1\)</div>
+<div class="ex-warn"><b>易错点</b>系数为 0 时还要检查右端是否也为 0；只有 \(0=c\ne0\) 才无解。</div>
+<div class="notes"><b>检验/另解</b>代 \(a=-1\) 回矩阵，最后一行出现矛盾。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>增广矩阵已部分阶梯化，判断无解；找“系数全 0、右端非 0”的行。</div>
+<div class="ex-hint"><b>思路提示</b>看含参数的行：当 \(a=2\) 时第三行系数 \(a-2=0\)，右端 \(-2\)，出现 \(0=-2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(a=-1\)。</b>各行系数仍独立，\(r(A)=r(\bar A)=4\)，有唯一解。</p>
+<p class="ai-step"><b>第2步：\(a=1\)。</b>各参数位置未使系数与右端矛盾，仍有解。</p>
+<p class="ai-step"><b>第3步：\(a=2\)。</b>第三行系数为 0 而右端为 -2，\(r(A)\ne r(\bar A)\)，无解，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（\(a=2\)）</div>
+<div class="ex-warn"><b>易错点</b>不要把 \(-3x_4=0\) 与 \(0x_4=3\) 混淆；无解必须出现系数全 0 而右端非 0。</div>
+<div class="notes"><b>检验/另解</b>直接代入 \(a=2\) 看第三行矛盾。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性方程组解的存在/唯一性命题判断；注意 \(A\) 不一定是方阵。</div>
+<div class="ex-hint"><b>思路提示</b>逐项找反例：A 只说明 \(n\) 个未知数不说明 \(n\) 个方程；B 只说明 \(Ax=0\) 只有零解，不保证 \(Ax=b\) 有解；C 不保证有解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 错。</b>若 \(A\) 是 \(m\times n\)，行列式未必存在；有唯一解需 \(r(A)=r(\bar A)=n\)。</p>
+<p class="ai-step"><b>第2步：B、C 错。</b>\(Ax=0\) 只有零解不代表任意 \(b\) 都有解；有非零解也不代表 \(Ax=b\) 有解。</p>
+<p class="ai-step"><b>第3步：D 对。</b>若 \(Ax=b\) 有两个不同解 \(x_1,x_2\)，则 \(A(x_1-x_2)=0\)，\(x_1-x_2\ne0\) 是齐次非零解；齐次方程解空间维数至少 1，故有无穷多解。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>“唯一解”不能只看 \(|A|\ne0\)，因为 A 可能不是方阵；要区分 \(Ax=0\) 与 \(Ax=b\)。</div>
+<div class="notes"><b>检验/另解</b>用“非齐次通解=特解+齐次通解”理解 D。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求矩阵幂 \(A^n\)：先对角化 \(A=P\Lambda P^{-1}\)，再 \(A^n=P\Lambda^nP^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\begin{pmatrix}1&1\\2&2\end{pmatrix}\)，特征值 \(3,0\)，对应特征向量 \((1,2),(1,-1)\)；构造 \(P\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值向量。</b>\(\lambda_1=3,\alpha_1=(1,2)^T\)；\(\lambda_2=0,\alpha_2=(1,-1)^T\)。</p>
+<p class="ai-step"><b>第2步：对角化。</b>\(P=\begin{pmatrix}1&1\\2&-1\end{pmatrix}\)，\(A=P\begin{pmatrix}3&0\\0&0\end{pmatrix}P^{-1}\)。</p>
+<p class="ai-step"><b>第3步：求幂。</b>\(A^n=P\begin{pmatrix}3^n&0\\0&0\end{pmatrix}P^{-1}=3^{n-1}A\)（\(n\ge1\)）。</p>
+</div>
+<div class="ex-ans">答案：\(A^n=3^{n-1}A\)（\(n\ge1\)）</div>
+<div class="ex-warn"><b>易错点</b>\(0^n=0\) 对 \(n\ge1\)；先算 \(A^n=P\Lambda^nP^{-1}\)，不要直接把特征值代回原矩阵。</div>
+<div class="notes"><b>检验/另解</b>\(A\) 秩 1，迹 \(3\)，满足 \(A^2=3A\)，递推也得到 \(A^n=3^{n-1}A\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用相似矩阵求高次幂；\(B=P^{-1}AP\)，则 \(A^{100}=PB^{100}P^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(B=P^{-1}AP\)，再把 \(B\) 写成 \(E+N\)（\(N^2=0\)）快速求幂。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 \(B\)。</b>\(P^{-1}=\begin{pmatrix}-1&-3\\1&2\end{pmatrix}\)，计算得 \(B=P^{-1}AP=\begin{pmatrix}1&1\\0&1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：求 \(B^{100}\)。</b>\(B=E+N\)，\(N=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，\(N^2=0\)，所以 \(B^{100}=\begin{pmatrix}1&100\\0&1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：回代。</b>\(A^{100}=P B^{100}P^{-1}=\begin{pmatrix}2&3\\-1&-1\end{pmatrix}\begin{pmatrix}1&100\\0&1\end{pmatrix}\begin{pmatrix}-1&-3\\1&2\end{pmatrix}=\begin{pmatrix}201&400\\-100&-199\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}201&400\\-100&-199\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>相似关系 \(B=P^{-1}AP\) 反解为 \(A=PBP^{-1}\)；\(B=E+N\) 中 \(N^2=0\)，幂为 \(E+100N\)。</div>
+<div class="notes"><b>检验/另解</b>计算 \(P^{-1}AP\) 时检查 \(P^{-1}P=E\)，再回代。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推数列求 \(x_{100}\)；写成矩阵 \(M\)，对角化后用特征值 \(5,-1\) 求幂。</div>
+<div class="ex-hint"><b>思路提示</b>\(\begin{pmatrix}x_n\\y_n\end{pmatrix}=M\begin{pmatrix}x_{n-1}\\y_{n-1}\end{pmatrix}\)，\(M=\begin{pmatrix}1&2\\4&3\end{pmatrix}\)，特征值 \(5,-1\)，特征向量 \((1,2),(1,-1)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对角化。</b>\(M=P\operatorname{diag}(5,-1)P^{-1}\)，\(P=\begin{pmatrix}1&1\\2&-1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：分解初值。</b>\((2,1)^T=1\cdot(1,2)^T+1\cdot(1,-1)^T\)。</p>
+<p class="ai-step"><b>第3步：求 \(x_n\)。</b>\(M^n(2,1)^T=5^n(1,2)^T+(-1)^n(1,-1)^T\)，所以 \(x_n=5^n+(-1)^n\)，\(x_{100}=5^{100}+1\)。</p>
+</div>
+<div class="ex-ans">答案：\(x_{100}=5^{100}+1\)</div>
+<div class="ex-warn"><b>易错点</b>初值分解系数要解方程；\((-1)^{100}=1\)，不要漏负号。</div>
+<div class="notes"><b>检验/另解</b>验证 \(x_1=5-1=4\)，而原递推 \(x_1=x_0+2y_0=2+2=4\)，符合。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知特征向量求参数；直接用 \(A\alpha=\lambda\alpha\)，比较分量。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(A\alpha=(2a-3,\ 1-a,\ a^2)^T\)，再令它等于 \(\lambda(3,-1,a)^T\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：算 \(A\alpha\)。</b>\(A\alpha=\begin{pmatrix}-1&0&2\\1&2&-1\\1&3&a\end{pmatrix}\begin{pmatrix}3\\-1\\a\end{pmatrix}=\begin{pmatrix}2a-3\\1-a\\a^2\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：列方程。</b>由第二分量 \(1-a=-\lambda\Rightarrow\lambda=a-1\)；由第一分量 \(2a-3=3(a-1)\Rightarrow a=0\)。</p>
+<p class="ai-step"><b>第3步：核对。</b>\(a=0\) 时 \(A\alpha=(-3,1,0)^T\)，\(\lambda=-1\)，且 \(-1\cdot(3,-1,0)=(-3,1,0)\)，成立。</p>
+</div>
+<div class="ex-ans">答案：\(a=0\)</div>
+<div class="ex-warn"><b>易错点</b>第三行 \(A\alpha\) 是 \(3-3+a^2=a^2\)，不要多写其他项；最后要三个分量都成比例。</div>
+<div class="notes"><b>检验/另解</b>\(a=0\) 时特征值 \(\lambda=-1\)，代回验证。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断矩阵等价、相似、合同；分别看秩、特征值、正负惯性指数。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\operatorname{diag}(1,2),B=\operatorname{diag}(1,4)\)；秩都为2，所以等价；特征值不同，不相似；都正定，惯性指数相同，合同。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：等价。</b>\(r(A)=r(B)=2\)，同阶同秩，故等价。</p>
+<p class="ai-step"><b>第2步：不相似。</b>特征值分别为 \(1,2\) 和 \(1,4\)，不相同，故不相似。</p>
+<p class="ai-step"><b>第3步：合同。</b>二者都是正定矩阵，正惯性指数均为 2，因此合同。</p>
+</div>
+<div class="ex-ans">答案：等价、合同，但不相似</div>
+<div class="ex-warn"><b>易错点</b>等价只看秩；相似看特征值；合同看惯性指数，不要混淆。</div>
+<div class="notes"><b>检验/另解</b>可找 \(C=\operatorname{diag}(1,\sqrt2)\)，验证 \(C^TAC=B\)。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断两个对角矩阵是否合同；合同保持正负惯性指数（或行列式符号必要条件）。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\operatorname{diag}(1,2)\) 正定，\(B=\operatorname{diag}(1,-4)\) 不定；惯性指数不同，故不合同。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：惯性指数。</b>\(A\) 正惯性指数 2，负惯性指数 0；\(B\) 正惯性指数 1，负惯性指数 1。</p>
+<p class="ai-step"><b>第2步：结论。</b>惯性指数不同，故不合同。</p>
+</div>
+<div class="ex-ans">答案：不合同</div>
+<div class="ex-warn"><b>易错点</b>合同不仅要求秩相同，还要求正、负惯性指数相同；\(B\) 的行列式为负，\(A\) 为正。</div>
+<div class="notes"><b>检验/另解</b>若合同，则符号差/惯性指数不变。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断全 1 矩阵 \(A\) 与 \(B=\operatorname{diag}(3,0,0)\) 是否等价、相似、合同。</div>
+<div class="ex-hint"><b>思路提示</b>\(r(A)=1=r(B)\) 等价；\(A\) 特征值 \(3,0,0\) 且实对称可对角化，故相似；惯性指数相同，故合同。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：等价。</b>秩都为 1，故等价。</p>
+<p class="ai-step"><b>第2步：相似。</b>\(A\) 特征值 \(\lambda=3,0,0\)，可对角化，故 \(A\sim\operatorname{diag}(3,0,0)=B\)。</p>
+<p class="ai-step"><b>第3步：合同。</b>实对称矩阵相似于同一对角矩阵，惯性指数相同，故合同。</p>
+</div>
+<div class="ex-ans">答案：等价、相似、合同</div>
+<div class="ex-warn"><b>易错点</b>实对称矩阵的相似与合同关系不能一概等同；本题因为 \(B\) 已经是对角且特征值匹配，所以三者都成立。</div>
+<div class="notes"><b>检验/另解</b>\(x^TAx=(x_1+x_2+x_3)^2\)，与 \(B\) 的二次型有相同惯性指数。</div>` };
