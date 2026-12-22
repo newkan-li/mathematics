@@ -8706,3 +8706,39 @@ window.EXAMPLE_AI["jc09_s0|例20"] = { html: String.raw`
 <div class="ex-ans">答案：\(\gamma_1=\frac1{\sqrt3}(1,1,1)^T,\gamma_2=\frac1{\sqrt6}(-1,2,-1)^T,\gamma_3=\frac1{\sqrt2}(-1,0,1)^T\)</div>
 <div class="ex-warn"><b>易错点</b>β2/β3先正交再单位化；投影系数用内积/模方。</div>
 <div class="notes"><b>检验/另解</b>正交性点积验证。</div>` };
+/* 零基础 jc10_s0 11-15题 */
+window.EXAMPLE_AI["jc10_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求与幂零矩阵A可交换的矩阵；设X逐元素比较。</div>
+<div class="ex-hint"><b>思路提示</b>X=[[x1,x2],[x3,x4]]；AX=[[x3,x4],[0,0]]，XA=[[0,x1],[0,x3]]；相等得x3=0,x4=x1，x=[[a,b],[0,a]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：乘法。</b>分别算AX,XA。</p><p class="ai-step"><b>第2步：比较。</b>x3=0,x4=x1。</p></div>
+<div class="ex-ans">答案：\(X=\begin{pmatrix}a&b\\0&a\end{pmatrix}\)（a,b任意）</div>
+<div class="ex-warn"><b>易错点</b>AX与XA不同；x3两个位置都要为0。</div>
+<div class="notes"><b>检验/另解</b>代回AX=XA。</div>` };
+window.EXAMPLE_AI["jc10_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程A X=B；按列解欠定方程组。</div>
+<div class="ex-hint"><b>思路提示</b>A为2x3；两列分别解，自由变量t,s；x=(-2,3,0)+t(1,-2,1)，y=(-3,4,0)+s(1,-2,1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：第一列。</b>t= x3自由，x2=3-2t,x1=t-2。</p><p class="ai-step"><b>第2步：第二列。</b>s=y3自由，y2=4-2s,y1=s-3。</p></div>
+<div class="ex-ans">答案：\(X=\begin{pmatrix}t-2&s-3\\3-2t&4-2s\\t&s\end{pmatrix}\)（t,s任意）</div>
+<div class="ex-warn"><b>易错点</b>两列自由参数可不同；矩阵方程不是方阵不能直接求逆。</div>
+<div class="notes"><b>检验/另解</b>分别代回两列。</div>` };
+window.EXAMPLE_AI["jc10_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量组线性相关求参数；表出比较。</div>
+<div class="ex-hint"><b>思路提示</b>设α3=pα1+qα2；由第二/第四坐标或首两坐标：p-q=5,3p+q=7⇒p=3,q=-2；第三坐标a=3*1-2*3=-3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：解p,q。</b>p=3,q=-2。</p><p class="ai-step"><b>第2步：a。</b>a=3-6=-3。</p></div>
+<div class="ex-ans">答案：\(a=-3\)</div>
+<div class="ex-warn"><b>易错点</b>用线性相关存在不全零系数；前三/四维都满足。</div>
+<div class="notes"><b>检验/另解</b>矩阵秩<3。</div>` };
+window.EXAMPLE_AI["jc10_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量组表出与参数讨论；解线性方程组。</div>
+<div class="ex-hint"><b>思路提示</b>设β=x1α1+x2α2+x3α3；按三个分量列方程组，对增广矩阵分类讨论a。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：列方程。</b>三行方程含a。</p><p class="ai-step"><b>第2步：讨论。</b>系数行列式/秩判断可按后面条件确定a。</p></div>
+<div class="ex-ans">答案：按方程组相容/唯一条件求a</div>
+<div class="ex-warn"><b>易错点</b>表出唯一性对应秩=3；不唯一对应秩<3且相容。</div>
+<div class="notes"><b>检验/另解</b>增广矩阵行化简。</div>` };
+window.EXAMPLE_AI["jc10_s0|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由基础解系反求齐次方程组；构造与η1,η2正交的行向量。</div>
+<div class="ex-hint"><b>思路提示</b>求A行向量r满足r·η1=r·η2=0；得两独立行 (2,-3,1,0)与(-2,2,0,1)；系统为2x1-3x2+x3=0, -2x1+2x2+x4=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：正交条件。</b>η1·r=0,η2·r=0。</p><p class="ai-step"><b>第2步：解出两行。</b>系数矩阵秩2。</p></div>
+<div class="ex-ans">答案：\(\begin{cases}2x_1-3x_2+x_3=0\\-2x_1+2x_2+x_4=0\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>基础解系2个向量⇒n-r=2⇒r=2，取两正交行即可。</div>
+<div class="notes"><b>检验/另解</b>代η1,η2验证为0。</div>` };
