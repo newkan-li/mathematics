@@ -3521,7 +3521,7 @@ window.EXAMPLE_AI["gs05_s1|例3#2"] = { html: String.raw`
 <p class="ai-step"><b>第2步：一阶条件。</b>\(z_y=2y+A(x)\)；在 y=1 得 \(2+A=x+1\Rightarrow A=x-1\)。</p>
 <p class="ai-step"><b>第3步：函数值。</b>\(z(x,1)=1+(x-1)+B=x+2\Rightarrow B=2\)。故 \(z=y²+(x-1)y+2\)。</p>
 </div>
-<div class="ex-ans">答案：\(z=y²+(x-1)y+2\)</div>
+<div class="ex-ans">答案：C（\(z=y²+(x-1)y+2\)）</div>
 <div class="ex-warn"><b>易错点</b>对 y 积分时“常数”是 x 的任意函数，不能写成常数；先求 A 再求 B。</div>
 <div class="notes"><b>检验/另解</b>代回 \(z_{yy}=2,z_y(x,1)=x+1,z(x,1)=x+2\) 全部满足。</div>` };
 window.EXAMPLE_AI["gs05_s1|例3#3"] = { html: String.raw`
@@ -4564,7 +4564,7 @@ window.EXAMPLE_AI["gs02_s0|例3#4"] = { html: String.raw`
 <p class="ai-step"><b>第2步：化简。</b>g=-√x，g^4=x²。</p>
 <p class="ai-step"><b>第3步：导数。</b>y'=2x，x=1 时 y'=2。</p>
 </div>
-<div class="ex-ans">答案：\(\left.\frac{dy}{dx}\right|_{x=1}=2\)</div>
+<div class="ex-ans">答案：B（\(\left.\frac{dy}{dx}\right|_{x=1}=2\)）</div>
 <div class="ex-warn"><b>易错点</b>不能机械套 \(f'(g)g'\) 而不判断 g 的正负分支；在 x=1，g=-1<0 用 x⁴ 定义分支（f 在负半轴为 x⁴）。</div>
 <div class="notes"><b>检验/另解</b>也可求 x=-1 处分段验证。</div>` };
 window.EXAMPLE_AI["gs02_s0|例3#5"] = { html: String.raw`
@@ -5538,7 +5538,7 @@ window.EXAMPLE_AI["gs06_s0|例3#1"] = { html: String.raw`
 <p class="ai-step"><b>第2步：相加。</b>2I=(a+b)∫∫1 dσ=(a+b)·area(D)。</p>
 <p class="ai-step"><b>第3步：面积。</b>D半径2四分之一圆，area=π。</p>
 </div>
-<div class="ex-ans">答案：\(\frac{\pi(a+b)}{2}\)</div>
+<div class="ex-ans">答案：D（\(\frac{\pi(a+b)}{2}\)）</div>
 <div class="ex-warn"><b>易错点</b>D半径2面积πR²/4=π；相加后2I，不要忘除以2；f>0保证分母非零。</div>
 <div class="notes"><b>检验/另解</b>取f=1验证。</div>` };
 window.EXAMPLE_AI["gs06_s0|例4#1"] = { html: String.raw`
@@ -5592,7 +5592,7 @@ window.EXAMPLE_AI["gs06_s0|例1#4"] = { html: String.raw`
 <p class="ai-step"><b>第2步：比较自变量。</b>√r≥r≥r²；cos 递减。</p>
 <p class="ai-step"><b>第3步：积分。</b>I1<I2<I3。</p>
 </div>
-<div class="ex-ans">答案：\(I_1<I_2<I_3\)</div>
+<div class="ex-ans">答案：A（\(I_1<I_2<I_3\)）</div>
 <div class="ex-warn"><b>易错点</b>I3 中被积是 cos((x²+y²)²)=cos(r⁴)，自变量r⁴≤r²≤r；比较要取对。</div>
 <div class="notes"><b>检验/另解</b>取特殊点r=0.5验证。</div>` };
 window.EXAMPLE_AI["gs06_s0|例2#2"] = { html: String.raw`
@@ -5625,7 +5625,7 @@ window.EXAMPLE_AI["gs06_s0|例2#4"] = { html: String.raw`
 <p class="ai-step"><b>第2步：I2。</b>4个三角形，2∫xy；每三角∫xy=1/24 ⇒ I2=4*2*1/24=1/3。</p>
 <p class="ai-step"><b>第3步：I3。</b>4∫三角(x²+y²)=4*(1/6)=2/3。</p>
 </div>
-<div class="ex-ans">答案：\(I_2<I_3<I_1\)</div>
+<div class="ex-ans">答案：B（\(I_2<I_3<I_1\)）</div>
 <div class="ex-warn"><b>易错点</b>菱形|x|+|y|≤1面积2；第一象限三角形0≤x,y,x+y≤1，积分要乘4；I2系数2别漏。</div>
 <div class="notes"><b>检验/另解</b>数值：0.333<0.667<1.571。</div>` };
 window.EXAMPLE_AI["gs06_s0|例3#2"] = { html: String.raw`
