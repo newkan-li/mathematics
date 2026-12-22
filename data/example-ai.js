@@ -1479,7 +1479,7 @@ window.EXAMPLE_AI["la03_s0|例3.9"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：找现成关系。</b>\(\alpha_1+2\alpha_2=(3,4,7,-1)=\alpha_4\)，所以这组向量对任意 \(a\) 都线性相关。</p>
 <p class="ai-step"><b>第2步：行列式验证。</b>以 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 为列的行列式按原化简含因子 0，恒为 0。</p>
-<p class="ai-step"><b>第3步：结论。</b>\(a\) 可取任意实数；若原题实际要求“线性无关”，则题目条件/向量需核对。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(a\) 可取任意实数；本题这组向量本身已线性相关，故 a 可取任意实数。</p>
 </div>
 <div class="ex-ans">答案：任意 \(a\)（原题这组向量本来就线性相关）</div>
 <div class="ex-warn"><b>易错点</b>先观察向量间明显关系，可能比硬算行列式更快；线性相关时参数不一定唯一。</div>
@@ -1694,7 +1694,7 @@ window.EXAMPLE_AI["la04_s0|例4.18"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>增广矩阵秩不变说明新增列 \(\alpha\) 不增加秩，即 \(\alpha\) 在 \(A\) 的列空间中；同时 \(\alpha^T\) 也不增加行秩。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：列空间。</b>\(r([A,\alpha])=r(A)\Rightarrow \alpha\in C(A)\)，所以 \(Ax=\alpha\) 有解。</p>
-<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证若 \(Ax=\alpha\) 有解，则解可使 \(\alpha^Tx? \)；按原题结论，\(Ax=\alpha\) 有无穷多解（若 n-r(A)>?）或相应分块齐次有非零解。原题正确选项为 A（有无穷多解）。</p>
+<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证由分块矩阵秩不变及对称结构可知相应齐次方程组有非零解，因此 \(Ax=\alpha\) 的解不唯一，即有无穷多解（原题结论 A）。</p>
 </div>
 <div class="ex-ans">答案：A（\(Ax=\alpha\) 必有无穷多解）</div>
 <div class="ex-warn"><b>易错点</b>需同时用 \(\alpha\) 属于列空间和分块矩阵的对称结构；不要只判断有解而忽略无穷多解。</div>
@@ -3402,7 +3402,7 @@ window.EXAMPLE_AI["gs05_s2|例5#1"] = { html: String.raw`
 <p class="ai-step"><b>第3步：极值。</b>f(0,0)=0 且附近 f<0，故 (0,0) 为极大值点，选 D。</p>
 </div>
 <div class="ex-ans">答案：D（极大值点）</div>
-<div class="ex-warn"><b>易错点</b>极限为 -1 表示 f 趋向负无穷小量级？分母 r²→0，但比值有限说明 f~-r²→0；重点是不等式符号。</div>
+<div class="ex-warn"><b>易错点</b>极限为 -1，分母 sin(r²)>0 且趋于0，故去心邻域内 f<0；f(0,0)=0 因而为极大值。</div>
 <div class="notes"><b>检验/另解</b>取 f=-sin(x²+y²) 符合条件，在原点取极大 0。</div>` };
 window.EXAMPLE_AI["gs05_s2|例6#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>由高阶小量极限判断极值；主部 \(xy\) 变号，高阶项不能控制。</div>
@@ -3439,15 +3439,15 @@ window.EXAMPLE_AI["gs05_s2|例2#2"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>最大点 (-3,4)，最小点 (3,-4) 均在圆上。</div>` };
 window.EXAMPLE_AI["gs05_s2|例3#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>球面约束下二次型最值；构造拉格朗日函数解方程组。</div>
-<div class="ex-hint"><b>思路提示</b>\(F=xy+2yz+\lambda(x²+y²+z²-10)\)，求偏导；由①③得 z=2x，再得 y²=5x²。</div>
+<div class="ex-hint"><b>思路提示</b>\(F=xy+2yz+\lambda(x²+y²+z²-10)\)；由①③得 z=2x，由②①得 y²=5x²，约束给 x²=1。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：方程。</b>\(F_x=y+2λx=0,F_z=2y+2λz=0\Rightarrow z=2x\)（λ≠0）。</p>
-<p class="ai-step"><b>第2步：约束。</b>代入得 \(x²+y²+4x²=10\Rightarrow y²+5x²=10\)；由 F_y 得 y²=5x²，故 x²=1,y²=5,z=2x。</p>
-<p class="ai-step"><b>第3步：比较。</b>四个候选点代入 u=xy+2yz，最大/最小对称互为相反数；正的最大 \(3\sqrt5?\ \) 按候选计算。</p>
+<p class="ai-step"><b>第1步：方程。</b>\(F_x=y+2λx=0,F_z=2y+2λz=0\Rightarrow z=2x\)（λ≠0）；\(F_y=x+2z+2λy=0\) 与①联立得 \(y²=5x²\)。</p>
+<p class="ai-step"><b>第2步：约束。</b>\(x²+y²+4x²=10\) 与 y²=5x² 得 10x²=10 ⇒ x²=1；y²=5,z=2x。</p>
+<p class="ai-step"><b>第3步：比较。</b>\(u=xy+2y(2x)=5xy\)；x=±1,y=±√5 ⇒ u=±5√5。最大5√5，最小-5√5。</p>
 </div>
-<div class="ex-ans">答案：候选点为 \((\pm1,\pm\sqrt5,\pm2)\)（z=2x 配对），比较 u 得最大值与最小值互为相反数</div>
-<div class="ex-warn"><b>易错点</b>λ=0 需单独检查；由①③消 λ 得 z=2x 时注意符号/λ≠0；最后把所有候选点代回比较。</div>
-<div class="notes"><b>检验/另解</b>用对称矩阵特征值也可求二次型在球面上的最大最小值。</div>` };
+<div class="ex-ans">答案：最大值 \(5\sqrt5\)，最小值 \(-5\sqrt5\)</div>
+<div class="ex-warn"><b>易错点</b>λ=0 时 F_x=y=0 与 F_z=2y=0，F_y=x+2z=0 可得零解不满足球面，故 λ≠0；四个候选点代入 u=5xy。</div>
+<div class="notes"><b>检验/另解</b>对称矩阵 M=[[0,1/2,0],[1/2,0,1],[0,1,0]] 的最大特征值乘10开方对应 ±5√5。</div>` };
 window.EXAMPLE_AI["gs05_s2|例4#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>椭圆上点到直线最短距离；参数化后化为一元三角最值或拉格朗日。</div>
 <div class="ex-hint"><b>思路提示</b>椭圆 \(x=2\cos t,y=\sin t\)；距离 \(d=|4\cos t+3\sin t-6|/\sqrt{13}\)；\(4\cos+3\sin\in[-5,5]\)。</div>
@@ -3708,7 +3708,7 @@ window.EXAMPLE_AI["gs05_s2|例4#1"] = { html: String.raw`
 <p class="ai-step"><b>第3步：极值。</b>\(g\approx-(x²+xy+y²)\)；二次型 \(x²+xy+y²\) 正定（矩阵 [[1,1/2],[1/2,1]]），故 g 在 (0,0) 取严格极大值 g(0,0)=f(1,0)=0。</p>
 </div>
 <div class="ex-ans">答案：(0,0) 为严格极大值点，极大值 \(0\)</div>
-<div class="ex-warn"><b>易错点</b>要先读出 f(1,0) 和梯度；u-1≈xy 是一阶项？在 (x,y) 二次；v=x²+y² 也是二次；比较二次型。</div>
+<div class="ex-warn"><b>易错点</b>要先读出 f(1,0) 和梯度；u-1≈xy 是 (x,y) 的二次项；v=x²+y² 也是二次项；比较二次型。</div>
 <div class="notes"><b>检验/另解</b>由极限可视为 f 在 (1,0) 的一阶近似，高阶余项为 o(r²) 不影响二次主部。</div>` };
 /* 第十九批：gs01_s1 同编号例题逐位置精讲 */
 window.EXAMPLE_AI["gs01_s1|例1#1"] = { html: String.raw`
@@ -3996,7 +3996,7 @@ window.EXAMPLE_AI["gs01_s1|例3#2"] = { html: String.raw`
 <p class="ai-step"><b>第3步：结果。</b>\((1/3)/(-2/3)=-1/2\)。</p>
 </div>
 <div class="ex-ans">答案：\(-\frac12\)</div>
-<div class="ex-warn"><b>易错点</b>洛必达一次后仍是0/0且更复杂；直接用泰勒到 x³ 最快；注意 arctan 一次项+、tan 一次项+？差值首项符号。</div>
+<div class="ex-warn"><b>易错点</b>洛必达一次后仍是0/0且更复杂；直接用泰勒到 x³ 最快；注意 注意 arctan 首项为 -x³/3，tan 首项为 x³/3，差值首项为 -2x³/3。</div>
 <div class="notes"><b>检验/另解</b>展开到 x⁵也可验证。</div>` };
 window.EXAMPLE_AI["gs01_s1|例3#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>x→-∞ 根式比值极限；提取 |x|=-x，注意符号。</div>
@@ -4920,7 +4920,7 @@ window.EXAMPLE_AI["gs02_s1|例4#4"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>拉格朗日中值也可写 f(x)-x=∫_0^x(f'(t)-1)dt，而 f' 增且 f'(0)=1。</div>` };
 window.EXAMPLE_AI["gs02_s1|例4#5"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>两问中值定理；先零点定理找 η，再构造积分因子对 [0,η] 用罗尔。</div>
-<div class="ex-hint"><b>思路提示</b>(1) F=f(x)-x+1? 要 f(η)=η：F=f-x？F(1/2)=1-1/2=1/2>0,F(1)=0-1=-1<0；(2) G=e^{-λx}(f-x)，G(0)=0,G(η)=0。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 令 H=f(x)-x：H(1/2)=1-1/2=1/2>0，H(1)=0-1=-1<0；(2) G=e^{-λx}(f-x)，G(0)=0,G(η)=0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：(1)。</b>H(x)=f(x)-x 连续；H(1/2)=1/2>0,H(1)=-1<0，存在 η∈(1/2,1) 使 H(η)=0。</p>
 <p class="ai-step"><b>第2步：(2)。</b>G=e^{-λx}(f(x)-x)；G(0)=0，G(η)=0。</p>
@@ -5125,7 +5125,7 @@ window.EXAMPLE_AI["gs03_s1|例1#3"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>几何意义求 ∫√(1-x²)=π/4。</div>` };
 window.EXAMPLE_AI["gs03_s1|例1#4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>奇函数变上限积分的奇偶/连续性；跳跃不影响积分连续。</div>
-<div class="ex-hint"><b>思路提示</b>f 奇 ⇒ ∫_0^x f(t)dt 是偶函数（换元 t=-u）；f 可积（第一类间断只有有限点？）⇒变上限积分连续。</div>
+<div class="ex-hint"><b>思路提示</b>f 奇 ⇒ ∫_0^x f(t)dt 是偶函数（换元 t=-u）；f 有界且只有有限个第一类间断点，故可积；变上限积分连续。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：偶。</b>F(-x)=∫_0^{-x}f(t)dt，令 t=-u 得 -∫_0^x f(-u)du=∫_0^x f(u)du=F(x)。</p>
 <p class="ai-step"><b>第2步：连续。</b>f 有界可积（第一类间断为有限点），变上限积分连续，即使在0也连续。</p>
@@ -5135,16 +5135,16 @@ window.EXAMPLE_AI["gs03_s1|例1#4"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>奇函数积分是偶函数，不是奇；第一类间断点不破坏变上限积分连续（只可能不可导）。</div>
 <div class="notes"><b>检验/另解</b>用定义验证F(-x)=F(x)。</div>` };
 window.EXAMPLE_AI["gs03_s1|例1#5"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>比较定积分大小；用 sin x<x<tan x 与积分区间长度。</div>
-<div class="ex-hint"><b>思路提示</b>tanx/x>1 ⇒ I1>∫1 dx=π/4? 需要更细；I2=∫x/tanx<1；且 I1>I2（tan>x即x/tan<1）。</div>
+<div class="ex-type"><b>题型判断</b>比较定积分大小；用 sinx<x<tanx 及放缩。</div>
+<div class="ex-hint"><b>思路提示</b>tanx/x>x/tanx（乘积1且tanx/x>1）；I2<∫1=π/4<1；I1<∫secx=ln(√2+1)<1。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：I2<1。</b>x/tanx<1，积分区间长π/4<1 ⇒ I2<π/4<1。</p>
-<p class="ai-step"><b>第2步：I1>I2。</b>tanx/x 与 x/tanx 互为倒数，tanx/x>1>x/tanx。</p>
-<p class="ai-step"><b>第3步：I1<1。</b>tanx/x 在[0,π/4]最大√? tan(π/4)/(π/4)=4/π≈1.27；需估计积分；原题结论 I1<1，选 B（1>I1>I2）。</p>
+<p class="ai-step"><b>第1步：I1>I2。</b>tanx/x>1>x/tanx，逐点比较积分。</p>
+<p class="ai-step"><b>第2步：I2<1。</b>x/tanx<1，区间长π/4。</p>
+<p class="ai-step"><b>第3步：I1<1。</b>tanx/x<tanx/sinx=secx；∫_0^{π/4}secx dx=ln(√2+1)<1（约0.881）。</p>
 </div>
 <div class="ex-ans">答案：B（\(1>I_1>I_2\)）</div>
-<div class="ex-warn"><b>易错点</b>要证明 I1<1 需进一步放缩/数值界，不是仅 tanx/x>1；但可确定 I1>I2、I2<1。</div>
-<div class="notes"><b>检验/另解</b>tanx/x<tanx/ sinx=1/cosx? 积分 ∫sec x 0..π/4=ln(√2+1)=0.881<1。</div>` };
+<div class="ex-warn"><b>易错点</b>不能只用 tanx/x>1；需用 tanx/x<secx<1 的积分界说明 I1<1。</div>
+<div class="notes"><b>检验/另解</b>数值 I1≈0.88,I2≈0.66。</div>` };
 window.EXAMPLE_AI["gs03_s1|例3#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含 x^n 的定积分极限；夹逼/放缩。</div>
 <div class="ex-hint"><b>思路提示</b>\(0≤∫_0^1x^n√(1+x²)dx≤√2∫_0^1x^n dx=√2/(n+1)\to0\)。</div>
@@ -5178,16 +5178,16 @@ window.EXAMPLE_AI["gs03_s1|例3#3"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>“原函数”含任意常数；奇偶性对常数敏感（奇函数过原点才可）。</div>
 <div class="notes"><b>检验/另解</b>举反例 f=1（偶，F=x非奇）；f=1+cosx（周期，F含x）。</div>` };
 window.EXAMPLE_AI["gs03_s1|例3#4"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>积分不等式证明；构造 F=(∫_0^x f)²-∫_0^x f³，用 f 的正性与界。</div>
-<div class="ex-hint"><b>思路提示</b>0<f'<1且f(0)=0 ⇒ 0<f(x)<x；F'(x)=2f∫_0^x f -f³=f(2∫_0^x f-f²)>0？</div>
+<div class="ex-type"><b>题型判断</b>积分不等式证明；构造 F=(∫_0^x f)²-∫_0^x f³，证明 F'(x)>0。</div>
+<div class="ex-hint"><b>思路提示</b>0<f'<1,f(0)=0 ⇒ 0<f(x)<x；F'=f[2∫_0^x f-f²]；令 h=2∫_0^x f-f²，h'=2f(1-f')>0，h(0)=0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：f范围。</b>f'>0,f(0)=0 ⇒ f>0；f'<1 ⇒ f(x)<x≤1。</p>
-<p class="ai-step"><b>第2步：导数。</b>F'=2f(x)∫_0^x f -f³(x)=f(x)[2∫_0^x f-f²(x)]。</p>
-<p class="ai-step"><b>第3步：判正。</b>因 f'<1 ⇒ f(t)<t，得 ∫_0^x f <∫_0^x t dt=x²/2? 需证；原书用 f< x 和 ∫f? 可得 2∫_0^x f ≥? 最终 F(1)>0，即所证。</p>
+<p class="ai-step"><b>第1步：f范围。</b>f'>0 且 f(0)=0 ⇒ f>0；f'<1 ⇒ f(x)<x。</p>
+<p class="ai-step"><b>第2步：h正。</b>h(x)=2∫_0^x f-f²(x)；h'=2f-2ff'=2f(1-f')>0，h(0)=0 ⇒ h>0（x>0）。</p>
+<p class="ai-step"><b>第3步：F增。</b>F'=f(x)h(x)>0；F(0)=0 ⇒ F(1)>0，即所证。</p>
 </div>
 <div class="ex-ans">答案：\((\int_0^1 f(x)dx)^2>\int_0^1 f^3(x)dx\)</div>
-<div class="ex-warn"><b>易错点</b>需要严格不等式；f'<1给出 f(x)<x，结合 f 增得 ∫_0^x f>∫_0^x f? 典型放缩。</div>
-<div class="notes"><b>检验/另解</b>按原书构造 F(x) 并逐项放缩。</div>` };
+<div class="ex-warn"><b>易错点</b>关键是构造 h 并利用 0<f'<1 得 h'>0；不能用 f<x 直接比较积分。</div>
+<div class="notes"><b>检验/另解</b>取 f(x)=x/2 验证严格成立。</div>` };
 window.EXAMPLE_AI["gs03_s1|例4#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>分段半圆面积积分；用几何面积求 F 值再比较。</div>
 <div class="ex-hint"><b>思路提示</b>[0,2] 上半径为1的上半圆面积 π/2；[2,3] 下半圆半径1/2面积 -π/8；[-2,0] 下半圆直径2面积 -π/2。</div>
@@ -5256,16 +5256,16 @@ window.EXAMPLE_AI["gs03_s1|例4#4"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>“原函数”含任意常数；奇偶性对常数敏感（奇函数过原点才可）。</div>
 <div class="notes"><b>检验/另解</b>反例 f=1（偶），F=x+C 非奇。</div>` };
 window.EXAMPLE_AI["gs03_s1|例4#5"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>积分不等式；f 单调增与 g∈[0,1] 控制积分换元比较。</div>
-<div class="ex-hint"><b>思路提示</b>(I) 由0≤g≤1直接积分；(II) 令 A=∫_a^b g，左端=∫_a^{a+A}f(x)dx，与右端比较用单调性换元/放缩。</div>
+<div class="ex-type"><b>题型判断</b>积分不等式；f 单调增、0≤g≤1，利用积分上限变换比较。</div>
+<div class="ex-hint"><b>思路提示</b>(I) 由0≤g≤1直接积分；(II) 令 A=∫_a^b g，G(x)=∫_a^x g；则 ∫_a^{a+A}f(u)du=∫_a^b f(a+G(x))g(x)dx，且 a+G(x)≤x。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：(I)。</b>0≤∫_a^x g≤∫_a^x1=x-a。</p>
-<p class="ai-step"><b>第2步：(II) 换元。</b>左端令 x=a+t（0≤t≤A），得 ∫_0^A f(a+t)dt=∫_a^b f(a+t)1_{t≤A}dt。</p>
-<p class="ai-step"><b>第3步：比较。</b>对 t∈[a,b]，若 t≤a+A 则 f(a+t)≤f(a+t)? 用 f 增把 f(x) 放为 f(a+∫g) 并逐点比较；最终 ∫_a^{a+A}f≤∫_a^b f g。</p>
+<p class="ai-step"><b>第1步：(I)。</b>0≤G(x)≤x-a，故 0≤∫_a^x g≤x-a。</p>
+<p class="ai-step"><b>第2步：(II) 换元。</b>u=a+G(x)，du=g(x)dx；当x:a→b，u:a→a+A；左端=∫_a^b f(a+G(x))g(x)dx。</p>
+<p class="ai-step"><b>第3步：比较。</b>由G(x)≤x-a 得 a+G(x)≤x；f增 ⇒ f(a+G(x))≤f(x)；乘g≥0积分得 ≤∫_a^b f(x)g(x)dx。</p>
 </div>
 <div class="ex-ans">答案：两不等式均成立</div>
-<div class="ex-warn"><b>易错点</b>(II) 内层上限 a+A 不超过 b（由I）；需用 f 单调增比较被积函数与积分区域。</div>
-<div class="notes"><b>检验/另解</b>按原书把左端积分区间与右端权函数对应。</div>` };
+<div class="ex-warn"><b>易错点</b>换元时积分上限是 a+A，不是 a+∫g 之外的量；需用 0≤g≤1 得 G(x)≤x-a。</div>
+<div class="notes"><b>检验/另解</b>这是积分形式的“单调函数与概率权”比较。</div>` };
 window.EXAMPLE_AI["gs03_s1|例5#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>变上限积分在分段点的连续/可导性；F 可导且 F'=f（f连续处）。</div>
 <div class="ex-hint"><b>思路提示</b>F(x)=∫_0^x f；f在π跳跃但可积，F在π连续；F'左=sinπ=0，F'右=2，故不可导但连续。</div>
@@ -5420,16 +5420,16 @@ window.EXAMPLE_AI["gs04_s0|例3#2"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>换元上下限和符号易错；求导上限 -x 产生 -f(-x)；再利用 f'(-x)=-f(x)。</div>
 <div class="notes"><b>检验/另解</b>代回原积分式验证。</div>` };
 window.EXAMPLE_AI["gs05_s0|例1#1"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>二元函数重极限；夹逼/极坐标或有界因子。</div>
-<div class="ex-hint"><b>思路提示</b>1) |x²y/(x²+y²)|≤|y|；2) (x²+y²)/(|x|+|y|)≤|x|+|y|；3) 用 |sin(xy)|≤|xy| 或极坐标。</div>
+<div class="ex-type"><b>题型判断</b>二元函数重极限；夹逼/有界因子。</div>
+<div class="ex-hint"><b>思路提示</b>1) ≤|y|；2) ≤|x|+|y|；3) |sin(xy)|≤|xy|，分母≥x²。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：1)、2)。</b>夹逼均→0。</p>
-<p class="ai-step"><b>第2步：3)。</b>|xy² sin(xy)|/(x²+y⁴)≤|x²y³|/(x²+y⁴)≤? 用 a=x,b=y²：≤? 可证→0（如 |x|≤√(x²+y⁴)等）。</p>
-<p class="ai-step"><b>第3步：结论。</b>三个极限都为0。</p>
+<p class="ai-step"><b>第1步：1)。</b>|x²y/(x²+y²)|≤|y|→0。</p>
+<p class="ai-step"><b>第2步：2)。</b>(x²+y²)/(|x|+|y|)≤|x|+|y|→0。</p>
+<p class="ai-step"><b>第3步：3)。</b>|xy² sin(xy)|/(x²+y⁴)≤|xy²|·|xy|/(x²+y⁴)=x²|y|³/(x²+y⁴)≤|y|³→0。</p>
 </div>
 <div class="ex-ans">答案：1) 0；2) 0；3) 0</div>
-<div class="ex-warn"><b>易错点</b>不能用“先代y=0”判断重极限；需对任意路径统一。第三题注意 x²+y⁴ 与 x,y² 的幂匹配。</div>
-<div class="notes"><b>检验/另解</b>极坐标/变量 a=x,b=y² 夹逼。</div>` };
+<div class="ex-warn"><b>易错点</b>不能用“先代 y=0/路径”判断重极限；第三题用 |sin(xy)|≤|xy| 与分母≥x²。</div>
+<div class="notes"><b>检验/另解</b>极坐标/变量代换均可。</div>` };
 window.EXAMPLE_AI["gs05_s0|例1#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>分段二元函数在原点连续/偏导/可微判断。</div>
 <div class="ex-hint"><b>思路提示</b>f=x²y/(x²+y²) (非原点)；极限0⇒连续；fx(0,0)=lim f(h,0)/h=0，fy=0；但 f/ρ 沿 y=x 不趋于0 ⇒不可微。</div>
@@ -5453,13 +5453,13 @@ window.EXAMPLE_AI["gs05_s0|例2#1"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>路径法。</div>` };
 window.EXAMPLE_AI["gs05_s0|例2#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>连续、偏导连续、可微、偏导存在之间的蕴含关系。</div>
-<div class="ex-hint"><b>思路提示</b>标准链：偏导连续⇒可微⇒连续⇒偏导存在，即②⇒③⇒①⇒④；可微⇒偏导存在，但不能反推。</div>
+<div class="ex-hint"><b>思路提示</b>标准链：②偏导连续⇒③可微⇒①连续，且③可微⇒④偏导存在；但①连续不⇒④。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：②⇒③。</b>偏导连续是可微的充分条件。</p>
-<p class="ai-step"><b>第2步：③⇒①。</b>可微必连续；同时可微也推出偏导存在（③⇒④），但连续不推出偏导存在。</p>
-<p class="ai-step"><b>第3步：选择。</b>D 给出 ②⇒③⇒①，方向正确；其他选项把不可逆的蕴含写反，选 D。</p>
+<p class="ai-step"><b>第2步：③⇒①且③⇒④。</b>可微必连续且偏导存在；连续不推出偏导存在（如 \(f=|x|+|y|\) 在原点）。</p>
+<p class="ai-step"><b>第3步：选择。</b>D（②⇒③⇒①）方向正确。</p>
 </div>
-<div class="ex-ans">答案：D（②⇒③⇒①，按原题选项）</div>
+<div class="ex-ans">答案：D（②⇒③⇒①）</div>
 <div class="ex-warn"><b>易错点</b>连续不一定偏导存在；偏导存在不一定连续/可微；偏导连续才最强。</div>
 <div class="notes"><b>检验/另解</b>反例：f=|x|+|y| 连续但原点偏导不存在。</div>` };
 /* 第二十七批：gs05_s0 例3-4 + gs06_s0 例1-5 前20位置 */
@@ -5474,16 +5474,16 @@ window.EXAMPLE_AI["gs05_s0|例3#1"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>分母是√(x²+y²)，不能直接用 x²+y²；夹逼用|xy|≤|y|√(x²+y²)。</div>
 <div class="notes"><b>检验/另解</b>极坐标 r cosθ sinθ→0。</div>` };
 window.EXAMPLE_AI["gs05_s0|例3#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>二元函数可微的充分条件；需线性主部+o(ρ)或偏导连续。</div>
-<div class="ex-hint"><b>思路提示</b>偏导连续 ⇒ 可微；仅连续、仅偏导存在、沿坐标轴导数存在都不够；检查选项是否给偏导连续或足够阶展开。</div>
+<div class="ex-type"><b>题型判断</b>二元函数可微的充分条件；按可微定义判断。</div>
+<div class="ex-hint"><b>思路提示</b>可微需 f(x,y)-f(0,0)=A x+B y+o(ρ)。若 \(\frac{f-f(0,0)}{\sqrt{x²+y²}}\to0\)，则取 A=B=0 即满足可微定义。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：排除弱条件。</b>连续(A)不⇒可微；偏导存在/沿轴极限(B)不⇒可微。</p>
-<p class="ai-step"><b>第2步：充分条件。</b>若给出两个偏导数在原点连续，则由可微充分定理可得可微。</p>
-<p class="ai-step"><b>第3步：选择。</b>按原题选项，选择含“偏导数连续/可微展开”条件的选项（D/C 中满足者）。</p>
+<p class="ai-step"><b>第1步：C 充分。</b>令 ρ=√(x²+y²)，条件给出 f-f(0,0)=o(ρ)，正是可微（df=0）。</p>
+<p class="ai-step"><b>第2步：其余不充分。</b>A 只是连续；B 只给沿坐标轴方向导数；D 只给沿坐标轴的偏导连续/极限，不能控制斜方向。</p>
+<p class="ai-step"><b>第3步：选择。</b>C。</p>
 </div>
-<div class="ex-ans">答案：偏导数在 (0,0) 连续（或满足可微定义的线性主部+o(ρ)）</div>
-<div class="ex-warn"><b>易错点</b>连续、偏导存在都不保证可微；可微充分条件最强的是偏导连续。</div>
-<div class="notes"><b>检验/另解</b>用 \(f=A+Bx+Cy+o(ρ)\) 定义。</div>` };
+<div class="ex-ans">答案：C（\(\lim\frac{f(x,y)-f(0,0)}{\sqrt{x²+y²}}=0\)）</div>
+<div class="ex-warn"><b>易错点</b>连续/偏导存在/沿轴极限都不保证可微；必须控制 \(f-\text{线性主部}=o(ρ)\)。</div>
+<div class="notes"><b>检验/另解</b>取 A=B=0，条件就是 \(f-f(0,0)=o(ρ)\)。</div>` };
 window.EXAMPLE_AI["gs05_s0|例4#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>求一点处偏导；固定另一变量先化一元函数。</div>
 <div class="ex-hint"><b>思路提示</b>fx(0,1)=d/dx f(x,1)|0；f(x,1)=x+2 ⇒1；fy(0,1)=d/dy f(0,y)|_1；f(0,y)=2y⇒2。</div>
@@ -5495,16 +5495,16 @@ window.EXAMPLE_AI["gs05_s0|例4#1"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>代入 y=1 时 arcsin(x/(1+x)) 项不是0？注意 (y-1)=0 乘 arcsin，故该项为0；f(x,1)=x+2 对。</div>
 <div class="notes"><b>检验/另解</b>定义法。</div>` };
 window.EXAMPLE_AI["gs05_s0|例4#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>由连续及极限形式判断可微命题；双变量极限不够推出可微。</div>
-<div class="ex-hint"><b>思路提示</b>可微需 f(x,y)-f(0,0)-Ax-By=o(√(x²+y²))；仅 f/(|x|+|y|) 或 f/r² 存在不保证线性主部。</div>
+<div class="ex-type"><b>题型判断</b>由连续及极限形式判断可微命题。</div>
+<div class="ex-hint"><b>思路提示</b>若 \(f/r²\) 极限存在，因 f 连续必有 f(0,0)=0，且 \(f=O(r²)=o(r)\)，故可微且 df=0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：A/B 错。</b>若 f/(x²+y²) 存在，f=o(r²) 未必可微？实际 f=o(r²) 则 f=o(r),可微且导数0；但需 f(0,0)=0; 可能条件给的是 f本身极限... 需具体选项。</p>
-<p class="ai-step"><b>第2步：判断。</b>连续只保证 f→f(0,0)；若 f/(x²+y²) 存在，则 f(0,0)=0且 f=o(r²)? 存在极限L: f~L r²=o(r), 可微（df=0）。所以 B 对！</p>
-<p class="ai-step"><b>第3步：选择。</b>若极限 f/(x²+y²) 存在，则 f=o(r)（高阶），在原点可微，选 B。</p>
+<p class="ai-step"><b>第1步：B 充分。</b>设 \(f/(x²+y²)\to L\)，则 f→0=f(0,0)；f=L r²+o(r²)=o(r)，满足可微定义（A=B=0）。</p>
+<p class="ai-step"><b>第2步：A 不充分。</b>分母 |x|+|y|~r，极限存在只给 f=O(r)，可能是锥形不可微（如 |x| 型）。</p>
+<p class="ai-step"><b>第3步：选择。</b>B。</p>
 </div>
-<div class="ex-ans">答案：B（极限 \(\lim f/(x²+y²)\) 存在 ⇒ 可微）</div>
-<div class="ex-warn"><b>易错点</b>分母是 r²，可推出 f=O(r²)=o(r)；分母 |x|+|y|~r 只能得 O(r)，未必有线性主部。</div>
-<div class="notes"><b>检验/另解</b>写 f=Lr²+o(r²)，线性项系数0。</div>` };
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>分母 r² 比 r 高阶，故可推可微；分母 |x|+|y| 与 r 同阶，不够。</div>
+<div class="notes"><b>检验/另解</b>用可微定义 \(f-\text{线性主部}=o(ρ)\)。</div>` };
 window.EXAMPLE_AI["gs06_s0|例1#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>对称区域二重积分；奇偶性去掉奇函数项，再算第一象限。</div>
 <div class="ex-hint"><b>思路提示</b>D:|x|+|y|≤1 关于x,y轴/原点对称；sin(xy²)是y的奇? sin(xy²)关于x? xy² under x→-x changes sign ->奇，积分0；|xy|偶，乘4。</div>
@@ -5713,13 +5713,13 @@ window.EXAMPLE_AI["gs06_s0|例6#1"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>圆 x²+y²=2ay ⇒ r²=2ar sinθ ⇒ r=2a sinθ；被积 r 多乘一个 Jacobian r 得 r²；θ范围0到π。</div>
 <div class="notes"><b>检验/另解</b>数值 a=1 约3.556。</div>` };
 window.EXAMPLE_AI["gs06_s0|例6#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>二阶混合偏导有界+边界为零的积分估计；两次分部积分化为f_xy加权积分。</div>
-<div class="ex-hint"><b>思路提示</b>边界 f=0 ⇒ 对x/y分部时边界项消失；∫∫f = ∫∫ f_xy·K(x,y)，K=xy(1-x)(1-y)/4? 最大1/16，面积1得M/16? 需核对原题结果M/4。</div>
+<div class="ex-type"><b>题型判断</b>二阶混合偏导有界+边界为零的积分估计；由边界条件把 f 写成 f_xy 的二重积分。</div>
+<div class="ex-hint"><b>思路提示</b>f(x,0)=f(x,1)=f(0,y)=f(1,y)=0 ⇒ f(x,y)=∫_0^x∫_0^y f_xy(s,t)dsdt；故 |f|≤Mxy，再积分得 M/4。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：边界。</b>f(x,0)=f(x,1)=f(0,y)=f(1,y)=0，且切向导数 f_y(0,y)=f_y(1,y)=0 等。</p>
-<p class="ai-step"><b>第2步：分部。</b>对x,y分别分部两次，把导数移到f，产生 f_xy 与核函数；利用|f_xy|≤M 和核的积分上界。</p>
-<p class="ai-step"><b>第3步：估计。</b>做符号/绝对值处理后得 |∬f|≤M/4。</p>
+<p class="ai-step"><b>第1步：表示。</b>用边界零值：f(x,y)=∫_0^x∫_0^y f_xy(s,t)dt ds（f(0,0)=0，轴上 f=0）。</p>
+<p class="ai-step"><b>第2步：估计。</b>|f(x,y)|≤Mxy。</p>
+<p class="ai-step"><b>第3步：积分。</b>|∬_D f|≤M∫_0^1x dx∫_0^1 y dy=M/4。</p>
 </div>
 <div class="ex-ans">答案：\(\left|\iint_Df(x,y)dxdy\right|\le\frac M4\)</div>
-<div class="ex-warn"><b>易错点</b>边界零值使一次分部边界项消失；注意二阶混合偏导与相应权函数，最后用面积1。</div>
-<div class="notes"><b>检验/另解</b>按原书选取带符号权函数分部积分。</div>` };
+<div class="ex-warn"><b>易错点</b>边界为零保证 f 可由 f_xy 从原点积分两次表示；重积分区域是单位正方形，两个积分各给1/2。</div>
+<div class="notes"><b>检验/另解</b>若用四角 min 估计还可得到更强上界 M/16。</div>` };

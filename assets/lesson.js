@@ -616,6 +616,10 @@
     if (/间断点/.test(text)) return "依据：左右极限判断间断点类型";
     return "";
   }
+  function safeManualHtml(html) {
+    var allowed = "(?:\\/?(?:div|b|p|span|br|strong|em|i|ul|ol|li|code|sup|sub|table|tr|td|th|details|summary|small|hr|a|img)\\b)";
+    return String(html || "").replace(new RegExp("<(?!" + allowed + ")", "g"), "&lt;");
+  }
   function initInteractiveExamples(root, lessonId) {
     if (!root) return;
     var exs = root.querySelectorAll(".ex");
@@ -652,7 +656,7 @@
       }
       var tp = null, hintEl = null;
       if (manual) {
-        ensureAI("AI 学生版精讲（展开）").querySelector(".manual-body").innerHTML = manual.html;
+        ensureAI("AI 学生版精讲（展开）").querySelector(".manual-body").innerHTML = safeManualHtml(manual.html);
       } else {
         if (head && !ex.querySelector(".ex-type")) {
           tp = document.createElement("div"); tp.className = "ex-type";
