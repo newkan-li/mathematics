@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>20道高数/线代高频例题 · 人工精讲版 | 考研数学</title>
+<link rel="stylesheet" href="assets/style.css?v=20261232">
+<script src="assets/theme.js?v=202609241"></script>
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body data-page="chapter">
+<script src="auth.js"></script>
+<div class="wrap">
+<header class="top">
+<h1>20 道高数 / 线代高频例题 · 人工精讲版</h1>
+<p>先独立做，再展开“人工精讲”：题型判断 → 思路 → 分步 → 答案 → 易错点 → 检验/另解</p>
+</header>
+<div class="navrow"><a class="navbtn" href="index.html">← 返回首页</a><a class="navbtn" href="gs01.html">高数精讲</a><a class="navbtn" href="la01.html">线代精讲</a></div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例1</span><span class="ex-sub">极限 · 0/0 型 · 泰勒/等价</span></div>
+<div class="ex-type"><b>题型判断</b>分子分母都趋于 0，含 $\sin x$ 与 $x\cos x$；加减项不能直接用 $\sin x\sim x$，要展开到足够阶。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>把 $\sin x$ 和 $\cos x$ 都展开到 $x^3$ 阶，再合并同类项。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：展开。</b>$\sin x=x-\frac{x^3}{6}+o(x^3)$，$\cos x=1-\frac{x^2}{2}+o(x^2)$。</p>
+<p class="solp"><b>第2步：代入整理。</b>$\sin x-x\cos x=x-\frac{x^3}{6}-x\left(1-\frac{x^2}{2}\right)+o(x^3)=\left(\frac12-\frac16\right)x^3+o(x^3)=\frac13x^3+o(x^3)$。</p>
+<p class="solp"><b>第3步：求极限。</b>原式 $=\lim_{x\to0}\frac{\frac13x^3+o(x^3)}{x^3}=\frac13$。</p>
+</div>
+<div class="ex-ans">答案：$\displaystyle \frac13$</div>
+<div class="ex-warn"><b>易错点</b>直接把 $\sin x$ 换成 $x$ 会得到 $x-x\cos x$，丢掉 $x^3$ 项；等价代换只适用于乘除因子，加减中要展开。</div>
+<div class="notes"><b>检验/另解</b>取 $x=0.1$，原式约为 $0.001049/(0.001)\approx1.05\to1/3$ 的近似趋势可辅助核对（注意不是严格证明）。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例2</span><span class="ex-sub">极限 · $1^\infty$ 型</span></div>
+<div class="ex-type"><b>题型判断</b>底数趋于 1、指数趋于 $\infty$，是 $1^\infty$ 型；优先取对数或用标准极限 $\lim(1+u)^{1/u}=e$。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\lim_{x\to0}(1+2x)^{1/x}$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>先把幂指函数写成 $e^{\ln(\cdot)}$，把指数上的极限单独算。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：取对数。</b>设 $y=(1+2x)^{1/x}$，则 $\ln y=\frac{\ln(1+2x)}{x}$。</p>
+<p class="solp"><b>第2步：用等价无穷小。</b>当 $x\to0$，$\ln(1+2x)\sim2x$，所以 $\ln y\to\frac{2x}{x}=2$。</p>
+<p class="solp"><b>第3步：还原指数。</b>$y=e^{\ln y}\to e^2$。</p>
+</div>
+<div class="ex-ans">答案：$e^2$</div>
+<div class="ex-warn"><b>易错点</b>不要把底数写成 $e$ 后漏掉系数 2；$1^\infty$ 型不能直接算 $1^\infty=1$。</div>
+<div class="notes"><b>检验/另解</b>直接套标准极限：$(1+2x)^{1/x}=[(1+2x)^{1/(2x)}]^2\to e^2$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例3</span><span class="ex-sub">极限 · $\infty-\infty$ 型 · 有理化</span></div>
+<div class="ex-type"><b>题型判断</b>根式差在 $x\to+\infty$ 时为 $\infty-\infty$，是根式型未定式；先有理化。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>乘共轭式，把根式差变成分子为一次项的分式。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：有理化。</b>$\sqrt{x^2+x}-x=\dfrac{(x^2+x)-x^2}{\sqrt{x^2+x}+x}=\dfrac{x}{\sqrt{x^2+x}+x}$。</p>
+<p class="solp"><b>第2步：同除最高次 $x$。</b>$\dfrac{1}{\sqrt{1+\frac1x}+1}$。</p>
+<p class="solp"><b>第3步：取极限。</b>$x\to+\infty$ 时 $\frac1x\to0$，原式 $=\frac{1}{1+1}=\frac12$。</p>
+</div>
+<div class="ex-ans">答案：$\displaystyle \frac12$</div>
+<div class="ex-warn"><b>易错点</b>不能直接写 $\sqrt{x^2+x}-x\to0$；提取 $\sqrt{x^2}=|x|$ 时要注意 $x>0$。</div>
+<div class="notes"><b>检验/另解</b>令 $t=1/x\to0^+$，原式化为 $\frac{\sqrt{1+t}-1}{t}\to\frac12$，结果一致。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例4</span><span class="ex-sub">变限积分 · 复合函数求导</span></div>
+<div class="ex-type"><b>题型判断</b>上限是 $x^2$ 的变限积分求导；用“把上限代入被积函数，再乘上限导数”。</div>
+<div class="ex-q">设 $\displaystyle F(x)=\int_0^{x^2}\sin(t^2)\,dt$，求 $F'(x)$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>先令 $u$ 为上限，写出 $F(x)=G(u(x))$，用复合函数求导。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：设上限。</b>令 $u=x^2$，$G(u)=\int_0^u\sin(t^2)dt$。</p>
+<p class="solp"><b>第2步：变限积分求导。</b>$G'(u)=\sin(u^2)$。</p>
+<p class="solp"><b>第3步：乘上限导数。</b>$F'(x)=G'(u)\cdot u'(x)=\sin(x^4)\cdot2x$。</p>
+</div>
+<div class="ex-ans">答案：$F'(x)=2x\sin(x^4)$</div>
+<div class="ex-warn"><b>易错点</b>漏乘上限 $x^2$ 的导数 $2x$；被积函数里的 $t$ 不能直接保留成 $x$，要整体代入 $u=x^2$。</div>
+<div class="notes"><b>检验/另解</b>当 $x=0$ 时 $F'(0)=0$，因为积分为 0 且被积函数有界。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例5</span><span class="ex-sub">导数应用 · 单调区间与极值</span></div>
+<div class="ex-type"><b>题型判断</b>给出三次多项式，求单调区间和极值；先求导、找驻点，再用导数符号表。</div>
+<div class="ex-q">设 $f(x)=x^3-3x^2+1$，求单调区间与极值。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>先求 $f'(x)$，分成区间判断正负；极值点看导数由正变负或由负变正。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：求导。</b>$f'(x)=3x^2-6x=3x(x-2)$。</p>
+<p class="solp"><b>第2步：列符号。</b>驻点为 $x=0,2$；$x<0$ 时 $f'>0$，$0<x<2$ 时 $f'<0$，$x>2$ 时 $f'>0$。</p>
+<p class="solp"><b>第3步：判断。</b>单调增区间 $(-\infty,0)$、$(2,+\infty)$；单调减区间 $(0,2)$；$x=0$ 为极大值点，$x=2$ 为极小值点。$f(0)=1$，$f(2)=8-12+1=-3$。</p>
+</div>
+<div class="ex-ans">答案：极大值 $f(0)=1$，极小值 $f(2)=-3$</div>
+<div class="ex-warn"><b>易错点</b>只求驻点不判符号不能确定极值；极值点写 $x$ 还是写 $f(x)$ 要分清。</div>
+<div class="notes"><b>检验/另解</b>比较 $f(-1)=-3$、$f(1)=-1$、$f(3)=1$，与单调性一致。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例6</span><span class="ex-sub">定积分 · 换元</span></div>
+<div class="ex-type"><b>题型判断</b>被积函数 $\sin^3x$ 是奇次幂；拆出一个 $\sin x$，把剩余部分写成 $\cos x$，用换元。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\int_0^{\pi/2}\sin^3x\,dx$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>$\sin^3x=\sin x(1-\cos^2x)$，令 $u=\cos x$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：变形。</b>$\int_0^{\pi/2}(1-\cos^2x)\sin x\,dx$。</p>
+<p class="solp"><b>第2步：换元。</b>令 $u=\cos x$，$du=-\sin x\,dx$；$x=0\to u=1$，$x=\pi/2\to u=0$，原积分 $=\int_0^1(1-u^2)du$。</p>
+<p class="solp"><b>第3步：计算。</b>$\left[u-\frac{u^3}{3}\right]_0^1=1-\frac13=\frac23$。</p>
+</div>
+<div class="ex-ans">答案：$\displaystyle \frac23$</div>
+<div class="ex-warn"><b>易错点</b>换元后上下限要一起换；若漏换上下限会多一个负号。</div>
+<div class="notes"><b>检验/另解</b>可直接用公式 $\int_0^{\pi/2}\sin^3xdx=\frac{2!!}{3!!}=\frac23$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例7</span><span class="ex-sub">定积分 · 分部积分</span></div>
+<div class="ex-type"><b>题型判断</b>多项式 $x$ 乘指数 $e^x$；按“反对幂指三”选 $u=x$，$dv=e^xdx$。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\int_0^1 xe^x\,dx$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>分部一次即可：$u=x$，$du=dx$；$dv=e^xdx$，$v=e^x$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：分部。</b>$\int_0^1xe^xdx=[xe^x]_0^1-\int_0^1e^xdx$。</p>
+<p class="solp"><b>第2步：代值。</b>$[xe^x]_0^1=e$，$\int_0^1e^xdx=e-1$。</p>
+<p class="solp"><b>第3步：相减。</b>$e-(e-1)=1$。</p>
+</div>
+<div class="ex-ans">答案：$1$</div>
+<div class="ex-warn"><b>易错点</b>分部公式带积分上下限时，$[uv]_a^b$ 也要代值，不能只对剩余积分代值。</div>
+<div class="notes"><b>检验/另解</b>被积函数 $xe^x$ 在 $[0,1]$ 上介于 0 和 $e$，积分值 1 在合理范围。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例8</span><span class="ex-sub">对称区间 · 奇偶性</span></div>
+<div class="ex-type"><b>题型判断</b>积分区间 $[-1,1]$ 关于原点对称，先查被积函数奇偶性。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\int_{-1}^{1}\frac{x^2\sin x}{1+x^4}\,dx$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>分母 $1+x^4$ 是偶函数，$x^2$ 是偶函数，$\sin x$ 是奇函数，所以整体是奇函数。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：判断奇偶。</b>令 $g(x)=\frac{x^2\sin x}{1+x^4}$，则 $g(-x)=\frac{x^2(-\sin x)}{1+x^4}=-g(x)$。</p>
+<p class="solp"><b>第2步：用对称区间性质。</b>奇函数在 $[-a,a]$ 上积分为 0，所以原积分 $=0$。</p>
+</div>
+<div class="ex-ans">答案：$0$</div>
+<div class="ex-warn"><b>易错点</b>先化简/判奇偶，不要直接硬算；注意 $x^2$ 是偶函数不是奇函数。</div>
+<div class="notes"><b>检验/另解</b>从 $-1$ 到 0 与 0 到 1 的积分互为相反数。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例9</span><span class="ex-sub">一阶线性微分方程</span></div>
+<div class="ex-type"><b>题型判断</b>一阶线性方程 $y'+P(x)y=Q(x)$，用积分因子或通解公式。</div>
+<div class="ex-q">求 $y'+2y=e^{-x}$ 满足 $y(0)=1$ 的特解。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>积分因子 $e^{\int2dx}=e^{2x}$，两边乘它把左边变成 $(e^{2x}y)'$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：乘积分因子。</b>$e^{2x}y'+2e^{2x}y=e^x$，即 $(e^{2x}y)'=e^x$。</p>
+<p class="solp"><b>第2步：积分。</b>$e^{2x}y=e^x+C$，所以 $y=e^{-x}+Ce^{-2x}$。</p>
+<p class="solp"><b>第3步：代初值。</b>$y(0)=1+C=1\Rightarrow C=0$，故 $y=e^{-x}$。</p>
+</div>
+<div class="ex-ans">答案：$y=e^{-x}$</div>
+<div class="ex-warn"><b>易错点</b>积分因子要乘遍方程两边；初值要代到通解中求 $C$，不能漏写。</div>
+<div class="notes"><b>检验/另解</b>代入：$y'+2y=-e^{-x}+2e^{-x}=e^{-x}$，且 $y(0)=1$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例10</span><span class="ex-sub">二阶常系数齐次方程</span></div>
+<div class="ex-type"><b>题型判断</b>二阶常系数齐次线性方程；写特征方程求根，再按根型写通解。</div>
+<div class="ex-q">求 $y''-3y'+2y=0$ 满足 $y(0)=1,\ y'(0)=0$ 的特解。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>特征方程 $r^2-3r+2=0$，根为 $1,2$，通解为 $C_1e^x+C_2e^{2x}$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：特征根。</b>$r^2-3r+2=(r-1)(r-2)=0\Rightarrow r_1=1,r_2=2$。</p>
+<p class="solp"><b>第2步：通解。</b>$y=C_1e^x+C_2e^{2x}$。</p>
+<p class="solp"><b>第3步：初值。</b>$y(0)=C_1+C_2=1$；$y'=C_1e^x+2C_2e^{2x}$，$y'(0)=C_1+2C_2=0$。解得 $C_1=2,C_2=-1$。</p>
+</div>
+<div class="ex-ans">答案：$y=2e^x-e^{2x}$</div>
+<div class="ex-warn"><b>易错点</b>特征根为两个不同实根时用 $e^{r_1x},e^{r_2x}$，不要写成 $e^{(r_1+r_2)x}$。</div>
+<div class="notes"><b>检验/另解</b>代入可验证 $y''-3y'+2y=0$，且 $y(0)=1,y'(0)=0$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例11</span><span class="ex-sub">多元函数 · 全微分</span></div>
+<div class="ex-type"><b>题型判断</b>求 $z=f(x,y)$ 的全微分，公式 $dz=z_xdx+z_ydy$。</div>
+<div class="ex-q">设 $z=e^{xy}$，求 $dz$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>把 $y$ 当常数对 $x$ 求偏导，把 $x$ 当常数对 $y$ 求偏导。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：对 $x$ 求偏导。</b>$z_x=e^{xy}\cdot y$。</p>
+<p class="solp"><b>第2步：对 $y$ 求偏导。</b>$z_y=e^{xy}\cdot x$。</p>
+<p class="solp"><b>第3步：写全微分。</b>$dz=ye^{xy}dx+xe^{xy}dy$。</p>
+</div>
+<div class="ex-ans">答案：$dz=e^{xy}(y\,dx+x\,dy)$</div>
+<div class="ex-warn"><b>易错点</b>求 $z_x$ 时不要漏掉链式法则因子 $y$；$e^{xy}$ 对 $x$ 的导数是 $ye^{xy}$，不是 $e^{xy}$。</div>
+<div class="notes"><b>检验/另解</b>也可由 $e^{xy}$ 的微分 $d(xy)=ydx+xdy$ 直接得到。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例12</span><span class="ex-sub">多元函数 · 最值</span></div>
+<div class="ex-type"><b>题型判断</b>二元二次多项式求最值；先配方或求驻点。</div>
+<div class="ex-q">求 $f(x,y)=x^2+y^2-2x-4y+1$ 的最小值及取得点。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>分别对 $x,y$ 配方，平方项最小为 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：配方。</b>$f=(x-1)^2-1+(y-2)^2-4+1=(x-1)^2+(y-2)^2-4$。</p>
+<p class="solp"><b>第2步：取最小。</b>当 $x=1,y=2$ 时平方项均为 0，最小值为 $-4$。</p>
+</div>
+<div class="ex-ans">答案：最小值 $-4$，在 $(1,2)$ 处取得</div>
+<div class="ex-warn"><b>易错点</b>配方时不要漏掉常数项 $-1-4+1=-4$；驻点法还要用二阶条件判断极小。</div>
+<div class="notes"><b>检验/另解</b>求偏导：$f_x=2x-2=0,f_y=2y-4=0\Rightarrow(1,2)$，再代回得 $-4$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例13</span><span class="ex-sub">二重积分 · 直角坐标</span></div>
+<div class="ex-type"><b>题型判断</b>积分区域 $D:0\le y\le x\le1$，先对 $y$ 积分再对 $x$ 积分。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\iint_D(x+y)\,dxdy$，其中 $D=\{(x,y):0\le y\le x\le1\}$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>由 $y$ 从 0 到 $x$，$x$ 从 0 到 1，写累次积分。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：定限。</b>$\int_0^1\int_0^x(x+y)\,dy\,dx$。</p>
+<p class="solp"><b>第2步：内层。</b>$\int_0^x(x+y)dy=x^2+\frac{x^2}{2}=\frac32x^2$。</p>
+<p class="solp"><b>第3步：外层。</b>$\int_0^1\frac32x^2dx=\frac12$。</p>
+</div>
+<div class="ex-ans">答案：$\displaystyle \frac12$</div>
+<div class="ex-warn"><b>易错点</b>内层积分上限是 $x$，代上限时不要把 $y=x$ 写成 $y=1$；积分次序不要写反。</div>
+<div class="notes"><b>检验/另解</b>区域是单位正方形的一半，被积函数 $x+y$ 关于 $x=y$ 对称，三角形积分约为正方形积分的一半，符合结果。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例14</span><span class="ex-sub">二重积分 · 极坐标</span></div>
+<div class="ex-type"><b>题型判断</b>区域为单位圆盘，被积函数含 $x^2+y^2$，用极坐标 $x^2+y^2=r^2$。</div>
+<div class="ex-q"><b>求</b> $\displaystyle\iint_D e^{x^2+y^2}\,dxdy$，其中 $D:x^2+y^2\le1$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>令 $x=r\cos\theta,y=r\sin\theta$，面积元变为 $r\,dr\,d\theta$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：换极坐标。</b>原式 $=\int_0^{2\pi}\int_0^1e^{r^2}r\,dr\,d\theta$。</p>
+<p class="solp"><b>第2步：算径向积分。</b>$\int_0^1e^{r^2}rdr=\frac12(e-1)$。</p>
+<p class="solp"><b>第3步：乘角度。</b>$2\pi\cdot\frac12(e-1)=\pi(e-1)$。</p>
+</div>
+<div class="ex-ans">答案：$\pi(e-1)$</div>
+<div class="ex-warn"><b>易错点</b>极坐标面积元是 $r\,dr\,d\theta$，不能漏乘 $r$；角度范围是 $0$ 到 $2\pi$。</div>
+<div class="notes"><b>检验/另解</b>被积函数在圆盘上介于 1 和 $e$，面积 $\pi$，所以积分应在 $\pi$ 到 $e\pi$ 之间，结果符合。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例15</span><span class="ex-sub">线代 · 三阶行列式</span></div>
+<div class="ex-type"><b>题型判断</b>直接计算三阶行列式；按第一行展开或利用行列变换。</div>
+<div class="ex-q"><b>计算</b> $\displaystyle\begin{vmatrix}1&2&3\\2&4&5\\3&5&6\end{vmatrix}$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>按第一行展开：$1\cdot M_{11}-2\cdot M_{12}+3\cdot M_{13}$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：写代数余子式。</b>$M_{11}=4\cdot6-5\cdot5=-1$；$M_{12}=2\cdot6-5\cdot3=-3$；$M_{13}=2\cdot5-4\cdot3=-2$。</p>
+<p class="solp"><b>第2步：按第一行展开。</b>$1(-1)-2(-3)+3(-2)=-1+6-6=-1$。</p>
+</div>
+<div class="ex-ans">答案：$-1$</div>
+<div class="ex-warn"><b>易错点</b>展开时符号按 $+,-,+$ 交替；余子式不要漏掉行列式符号。</div>
+<div class="notes"><b>检验/另解</b>用行变换：$r_2-2r_1=(0,0,-1)$，$r_3-3r_1=(0,-1,-3)$ 后可快速得到 $-1$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例16</span><span class="ex-sub">线代 · 二阶矩阵求逆</span></div>
+<div class="ex-type"><b>题型判断</b>二阶矩阵求逆；先算行列式，再用伴随矩阵公式。</div>
+<div class="ex-q">设 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，求 $A^{-1}$。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>二阶公式：$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：算行列式。</b>$|A|=1\cdot4-2\cdot3=-2$。</p>
+<p class="solp"><b>第2步：套公式。</b>$A^{-1}=\frac{1}{-2}\begin{pmatrix}4&-2\\-3&1\end{pmatrix}=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$。</p>
+</div>
+<div class="ex-ans">答案：$\displaystyle A^{-1}=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$</div>
+<div class="ex-warn"><b>易错点</b>二阶伴随矩阵要“主对角互换、副对角变号”；行列式为零时矩阵不可逆。</div>
+<div class="notes"><b>检验/另解</b>乘回去：$AA^{-1}=I_2$，可快速验算。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例17</span><span class="ex-sub">线代 · 线性方程组解的讨论</span></div>
+<div class="ex-type"><b>题型判断</b>二元一次方程组含参数；用行列式或消元讨论唯一解/无解。</div>
+<div class="ex-q">讨论方程组 $\begin{cases}x+y=1\\x+ay=2\end{cases}$ 的解。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>系数行列式 $\begin{vmatrix}1&1\\1&a\end{vmatrix}=a-1$，先看它是否为 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：算行列式。</b>$D=a-1$。</p>
+<p class="solp"><b>第2步：$a\ne1$。</b>$D\ne0$，唯一解：两式相减得 $(a-1)y=1\Rightarrow y=\frac1{a-1}$，$x=1-y=\frac{a-2}{a-1}$。</p>
+<p class="solp"><b>第3步：$a=1$。</b>第二式变为 $x+y=2$，与 $x+y=1$ 矛盾，无解。</p>
+</div>
+<div class="ex-ans">答案：$a\ne1$ 时唯一解 $\left(\frac{a-2}{a-1},\frac1{a-1}\right)$；$a=1$ 时无解</div>
+<div class="ex-warn"><b>易错点</b>参数方程不能直接相除，必须先讨论 $a-1=0$；不要把“无解”和“无穷多解”混淆。</div>
+<div class="notes"><b>检验/另解</b>把解代回第一式：$\frac{a-2}{a-1}+\frac1{a-1}=1$，成立。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例18</span><span class="ex-sub">线代 · 向量组线性相关性</span></div>
+<div class="ex-type"><b>题型判断</b>判断三个三维向量是否线性无关；用行列式或定义。</div>
+<div class="ex-q">判断 $\alpha_1=(1,1,0)^T,\alpha_2=(1,0,1)^T,\alpha_3=(0,1,1)^T$ 是否线性无关。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>三个三维向量组成方阵，行列式非零则线性无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：列矩阵。</b>$A=(\alpha_1,\alpha_2,\alpha_3)=\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}$。</p>
+<p class="solp"><b>第2步：算行列式。</b>$|A|=1(0-1)-1(1-0)+0=-2\ne0$。</p>
+<p class="solp"><b>第3步：结论。</b>行列式非零，向量组线性无关。</p>
+</div>
+<div class="ex-ans">答案：线性无关</div>
+<div class="ex-warn"><b>易错点</b>行列式非零 $\Leftrightarrow$ 列向量组线性无关；不要把行列式计算成 0。</div>
+<div class="notes"><b>检验/另解</b>设 $k_1\alpha_1+k_2\alpha_2+k_3\alpha_3=0$，解得 $k_1=k_2=k_3=0$。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例19</span><span class="ex-sub">线代 · 特征值与特征向量</span></div>
+<div class="ex-type"><b>题型判断</b>实对称二阶矩阵求特征值、特征向量；解 $|A-\lambda I|=0$。</div>
+<div class="ex-q">求 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 的特征值与特征向量。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>特征方程 $(2-\lambda)^2-1=0$，根为 $3,1$；再分别解 $(A-\lambda I)x=0$。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：特征值。</b>$|A-\lambda I|=(2-\lambda)^2-1=0\Rightarrow\lambda_1=3,\lambda_2=1$。</p>
+<p class="solp"><b>第2步：$\lambda=3$。</b>$(A-3I)x=0\Rightarrow -x_1+x_2=0$，取 $x_1=x_2=1$，特征向量 $(1,1)^T$。</p>
+<p class="solp"><b>第3步：$\lambda=1$。</b>$(A-I)x=0\Rightarrow x_1+x_2=0$，取 $(1,-1)^T$。</p>
+</div>
+<div class="ex-ans">答案：$\lambda=3$ 对应 $(1,1)^T$；$\lambda=1$ 对应 $(1,-1)^T$（非零倍数均可）</div>
+<div class="ex-warn"><b>易错点</b>特征向量不能取零向量；只写一个特征向量不够，要写出对应关系。</div>
+<div class="notes"><b>检验/另解</b>实对称矩阵不同特征值的特征向量应正交：$(1,1)\cdot(1,-1)=0$，验证通过。</div>
+</div></details>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-badge">例20</span><span class="ex-sub">线代 · 二次型正定性</span></div>
+<div class="ex-type"><b>题型判断</b>二次型对应实对称矩阵，判断正定/不定用特征值或顺序主子式。</div>
+<div class="ex-q">判断二次型 $f(x_1,x_2)=x_1^2+4x_1x_2+x_2^2$ 的正定性。</div>
+<details class="ex-manual"><summary>查看人工精讲</summary><div class="manual-body">
+<div class="ex-hint"><b>思路提示</b>写出矩阵 $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$；顺序主子式 $D_1=1>0,D_2=1-4=-3<0$，不是正定。</div>
+<div class="ex-a"><div class="ex-a-h">分步解答</div>
+<p class="solp"><b>第1步：写矩阵。</b>$f=x^TAx$，$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$。</p>
+<p class="solp"><b>第2步：看顺序主子式。</b>$D_1=1>0$，$D_2=\begin{vmatrix}1&2\\2&1\end{vmatrix}=1-4=-3<0$，所以不是正定。</p>
+<p class="solp"><b>第3步：判类型。</b>特征值为 $3$ 和 $-1$，一正一负，故二次型不定。</p>
+</div>
+<div class="ex-ans">答案：不定二次型</div>
+<div class="ex-warn"><b>易错点</b>交叉项 $4x_1x_2$ 对应矩阵元素是 $2$，不是 $4$；正定要求所有顺序主子式都大于 0。</div>
+<div class="notes"><b>检验/另解</b>取 $(1,1)$ 得 $f=6>0$，取 $(1,-1)$ 得 $f=-2<0$，确实不定。</div>
+</div></details>
+</div>
+
+<footer>人工精讲版（先做后看）｜仅供个人学习使用</footer>
+</div>
+<script src="assets/eml-report.js?v=20261227"></script>
+</body>
+</html>
