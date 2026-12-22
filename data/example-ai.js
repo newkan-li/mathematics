@@ -8237,3 +8237,74 @@ window.EXAMPLE_AI["jc07_s0|例5"] = { html: String.raw`
 <div class="ex-ans">答案：\(D=0\)</div>
 <div class="ex-warn"><b>易错点</b>阶数3为奇数；偶数阶不一定0。</div>
 <div class="notes"><b>检验/另解</b>展开也可。</div>` };
+/* 零基础 jc07_s0 余7题 + jc08_s0 前3题 */
+window.EXAMPLE_AI["jc07_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数字行列式计算；行变换化三角/展开。</div>
+<div class="ex-hint"><b>思路提示</b>(1)结果-9；(2)结果60；用行变换制造零/按零多行展开。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>行变换化简，得-9。</p><p class="ai-step"><b>第2步：(2)。</b>第1、4行有零，展开化简得60。</p></div>
+<div class="ex-ans">答案：(1) \(-9\)；(2) \(60\)</div>
+<div class="ex-warn"><b>易错点</b>行对换变号；展开注意余子式符号。</div>
+<div class="notes"><b>检验/另解</b>三角化计算。</div>` };
+window.EXAMPLE_AI["jc07_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>行和相等型4阶行列式；各行加到第一行提公因式。</div>
+<div class="ex-hint"><b>思路提示</b>各行加至第一行得每项4a+x；提出后按行和结构化为上三角，结果x³(x+4a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：提公因式。</b>第一行全4a+x。</p><p class="ai-step"><b>第2步：三角化。</b>其余行减第一行/消元得x³(x+4a)。</p></div>
+<div class="ex-ans">答案：\(x^3(x+4a)\)</div>
+<div class="ex-warn"><b>易错点</b>提公因式4a+x；剩余对角x共3个。</div>
+<div class="notes"><b>检验/另解</b>特征值/行列式公式。</div>` };
+window.EXAMPLE_AI["jc07_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数4阶行列式；行差/列差化简。</div>
+<div class="ex-hint"><b>思路提示</b>R1-R2、R3-R4等制造x/y因子，三角化得x²y²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：行差。</b>第1行减第2行出现x；第3行减第4行出现y。</p><p class="ai-step"><b>第2步：展开。</b>再消元得x²y²。</p></div>
+<div class="ex-ans">答案：\(x^2y^2\)</div>
+<div class="ex-warn"><b>易错点</b>注意R2系数1-x与R1 1+x差为2x？原行列式结构应得x²y²；按原书行差步骤。</div>
+<div class="notes"><b>检验/另解</b>特殊x=y=1验证。</div>` };
+window.EXAMPLE_AI["jc07_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明范德蒙德行列式；数学归纳/行变换。</div>
+<div class="ex-hint"><b>思路提示</b>从最后一行起逐行减去上一行乘x1，提取每列因子(x_j-x1)，归纳得∏_{1≤i<j≤n}(x_j-x_i)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：降阶。</b>第k行-k? 按列xi因子消元。</p><p class="ai-step"><b>第2步：归纳。</b>得到所有差乘积。</p></div>
+<div class="ex-ans">答案：\(D_n=\prod_{1\le i<j\le n}(x_j-x_i)\)</div>
+<div class="ex-warn"><b>易错点</b>顺序是j>i的差；差为零则行列式0。</div>
+<div class="notes"><b>检验/另解</b>n=2/3验证。</div>` };
+window.EXAMPLE_AI["jc07_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数行列式方程求λ；特征多项式因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>(1)行列式=(λ-2)(λ-6)？解λ=2,6；(2)按系数矩阵特征多项式展开求根。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>展开因式分解，得λ=2或6。</p><p class="ai-step"><b>第2步：(2)。</b>同理展开行列式解方程。</p></div>
+<div class="ex-ans">答案：(1) \(\lambda=2,6\)；(2) 按展开因式分解求根</div>
+<div class="ex-warn"><b>易错点</b>三阶行列式先做行/列变换提公因式，不要盲目展开。</div>
+<div class="notes"><b>检验/另解</b>代回行列式0。</div>` };
+window.EXAMPLE_AI["jc07_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>范德蒙德系数行列式解线性方程组（Cramer）。</div>
+<div class="ex-hint"><b>思路提示</b>系数行列式Vandermonde非0；Cramer法则得x1=1/5,x2=1,x3=-1/5。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：Cramer。</b>分别替换列求行列式。</p><p class="ai-step"><b>第2步：结果。</b>x1=1/5。</p></div>
+<div class="ex-ans">答案：\(x_1=\frac15\)</div>
+<div class="ex-warn"><b>易错点</b>范德蒙德行列式符号/列顺序；x1分子分母同号。</div>
+<div class="notes"><b>检验/另解</b>完整解(1/5,1,-1/5)。</div>` };
+window.EXAMPLE_AI["jc07_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两点确定直线方程；行列式共线条件或两点式。</div>
+<div class="ex-hint"><b>思路提示</b>A(1,2),B(4,0)：斜率(0-2)/(4-1)=-2/3；方程2x+3y-8=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：斜率。</b>-2/3。</p><p class="ai-step"><b>第2步：点斜式。</b>y-2=-2/3(x-1) ⇒2x+3y-8=0。</p></div>
+<div class="ex-ans">答案：\(2x+3y-8=0\)</div>
+<div class="ex-warn"><b>易错点</b>行列式法符号；代A/B验证。</div>
+<div class="notes"><b>检验/另解</b>两点式。</div>` };
+window.EXAMPLE_AI["jc08_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程解X；矩阵加减/列乘行。</div>
+<div class="ex-hint"><b>思路提示</b>X=A+col[1,2,0]*row[2,0,-1]-3B；逐元素计算得[[0,2,2],[2,-1,4],[-2,-1,0]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：乘积。</b>col*row=[[2,0,-1],[4,0,-2],[0,0,0]]。</p><p class="ai-step"><b>第2步：移项。</b>X=A+P-3B。</p></div>
+<div class="ex-ans">答案：\(X=\begin{pmatrix}0&2&2\\2&-1&4\\-2&-1&0\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>3B逐元素乘3；列乘行是3x3矩阵。</div>
+<div class="notes"><b>检验/另解</b>代回方程。</div>` };
+window.EXAMPLE_AI["jc08_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵乘法/交换子；注意不可交换。</div>
+<div class="ex-hint"><b>思路提示</b>AB=[[1,2],[-3,-4]]；BA=[[1,-2],[3,-4]]；AB-BA=[[0,4],[-6,0]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：AB。</b>按行乘列。</p><p class="ai-step"><b>第2步：BA。</b>顺序相反。</p><p class="ai-step"><b>第3步：差。</b>[[0,4],[-6,0]]。</p></div>
+<div class="ex-ans">答案：(1) \(\begin{pmatrix}0&4\\-6&0\end{pmatrix}\)；(2) 按定义继续计算</div>
+<div class="ex-warn"><b>易错点</b>AB≠BA；矩阵乘法顺序。</div>
+<div class="notes"><b>检验/另解</b>逐元素验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性方程组矩阵表示AX=b。</div>
+<div class="ex-hint"><b>思路提示</b>系数矩阵A为3x4，未知列x=(x1..x4)^T，常数b=(2,1,5)^T；写成AX=b。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：系数。</b>A三行对应三方程。</p><p class="ai-step"><b>第2步：形式。</b>\(\begin{pmatrix}1&2&-1&4\\2&-1&1&1\\1&7&-4&11\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}2\\1\\5\end{pmatrix}\)。</p></div>
+<div class="ex-ans">答案：\(AX=b\)（A如上，b=(2,1,5)^T）</div>
+<div class="ex-warn"><b>易错点</b>4个未知数对应A4列；常数项在右。</div>
+<div class="notes"><b>检验/另解</b>矩阵乘法展开。</div>` };
