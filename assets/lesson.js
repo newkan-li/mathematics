@@ -274,7 +274,7 @@
       var text = para.join("\n"); para = [];
       if (/^【例/.test(text)) {
         closeEx();
-        var me = /^【([^】]+)】\s*(.*)$/.exec(text);
+        var me = /^【([^】]+)】\s*([\s\S]*)$/.exec(text);
         html.push('<div class="ex"><div class="ex-head"><span class="ex-badge">' + ih(me ? me[1] : "例题") + '</span><span class="ex-sub">例题</span></div><div class="ex-q">' + ih(me ? me[2] : text));
         ex = { q: true, a: false };
         return;
@@ -282,7 +282,7 @@
       if (/^【分析/.test(text)) {
         if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
         if (ex.q) { html.push("</div>"); ex.q = false; }
-        var ma = /^【([^】]+)】\s*(.*)$/.exec(text);
+        var ma = /^【([^】]+)】\s*([\s\S]*)$/.exec(text);
         html.push('<div class="ex-hint ex-analysis"><b>' + ih(ma ? ma[1] : "思路分析") + '</b>' + ih(ma ? ma[2] : text) + "</div>");
         return;
       }
@@ -290,7 +290,7 @@
         if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
         if (ex.q) { html.push("</div>"); ex.q = false; }
         if (!ex.a) { html.push('<div class="ex-a">'); ex.a = true; }
-        var ms = /^【([^】]+)】\s*(.*)$/.exec(text);
+        var ms = /^【([^】]+)】\s*([\s\S]*)$/.exec(text);
         var label = ms ? ms[1] : "解析";
         var rest = ms ? ms[2] : text;
         if (ex.labeled && ex.lastLabel) html.push('<hr class="exhr">');
@@ -315,7 +315,7 @@
         return;
       }
       if (/^[（(]\s*[A-D]\s*[）)]/.test(text)) {
-        var mo = /^[（(]\s*([A-D])\s*[）)]\s*(.*)$/.exec(text);
+        var mo = /^[（(]\s*([A-D])\s*[）)]\s*([\s\S]*)$/.exec(text);
         html.push('<p class="ex-opt"><span class="ex-opt-tag">' + mo[1] + '</span><span>' + ih(mo[2]) + "</span></p>");
         return;
       }
