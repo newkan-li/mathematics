@@ -4369,3 +4369,222 @@ window.EXAMPLE_AI["gs02_s0|例1#4"] = { html: String.raw`
 <div class="ex-ans">答案：\(y=-2x\)</div>
 <div class="ex-warn"><b>易错点</b>\(\sec²(π/4)=2\)，不是1；右边 e^y y' 别忘了链式 y'；切线过 (0,0)。</div>
 <div class="notes"><b>检验/另解</b>隐函数公式 \(y'=-F_x/F_y\)。</div>` };
+/* 第二十二批：gs02_s0 例1#5-9、例2#1-9、例3#1-6 */
+window.EXAMPLE_AI["gs02_s0|例1#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>奇偶函数高阶导数；奇函数在0的偶数阶导数为0。</div>
+<div class="ex-hint"><b>思路提示</b>\(f=\ln(x+\sqrt{1+x²})\) 为奇函数，f'为偶，f''为奇，故 f''(0)=0；也可求导得 f'=1/√(1+x²)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：奇偶。</b>f(-x)=-f(x)，f''为奇函数。</p>
+<p class="ai-step"><b>第2步：代0。</b>f''(0)=0（奇函数在0有定义则值为0）。</p>
+<p class="ai-step"><b>第3步：直接验证。</b>\(f'=1/\sqrt{1+x²}\)，偶；f''=-x/(1+x²)^{3/2}，奇，f''(0)=0。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>奇函数的二阶导是奇函数（每求导一次奇偶互换），所以二阶在0为0。</div>
+<div class="notes"><b>检验/另解</b>求导验证 f''(0)=0。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数二阶导数；求导后用原方程化简。</div>
+<div class="ex-hint"><b>思路提示</b>\(y=\tan(x+y)\Rightarrow y'=(1+y²)(1+y')\)，解出 \(y'=-(1+y²)/y²\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 y'。</b>\(y'=\sec²(x+y)(1+y')=(1+y²)(1+y')\)，得 \(y'=-1-1/y²\)。</p>
+<p class="ai-step"><b>第2步：求 y''。</b>\(y''=2y^{-3}y'\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(y''=-2(1+y²)/y^5\)。</p>
+</div>
+<div class="ex-ans">答案：\(y'=-(1+y²)/y²\)，\(y''=-2(1+y²)/y^5\)</div>
+<div class="ex-warn"><b>易错点</b>利用 \(\sec²=1+\tan²=1+y²\) 化简；解 y' 时移项别漏负号。</div>
+<div class="notes"><b>检验/另解</b>也可显式 \(x=\arctan y-y\) 求反函数导数。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程二阶导数；x=f'(t),y=tf'-f 是反函数/包络型。</div>
+<div class="ex-hint"><b>思路提示</b>dy/dx=(dy/dt)/(dx/dt)=(f'+tf''-f')/f''=t；d²y/dx²=(dt/dx)=1/f''(t)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>dy/dx=t。</p>
+<p class="ai-step"><b>第2步：二阶。</b>d²y/dx²=(d/dt t)/(dx/dt)=1/f''(t)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{dy}{dx}=t,\ \frac{d^2y}{dx^2}=\frac1{f''(t)}\)</div>
+<div class="ex-warn"><b>易错点</b>二阶不是简单 y''(t)/x''(t)，而是对一阶结果再对 t 求导除以 x'(t)；这里 x'=f''。</div>
+<div class="notes"><b>检验/另解</b>y对x的二阶导也等于 (d/dt(t))/f''(t)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指函数求导；对数求导法。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln y=\sin x\ln(1+x²)\)，求导后乘 y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>\(\ln y=\sin x\ln(1+x²)\)。</p>
+<p class="ai-step"><b>第2步：求导。</b>\(y'/y=\cos x\ln(1+x²)+\frac{2x\sin x}{1+x²}\)。</p>
+<p class="ai-step"><b>第3步：还原。</b>乘回 \((1+x²)^{\sin x}\)。</p>
+</div>
+<div class="ex-ans">答案：\(y'=(1+x²)^{\sin x}\left[\cos x\ln(1+x²)+\frac{2x\sin x}{1+x²}\right]\)</div>
+<div class="ex-warn"><b>易错点</b>幂指函数不能只用幂函数或指数函数法则；必须取对数或写 e^{sin x ln(...)}。</div>
+<div class="notes"><b>检验/另解</b>改写为指数形式求导。</div>` };
+window.EXAMPLE_AI["gs02_s0|例1#9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理分式 n 阶导数；部分分式拆成简单分式后用公式。</div>
+<div class="ex-hint"><b>思路提示</b>\(f=\frac{x}{(2x-3)(x-2)}=\frac{2}{x-2}-\frac{3}{2x-3}\)；\((\frac1{ax+b})^{(n)}=(-1)^n n!a^n/(ax+b)^{n+1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分。</b>\(f=2/(x-2)-3/(2x-3)\)。</p>
+<p class="ai-step"><b>第2步：分别求导。</b>第一项 \(2(-1)^n n!/(x-2)^{n+1}\)；第二项 \(3(-1)^n n!2^n/(2x-3)^{n+1}\)。</p>
+<p class="ai-step"><b>第3步：相减。</b>\(f^{(n)}=(-1)^n n![\frac{2}{(x-2)^{n+1}}-\frac{3\cdot2^n}{(2x-3)^{n+1}}]\)。</p>
+</div>
+<div class="ex-ans">答案：\(f^{(n)}(x)=(-1)^n n!\left[\frac{2}{(x-2)^{n+1}}-\frac{3\cdot2^n}{(2x-3)^{n+1}}\right]\)</div>
+<div class="ex-warn"><b>易错点</b>第二项分母 \(2x-3=2(x-3/2)\) 求导带因子2，n次方要乘 \(2^n\)。</div>
+<div class="notes"><b>检验/另解</b>n=1 时可通分核对。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(1^\infty\) 型数列极限；用 \(f'(a)\) 定义。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln L=\lim n[\ln f(a+1/n)-\ln f(a)]\sim n\frac{f'(a)}{f(a)}\frac1n=f'(a)/f(a)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>\(L=e^{\lim n\ln(f(a+1/n)/f(a))}\)。</p>
+<p class="ai-step"><b>第2步：导数。</b>\(\ln f\) 在 a 处导数为 f'(a)/f(a)（f(a)≠0）。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(L=e^{f'(a)/f(a)}\)。</p>
+</div>
+<div class="ex-ans">答案：\(e^{f'(a)/f(a)}\)</div>
+<div class="ex-warn"><b>易错点</b>先取对数；\(f(a)\ne0\) 才能用 ln；极限指数系数1/n与n抵消。</div>
+<div class="notes"><b>检验/另解</b>等价于 \([1+\frac{f'}{f}\frac1n]^n\to e^{f'/f}\)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在0的导数；必须用定义，且是幂指型。</div>
+<div class="ex-hint"><b>思路提示</b>\(f'(0)=\lim(f(x)-1)/x\)；\(\ln f=\ln(1+x²)/\sin x\sim x\)，故 f~e^x，f-1~x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义。</b>\(f'(0)=\lim_{x\to0}\frac{(1+x²)^{1/\sin x}-1}{x}\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>指数 \(g=\ln(1+x²)/\sin x\sim x²/x=x\)；故 f=e^{x+o(x)}=1+x+o(x)。</p>
+<p class="ai-step"><b>第3步：结果。</b>比值→1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>先说明 f(0)=1（题设）；\(\ln(1+x²)\sim x²\)，\(\sin x\sim x\)；注意 f~e^x 不是1+x²。</div>
+<div class="notes"><b>检验/另解</b>洛必达定义式也可。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>可导的充要条件；把各种复合增量换元为 f(t)/t 极限。</div>
+<div class="ex-hint"><b>思路提示</b>f(0)=0，可导⇔lim f(t)/t存在；只有 1-e^h 在 h→0 时取遍正负且与 h 同阶，能同时给左右导数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：B 充分必要。</b>t=1-e^h~-h，h→0±对应 t→0∓，覆盖两侧；f(1-e^h)/h ~ -f(t)/t，极限存在⇔导数存在。</p>
+<p class="ai-step"><b>第2步：其他不足。</b>A、C 的增量只取非负/高阶（1-cos h≥0；h-sin h为三阶），只控制单侧或高阶；D 类似不完整。</p>
+<p class="ai-step"><b>第3步：选择。</b>B。</p>
+</div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>可导需左右两侧都控制；1-cos h≥0只能得到右导数；1-e^h符号随h翻转且等价 -h。</div>
+<div class="notes"><b>检验/另解</b>用导数定义换元 t=1-e^h。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程求法线；先求 dy/dx，再用点斜式（法线斜率负倒数）。</div>
+<div class="ex-hint"><b>思路提示</b>dx/dt=1/(1+t²)，dy/dt=t/(1+t²)，所以 dy/dx=t；t=1 时斜率1，法线斜率 -1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：点。</b>t=1：x=π/4，y=1/2 ln2。</p>
+<p class="ai-step"><b>第2步：斜率。</b>dy/dx=t=1；法线斜率=-1。</p>
+<p class="ai-step"><b>第3步：方程。</b>\(y-\frac12\ln2=-(x-\frac\pi4)\)，即 \(x+y=\frac\pi4+\frac12\ln2\)。</p>
+</div>
+<div class="ex-ans">答案：\(x+y=\frac\pi4+\frac12\ln2\)</div>
+<div class="ex-warn"><b>易错点</b>法线斜率是切线斜率的负倒数（切线1→法线-1）；点 y=ln√2=1/2 ln2。</div>
+<div class="notes"><b>检验/另解</b>先求切线再用点法式。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数在一点的导数；链式乘内层导数。</div>
+<div class="ex-hint"><b>思路提示</b>x=0 时内层 u=(3x-2)/(3x+2)=-1；u'(0)=12/(3x+2)²|0=3；f'(-1)=arctan(1)=π/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：内层值。</b>u(0)=-1。</p>
+<p class="ai-step"><b>第2步：内层导数。</b>u'=12/(3x+2)²，u'(0)=3。</p>
+<p class="ai-step"><b>第3步：链式。</b>\(y'(0)=f'(-1)u'(0)=\frac\pi4\cdot3=\frac{3\pi}{4}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{3\pi}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>\(f'(x)=\arctan x²\) 中代入 \(x=-1\) 得 arctan1=π/4；商的导数分子12别算错。</div>
+<div class="notes"><b>检验/另解</b>也可先求 u' 用公式。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数二阶导数在一点；先求点、一阶导、再求导代值。</div>
+<div class="ex-hint"><b>思路提示</b>\(y-xe^y=1\)，x=0→y=1；求导 \(y'-e^y-xy'e^y=0\) 得 y'(0)=e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：点。</b>x=0 时 y=1。</p>
+<p class="ai-step"><b>第2步：一阶。</b>y'=e^y+xy'e^y ⇒ y'(0)=e。</p>
+<p class="ai-step"><b>第3步：二阶。</b>再求导并代 x=0,y=1,y'=e：y''-2e·y'=0 ⇒ y''(0)=2e²。</p>
+</div>
+<div class="ex-ans">答案：\(2e²\)</div>
+<div class="ex-warn"><b>易错点</b>对 \(xe^y\) 求导有两项：\(e^y\) 和 \(xy'e^y\)；二阶再求导会产生三个 y'项；代值别漏 y=1。</div>
+<div class="notes"><b>检验/另解</b>也可解出 \(x=(y-1)e^{-y}\) 后反函数求导。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数+隐式混合二阶导数；先由隐式方程求 y'(t),y''(t)，再用参数公式。</div>
+<div class="ex-hint"><b>思路提示</b>t=0：y=1；隐式求导 \(y'=e^y\cos t/(1-e^y\sin t)\)，y'(0)=e；再求 y''(0)=2e²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：t=0。</b>e^y·0-y+1=0⇒y=1。</p>
+<p class="ai-step"><b>第2步：各阶。</b>x'=2,x''=6；y'(0)=e,y''(0)=2e²。</p>
+<p class="ai-step"><b>第3步：公式。</b>\(d²y/dx²=(y''x'-y'x'')/(x')³=(4e²-6e)/8=e(2e-3)/4\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{e(2e-3)}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>参数二阶导公式分子 \(y''x'-y'x''\)，分母 \((x')³\)；隐式求导的 y'也要正确。</div>
+<div class="notes"><b>检验/另解</b>也可先求 dy/dx 再对 t 求导除以 x'。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复杂根式乘积求导；取对数把乘除化加减。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln|y|=\frac13[\ln|x+1|+\ln|x+2|-\ln|x|-\ln(1+x²)]\)，再乘 y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>如上。</p>
+<p class="ai-step"><b>第2步：求导。</b>\(y'/y=\frac13[1/(x+1)+1/(x+2)-1/x-2x/(1+x²)]\)。</p>
+<p class="ai-step"><b>第3步：还原。</b>乘回原 y。</p>
+</div>
+<div class="ex-ans">答案：\(y'=y\cdot\frac13\left[\frac1{x+1}+\frac1{x+2}-\frac1x-\frac{2x}{1+x²}\right]\)</div>
+<div class="ex-warn"><b>易错点</b>根号是三次根号，系数1/3；分母因 \(1+x²\) 导数 \(2x\)；绝对值对数求导仍用 1/x。</div>
+<div class="notes"><b>检验/另解</b>也可写成指数乘积求导。</div>` };
+window.EXAMPLE_AI["gs02_s0|例2#9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>指数乘三角的 n 阶导数；化成单一正弦相位。</div>
+<div class="ex-hint"><b>思路提示</b>\(e^x\sin x=\sqrt2 e^x\sin(x+π/4)\)；每求导一次乘√2、相位加π/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>f'=e^x(sin x+cos x)=√2e^x sin(x+π/4)。</p>
+<p class="ai-step"><b>第2步：归纳。</b>每次求导相位+π/4、系数×√2。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(f^{(n)}=(√2)^n e^x\sin(x+nπ/4)\)。</p>
+</div>
+<div class="ex-ans">答案：\((\sqrt2)^n e^x\sin\left(x+\frac{n\pi}{4}\right)\)</div>
+<div class="ex-warn"><b>易错点</b>相位每次加 π/4；√2 的 n 次方；注意 n=0 时还原 e^x sinx。</div>
+<div class="notes"><b>检验/另解</b>用复数 \(e^{(1+i)x}\) 的虚部。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 f(x),f(x³) 的极限，f(0)=0 可导；用等价无穷小 f(u)~f'(0)u。</div>
+<div class="ex-hint"><b>思路提示</b>x²f(x)~f'(0)x³；f(x³)~f'(0)x³；相减得 -f'(0)x³。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>\(f(x)=f'(0)x+o(x)\)，\(f(x³)=f'(0)x³+o(x³)\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>分子 \(=x²(f'(0)x+o(x))-2(f'(0)x³+o(x³))=-f'(0)x³+o(x³)\)。</p>
+<p class="ai-step"><b>第3步：极限。</b>\(-f'(0)\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(-f'(0)\)）</div>
+<div class="ex-warn"><b>易错点</b>\(f(x³)\sim f'(0)x³\)，不是 \(f'(0)x\)；x² f(x)~f'(0)x³；系数1-2=-1。</div>
+<div class="notes"><b>检验/另解</b>也可用导数定义拆项。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>乘积含 \(|\sin x|\) 在0的可导性；考察 \(f(x)|\sin x|\) 的尖点是否被零因子抹平。</div>
+<div class="ex-hint"><b>思路提示</b>F'=f'(x)(1+|\sin x|)+f(x)(|\sin x|)'；\(|\sin x|\) 在0左右导数 ±1，需 f(0)=0 才可导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：充分。</b>f(0)=0 ⇒ f(x)|\sin x|=O(x²)（因 f~f'(0)x，|sin x|~|x|），此部分在0导数为0；其余 f 可导，故 F 可导。</p>
+<p class="ai-step"><b>第2步：必要。</b>若 f(0)≠0，则 F(x)-F(0) 的差商含 f(0)(|x|/x) 左右异号，极限不存在。</p>
+<p class="ai-step"><b>第3步：结论。</b>充分必要，选 A。</p>
+</div>
+<div class="ex-ans">答案：A（充分必要条件）</div>
+<div class="ex-warn"><b>易错点</b>\(|\sin x|\) 在0不可导，但乘 \(f(0)=0\) 后可能变成可导（需 f 可导给一阶零）；\(f'(0)(1+|\sin x|)\) 部分可导。</div>
+<div class="notes"><b>检验/另解</b>比较左右导数：右侧额外 +f(0)，左侧额外 -f(0)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标曲线求切线与法线；化为参数方程求导。</div>
+<div class="ex-hint"><b>思路提示</b>r=1-cosθ，θ=π/2 时 r=1，点(0,1)；参数 x=r cosθ,y=r sinθ，dx/dθ=-r sinθ+r'cosθ，dy/dθ=r cosθ+r'sinθ。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：点。</b>θ=π/2：r=1，x=0,y=1；r'=sinθ=1。</p>
+<p class="ai-step"><b>第2步：切线斜率。</b>x'=-1,y'=1，dy/dx=-1。</p>
+<p class="ai-step"><b>第3步：方程。</b>切线：y-1=-(x-0)⇒x+y=1；法线斜率1：y-1=x⇒y=x+1。</p>
+</div>
+<div class="ex-ans">答案：切线 \(x+y=1\)；法线 \(y=x+1\)</div>
+<div class="ex-warn"><b>易错点</b>极坐标求导必须用参数形式，不能把 dr/dθ 当斜率；法线斜率是切线负倒数。</div>
+<div class="notes"><b>检验/另解</b>点 (0,1) 代入两方程验证。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段复合函数求导；按内层 g 的符号选 f 分支。</div>
+<div class="ex-hint"><b>思路提示</b>x=1附近，g(x)=-√x<0；f(g)=g^4=(-√x)^4=x²，故 y'(1)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分支。</b>x=1 邻域 g<0，f(g)=g^4。</p>
+<p class="ai-step"><b>第2步：化简。</b>g=-√x，g^4=x²。</p>
+<p class="ai-step"><b>第3步：导数。</b>y'=2x，x=1 时 y'=2。</p>
+</div>
+<div class="ex-ans">答案：\(\left.\frac{dy}{dx}\right|_{x=1}=2\)</div>
+<div class="ex-warn"><b>易错点</b>不能机械套 \(f'(g)g'\) 而不判断 g 的正负分支；在 x=1，g=-1<0 用 x⁴ 定义分支（f 在负半轴为 x⁴）。</div>
+<div class="notes"><b>检验/另解</b>也可求 x=-1 处分段验证。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分隐函数二阶导；一阶求导得 y'，再求导代初值。</div>
+<div class="ex-hint"><b>思路提示</b>\(\sin x-\int_x^yφ(u)du=0\) 求导：\(\cos x-[φ(y)y'-φ(x)]=0\)；x=0 得 y=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：y(0)。</b>\(\int_0^{y(0)}φ=0\)，φ>0 ⇒ y(0)=0。</p>
+<p class="ai-step"><b>第2步：y'(0)。</b>cos0 -φ(0)y'(0)+φ(0)=0 ⇒ 1-1·y'+1=0 ⇒ y'(0)=2。</p>
+<p class="ai-step"><b>第3步：y''(0)。</b>再求导：-sin x-φ'(y)y'^2-φ(y)y''+φ'(x)=0；代 x=0：0-1·4-1·y''+1=0 ⇒ y''=-3。</p>
+</div>
+<div class="ex-ans">答案：\(-3\)</div>
+<div class="ex-warn"><b>易错点</b>对积分上限 y 求导出现 φ(y)y'；下限 x 贡献 -φ(x) 带负号；再求导得到 φ'(y)y'^2+φ(y)y''。</div>
+<div class="notes"><b>检验/另解</b>也可写 y'=(cos x+φ(x))/φ(y)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例3#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角恒等化简后求 n 阶导数；化为单一正弦。</div>
+<div class="ex-hint"><b>思路提示</b>sin⁴+cos⁴=1-2sin²cos²=1-\frac12 sin²2x；再求导用降幂/相位。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化简。</b>f=1-\frac12 sin²2x；f'=-sin4x。</p>
+<p class="ai-step"><b>第2步：n阶。</b>sin4x 每求导乘4、相位加π/2；f^{(n)}=-4^{n-1}sin(4x+(n-1)π/2)（n≥1）。</p>
+</div>
+<div class="ex-ans">答案：\(f^{(n)}(x)=-4^{n-1}\sin\left(4x+(n-1)\frac\pi2\right)\ (n\ge1)\)</div>
+<div class="ex-warn"><b>易错点</b>f'=-sin4x 的系数是 -1*4? 求导 sin²2x 链式得2sin2x cos2x*2? 结果为 -sin4x；n阶系数按 f' 是 -sin4x，n阶为 -4^{n-1}sin(4x+(n-1)π/2)。</div>
+<div class="notes"><b>检验/另解</b>n=1 给 -sin4x；n=2 给 -4cos4x。</div>` };
