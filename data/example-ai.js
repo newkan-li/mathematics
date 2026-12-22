@@ -8813,3 +8813,53 @@ window.EXAMPLE_AI["jc10_s0|例10"] = { html: String.raw`
 <div class="ex-ans">答案：\(x=(1,1,1,1)^T+k(1,-2,1,0)^T\)</div>
 <div class="ex-warn"><b>易错点</b>α2,α3,α4无关⇒零空间维1；β坐标(1,1,1,1)。</div>
 <div class="notes"><b>检验/另解</b>Ax=β验证。</div>` };
+/* 零基础 jc11_s0 4-10题 */
+window.EXAMPLE_AI["jc11_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特征值多项式性质证明；Aα=λα。</div>
+<div class="ex-hint"><b>思路提示</b>(A+kE)α=(λ+k)α；(A^m)α=λ^mα（归纳）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：+kE。</b>Aα+kα=(λ+k)α。</p><p class="ai-step"><b>第2步：幂。</b>A²α=λAα=λ²α；归纳。</p></div>
+<div class="ex-ans">答案：\(\lambda+k\) 是 \(A+kE\) 的特征值；\(\lambda^m\) 是 \(A^m\) 的特征值</div>
+<div class="ex-warn"><b>易错点</b>特征向量仍为α；多项式f(A)对应f(λ)。</div>
+<div class="notes"><b>检验/另解</b>归纳法。</div>` };
+window.EXAMPLE_AI["jc11_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由A特征值求B=2E-A特征值；线性变换。</div>
+<div class="ex-hint"><b>思路提示</b>B=2E-A ⇒B特征值2-λ：3,2,-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：关系。</b>B=2E-A。</p><p class="ai-step"><b>第2步：对应。</b>2-(-1)=3,2-0=2,2-4=-2。</p></div>
+<div class="ex-ans">答案：\(3,2,-2\)</div>
+<div class="ex-warn"><b>易错点</b>同一特征向量；不是1/λ等。</div>
+<div class="notes"><b>检验/另解</b>特征值多项式。</div>` };
+window.EXAMPLE_AI["jc11_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断矩阵可逆；看特征值是否含0。</div>
+<div class="ex-hint"><b>思路提示</b>A特征1,-1,2；A+2E特征3,1,4均非0⇒可逆，选C。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：各选项。</b>A+E有0；A-E有0；A-2E有0。</p><p class="ai-step"><b>第2步：C。</b>A+2E无0。</p></div>
+<div class="ex-ans">答案：C（\(A+2E\)）</div>
+<div class="ex-warn"><b>易错点</b>可逆⇔0不是特征值；A+2E特征3,1,4。</div>
+<div class="notes"><b>检验/另解</b>行列式。</div>` };
+window.EXAMPLE_AI["jc11_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由矩阵多项式方程限制特征值。</div>
+<div class="ex-hint"><b>思路提示</b>A²+2A-3E=O ⇒λ²+2λ-3=0 ⇒(λ-1)(λ+3)=0 ⇒λ=1或-3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：作用α。</b>(A²+2A-3E)α=0。</p><p class="ai-step"><b>第2步：特征值。</b>λ²+2λ-3=0。</p></div>
+<div class="ex-ans">答案：特征值只能是 \(1\) 或 \(-3\)</div>
+<div class="ex-warn"><b>易错点</b>反之λ满足方程不一定所有都出现；但只能是这两个。</div>
+<div class="notes"><b>检验/另解</b>零化多项式。</div>` };
+window.EXAMPLE_AI["jc11_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知特征向量求矩阵参数；Aα=λα。</div>
+<div class="ex-hint"><b>思路提示</b>Aα=(-1,a+2,b+1)，应=λ(1,1,-1)；λ=-1 ⇒a+2=-1⇒a=-3；b+1=1⇒b=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：乘积。</b>(-1,a+2,b+1)。</p><p class="ai-step"><b>第2步：比例。</b>λ=-1；解a,b。</p></div>
+<div class="ex-ans">答案：\(a=-3,b=0\)</div>
+<div class="ex-warn"><b>易错点</b>特征向量非零k倍；λ由第一分量定-1。</div>
+<div class="notes"><b>检验/另解</b>代回Aα=-α。</div>` };
+window.EXAMPLE_AI["jc11_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵特征值/行列式；A+E。</div>
+<div class="ex-hint"><b>思路提示</b>A特征值3,-3,-3（行和3，另外二重-3）；A+E特征4,-2,-2；|B+E|=|A+E|=16。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：A。</b>A=-3I+2J? 特征3,-3,-3。</p><p class="ai-step"><b>第2步：|A+E|。</b>4*(-2)*(-2)=16。</p></div>
+<div class="ex-ans">答案：\(16\)</div>
+<div class="ex-warn"><b>易错点</b>A+E与B+E相似；行列式特征值乘积。</div>
+<div class="notes"><b>检验/另解</b>直接算|A+E|。</div>` };
+window.EXAMPLE_AI["jc11_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵差矩阵的秩；A-E∼B-E。</div>
+<div class="ex-hint"><b>思路提示</b>B-E=[[0,2,3],[0,3,5],[0,0,5]]，第一列全0，后两列成独立两列，rank=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：相似。</b>r(A-E)=r(B-E)。</p><p class="ai-step"><b>第2步：计算。</b>B-E列1为零，列2/3不成比例，秩2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>B-E第一列零；最大秩≤2。</div>
+<div class="notes"><b>检验/另解</b>行变换。</div>` };
