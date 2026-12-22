@@ -4809,3 +4809,218 @@ window.EXAMPLE_AI["gs02_s1|例2#7"] = { html: String.raw`
 <div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(|f'''(\xi)|\ge24\)</div>
 <div class="ex-warn"><b>易错点</b>需在 1/2 展开到三阶，注意 (1/2)³/6=1/48；两个余项点不同，用最大界估计。</div>
 <div class="notes"><b>检验/另解</b>类似上一题二阶导下界的标准证明。</div>` };
+/* 第二十四批：gs02_s1 例3#2-7/例4#1-6/例5#1-6 + gs03_s0 例1#1-2 */
+window.EXAMPLE_AI["gs02_s1|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求曲线斜渐近线；先求 \(a=\lim y/x\)，再求 \(b=\lim(y-ax)\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(y/x\to1\)；\(y-x=x[(1+1/x)^{3/2}-1]\to3/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：a。</b>\((1+x)^{3/2}/(x\sqrt{x})=(1+1/x)^{3/2}\to1\)。</p>
+<p class="ai-step"><b>第2步：b。</b>展开 \((1+1/x)^{3/2}=1+\frac3{2x}+...\)，乘 x 后 b=3/2。</p>
+<p class="ai-step"><b>第3步：方程。</b>y=x+3/2。</p>
+</div>
+<div class="ex-ans">答案：\(y=x+\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>先算 y/x 极限得斜率 a，再算 b；不能直接把 y-x 的极限写成0。</div>
+<div class="notes"><b>检验/另解</b>二项式展开取 1/x 项。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分函数零点个数；求导找最值，再结合两端符号。</div>
+<div class="ex-hint"><b>思路提示</b>\(f'=(2x-1)\sqrt{1+x²}\)；唯一驻点 x=1/2 为极小；f(1)=0；看 x→-∞ 与 x→+∞。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：单调。</b>x<1/2 减，x>1/2 增。</p>
+<p class="ai-step"><b>第2步：零点。</b>f(1)=0；又 f 在 (1/2,∞) 增故 x=1 是唯一正根；x→-∞ 时 f→+∞，f(0)<0，故在负半轴还有一根。</p>
+<p class="ai-step"><b>第3步：个数。</b>共 2 个零点。</p>
+</div>
+<div class="ex-ans">答案：2 个零点</div>
+<div class="ex-warn"><b>易错点</b>求导时第一项上限1下限x变号，第二项复合上限x²产生2x；不能漏项。</div>
+<div class="notes"><b>检验/另解</b>用最值+介值定理。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>比较幂指大小；取对数后研究 \(\ln x/x\) 单调性。</div>
+<div class="ex-hint"><b>思路提示</b>e^π vs π^e 等价于比较 ln(e^π)=π 与 ln(π^e)=e lnπ，即比较 \(1/1? \) 写 \(\ln x/x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化同型。</b>比较 \(\ln e/e\) 与 \(\lnπ/π\)。</p>
+<p class="ai-step"><b>第2步：单调。</b>f=lnx/x，f'=(1-lnx)/x²<0（x>e）；f(π)<f(e)。</p>
+<p class="ai-step"><b>第3步：结论。</b>lnπ/π<1/e ⇒ e lnπ<π ⇒ π^e<e^π。</p>
+</div>
+<div class="ex-ans">答案：\(e^π>π^e\)</div>
+<div class="ex-warn"><b>易错点</b>取对数时大小关系保持；\(\ln e/e=1/e\)；f'(x)<0 在 x>e。</div>
+<div class="notes"><b>检验/另解</b>这是经典比较，也可用函数 \(x^{1/x}\)。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(f'+\lambda f=0\)；构造积分因子 \(F=e^{\lambda x}f(x)\) 用罗尔。</div>
+<div class="ex-hint"><b>思路提示</b>F(a)=F(b)=0（因 f(a)=f(b)=0）；F'=e^{λx}(f'+λf)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>F=e^{λx}f(x)。</p>
+<p class="ai-step"><b>第2步：端点。</b>F(a)=F(b)=0。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ 使 F'(ξ)=e^{λξ}(f'(ξ)+λf(ξ))=0 ⇒ 所证。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(f'(\xi)+\lambda f(\xi)=0\)</div>
+<div class="ex-warn"><b>易错点</b>积分因子是 e^{λx}（解 y'+λy=0）；求导后 e^{λξ}≠0可约。</div>
+<div class="notes"><b>检验/另解</b>分析法：把结论乘 e^{λx}凑导数。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>双中值点含 e 指数；分别对 F=e^x f(x) 与 e^x 用中值定理。</div>
+<div class="ex-hint"><b>思路提示</b>要证 e^η(f(η)+f'(η))=e^ξ；F'=e^x(f+f')；F(b)-F(a)=e^b-e^a；对 e^x 中值得 e^ξ=(e^b-e^a)/(b-a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：F 中值。</b>\(F'(η)=(e^b-e^a)/(b-a)\)。</p>
+<p class="ai-step"><b>第2步：e^x 中值。</b>存在 ξ 使 \(e^ξ=(e^b-e^a)/(b-a)\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>\(e^η(f(η)+f'(η))=e^ξ\)，乘 e^{-ξ} 得所证。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi,\eta\in(a,b)\) 使 \(e^{η-ξ}[f(η)+f'(η)]=1\)</div>
+<div class="ex-warn"><b>易错点</b>F=e^x f(x) 的端点值 F(a)=e^a,F(b)=e^b（用 f=1）；两个中值点可不同。</div>
+<div class="notes"><b>检验/另解</b>即两式均等于 (e^b-e^a)/(b-a)。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶导最大值下界估计；在最小值点 c 处泰勒展开到0和1。</div>
+<div class="ex-hint"><b>思路提示</b>f(c)=-1，f'(c)=0；f(0),f(1)=0 给 f''(ξ1)=2/c²，f''(ξ2)=2/(1-c)²；二者至少一个≥8。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>0=f(0)=-1+\frac12f''(ξ1)c²；0=f(1)=-1+\frac12f''(ξ2)(1-c)²。</p>
+<p class="ai-step"><b>第2步：比较。</b>若 c≤1/2 则 2/c²≥8；若 c≥1/2 则 2/(1-c)²≥8。</p>
+<p class="ai-step"><b>第3步：结论。</b>max f''≥8。</p>
+</div>
+<div class="ex-ans">答案：\(\max_{[0,1]}f''(x)\ge8\)</div>
+<div class="ex-warn"><b>易错点</b>最小值点内部（因端点值0>-1）故 f'(c)=0；二阶余项用拉格朗日形式，两个 ξ 可能不同。</div>
+<div class="notes"><b>检验/另解</b>取 f(x)=4(x-1/2)²-1 可达等号？f''=8。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由微分方程判断极值类型；在驻点处代入方程求 f'' 符号。</div>
+<div class="ex-hint"><b>思路提示</b>极值点 f'=0；方程 \((x-1)f''-2(x-1)f'=1-e^{1-x}\)。a≠1 时 \(f''(a)=\frac{1-e^{1-a}}{a-1}>0\)；a=1 时取极限得 f''(1)=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：a≠1。</b>分子、分母同号：a>1 分子正；a<1 分子负分母负，故 f''(a)>0 → 极小。</p>
+<p class="ai-step"><b>第2步：a=1。</b>方程化为 f''-2f'=(1-e^{1-x})/(x-1)→1（x→1），f'=0 ⇒ f''(1)=1>0 → 极小。</p>
+</div>
+<div class="ex-ans">答案：(1) 极小值；(2) 极小值</div>
+<div class="ex-warn"><b>易错点</b>a=1 不能直接代方程（0=0），需对商取极限；a<1 时注意分子分母都负得正。</div>
+<div class="notes"><b>检验/另解</b>二阶充分条件：f'=0,f''>0为极小。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求曲线渐近线条数；分别考察垂直、水平、斜渐近线。</div>
+<div class="ex-hint"><b>思路提示</b>x=0 时 e^{1/x}→+∞（右），垂直渐近线；x→-∞指数→0、arctan→π/4，y→0，水平 y=0；x→+∞指数爆炸，无斜/水平；x=1,2 处 arctan 有界、函数不趋于∞。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：垂直。</b>x→0+ 时 e^{1/x}→∞，x=0 为垂直渐近线。</p>
+<p class="ai-step"><b>第2步：水平。</b>x→-∞ 时 e^{x+1/x}→0，arctan→π/4，y→0，故 y=0 水平。</p>
+<p class="ai-step"><b>第3步：其余。</b>x→+∞无；x=1,2 仅跳跃有限；共2条，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（2条）</div>
+<div class="ex-warn"><b>易错点</b>arctan 在分母0处只趋于 ±π/2（有界），不是垂直渐近线；x→0 两侧不对称。</div>
+<div class="notes"><b>检验/另解</b>画分段趋势图辅助。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明方程恰有三个实根；先找三个根，再用三阶导无零点限制至多三个。</div>
+<div class="ex-hint"><b>思路提示</b>f=2^x-x²-1；f(0)=0,f(1)=0,f(2)<0,f(5)>0 得第三根；f'''=2^x(ln2)^3≠0，若四根由罗尔三次得 f'''零点矛盾。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：至少三根。</b>x=0,1为根；f(2)=-1<0,f(5)=6>0 得 (2,5) 内一根。</p>
+<p class="ai-step"><b>第2步：至多三根。</b>若有四个不同实根，连续用三次罗尔得 f'''有零点，但 f'''=2^x(ln2)^3>0，矛盾。</p>
+<p class="ai-step"><b>第3步：结论。</b>恰有三根。</p>
+</div>
+<div class="ex-ans">答案：方程恰有三个实根</div>
+<div class="ex-warn"><b>易错点</b>“三个根”需说明互异；f(0)=f(1)=0 已给两根，第三根用 f(2)<0,f(5)>0；最高阶导无零点用罗尔次数。</div>
+<div class="notes"><b>检验/另解</b>也可通过单调区间数交点。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限与凸性证明 f(x)≥x；先把极限转化为 f(0),f'(0)。</div>
+<div class="ex-hint"><b>思路提示</b>f(x)/x→1 且 f(0)=0 ⇒ f'(0)=1；f''>0 说明 f 严格凸，图像在切线 y=x 上方。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：初值。</b>极限存在且分母→0 ⇒ f(0)=0；由导数定义 f'(0)=1。</p>
+<p class="ai-step"><b>第2步：泰勒。</b>f(x)=x+\frac12f''(ξ)x²≥x（f''>0）。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)\ge x\)</div>
+<div class="ex-warn"><b>易错点</b>由 f(x)/x→1 需先说明 f(0)=0 才能得 f'(0)=1；f''>0 给严格凸。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日中值也可写 f(x)-x=∫_0^x(f'(t)-1)dt，而 f' 增且 f'(0)=1。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两问中值定理；先零点定理找 η，再构造积分因子对 [0,η] 用罗尔。</div>
+<div class="ex-hint"><b>思路提示</b>(1) F=f(x)-x+1? 要 f(η)=η：F=f-x？F(1/2)=1-1/2=1/2>0,F(1)=0-1=-1<0；(2) G=e^{-λx}(f-x)，G(0)=0,G(η)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>H(x)=f(x)-x 连续；H(1/2)=1/2>0,H(1)=-1<0，存在 η∈(1/2,1) 使 H(η)=0。</p>
+<p class="ai-step"><b>第2步：(2)。</b>G=e^{-λx}(f(x)-x)；G(0)=0，G(η)=0。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ∈(0,η) 使 G'=e^{-λξ}[f'-1-λ(f-ξ)]=0 ⇒ f'-λ(f-ξ)=1。</p>
+</div>
+<div class="ex-ans">答案：(1) 存在 η∈(1/2,1) 使 f(η)=η；(2) 存在 ξ∈(0,η) 使 \(f'(\xi)-\lambda[f(\xi)-\xi]=1\)</div>
+<div class="ex-warn"><b>易错点</b>(1) 用 F=f-x 不是 f-x+1；(2) 积分因子对应 f'-λf 型，构造 e^{-λx}(f-x)。</div>
+<div class="notes"><b>检验/另解</b>把所证移项看是哪两个函数的导数。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不动点与双中值点乘积；先找 ξ 使 f(ξ)=1-ξ，再分别在 [0,ξ],[ξ,1] 用拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>(1) F=f+x-1：F(0)=-1,F(1)=1；(2) f'(η)=f(ξ)/ξ=(1-ξ)/ξ，f'(ζ)=(1-f(ξ))/(1-ξ)=ξ/(1-ξ)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：ξ。</b>F 连续、端点异号，存在 ξ∈(0,1) 使 f(ξ)=1-ξ。</p>
+<p class="ai-step"><b>第2步：两区间中值。</b>η∈(0,ξ)：f'(η)=f(ξ)/ξ=(1-ξ)/ξ；ζ∈(ξ,1)：f'(ζ)=(1-f(ξ))/(1-ξ)=ξ/(1-ξ)。</p>
+<p class="ai-step"><b>第3步：乘积。</b>f'(η)f'(ζ)=1，且 η<ξ<ζ 故不同。</p>
+</div>
+<div class="ex-ans">答案：存在 η≠ζ 使 \(f'(\eta)f'(\zeta)=1\)</div>
+<div class="ex-warn"><b>易错点</b>两个点分别在 ξ 左右，自动不同；注意 f(1)-f(ξ)=1-(1-ξ)=ξ。</div>
+<div class="notes"><b>检验/另解</b>构造 f(ξ)=1-ξ 是分割点。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由二阶增量极限判断极值；极限 a 对应 \(f''(x0)/2\)。</div>
+<div class="ex-hint"><b>思路提示</b>分子是 \(f(x0+h)-f(x0)-f'(x0)h\)（题面省略 h）；极限 = f''(x0)/2=a；a>0极小，a<0极大。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 f''。</b>洛必达/泰勒得极限=f''(x0)/2=a，故 f''(x0)=2a≠0。</p>
+<p class="ai-step"><b>第2步：判别。</b>a>0 ⇒ f''>0 极小；a<0 ⇒ 极大。</p>
+</div>
+<div class="ex-ans">答案：\(a>0\) 时极小值；\(a<0\) 时极大值</div>
+<div class="ex-warn"><b>易错点</b>极限是 f''/2，不是 f''；f'(x0)项应为 f'(x0)h，注意题目写法。</div>
+<div class="notes"><b>检验/另解</b>由极限保号直接看 f(x0+h)-f(x0) 符号也可。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求 \(y=x\arctan x\) 的渐近线；无水平/垂直，求两侧斜渐近线。</div>
+<div class="ex-hint"><b>思路提示</b>x→+∞：y/x→π/2，b=lim(y-πx/2)=-1；x→-∞：y/x→-π/2，b=-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x→+∞。</b>arctan x=π/2-arctan(1/x)，y=πx/2 - x arctan(1/x)≈πx/2-1。</p>
+<p class="ai-step"><b>第2步：x→-∞。</b>arctan x=-π/2-arctan(1/x)，y=-πx/2 -1。</p>
+<p class="ai-step"><b>第3步：结论。</b>两条斜渐近线。</p>
+</div>
+<div class="ex-ans">答案：\(y=\frac\pi2x-1\)（x→+∞）；\(y=-\frac\pi2x-1\)（x→-∞）</div>
+<div class="ex-warn"><b>易错点</b>两侧斜率不同；常数项都是 -1；arctan 与 arctan(1/x) 恒等式在正负侧不同。</div>
+<div class="notes"><b>检验/另解</b>分别求 a,b 极限。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数方程实根个数；分离参数 \(a=xe^{-x}\)，研究右端函数值域/单调。</div>
+<div class="ex-hint"><b>思路提示</b>g=xe^{-x} 在 x=1 取最大值 1/e；x→0+ g→0，x→∞ g→0；故按 a 与 1/e 比较。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：单调。</b>g'=(1-x)e^{-x}，0<x<1增，x>1减。</p>
+<p class="ai-step"><b>第2步：值域。</b>最大 g(1)=1/e，两端趋于0。</p>
+<p class="ai-step"><b>第3步：个数。</b>0<a<1/e 两解；a=1/e 一解（x=1）；a>1/e 无解。</p>
+</div>
+<div class="ex-ans">答案：\(0<a<1/e\) 两解；\(a=1/e\) 一解；\(a>1/e\) 无解</div>
+<div class="ex-warn"><b>易错点</b>a>0；x>0（因 e^x>0）；最大点 x=1 不要忘临界值。</div>
+<div class="notes"><b>检验/另解</b>画 g=xe^{-x} 图像。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明对数型 Jensen 不等式；利用 f(x)=x ln x 的凸性。</div>
+<div class="ex-hint"><b>思路提示</b>f''=1/x>0，f 严格凸；(x+y)/2 处函数值≤两端平均。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：凸性。</b>f=x ln x，f''=1/x>0（x>0）。</p>
+<p class="ai-step"><b>第2步：Jensen。</b>\(f(\frac{x+y}2)\le\frac{f(x)+f(y)}2\)，两边乘2即得。</p>
+</div>
+<div class="ex-ans">答案：\((x+y)\ln\frac{x+y}{2}\le x\ln x+y\ln y\)</div>
+<div class="ex-warn"><b>易错点</b>凸函数是 f(中点)≤平均，不是≥；定义域 x>0。</div>
+<div class="notes"><b>检验/另解</b>移项构造差函数求导也可。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>奇函数+中值定理双问；第(2)问对 \(e^x(f'-1)\) 用罗尔，需两个零点。</div>
+<div class="ex-hint"><b>思路提示</b>f odd ⇒ f(0)=0；[0,1] MVT 得 ξ1∈(0,1) f'=1；[-1,0] MVT 得 ξ2∈(-1,0) f'=1；H=e^x(f'-1) 两零点，罗尔得 H'=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>f(0)=0,f(1)=1，MVT 得 f'(ξ)=1。</p>
+<p class="ai-step"><b>第2步：(2) 双零点。</b>f(-1)=-1,f(0)=0，MVT 得 c∈(-1,0) 使 f'(c)=1；与 ξ 不同。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>H=e^x(f'-1) 在 c,ξ 为0，故存在 η 使 H'=e^x(f''+f'-1)=0 ⇒ f''+f'=1。</p>
+</div>
+<div class="ex-ans">答案：(1) 存在 ξ∈(0,1) 使 f'(ξ)=1；(2) 存在 η∈(-1,1) 使 \(f''(η)+f'(η)=1\)</div>
+<div class="ex-warn"><b>易错点</b>第(2)问关键是奇函数提供第二个 f'=1 的点；H' 展开是 f''+f'-1，不是 f''+f'。</div>
+<div class="notes"><b>检验/另解</b>积分因子 e^x 对应 f''+f' 组合。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>任意 a,b 的双中值点证明；取 c 使 f(c)=a/(a+b)，分两段用拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>由介值定理取 c∈(0,1) 使 f(c)=a/(a+b)；[0,c]、[c,1] 上分别 MVT 得 f'(ξ)=a/[(a+b)c]，f'(η)=b/[(a+b)(1-c)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：找 c。</b>a/(a+b)∈(0,1)，由 f(0)=0,f(1)=1 及介值定理存在 c∈(0,1)</p>
+<p class="ai-step"><b>第2步：两段中值。</b>ξ∈(0,c) 使 f'(ξ)=f(c)/c=a/[(a+b)c]；η∈(c,1) 使 f'(η)=(1-f(c))/(1-c)=b/[(a+b)(1-c)]。</p>
+<p class="ai-step"><b>第3步：代入。</b>a/f'(ξ)+b/f'(η)=(a+b)c+(a+b)(1-c)=a+b，且 ξ<c<η 互异。</p>
+</div>
+<div class="ex-ans">答案：存在互异 ξ,η 使 \(\frac{a}{f'(\xi)}+\frac{b}{f'(\eta)}=a+b\)</div>
+<div class="ex-warn"><b>易错点</b>c 的选择要由 a,b 决定；f'(ξ),f'(η)≠0 因分子 a,b>0；ξ,η分别在 c 两侧。</div>
+<div class="notes"><b>检验/另解</b>用 f(c)=a/(a+b) 正好使两项权重匹配。</div>` };
+window.EXAMPLE_AI["gs03_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>根式二次分母不定积分；配方成 arcsin 标准型。</div>
+<div class="ex-hint"><b>思路提示</b>x(4-x)=4-(x-2)²，故 ∫dx/√(4-(x-2)²)=arcsin((x-2)/2)+C。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：配方。</b>4x-x²=4-(x-2)²。</p>
+<p class="ai-step"><b>第2步：公式。</b>∫du/√(a²-u²)=arcsin(u/a)+C，u=x-2,a=2。</p>
+</div>
+<div class="ex-ans">答案：\(\arcsin\frac{x-2}{2}+C\)</div>
+<div class="ex-warn"><b>易错点</b>提出2时arcsin自变量是 (x-2)/2；定义域 0<x<4。</div>
+<div class="notes"><b>检验/另解</b>也可令 x=2+2sin t。</div>` };
+window.EXAMPLE_AI["gs03_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由原函数关系求 f 再求积分；求导得 xf(x)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int xf(x)dx=\arcsin x+C\) 求导：xf(x)=1/√(1-x²)，故 1/f=x√(1-x²)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 f。</b>xf(x)=1/√(1-x²) ⇒ 1/f=x√(1-x²)。</p>
+<p class="ai-step"><b>第2步：积分。</b>∫x√(1-x²)dx，令 u=1-x²，du=-2x dx，得 \(-\frac13(1-x²)^{3/2}+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac13(1-x²)^{3/2}+C\)</div>
+<div class="ex-warn"><b>易错点</b>求导后是 xf(x) 不是 f(x)；换元 du=-2x dx 的负号和系数1/3。</div>
+<div class="notes"><b>检验/另解</b>对结果求导得 x√(1-x²)=1/f(x)。</div>` };
