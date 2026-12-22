@@ -625,20 +625,33 @@
       if (!sol) return;
       var fullText = (ex.querySelector(".ex-q") ? ex.querySelector(".ex-q").textContent : "") + " " + (sol.textContent || "");
       var head = ex.querySelector(".ex-head");
-      if (head && !ex.querySelector(".ex-type")) {
-        var tp = document.createElement("div"); tp.className = "ex-type";
-        tp.innerHTML = "<b>题型判断</b>" + A.esc(exampleTopic(fullText));
-        head.parentNode.insertBefore(tp, head.nextSibling);
+      var directAns = Array.prototype.filter.call(ex.children, function (n) { return n.classList && n.classList.contains("ex-ans"); });
+      var ai = null;
+      function ensureAI() {
+        if (ai) return ai;
+        ai = document.createElement("details"); ai.className = "ex-ai";
+        ai.innerHTML = '<summary>AI 学生版精讲（展开）</summary><div class="manual-body"></div>';
+        ex.appendChild(ai);
+        return ai;
       }
+      var tp = null;
+      if (head && !ex.querySelector(".ex-type")) {
+        tp = document.createElement("div"); tp.className = "ex-type";
+        tp.innerHTML = "<b>题型判断</b>" + A.esc(exampleTopic(fullText));
+      }
+      var hintEl = null;
       if (!ex.querySelector(".ex-hint") && !ex.querySelector(".ex-warn")) {
         var hh = exampleHint(fullText);
         if (hh) {
-          var hintEl = document.createElement("div"); hintEl.className = "ex-hint";
+          hintEl = document.createElement("div"); hintEl.className = "ex-hint";
           hintEl.innerHTML = "<b>思路提示</b>" + A.esc(hh);
-          ex.insertBefore(hintEl, sol);
         }
       }
-      var directAns = Array.prototype.filter.call(ex.children, function (n) { return n.classList && n.classList.contains("ex-ans"); });
+      if (tp || hintEl) {
+        var ab = ensureAI().querySelector(".manual-body");
+        if (tp) ab.appendChild(tp);
+        if (hintEl) ab.appendChild(hintEl);
+      }
       function answerLetter() {
         var txt = sol.textContent || "";
         var m = /(?:故应选|答案选|答案为|应选|答案)\s*[（(]?\s*([A-D])\s*[）)]?/.exec(txt);
@@ -655,10 +668,10 @@
         var ans = answerLetter();
         if (!ans) return;
         ex.classList.add("ex-interactive");
-        sol.style.display = "none"; directAns.forEach(function (a) { a.style.display = "none"; });
+        sol.style.display = "block"; directAns.forEach(function (a) { a.style.display = "block"; });
         var fb = document.createElement("div"); fb.className = "ex-feedback";
         var acts = document.createElement("div"); acts.className = "ex-actions";
-        var show = document.createElement("button"); show.type = "button"; show.className = "ex-showbtn"; show.textContent = "查看答案与解析";
+        var show = document.createElement("button"); show.type = "button"; show.className = "ex-showbtn"; show.textContent = "收起解析";
         function toggleSol(showIt) {
           var closed = sol.style.display === "none";
           var next = (showIt == null ? closed : !!showIt);
@@ -691,10 +704,10 @@
       }
       // 非选择题/填空/解答题：提供输入区与解析折叠，学生先写再自评
       ex.classList.add("ex-interactive");
-      sol.style.display = "none"; directAns.forEach(function (a) { a.style.display = "none"; });
+      sol.style.display = "block"; directAns.forEach(function (a) { a.style.display = "block"; });
       var ta = document.createElement("textarea"); ta.className = "ex-input"; ta.rows = 3; ta.placeholder = "先写出你的答案或关键步骤，再查看解析自评";
       var acts2 = document.createElement("div"); acts2.className = "ex-actions";
-      var show2 = document.createElement("button"); show2.type = "button"; show2.className = "ex-showbtn"; show2.textContent = "查看答案与解析";
+      var show2 = document.createElement("button"); show2.type = "button"; show2.className = "ex-showbtn"; show2.textContent = "收起解析";
       show2.onclick = function () {
         var closed = sol.style.display === "none";
         sol.style.display = closed ? "block" : "none";

@@ -330,3 +330,5 @@ html[data-theme="dark"] .mm-msg::after{background:#322c1b;border-color:#6a5a2c;c
 details.ex-manual{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 details.ex-manual>summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:14px;padding:4px 0}
 .manual-body{padding:4px 0 2px}
+.ex-ai{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.ex-ai>summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:13.5px;padding:4px 0}
