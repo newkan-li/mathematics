@@ -616,41 +616,48 @@
     if (/间断点/.test(text)) return "依据：左右极限判断间断点类型";
     return "";
   }
-  function initInteractiveExamples(root) {
+  function initInteractiveExamples(root, lessonId) {
     if (!root) return;
     var exs = root.querySelectorAll(".ex");
     Array.prototype.forEach.call(exs, function (ex, exIdx) {
       var opts = Array.prototype.slice.call(ex.querySelectorAll(".ex-opt"));
       var sol = ex.querySelector(".ex-a");
       if (!sol) return;
+      var secEl = ex.closest ? ex.closest("section.sec") : null;
+      var lid = lessonId || (secEl && secEl.id) || "";
+      var badge = ex.querySelector(".ex-badge");
+      var manual = (window.EXAMPLE_AI && lid && badge) ? window.EXAMPLE_AI[lid + "|" + badge.textContent.trim()] : null;
       var fullText = (ex.querySelector(".ex-q") ? ex.querySelector(".ex-q").textContent : "") + " " + (sol.textContent || "");
       var head = ex.querySelector(".ex-head");
       var directAns = Array.prototype.filter.call(ex.children, function (n) { return n.classList && n.classList.contains("ex-ans"); });
       var ai = null;
-      function ensureAI() {
+      function ensureAI(summaryText) {
         if (ai) return ai;
         ai = document.createElement("details"); ai.className = "ex-ai";
-        ai.innerHTML = '<summary>AI 学生版精讲（展开）</summary><div class="manual-body"></div>';
+        ai.innerHTML = '<summary>' + (summaryText || "学生版提示（展开）") + '</summary><div class="manual-body"></div>';
         ex.appendChild(ai);
         return ai;
       }
-      var tp = null;
-      if (head && !ex.querySelector(".ex-type")) {
-        tp = document.createElement("div"); tp.className = "ex-type";
-        tp.innerHTML = "<b>题型判断</b>" + A.esc(exampleTopic(fullText));
-      }
-      var hintEl = null;
-      if (!ex.querySelector(".ex-hint") && !ex.querySelector(".ex-warn")) {
-        var hh = exampleHint(fullText);
-        if (hh) {
-          hintEl = document.createElement("div"); hintEl.className = "ex-hint";
-          hintEl.innerHTML = "<b>思路提示</b>" + A.esc(hh);
+      var tp = null, hintEl = null;
+      if (manual) {
+        ensureAI("AI 学生版精讲（展开）").querySelector(".manual-body").innerHTML = manual.html;
+      } else {
+        if (head && !ex.querySelector(".ex-type")) {
+          tp = document.createElement("div"); tp.className = "ex-type";
+          tp.innerHTML = "<b>题型判断</b>" + A.esc(exampleTopic(fullText));
         }
-      }
-      if (tp || hintEl) {
-        var ab = ensureAI().querySelector(".manual-body");
-        if (tp) ab.appendChild(tp);
-        if (hintEl) ab.appendChild(hintEl);
+        if (!ex.querySelector(".ex-hint") && !ex.querySelector(".ex-warn")) {
+          var hh = exampleHint(fullText);
+          if (hh) {
+            hintEl = document.createElement("div"); hintEl.className = "ex-hint";
+            hintEl.innerHTML = "<b>思路提示</b>" + A.esc(hh);
+          }
+        }
+        if (tp || hintEl) {
+          var ab = ensureAI("学生版提示（展开）").querySelector(".manual-body");
+          if (tp) ab.appendChild(tp);
+          if (hintEl) ab.appendChild(hintEl);
+        }
       }
       function answerLetter() {
         var txt = sol.textContent || "";
@@ -964,7 +971,7 @@
   }
 
   host.innerHTML = lessonHtml(L);
-  initInteractiveExamples(host);
+  initInteractiveExamples(host, L.id);
   typeset([host]);
   makeQuiz(L, document.getElementById("quiz"), document.getElementById("quizscore"), document.getElementById("quizreset"));
   initProblems(host, L);
