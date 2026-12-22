@@ -4557,16 +4557,16 @@ window.EXAMPLE_AI["gs02_s0|例3#3"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>极坐标求导必须用参数形式，不能把 dr/dθ 当斜率；法线斜率是切线负倒数。</div>
 <div class="notes"><b>检验/另解</b>点 (0,1) 代入两方程验证。</div>` };
 window.EXAMPLE_AI["gs02_s0|例3#4"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>分段复合函数求导；按内层 g 的符号选 f 分支。</div>
-<div class="ex-hint"><b>思路提示</b>x=1附近，g(x)=-√x<0；f(g)=g^4=(-√x)^4=x²，故 y'(1)=2。</div>
+<div class="ex-type"><b>题型判断</b>分段复合函数在分界点求导；按x正负选内层分支并化简。</div>
+<div class="ex-hint"><b>思路提示</b>x≥0时 g=-√x<0（x>0），f(g)=g⁴=x²；x<0时 g=x²>0，f(g)=g²=x⁴。故 y= x²(x≥0), x⁴(x<0)，在0左右导数都为0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：分支。</b>x=1 邻域 g<0，f(g)=g^4。</p>
-<p class="ai-step"><b>第2步：化简。</b>g=-√x，g^4=x²。</p>
-<p class="ai-step"><b>第3步：导数。</b>y'=2x，x=1 时 y'=2。</p>
+<p class="ai-step"><b>第1步：x≥0。</b>g=-√x≤0，f(g)=g⁴=x² ⇒ y'=2x，故 y'(1)=2（A/B均错）。</p>
+<p class="ai-step"><b>第2步：x<0。</b>g=x²>0，f(g)=g²=x⁴ ⇒ y'=4x³。</p>
+<p class="ai-step"><b>第3步：x=0。</b>左右导数均为0，故 y'(0)=0，选 C。</p>
 </div>
-<div class="ex-ans">答案：B（\(\left.\frac{dy}{dx}\right|_{x=1}=2\)）</div>
-<div class="ex-warn"><b>易错点</b>不能机械套 \(f'(g)g'\) 而不判断 g 的正负分支；在 x=1，g=-1<0 用 x⁴ 定义分支（f 在负半轴为 x⁴）。</div>
-<div class="notes"><b>检验/另解</b>也可求 x=-1 处分段验证。</div>` };
+<div class="ex-ans">答案：C（\(\left.\frac{dy}{dx}\right|_{x=0}=0\)）</div>
+<div class="ex-warn"><b>易错点</b>题目选项问的是x=0和x=1两处；x=1导数为2（但这不是选项），x=0导数为0才是C。</div>
+<div class="notes"><b>检验/另解</b>画复合后分段函数 y=x²(x≥0),x⁴(x<0)。</div>` };
 window.EXAMPLE_AI["gs02_s0|例3#5"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>变上限积分隐函数二阶导；一阶求导得 y'，再求导代初值。</div>
 <div class="ex-hint"><b>思路提示</b>\(\sin x-\int_x^yφ(u)du=0\) 求导：\(\cos x-[φ(y)y'-φ(x)]=0\)；x=0 得 y=0。</div>
