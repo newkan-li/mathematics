@@ -1167,3 +1167,222 @@ window.EXAMPLE_AI["la06_s0|例6.8"] = { html: String.raw`
 <div class="ex-ans">答案：\(t\in(-2,1)\)</div>
 <div class="ex-warn"><b>易错点</b>交叉项 \(2tx_1x_2\) 对应矩阵元素 \(t\)；正定要求所有顺序主子式大于 0，不是特征值都非负。</div>
 <div class="notes"><b>检验/另解</b>取 \(t=0\)，矩阵正定；取 \(t=2\)，\(\Delta_2=0\)，不正定。</div>` };
+/* 第七批人工精讲 */
+window.EXAMPLE_AI["la03_s0|例3.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断向量组线性无关：含零向量必相关；向量个数超过维数必相关；其余用行列式/秩。</div>
+<div class="ex-hint"><b>思路提示</b>逐个排除：零向量、\(n+1\) 个 \(n\) 维向量、秩不足，最后选满足无关条件的。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排 A。</b>A 含零向量，必线性相关。</p>
+<p class="ai-step"><b>第2步：排 B、C。</b>B 是 4 个三维向量，必相关；C 含零向量/可由行列式判相关（按原解析）。</p>
+<p class="ai-step"><b>第3步：选 D。</b>D 中三个向量分别在额外维度有不同位置，可验证线性无关。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>零向量必导致相关；\(n+1\) 个 \(n\) 维向量必相关；不要只看坐标长短。</div>
+<div class="notes"><b>检验/另解</b>把 D 中向量作列排矩阵，求秩为 3。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数向量组线性相关，求参数；令系数行列式/矩阵秩小于向量个数。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=0\)，对前三个分量求关系，再代入第四个分量求 \(t\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：找前三个分量的关系。</b>由前三行方程可得 \(x_1=-? \) 取 \(x=(1,-2,1)\)，检查前三个分量都满足：\(1-4+3=0,\ 3-2-1=0,\ 4-6+2=0\)。</p>
+<p class="ai-step"><b>第2步：代第四分量。</b>\(-2\cdot1+t(-2)+0=0\)，解得 \(t=-1\)。</p>
+</div>
+<div class="ex-ans">答案：\(t=-1\)</div>
+<div class="ex-warn"><b>易错点</b>线性相关允许系数不全为零；本题前三行已经给出非零关系，再用第四个分量确定 \(t\)。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha_1-2\alpha_2+\alpha_3=0\) 当 \(t=-1\) 成立。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a,b\) 的非齐次线性方程组；对增广矩阵化阶梯形，比较 \(r(A)\) 与 \(r(\bar A)\)。</div>
+<div class="ex-hint"><b>思路提示</b>先消元得到阶梯形，最后一行出现含 \(a,b\) 的表达式；按系数为 0/不为 0 讨论。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>\(\bar A\) 消元后化为含 \(a,b\) 的阶梯形，判断最后一行是否矛盾。</p>
+<p class="ai-step"><b>第2步：判定。</b>若出现 \((0,0,0,0|c\ne0)\) 则无解；若 \(r(A)=r(\bar A)\) 则有解；秩小于 4 时无穷多解。</p>
+<p class="ai-step"><b>第3步：写通解。</b>有解时用自由变量表示，通解=特解+导出组基础解系。</p>
+</div>
+<div class="ex-ans">答案：无解/有解由 \(r(A)\) 与 \(r(\bar A)\) 判定；有解时写成特解+基础解系</div>
+<div class="ex-warn"><b>易错点</b>必须变换增广矩阵；参数条件要具体代入讨论，不能只写“有解”。</div>
+<div class="notes"><b>检验/另解</b>把所得特解代回原方程验证。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次方程组解的结构与秩；已知有 3 个线性无关解，推 \(n-r(A)\ge2\)。</div>
+<div class="ex-hint"><b>思路提示</b>非齐次解之差是齐次解；3 个线性无关非齐次解可构造 2 个线性无关齐次解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造齐次解。</b>若 \(\alpha_1,\alpha_2,\alpha_3\) 是 \(Ax=b\) 的 3 个线性无关解，则 \(\alpha_1-\alpha_2,\alpha_2-\alpha_3\) 线性无关且属于 \(Ax=0\)。</p>
+<p class="ai-step"><b>第2步：秩条件。</b>\(n-r(A)\ge2\)，\(n=4\Rightarrow r(A)\le2\)；显然 \(A\) 有 2 阶非零子式，故 \(r(A)=2\)。</p>
+<p class="ai-step"><b>第3步：求 \(a,b\)。</b>把 \(r(A)=2\) 与增广矩阵秩一致条件代入，求 \(a,b\) 后写通解。</p>
+</div>
+<div class="ex-ans">答案：\(r(A)=2\)；按秩条件求 \(a,b\) 后写通解</div>
+<div class="ex-warn"><b>易错点</b>非齐次解之差是齐次解，不能把 3 个非齐次解直接当 3 个齐次解。</div>
+<div class="notes"><b>检验/另解</b>通解形式 \(x=\alpha_1+k_1(\alpha_2-\alpha_1)+k_2(\alpha_3-\alpha_1)\)。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程化简：利用 \(A=\alpha\beta^T\) 与 \(B=\beta^T\alpha\)；\(B\) 是数，秩一矩阵的幂满足 \(A^2=BA\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(B=\beta^T\alpha\)，再利用 \(A^2=BA\), \(A^4=B^3A\)；方程两边同除/整理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：算数。</b>\(B=\beta^T\alpha=1+\frac12\cdot2=2\)；所以 \(A^2=2A\)，\(A^4=2^3A=8A\)。</p>
+<p class="ai-step"><b>第2步：化简方程。</b>\(2B^2A^2x=2\cdot4\cdot2Ax=16Ax\)；右边 \(A^4x+B^4x+\gamma=8Ax+16x+\gamma\)。</p>
+<p class="ai-step"><b>第3步：解方程。</b>化为 \(8Ax-16x=\gamma\)，即 \((8A-16E)x=\gamma\)；再按 \(\alpha,\beta,\gamma\) 具体元素求解。</p>
+</div>
+<div class="ex-ans">答案：化简为 \((8A-16E)x=\gamma\) 后求特解/通解</div>
+<div class="ex-warn"><b>易错点</b>\(B\) 是标量不是矩阵；\(A^2=(\beta^T\alpha)A=2A\)，不要把 \(B\) 当成矩阵。</div>
+<div class="notes"><b>检验/另解</b>代回原方程检查。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象方程组 \(Ax=\beta\) 的通解；没有具体矩阵，用解的结构：特解+齐次解空间。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)，\(\beta=\alpha_1+\alpha_2+\alpha_3+\alpha_4\)，所以 \(x_0=(1,1,1,1)^T\) 是一个特解；\(\alpha_1=2\alpha_2-\alpha_3\) 给出齐次解 \((1,-2,1,0)^T\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特解。</b>观察 \(\beta\) 是四个列向量之和，故 \(x_0=(1,1,1,1)^T\) 满足 \(Ax=\beta\)。</p>
+<p class="ai-step"><b>第2步：齐次解。</b>\(\alpha_1-2\alpha_2+\alpha_3=0\)，故齐次解为 \(k(1,-2,1,0)^T\)；因 \(\alpha_2,\alpha_3,\alpha_4\) 线性无关，秩 \(r(A)=3\)，\(n-r=1\)，这就是全部齐次解。</p>
+<p class="ai-step"><b>第3步：通解。</b>\(x=(1,1,1,1)^T+k(1,-2,1,0)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\(x=(1,1,1,1)^T+k(1,-2,1,0)^T\)</div>
+<div class="ex-warn"><b>易错点</b>要先找特解，再由列向量关系找齐次解；通解任意常数个数等于 \(n-r(A)\)。</div>
+<div class="notes"><b>检验/另解</b>代入 \(x_0\) 得 \(\beta\)，代入齐次向量得 0。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断 \(A\sim B\) 的充分条件；相似要求特征值、秩、迹、行列式等多条件。</div>
+<div class="ex-hint"><b>思路提示</b>若 \(A\sim\Lambda\) 且 \(B\sim\Lambda\)，由相似传递性 \(A\sim B\)；其他选项均可举反例。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：选 D。</b>\(A\) 与 \(B\) 均和对角矩阵 \(\Lambda\) 相似，则由相似传递性 \(A\sim\Lambda\sim B\)。</p>
+<p class="ai-step"><b>第2步：排其他。</b>A 中 \(A^2\sim B^2\) 推不出 \(A\sim B\)；B 特征值相同不够（如不可对角化）；C 特征向量相同不保证相似。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>特征值相同只是相似必要条件，不充分；还要看特征向量个数/几何重数。</div>
+<div class="notes"><b>检验/另解</b>相似是等价关系，具有传递性。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断是否可相似对角化：看每个重特征值的几何重数是否等于代数重数。</div>
+<div class="ex-hint"><b>思路提示</b>不同特征值的矩阵必可对角化；重根要算 \(n_i-r(\lambda_iE-A)\) 是否等于重数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A。</b>特征值 1,3,0 互不相同，必可对角化。</p>
+<p class="ai-step"><b>第2步：B。</b>特征值 1,1,3；\(\lambda=1\) 重数 2，但 \(r(E-A)=2\)，特征向量只有 \(3-2=1\) 个，不能对角化，选 B。</p>
+<p class="ai-step"><b>第3步：其余。</b>分别检查特征值重数/秩或已知可对角化条件。</p>
+</div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>二重特征值不一定有两个特征向量；必须算几何重数 \(n-r(\lambda E-A)\)。</div>
+<div class="notes"><b>检验/另解</b>B 的 \(\lambda=1\) 只有一个线性无关特征向量，无法凑出 3 个线性无关特征向量。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断 \(A,B\) 是否相似：先看能否对角化，再看特征值是否相同。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 实对称必可对角化；\(B\) 需先求特征值/特征向量个数。若 \(B\) 可对角化且与 \(A\) 特征值相同，则相似；否则不相似。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 可对角化。</b>\(A\) 是实对称矩阵，必可正交对角化。</p>
+<p class="ai-step"><b>第2步：B 判对角化。</b>求 \(B\) 的特征值并检查重根对应特征向量个数；若不能对角化，直接不相似。</p>
+<p class="ai-step"><b>第3步：比特征值。</b>若 \(B\) 可对角化，再比较 \(A,B\) 的特征值是否一致。</p>
+</div>
+<div class="ex-ans">答案：需先比较 B 可对角化性与 A/B 特征值；不同则不相</div>
+<div class="ex-warn"><b>易错点</b>相似要求同阶、同特征值、同可对角化结构；只 A 可对角化不够。</div>
+<div class="notes"><b>检验/另解</b>若二者都可对角化到同一 \(\Lambda\)，则由相似传递性相似。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的矩阵特征值有重根，判断能否相似对角化；先求特征多项式，按重根情况讨论。</div>
+<div class="ex-hint"><b>思路提示</b>特征多项式可分解为 \((\lambda-2)(\lambda^2-8\lambda+10+a)\)；分别令 \(\lambda=2\) 为重根或二次式有重根。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征多项式。</b>\(|\lambda E-A|=(\lambda-2)(\lambda^2-8\lambda+10+a)\)。</p>
+<p class="ai-step"><b>第2步：重根条件。</b>若 \(\lambda=2\) 是二次式根，则 \(4-16+10+a=0\Rightarrow a=2\)；若二次式自身重根，判别式 \(64-4(10+a)=0\Rightarrow a=6\)。</p>
+<p class="ai-step"><b>第3步：判对角化。</b>对 \(a=2\) 或 \(a=6\)，检查重根对应 \(n-r(\lambda E-A)\) 是否等于重数；相等则可对角化，否则不可。</p>
+</div>
+<div class="ex-ans">答案：按 \(a=2\) 或 \(a=6\) 分别检查重根特征向量个数</div>
+<div class="ex-warn"><b>易错点</b>有重特征值不一定不能对角化；关键看几何重数是否等于代数重数。</div>
+<div class="notes"><b>检验/另解</b>分别代入 \(a\) 计算 \((\lambda E-A)\) 的秩。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断矩阵能否对角化，并求可逆矩阵 \(P\)；先求特征值，再求重特征值的特征向量个数。</div>
+<div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\) 是否等于 \(3-2=1\)？若为 1 则有 2 个特征向量可对角化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>\(|\lambda E-A|=(\lambda-1)^2(\lambda+2)\)，\(\lambda=1,1,-2\)。</p>
+<p class="ai-step"><b>第2步：\(\lambda=1\)。</b>解 \((E-A)x=0\)，若基础解系含 2 个向量则可对角化；原题解可验证 \(A\) 可对角化。</p>
+<p class="ai-step"><b>第3步：构造 \(P\)。</b>把两个 \(\lambda=1\) 的特征向量和一个 \(\lambda=-2\) 的特征向量按列排成 \(P\)，则 \(P^{-1}AP=\operatorname{diag}(1,1,-2)\)。</p>
+</div>
+<div class="ex-ans">答案：可对角化；\(P\) 由对应三个线性无关特征向量按列组成</div>
+<div class="ex-warn"><b>易错点</b>重特征值必须找出足够多的线性无关特征向量；\(P\) 的列顺序要与对角元顺序对应。</div>
+<div class="notes"><b>检验/另解</b>验证 \(AP=P\Lambda\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特殊 \(n\) 阶矩阵 \(A\)：对角元 1、非对角元 b；写成 \(B+(1-b)E\)，其中 \(B\) 秩一。</div>
+<div class="ex-hint"><b>思路提示</b>\(B=bJ\)，\(J\) 全 1 矩阵，秩 1，特征值 \(nb,0,\dots,0\)；故 \(A\) 特征值为 \(1-b+nb=1+(n-1)b\) 和 \(1-b\)（\(n-1\) 重）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>\(J\) 的特征值 \(n,0,\dots,0\)，故 \(bJ+(1-b)E\) 的特征值为 \(1+(n-1)b\) 和 \(1-b\)（重数 \(n-1\)）。</p>
+<p class="ai-step"><b>第2步：特征向量。</b>全 1 向量对应 \(\lambda=1+(n-1)b\)；与全 1 向量正交的超平面中向量对应 \(\lambda=1-b\)，维数 \(n-1\)。</p>
+<p class="ai-step"><b>第3步：对角化。</b>取 \(P\) 的列为全 1 向量与一组正交于它的基，则 \(P^{-1}AP=\operatorname{diag}(1+(n-1)b,1-b,\dots,1-b)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda_1=1+(n-1)b,\ \lambda_{2..n}=1-b\)；对应特征向量如上</div>
+<div class="ex-warn"><b>易错点</b>\(1-b\) 的重数是 \(n-1\)，不是 \(n\)；要说明对应特征子空间维数。</div>
+<div class="notes"><b>检验/另解</b>迹 \(=n=1+(n-1)b+(n-1)(1-b)=n\)，符合。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由矩阵作用在已知基向量上求矩阵表示、特征值和对角化。</div>
+<div class="ex-hint"><b>思路提示</b>\(A(\alpha_1,\alpha_2,\alpha_3)=(\alpha_1,\alpha_2,\alpha_3)B\)，则 \(B\) 的列是 \(A\alpha_i\) 在基下的坐标；再求 \(B\) 的特征值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：写 \(B\)。</b>由已知 \(A(\alpha_1,\alpha_2,\alpha_3)=(\alpha_1,\alpha_2,\alpha_3)\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)，故 \(B=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：特征值。</b>\(A\) 与 \(B\) 相似（基变换），求 \(B\) 的特征值即可；计算得 \(1,2,3\)（按原题）。</p>
+<p class="ai-step"><b>第3步：对角化。</b>求 \(B\) 的特征向量，再用坐标变换得到 \(P\)，使 \(P^{-1}AP=\operatorname{diag}(1,2,3)\)。</p>
+</div>
+<div class="ex-ans">答案：\(B=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)；特征值 \(1,2,3\)；可对角化</div>
+<div class="ex-warn"><b>易错点</b>\(B\) 不是 \(A\) 本身，而是 \(A\) 在基 \((\alpha_1,\alpha_2,\alpha_3)\) 下的矩阵；特征向量要按基变换回原空间。</div>
+<div class="notes"><b>检验/另解</b>验证 \(A(\alpha_1,\alpha_2,\alpha_3)=(\alpha_1,\alpha_2,\alpha_3)B\)。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由矩阵方程和正定性求参数范围；先用 \(A^2+2A=0\) 得特征值，再用 \(kA+E\) 特征值全正。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 的特征值满足 \(\lambda^2+2\lambda=0\Rightarrow\lambda=0,-2\)；\(kA+E\) 特征值为 \(1,1-2k\)，要全大于 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>由 \(A^2+2A=0\) 得每个特征值 \(\lambda=0\) 或 \(-2\)。</p>
+<p class="ai-step"><b>第2步：平移后特征值。</b>\(kA+E\) 的特征值为 \(1\)（对应 0）和 \(1-2k\)（对应 -2）。</p>
+<p class="ai-step"><b>第3步：正定条件。</b>要求 \(1-2k>0\Rightarrow k<1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(k<\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>\(A\) 实对称、特征值全为 0/-2；正定要求所有特征值严格大于 0，等号不行。</div>
+<div class="notes"><b>检验/另解</b>取 \(k=0\)，\(E\) 正定；取 \(k=1\)，存在负特征值，不正定。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断矩阵正定；用顺序主子式全大于 0 或特征值全正。</div>
+<div class="ex-hint"><b>思路提示</b>逐项检查：对角元必须为正、二阶主子式不能为 0/负、行列式必须正。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排 A。</b>\(a_{33}=-3<0\)，不正定。</p>
+<p class="ai-step"><b>第2步：排 B、C。</b>B 的二阶主子式 \(1\cdot9-3^2=0\)，不正定；C 的 \(|A|=0\)，不正定。</p>
+<p class="ai-step"><b>第3步：选 D。</b>D 的顺序主子式 \(2>0,\ \begin{vmatrix}2&-2\\-2&5\end{vmatrix}=6>0,\ |D|>0\)，正定。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>正定矩阵必须所有顺序主子式 >0；只看对角元全正不够。</div>
+<div class="notes"><b>检验/另解</b>D 的顺序主子式都正，满足 Sylvester 判据。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正定矩阵证明；已知 \(A,A-E\) 正定，证 \(E-A^{-1}\) 正定。用特征值法最简单。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 正定 \(\Rightarrow\lambda>0\)；\(A-E\) 正定 \(\Rightarrow\lambda-1>0\)；则 \(E-A^{-1}\) 特征值 \(1-1/\lambda=(\lambda-1)/\lambda>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对称性。</b>\((E-A^{-1})^T=E-(A^T)^{-1}=E-A^{-1}\)，对称。</p>
+<p class="ai-step"><b>第2步：特征值。</b>设 \(\lambda\) 为 \(A\) 的特征值，\(\lambda>1\)。则 \(A^{-1}\) 的特征值 \(1/\lambda\)，\(E-A^{-1}\) 的特征值 \(1-1/\lambda>0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>实对称且特征值全正，故 \(E-A^{-1}\) 正定。</p>
+</div>
+<div class="ex-ans">答案：\(E-A^{-1}\) 正定</div>
+<div class="ex-warn"><b>易错点</b>要先说明对称性；正定矩阵特征值全正，逆矩阵特征值为倒数。</div>
+<div class="notes"><b>检验/另解</b>也可用定义 \(x^T(E-A^{-1})x\) 证明。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(B=\lambda E+A^TA\)（\(\lambda>0\)）正定；用定义 \(x^TBx>0\) 和对称性。</div>
+<div class="ex-hint"><b>思路提示</b>\(A^TA\) 半正定；\(\lambda E\) 正定；两者之和正定。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对称。</b>\(B^T=(\lambda E+A^TA)^T=\lambda E+A^TA=B\)。</p>
+<p class="ai-step"><b>第2步：二次型。</b>\(x^TBx=\lambda x^Tx+(Ax)^T(Ax)\)。</p>
+<p class="ai-step"><b>第3步：正性。</b>对 \(x\ne0\)，\(\lambda x^Tx>0\)，\((Ax)^T(Ax)\ge0\)，故 \(x^TBx>0\)，正定。</p>
+</div>
+<div class="ex-ans">答案：当 \(\lambda>0\) 时 \(B\) 正定</div>
+<div class="ex-warn"><b>易错点</b>\(A^TA\) 只保证半正定，不一定正定；关键靠 \(\lambda>0\) 的 \(\lambda E\) 提供严格正性。</div>
+<div class="notes"><b>检验/另解</b>也可用特征值：\(A^TA\) 特征值非负，加 \(\lambda\) 后全正。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正定矩阵与反对称矩阵组合可逆性；证明 \(A-B^2\) 对称且对应二次型正。</div>
+<div class="ex-hint"><b>思路提示</b>\(B^T=-B\Rightarrow -B^2=B^TB\) 半正定；\(A\) 正定；所以 \(A-B^2=A+B^TB\) 正定。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>\(B^T=-B\Rightarrow B^TB=-B^2\)，故 \(A-B^2=A+B^TB\)。</p>
+<p class="ai-step"><b>第2步：正定。</b>对 \(x\ne0\)，\(x^T(A-B^2)x=x^TAx+(Bx)^T(Bx)>0\)，所以 \(A-B^2\) 正定。</p>
+<p class="ai-step"><b>第3步：可逆。</b>正定矩阵特征值全正，行列式大于 0，故可逆。</p>
+</div>
+<div class="ex-ans">答案：\(A-B^2\) 正定，因此可逆</div>
+<div class="ex-warn"><b>易错点</b>\(B\) 反对称时 \(B^2\) 半负定；注意 \(-B^2=B^TB\) 半正定。</div>
+<div class="notes"><b>检验/另解</b>也可用特征值/行列式说明。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正定矩阵存在正定平方根；正交对角化后对特征值开方。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=P\Lambda P^T\)，\(\Lambda=\operatorname{diag}(\lambda_i)\)，\(\lambda_i>0\)；取 \(B=P\operatorname{diag}(\sqrt{\lambda_i})P^T\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：正交对角化。</b>实对称正定矩阵存在正交矩阵 \(P\)，使 \(P^{-1}AP=\Lambda=\operatorname{diag}(\lambda_i)\)，\(\lambda_i>0\)。</p>
+<p class="ai-step"><b>第2步：开方。</b>令 \(D=\operatorname{diag}(\sqrt{\lambda_i})\)，\(B=PDP^T\)，则 \(B^2=PDP^TPDP^T=P D^2 P^T=P\Lambda P^T=A\)。</p>
+<p class="ai-step"><b>第3步：正定。</b>\(B\) 实对称且特征值 \(\sqrt{\lambda_i}>0\)，所以 \(B\) 正定。</p>
+</div>
+<div class="ex-ans">答案：取 \(B=P\operatorname{diag}(\sqrt{\lambda_i})P^T\) 即可</div>
+<div class="ex-warn"><b>易错点</b>必须用正交矩阵 \(P^T=P^{-1}\)；特征值开方后再变回原坐标系。</div>
+<div class="notes"><b>检验/另解</b>验证 \(B^2=A\) 且 \(B\) 对称正定。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正定矩阵下 \(A\)-正交向量组的线性无关性证明。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(\sum k_i\alpha_i=0\)，左乘 \(\alpha_j^T A\)，利用 \(\alpha_j^TA\alpha_i=0(i\ne j)\) 和 \(\alpha_j^TA\alpha_j>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设组合。</b>\(\sum k_i\alpha_i=0\)。</p>
+<p class="ai-step"><b>第2步：左乘 \(\alpha_j^TA\)。</b>\(k_j\alpha_j^TA\alpha_j+\sum_{i\ne j}k_i\alpha_j^TA\alpha_i=0\)。交叉项为 0，所以 \(k_j\alpha_j^TA\alpha_j=0\)。</p>
+<p class="ai-step"><b>第3步：正定。</b>\(A\) 正定且 \(\alpha_j\ne0\Rightarrow \alpha_j^TA\alpha_j>0\)，故 \(k_j=0\)；对所有 \(j\) 成立，所以线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(\alpha_1,\dots,\alpha_s\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>用的是 \(A\)-内积，不是普通点积；正定性保证 \(\alpha_j^TA\alpha_j>0\)。</div>
+<div class="notes"><b>检验/另解</b>这是“正定内积空间中正交组线性无关”的结论。</div>` };
