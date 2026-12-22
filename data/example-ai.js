@@ -3140,3 +3140,222 @@ window.EXAMPLE_AI["gs05_s1|例10"] = { html: String.raw`
 <div class="ex-ans">答案：\(f\) 为 n 次齐次函数 \(\Leftrightarrow xf_x+yf_y=nf\)</div>
 <div class="ex-warn"><b>易错点</b>求导时把 tx,ty 视为中间变量，用链式法则；最后令 t=1 才能得到原变量处等式。</div>
 <div class="notes"><b>检验/另解</b>也可对 t 在 t=1 处求导直接得必要条件。</div>` };
+/* 第十六批人工精讲（同编号例题消歧续） */
+window.EXAMPLE_AI["gs03_s1|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>推广的积分第一中值定理：\(f\) 连续、\(g\) 不变号。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(m\le f(x)\le M\)，若 \(g\ge0\) 则 \(m\int g\le\int fg\le M\int g\)，再用介值定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：估计。</b>设 \(g(x)\ge0\)，\(m=\min f,M=\max f\)，则 \(m g\le f g\le M g\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>若 \(\int_a^b g=0\) 则 g≡0（连续不变号），结论任意；否则 \(\int fg/\int g\in[m,M]\)。</p>
+<p class="ai-step"><b>第3步：介值。</b>存在 ξ 使 \(f(\xi)=\frac{\int fg}{\int g}\)，即 \(\int fg=f(\xi)\int g\)。</p>
+</div>
+<div class="ex-ans">答案：\(\int_a^b f(x)g(x)dx=f(\xi)\int_a^b g(x)dx\)</div>
+<div class="ex-warn"><b>易错点</b>\(g\) 必须不变号且连续；若 \(g\) 有正有负，结论不一定成立。</div>
+<div class="notes"><b>检验/另解</b>取 \(g\equiv1\) 退化为普通积分中值定理。</div>` };
+window.EXAMPLE_AI["gs03_s1|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分中值+罗尔证明存在 \(f'(c)=0\)；由平均值等于 f(b) 找相等函数值。</div>
+<div class="ex-hint"><b>思路提示</b>积分中值定理给出 ξ 使 f(ξ)=f(b)；若 ξ≠b，在 [ξ,b] 用罗尔。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：中值。</b>存在 \(\xi\in(a,b)\) 使 \(\frac1{b-a}\int_a^bf=f(\xi)\)。</p>
+<p class="ai-step"><b>第2步：相等。</b>已知平均值为 f(b)，故 \(f(\xi)=f(b)\)。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>在区间 [ξ,b] 上 f 连续可导、两端相等，故存在 c∈(ξ,b) 使 f'(c)=0。</p>
+</div>
+<div class="ex-ans">答案：存在 \(c\in(a,b)\) 使 \(f'(c)=0\)</div>
+<div class="ex-warn"><b>易错点</b>中值定理中的 ξ 可在开区间取到（连续函数）；再用罗尔时注意区间是 [ξ,b]。</div>
+<div class="notes"><b>检验/另解</b>若 ξ=b 可用推广中值/辅助函数处理，通常取 ξ∈(a,b) 即可。</div>` };
+window.EXAMPLE_AI["gs03_s1|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数的变限积分极限；先做等价无穷小/有界估计再积分。</div>
+<div class="ex-hint"><b>思路提示</b>\(t\sin(3/t)\to3\)（\(t\to\infty\)），\(f(t)\to1\)；被积函数在无穷远趋于3，积分区间长度2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：局部极限。</b>\(\sin(3/t)\sim3/t\)，故 \(t\sin(3/t)\to3\)。</p>
+<p class="ai-step"><b>第2步：乘积极限。</b>\(t\sin(3/t)f(t)\to3\cdot1=3\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>在 [x,x+2] 上被积函数一致趋于3，故积分 \(\sim3\cdot2=6\)。</p>
+</div>
+<div class="ex-ans">答案：6</div>
+<div class="ex-warn"><b>易错点</b>不要直接把 t 看成常数；\(t\sin(3/t)\) 极限是 3，不是无穷；积分区间长度是 2。</div>
+<div class="notes"><b>检验/另解</b>用积分中值定理：存在 ξ∈[x,x+2] 使积分=2·g(ξ)→6。</div>` };
+window.EXAMPLE_AI["gs03_s1|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值的周期三角函数积分；先化简根式 \( \sqrt{(\cos x-\sin x)^2}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(1-\sin2x=(\cos x-\sin x)^2\)，周期 π，故原式 \(=n\int_0^\pi|\cos x-\sin x|dx\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化简。</b>\(\sqrt{1-\sin2x}=|\cos x-\sin x|\)。</p>
+<p class="ai-step"><b>第2步：去绝对值。</b>在 [0,π/4]，cos≥sin；在 [π/4,π]，sin≥cos。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(\int_0^\pi|cos-sin|dx=(\sqrt2-1)+(1+\sqrt2)=2\sqrt2\)，乘 n 得 \(2\sqrt2 n\)。</p>
+</div>
+<div class="ex-ans">答案：\(2\sqrt2\,n\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sqrt{A^2}=|A|\)，不能直接写 \(\cos x-\sin x\)；分界点是 π/4。</div>
+<div class="notes"><b>检验/另解</b>取 n=1 数值积分约 2.828=2√2。</div>` };
+window.EXAMPLE_AI["gs03_s1|例2#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数变上限积分的连续性；可积函数的变上限积分连续。</div>
+<div class="ex-hint"><b>思路提示</b>f 在 x=1 有跳跃间断但可积；g(x)=∫_0^x f 在 [0,2] 连续（即使 f 不连续）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：可积。</b>f 在 [0,2] 上只有一个跳跃间断点，故可积。</p>
+<p class="ai-step"><b>第2步：连续。</b>变上限积分函数 g 在可积区间上连续。</p>
+<p class="ai-step"><b>第3步：选择。</b>在 (0,2) 内 g 连续，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（连续）</div>
+<div class="ex-warn"><b>易错点</b>f 在 x=1 不连续不代表 g 不连续；变上限积分“磨平”跳跃，但 g 在 x=1 不可导。</div>
+<div class="notes"><b>检验/另解</b>分别算 g 在 x<1 与 x>1 的表达式，在 x=1 左右极限相等。</div>` };
+window.EXAMPLE_AI["gs03_s1|例2#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>单调减非负函数积分不等式；拆分区间并放大/缩小被积函数。</div>
+<div class="ex-hint"><b>思路提示</b>在 [0,a] 上 \(f(x)\ge f(a)\)；在 [a,1] 上 \(f(x)\le f(a)\)，比较平均值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分。</b>\(\int_0^1f=\int_0^af+\int_a^1f\)。</p>
+<p class="ai-step"><b>第2步：估计后段。</b>在 [a,1] 上 f 单调减，故 \(\int_a^1f\le(1-a)f(a)\)；而 \(\int_0^af\ge a f(a)\)。</p>
+<p class="ai-step"><b>第3步：整理。</b>\(a\int_0^1f=a\int_0^af+a\int_a^1f\le a\int_0^af+a(1-a)f(a)\le \int_0^af\)（用 \(af(a)\le\int_0^af\)）。故所证成立。</p>
+</div>
+<div class="ex-ans">答案：\(\int_0^af(x)dx\ge a\int_0^1f(x)dx\)</div>
+<div class="ex-warn"><b>易错点</b>非负/单调条件用于控制 f(a) 与积分大小；注意 0<a<1 时区间长度。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=1-x\) 验证。</div>` };
+window.EXAMPLE_AI["gs03_s1|例8#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区间三角有理积分；用 \(x\mapsto \pi/2-x\) 互换 sin/cos 配对。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(I=\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx\)，换元 \(x=\frac\pi2-t\) 得另一个积分，二者相加为 \(\pi/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>\(I=\int_0^{\pi/2}\frac{\cos t}{\sin t+\cos t}dt\)。</p>
+<p class="ai-step"><b>第2步：相加。</b>\(2I=\int_0^{\pi/2}1\,dx=\pi/2\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(I=\pi/4\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>不要直接求原函数（复杂）；区间对称/互补换元是标准技巧。</div>
+<div class="notes"><b>检验/另解</b>也可用 \(t=\tan(x/2)\) 但较繁。</div>` };
+window.EXAMPLE_AI["gs03_s1|例8#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分最大值估计；求导找极值点，再用放缩 \(\sin t\le t\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(F'(x)=(x-x²)\sin^{2n}x\)；在 x=1 变号，唯一极大值即最大值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：驻点。</b>\(F'=x(1-x)\sin^{2n}x\)，x=1 及 kπ；kπ 不变号非极值。</p>
+<p class="ai-step"><b>第2步：最值。</b>0<x<1 时 F'>0，x>1 时 F'<0（除离散零点），故最大值 F(1)。</p>
+<p class="ai-step"><b>第3步：放缩。</b>\(F(1)=\int_0^1(t-t²)\sin^{2n}t dt\le\int_0^1(t-t²)t^{2n}dt=\frac1{(2n+2)(2n+3)}\)。</p>
+</div>
+<div class="ex-ans">答案：\(F(x)\le\frac{1}{(2n+2)(2n+3)}\)</div>
+<div class="ex-warn"><b>易错点</b>要说明 kπ 不是极值点；放缩 \(\sin t\le t\)（t≥0）且 \(t-t²\ge0\) 在 [0,1] 保持不等号方向。</div>
+<div class="notes"><b>检验/另解</b>n=0 时最大值 1/6，公式给 1/(2·3)=1/6。</div>` };
+window.EXAMPLE_AI["gs03_s1|例9#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区间含 \(\frac{e^x}{1+e^x}\) 的积分；配对 x 与 -x 化简为偶函数。</div>
+<div class="ex-hint"><b>思路提示</b>令 x→-x，\(\frac{e^{-x}}{1+e^{-x}}=\frac1{1+e^x}\)，两式相加为1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：配对。</b>\(I=\int_{-\pi/2}^{\pi/2}\frac{e^x}{1+e^x}\sin^4x dx\)，换元 x=-t 得 \(I=\int_{-\pi/2}^{\pi/2}\frac1{1+e^t}\sin^4t dt\)。</p>
+<p class="ai-step"><b>第2步：相加。</b>\(2I=\int_{-\pi/2}^{\pi/2}\sin^4x dx\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(I=\int_0^{\pi/2}\sin^4x dx=\frac{3\pi}{16}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{3\pi}{16}\)</div>
+<div class="ex-warn"><b>易错点</b>指数分式配对后为1，不是0；区间关于0对称可用偶函数化到 [0,π/2]。</div>
+<div class="notes"><b>检验/另解</b>\(\int_0^{\pi/2}\sin^4 x dx=3\pi/16\)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例9#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反函数积分方程求 f(x)；两边求导用 \(g(f(x))=x\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_0^{f(x)}g(t)dt=x²e^x\) 求导：\(g(f(x))f'(x)=e^x(x²+2x)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求导。</b>\(g(f(x))f'(x)=(x²+2x)e^x\)。</p>
+<p class="ai-step"><b>第2步：反函数。</b>\(g(f(x))=x\)，故 \(f'(x)=(x+2)e^x\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(f(x)=(x+1)e^x+C\)；由 \(f(0)=0\) 得 C=-1，\(f(x)=(x+1)e^x-1\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=(x+1)e^x-1\)</div>
+<div class="ex-warn"><b>易错点</b>变上限积分求导是 \(g(f(x))f'(x)\)，别漏 \(f'(x)\)；反函数关系 \(g(f(x))=x\)。</div>
+<div class="notes"><b>检验/另解</b>\(\int e^x(x+2)dx=e^x(x+1)+C\)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例10#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含卷积型变上限积分方程求积分值；换元化为变上限积分再求导。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(u=x-t\)，\(\int_0^xtf(x-t)dt=\int_0^x(x-u)f(u)du=1-\cos x\)；求导得 \(\int_0^xf=\sin x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>原式 \(=x\int_0^xf(u)du-\int_0^xu f(u)du=1-\cos x\)。</p>
+<p class="ai-step"><b>第2步：求导。</b>对 x 求导：\(\int_0^xf(u)du+x f(x)-x f(x)=\sin x\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(\int_0^{\pi/2}f(x)dx=\sin(\pi/2)=1\)。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>换元时 \(x-t=u\) 导致 t 变成 x-u，别把 t 漏成 u；求导两次项抵消。</div>
+<div class="notes"><b>检验/另解</b>也可设 \(G(x)=\int_0^x f\)，则 \(xG' -xG'? \) 化简得 G'? 已得上式。</div>` };
+window.EXAMPLE_AI["gs03_s1|例10#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含任意 x,t 的积分函数方程求 f；对 t 求导后令 t=1 化为 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_1^{xt}f(u)du=t\int_1^xf+x\int_1^tf\) 对 t 求导：\(xf(xt)=\int_1^xf+xf(t)\)，令 t=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求导。</b>对 t 求导得 \(xf(xt)=\int_1^xf(u)du+xf(t)\)。</p>
+<p class="ai-step"><b>第2步：令 t=1。</b>\(xf(x)=\int_1^xf(u)du+\frac52x\)（用 f(1)=5/2）。</p>
+<p class="ai-step"><b>第3步：再求导。</b>\(f+xf'=f+5/2\Rightarrow f'=5/(2x)\)；得 \(f(x)=\frac52\ln x+C\)，由 f(1)=5/2 得 C=5/2。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\frac52(\ln x+1)\)</div>
+<div class="ex-warn"><b>易错点</b>对 t 求导时 \(\int_1^{xt}\) 上限导数为 x，产生 \(xf(xt)\)；令 t=1 后还要对 x 再求导。</div>
+<div class="notes"><b>检验/另解</b>代回原积分等式可验证。</div>` };
+window.EXAMPLE_AI["gs03_s1|例11#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知导数求变上限/定积分；分部积分结合换元。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_0^1f(x)dx=xf(x)|_0^1-\int_0^1x f'(x)dx\)，用 \(f(1)=\int_0^1f'\) 合并。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>\(I=f(1)-\int_0^1x\arcsin(x-1)^2dx\)。</p>
+<p class="ai-step"><b>第2步：\(f(1)\)。</b>\(f(1)=\int_0^1\arcsin((x-1)^2)dx=\int_0^1\arcsin(u^2)du\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>\(I=\int_0^1[u-(1-u)]\arcsin(u²)du=\int_0^1u\arcsin(u²)du=\frac12\int_0^1\arcsin v\,dv=\frac{\pi}{4}-\frac12\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}-\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>注意 \(f'(x)=\arcsin((x-1)^2)\) 不是 \((\arcsin(x-1))^2\)；换元 \(u=1-x\) 变积分限。</div>
+<div class="notes"><b>检验/另解</b>\(\int\arcsin v dv=v\arcsin v+\sqrt{1-v²}+C\)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例11#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值核的积分函数凸性与最小值；求导两次。</div>
+<div class="ex-hint"><b>思路提示</b>把 F 拆成 \(\int_{-a}^x(x-t)f+\int_x^a(t-x)f\)，求导得 \(F'=\int_{-a}^x f-\int_x^a f\)，\(F''=2f(x)>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：凸性。</b>\(F''(x)=2f(x)>0\)，曲线严格凹向上（凸）；</p>
+<p class="ai-step"><b>第2步：最小值。</b>由 f 为偶函数，\(F'(0)=\int_{-a}^0f-\int_0^a f=0\)；F''>0 故 x=0 为唯一极小值点，也是最小值点。</p>
+<p class="ai-step"><b>第3步：求 f。</b>最小值 \(F(0)=2\int_0^a t f(t)dt=f(a)-a²-1\)；对 a 求导得 \(2af=f'-2a\)，解 ODE 得 \(f(a)=Ce^{a²}-1\)（由正性确定常数范围）。</p>
+</div>
+<div class="ex-ans">答案：(1) \(F''=2f>0\)；(2) \(x=0\) 处最小；(3) \(f(t)=Ce^{t²}-1\)（由原条件确定 C）</div>
+<div class="ex-warn"><b>易错点</b>拆绝对值时积分区间分界在 t=x；求导时 x 出现在积分限和被积函数，注意抵消；最小值表达式求导是对参数 a。</div>
+<div class="notes"><b>检验/另解</b>\(F(x)\) 关于 x 偶函数，也直接说明 x=0 是驻点。</div>` };
+window.EXAMPLE_AI["gs03_s3|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分定义分段函数，再求与 x 轴围成面积；先去绝对值写分段式。</div>
+<div class="ex-hint"><b>思路提示</b>\(1-|t|\) 在 t=0 分界，在 t=±1 变号；求 f(x) 分段表达式后积分到零点。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分段 f。</b>计算得 \(f(x)=\begin{cases}\frac12(x+1)^2,&-1\le x\le0,\\\frac12+x-\frac{x^2}{2},&x\ge0.\end{cases}\) 后一段零点为 \(x=1+\sqrt2\)。</p>
+<p class="ai-step"><b>第2步：面积分段。</b>\(\int_{-1}^0f+\int_0^1f+\int_1^{1+\sqrt2}f\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>三段分别 \(1/6,5/6,\frac{2\sqrt2}{3}\)，总面积 \(1+\frac{2\sqrt2}{3}\)。</p>
+</div>
+<div class="ex-ans">答案：\(1+\frac{2\sqrt2}{3}\)</div>
+<div class="ex-warn"><b>易错点</b>\(f(x)\) 在 x≥0 不是恒为1，而是开始下降；要先求零点 \(1+\sqrt2\) 确定积分上限。</div>
+<div class="notes"><b>检验/另解</b>画 \(f\) 图像：三角帽形后接抛物线下降。</div>` };
+window.EXAMPLE_AI["gs05_s1|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求分式函数在 (0,0) 的偏导数；用偏导定义先代入 y=0 或 x=0。</div>
+<div class="ex-hint"><b>思路提示</b>\(f_x(0,0)=\frac d{dx}f(x,0)|_{0}\)；f(x,0)=2x；f(0,y)=3y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：fx。</b>\(f(x,0)=\frac{2x}{1}=2x\Rightarrow f_x(0,0)=2\)。</p>
+<p class="ai-step"><b>第2步：fy。</b>\(f(0,y)=\frac{3y}{1}=3y\Rightarrow f_y(0,0)=3\)。</p>
+</div>
+<div class="ex-ans">答案：\(f_x(0,0)=2,\ f_y(0,0)=3\)</div>
+<div class="ex-warn"><b>易错点</b>在原点求偏导要固定另一个变量为0再用一元导数；不要直接对分式求导后代入（可能复杂/需验证连续）。</div>
+<div class="notes"><b>检验/另解</b>分母在原点为1，函数在原点邻域可微，偏导即为线性系数。</div>` };
+window.EXAMPLE_AI["gs05_s1|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶混合偏导在一点的值；先对 x 求偏导，再对 y 求导并代点。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_x=\frac{y²}{1+xy²}\)，再对 y 求导后令 (0,1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对 x。</b>\(z_x=\frac{y^2}{1+xy^2}\)。</p>
+<p class="ai-step"><b>第2步：对 y。</b>\(z_{xy}=\frac{2y(1+xy²)-y²(2xy)}{(1+xy²)²}\)。</p>
+<p class="ai-step"><b>第3步：代点。</b>在 (0,1) 分子 \(2\cdot1\cdot1-0=2\)，分母1，故 \(z_{xy}(0,1)=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>商的求导法则别漏 \(y²\) 对 y 的导数 2y；先代 x=0 可简化但注意顺序。</div>
+<div class="notes"><b>检验/另解</b>在 x=0 处 \(z_y? \) 逐次求导验证。</div>` };
+window.EXAMPLE_AI["gs05_s1|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三元函数在一点的全微分；求三个偏导后代入。</div>
+<div class="ex-hint"><b>思路提示</b>\(f=\sqrt{x/y}=x^{1/2}y^{-1/2}\)，在 (1,1) 得 \(f_x=1/2,f_y=-1/2,f_z=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偏导。</b>\(f_x=\frac12x^{-1/2}y^{-1/2}\)，在 (1,1) 得 \(1/2\)；\(f_y=-\frac12x^{1/2}y^{-3/2}\)，在 (1,1) 得 \(-1/2\)；\(f_z=0\)。</p>
+<p class="ai-step"><b>第2步：全微分。</b>\(df=f_xdx+f_ydy+f_zdz=\frac12dx-\frac12dy\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac12 dx-\frac12 dy\)</div>
+<div class="ex-warn"><b>易错点</b>z 不影响函数，故 \(f_z=0\)；注意 y 在分母，对 y 导数带负号。</div>
+<div class="notes"><b>检验/另解</b>\(\sqrt{x/y}\) 在 (1,1) 展开线性项为 \(1+\frac12(x-1)-\frac12(y-1)\)，微分部分相同。</div>` };
+window.EXAMPLE_AI["gs05_s1|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由全微分存在求参数；利用 \(P_y=Q_x\)。</div>
+<div class="ex-hint"><b>思路提示</b>P=axy³-y²cosx，Q=1+by sinx+3x²y²；比较 P_y 与 Q_x 的系数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：P_y。</b>\(P_y=3axy²-2y\cos x\)。</p>
+<p class="ai-step"><b>第2步：Q_x。</b>\(Q_x=by\cos x+6xy²\)。</p>
+<p class="ai-step"><b>第3步：比较。</b>\(3a=6\Rightarrow a=2\)；\(-2=b\Rightarrow b=-2\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(a=2,b=-2\)）</div>
+<div class="ex-warn"><b>易错点</b>全微分条件 \(P_y=Q_x\) 是必要且（单连通区域）充分；对 cos/sin 项系数也要比较。</div>
+<div class="notes"><b>检验/另解</b>代入后可求原函数验证。</div>` };
+window.EXAMPLE_AI["gs05_s1|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>全微分方程求未知函数与势函数；由 \(P_y=Q_x\) 得 ODE，再解初值。</div>
+<div class="ex-hint"><b>思路提示</b>P=xy-yf(x)=y(x-f)，Q=f(x)+y²；\(P_y=x-f\)，\(Q_x=f'\)，故 f'+f=x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程。</b>\(x-f(x)=f'(x)\Rightarrow f'+f=x\)。</p>
+<p class="ai-step"><b>第2步：解。</b>\(f=Ce^{-x}+x-1\)；由 f(0)=-1 得 C=0，故 \(f=x-1\)。</p>
+<p class="ai-step"><b>第3步：势函数。</b>代回 \(du=y\,dx+(x-1+y²)dy\)，积分得 \(u=(x-1)y+\frac{y³}{3}+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=x-1\)；\(u(x,y)=(x-1)y+\frac{y^3}{3}+C\)</div>
+<div class="ex-warn"><b>易错点</b>别把 P 的因子 y 漏掉；全微分方程条件 \(P_y=Q_x\) 给 \(x-f=f'\)；u 差一个常数。</div>
+<div class="notes"><b>检验/另解</b>\(u_x=y=P\)，\(u_y=x-1+y²=Q\)。</div>` };
