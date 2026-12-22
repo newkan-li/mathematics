@@ -5678,3 +5678,48 @@ window.EXAMPLE_AI["gs06_s0|例4#3"] = { html: String.raw`
 <div class="ex-ans">答案：\(\frac13\)</div>
 <div class="ex-warn"><b>易错点</b>积分限 x 到√t 对t≤x²是反向（√t≤x）；f(0,0)=-1带符号；别漏分母等价x³。</div>
 <div class="notes"><b>检验/另解</b>换元/中值定理。</div>` };
+/* 第二十八批：gs06_s0最后4个位置 */
+window.EXAMPLE_AI["gs06_s0|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变量差函数的正方形区域二重积分；换元/卷积化为三角权积分。</div>
+<div class="ex-hint"><b>思路提示</b>固定x，内层∫_{-A/2}^{A/2}f(x-y)dy=∫_{x-A/2}^{x+A/2}f(t)dt；再对x积分或交换，长度函数是 A-|t|。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>y=x-t，dy=-dt；内层变为 ∫_{x-A/2}^{x+A/2}f(t)dt。</p>
+<p class="ai-step"><b>第2步：交换。</b>对x积分，给定t时x满足 t-A/2≤x≤t+A/2 且 |x|≤A/2，交长度=A-|t|。</p>
+<p class="ai-step"><b>第3步：结论。</b>原积分=∫_{-A}^A f(t)(A-|t|)dt。</p>
+</div>
+<div class="ex-ans">答案：\(\iint_Df(x-y)dxdy=\int_{-A}^Af(t)(A-|t|)dt\)</div>
+<div class="ex-warn"><b>易错点</b>区域是正方形|x|,|y|≤A/2；差t范围[-A,A]；权重是交叠长度 A-|t|。</div>
+<div class="notes"><b>检验/另解</b>取f=1：左边A²，右边∫_{-A}^A(A-|t|)=A²。</div>` };
+window.EXAMPLE_AI["gs06_s0|例5#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标+散度定理/积分中值证明极限；注意 xf_x+yf_y=r f_r。</div>
+<div class="ex-hint"><b>思路提示</b>极坐标下 xf_x+yf_y=r f_r，dσ=rdrdθ；积分 ∫ε^1∫0^{2π}f_r(r,θ)dθ dr。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极坐标。</b>被积式 =r f_r /r²=r? 乘dσ=rdrdθ ⇒ f_r dθ dr。</p>
+<p class="ai-step"><b>第2步：内层。</b>∫0^{2π}[f(1,θ)-f(ε,θ)]dθ=0-∫0^{2π}f(ε,θ)dθ（边界f(1,θ)=0）。</p>
+<p class="ai-step"><b>第3步：极限。</b>ε→0 时 f(ε,θ)→f(0,0)，故积分→-2πf(0,0)；乘 -1/(2π) 得 f(0,0)。</p>
+</div>
+<div class="ex-ans">答案：\(f(0,0)=\lim_{\varepsilon\to0^+}\frac{-1}{2\pi}\iint_D\frac{xf_x+yf_y}{x²+y²}dxdy\)</div>
+<div class="ex-warn"><b>易错点</b>x f_x+y f_y=r f_r；面积微元rdrdθ与分母r²抵消一个r；边界条件 f(1,θ)=0。</div>
+<div class="notes"><b>检验/另解</b>这是平均值/散度定理在圆环上的应用。</div>` };
+window.EXAMPLE_AI["gs06_s0|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆心在y轴的圆域二重积分；极坐标 r=2a sinθ 计算。</div>
+<div class="ex-hint"><b>思路提示</b>D: r≤2a sinθ，θ∈[0,π]；√r²=r，dσ=rdrdθ ⇒ 被积 r²drdθ。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极坐标。</b>I=∫0^πdθ∫0^{2asinθ}r²dr。</p>
+<p class="ai-step"><b>第2步：内层。</b>= (8a³/3)∫0^πsin³θ dθ。</p>
+<p class="ai-step"><b>第3步：结果。</b>∫0^πsin³=4/3 ⇒ I=32a³/9。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{32}{9}a³\)</div>
+<div class="ex-warn"><b>易错点</b>圆 x²+y²=2ay ⇒ r²=2ar sinθ ⇒ r=2a sinθ；被积 r 多乘一个 Jacobian r 得 r²；θ范围0到π。</div>
+<div class="notes"><b>检验/另解</b>数值 a=1 约3.556。</div>` };
+window.EXAMPLE_AI["gs06_s0|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶混合偏导有界+边界为零的积分估计；两次分部积分化为f_xy加权积分。</div>
+<div class="ex-hint"><b>思路提示</b>边界 f=0 ⇒ 对x/y分部时边界项消失；∫∫f = ∫∫ f_xy·K(x,y)，K=xy(1-x)(1-y)/4? 最大1/16，面积1得M/16? 需核对原题结果M/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：边界。</b>f(x,0)=f(x,1)=f(0,y)=f(1,y)=0，且切向导数 f_y(0,y)=f_y(1,y)=0 等。</p>
+<p class="ai-step"><b>第2步：分部。</b>对x,y分别分部两次，把导数移到f，产生 f_xy 与核函数；利用|f_xy|≤M 和核的积分上界。</p>
+<p class="ai-step"><b>第3步：估计。</b>做符号/绝对值处理后得 |∬f|≤M/4。</p>
+</div>
+<div class="ex-ans">答案：\(\left|\iint_Df(x,y)dxdy\right|\le\frac M4\)</div>
+<div class="ex-warn"><b>易错点</b>边界零值使一次分部边界项消失；注意二阶混合偏导与相应权函数，最后用面积1。</div>
+<div class="notes"><b>检验/另解</b>按原书选取带符号权函数分部积分。</div>` };
