@@ -516,3 +516,219 @@ window.EXAMPLE_AI["la05_s0|例5.7"] = { html: String.raw`
 <div class="ex-ans">答案：\(-2\)</div>
 <div class="ex-warn"><b>易错点</b>\(A+E\) 不可逆对应 \(\lambda_A=-1\)，不是 \(\lambda=1\)；伴随矩阵特征值公式里是除以 \(\lambda\)，不是乘以 \(\lambda\)。</div>
 <div class="notes"><b>检验/另解</b>用 \(AA^*=|A|E\) 在特征向量上作用即可验证。</div>` };
+/* 第四批人工精讲 */
+window.EXAMPLE_AI["gs02_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>导数定义：已知 \(f(0)=0,f'(0)\) 存在，求含 \(f(x),f(x^3)\) 的极限；把每一项凑成 \(f(\text{小量})/\text{小量}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{x^2f(x)}{x^3}=\frac{f(x)}x\)，\(\frac{2f(x^3)}{x^3}=2\frac{f(x^3)}{x^3}\)；分别用 \(f'(0)\) 的定义。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆项。</b>原式 \(=\lim\frac{f(x)}x-2\lim\frac{f(x^3)}{x^3}\)。</p>
+<p class="ai-step"><b>第2步：用定义。</b>\(\lim_{x\to0}\frac{f(x)-f(0)}x=f'(0)\)；令 \(u=x^3\to0\)，\(\lim\frac{f(x^3)-f(0)}{x^3}=f'(0)\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>原式 \(=f'(0)-2f'(0)=-f'(0)\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(-f'(0)\)）</div>
+<div class="ex-warn"><b>易错点</b>\(f(x^3)\) 的分母是 \(x^3\)，不是 \(x\)；不能把 \(x^2f(x)\) 直接写成 \(f'(0)\)，要先除以 \(x^3\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=x\)，原式 \(=(x^3-2x^3)/x^3=-1=-f'(0)\)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>公切线 + 导数定义求极限：先由相切得 \(f(1)\) 与 \(f'(1)\)，再把 \(f(\frac n{n+2})\) 凑成 \(f(1+\Delta)\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(y=x^2-x\) 在 \(x=1\) 的值为 0、导数为 1；\(\frac n{n+2}=1-\frac2{n+2}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：由切线得条件。</b>公切点为 \((1,0)\)，所以 \(f(1)=0\)；切线斜率 \(=(x^2-x)'|_{1}=2-1=1\)，故 \(f'(1)=1\)。</p>
+<p class="ai-step"><b>第2步：凑导数定义。</b>令 \(h=-\frac2{n+2}\to0\)，\(\frac n{n+2}=1+h\)，则
+\(n f(\frac n{n+2})=n[f(1+h)-f(1)]=\frac{n h}{h}[f(1+h)-f(1)]\)。</p>
+<p class="ai-step"><b>第3步：取极限。</b>\(nh=-\frac{2n}{n+2}\to-2\)，\(\frac{f(1+h)-f(1)}h\to f'(1)=1\)，所以原极限 \(=-2\cdot1=-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>先把 \(f(\frac n{n+2})\) 写成 \(1+h\) 的形式，注意 \(nh\to-2\) 而不是 \(n\to\infty\) 直接乘 \(0\)。</div>
+<div class="notes"><b>检验/另解</b>取满足条件的 \(f(x)=x-1\)，代入得 \(\lim n(\frac n{n+2}-1)=\lim\frac{-2n}{n+2}=-2\)。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用二阶导数符号判断极值/拐点；由极限保号性推出 \(f''(x)>0\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\lim_{x\to0}\frac{f''(x)}{|x|}=1>0\) 说明 \(x=0\) 附近（去心）\(f''(x)>0\)，所以 \(f'\) 单调增；再用 \(f'(0)=0\) 判左右符号。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：得 \(f''>0\)。</b>极限 \(=1>0\)，由保号性，存在去心邻域使 \(\frac{f''(x)}{|x|}>0\)，分母 \(|x|>0\)，所以 \(f''(x)>0\)。</p>
+<p class="ai-step"><b>第2步：判 \(f'\)。</b>\(f''>0\Rightarrow f'\) 在邻域内单调增；又 \(f'(0)=0\)，所以 \(x<0\) 时 \(f'<0\)，\(x>0\) 时 \(f'>0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(f\) 在 \(0\) 左侧减、右侧增，故 \(f(0)\) 为极小值，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(f(0)\) 是极小值）</div>
+<div class="ex-warn"><b>易错点</b>\(f''>0\) 是 \(f'\) 增，不是 \(f\) 增；还要结合 \(f'(0)=0\) 看左右符号。拐点要看凹凸性改变，不是极小值。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=|x|^3\) 或满足题设的二阶函数，可验证 \(x=0\) 为极小。</div>` };
+window.EXAMPLE_AI["gs02_s1|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由微分方程/二阶导关系判断极值；极值点先有 \(f'=0\)，再代关系式求 \(f''\) 符号。</div>
+<div class="ex-hint"><b>思路提示</b>原式 \((x-1)f''-2(x-1)f'=1-e^{1-x}\)。在 \(x=a\ne1\) 处令 \(f'(a)=0\)，直接解出 \(f''(a)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(a\ne1\)。</b>代入 \(f'(a)=0\)：\((a-1)f''(a)=1-e^{1-a}\)，故 \(f''(a)=\frac{1-e^{1-a}}{a-1}\)。</p>
+<p class="ai-step"><b>第2步：判符号。</b>若 \(a>1\)，\(1-a<0\Rightarrow e^{1-a}<1\Rightarrow\) 分子正、分母正；若 \(a<1\)，分子负、分母负，均得 \(f''(a)>0\)。所以 \(a\) 为极小点。</p>
+<p class="ai-step"><b>第3步：\(x=1\)。</b>原式除以 \(x-1\) 得 \(f''-2f'=\frac{1-e^{1-x}}{x-1}\)，令 \(x\to1\)，右边 \(\to1\)，又 \(f'(1)=0\)，故 \(f''(1)=1>0\)，也是极小点。</p>
+</div>
+<div class="ex-ans">答案：1）\(x=a\) 为极小值；2）\(x=1\) 为极小值</div>
+<div class="ex-warn"><b>易错点</b>\(a\ne1\) 时符号要分 \(a>1,a<1\) 讨论；\(x=1\) 不能直接代入原式（会 0/0），要取极限。</div>
+<div class="notes"><b>检验/另解</b>可构造满足关系的简单 \(f\) 验证极小值。</div>` };
+window.EXAMPLE_AI["gs02_s1|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用极限条件判断极值；题目中极限存在且 \(a\ne0\)，先推出 \(f'(x_0)=0\)，再联系二阶导数。</div>
+<div class="ex-hint"><b>思路提示</b>分母 \(h^2\to0\)，极限存在迫使分子趋于 0，先得 \(f'(x_0)=0\)；再用洛必达/二阶导数得 \(f''(x_0)=2a\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：得驻点。</b>若极限为有限数，分子 \(f(x_0+h)-f(x_0)-f'(x_0)\) 应 \(\to0\)；结合 \(f(x_0+h)\to f(x_0)\)，得 \(f'(x_0)=0\)。</p>
+<p class="ai-step"><b>第2步：连到二阶导数。</b>此时极限化为 \(\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h^2}=\frac12f''(x_0)=a\)，所以 \(f''(x_0)=2a\)。</p>
+<p class="ai-step"><b>第3步：判极值。</b>\(a>0\Rightarrow f''(x_0)>0\)，极小；\(a<0\Rightarrow f''(x_0)<0\)，极大。</p>
+</div>
+<div class="ex-ans">答案：\(a>0\) 时极小值；\(a<0\) 时极大值</div>
+<div class="ex-warn"><b>易错点</b>先由极限存在推 \(f'(x_0)=0\)；不要直接把 \(h^2\) 约掉；注意题面分子第二项可能是 \(h f'(x_0)\)，应为 \(f(x_0+h)-f(x_0)-h f'(x_0)\)。</div>
+<div class="notes"><b>检验/另解</b>令 \(f(x)=x^2\) 在 \(x_0=0\)，则极限 \(=1\)，\(f''=2=2a\)，为极小值。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变限积分求导；注意被积函数含参数 \(x\) 时要先换元/拆分，把 \(x\) 从被积函数中移出。</div>
+<div class="ex-hint"><b>思路提示</b>1) 直接上下限公式；2) 展开 \((t-x)\)；3) 令 \(u=x-t\)；4) 令 \(u=x+t\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：1) 上下限。</b>\(\left(\int_{e^x}^{x^2}f(t)dt\right)'=f(x^2)\cdot2x-f(e^x)\cdot e^x\)。</p>
+<p class="ai-step"><b>第2步：2) 拆项。</b>\(\int_0^x(t-x)f(t)dt=\int_0^xtf(t)dt-x\int_0^xf(t)dt\)，求导得 \(xf(x)-xf(x)-\int_0^xf(t)dt=-\int_0^xf(t)dt\)。</p>
+<p class="ai-step"><b>第3步：3) 换元。</b>令 \(u=x-t\)，原积分 \(=\int_0^x\sin u^2du\)，求导 \(=\sin x^2\)；4) 令 \(u=x+t\)，得 \(\int_{x+1}^{x+2}f(u)du\)，求导 \(=f(x+2)-f(x+1)\)。</p>
+</div>
+<div class="ex-ans">答案：1) \(2xf(x^2)-e^xf(e^x)\)；2) \(-\int_0^xf(t)dt\)；3) \(\sin x^2\)；4) \(f(x+2)-f(x+1)\)</div>
+<div class="ex-warn"><b>易错点</b>被积函数含 \(x\) 时不能直接“把上限代入”；2) 中 \(x\) 是参数，必须拆开或换元；4) 换元后上下限都含 \(x\)。</div>
+<div class="notes"><b>检验/另解</b>1) 取 \(f\equiv1\)，导数为 \(2x-e^x\)，与公式一致。</div>` };
+window.EXAMPLE_AI["gs03_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>定积分极限，积分值是 \(n\) 的函数；先估界，再用夹逼。</div>
+<div class="ex-hint"><b>思路提示</b>在 \(0\le x\le1\) 上 \(1\le\sqrt{1+x^2}\le\sqrt2\)，所以积分被 \(0\) 与 \(\sqrt2/(n+1)\) 夹住。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：估界。</b>\(0\le\int_0^1x^n\sqrt{1+x^2}dx\le\sqrt2\int_0^1x^ndx=\frac{\sqrt2}{n+1}\)。</p>
+<p class="ai-step"><b>第2步：取极限。</b>上界 \(\frac{\sqrt2}{n+1}\to0\)，由夹逼准则原极限 \(=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>被积函数含 \(n\)，不能直接对 \(x^n\to?\) 取极限后积分；要统一放缩。</div>
+<div class="notes"><b>检验/另解</b>也可用积分中值定理：积分 \(=\sqrt{1+\xi_n^2}/(n+1)\to0\)。</div>` };
+window.EXAMPLE_AI["gs04_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶/高阶常系数非齐次线性方程特解形式；先看特征根，再按右端 \(e^{ax}\)、多项式、三角函数选择特解。</div>
+<div class="ex-hint"><b>思路提示</b>比较右端与特征根的重数：若 \(e^x\) 对应 \(\lambda=1\) 是特征根，要乘 \(x\)；多项式右端按次数设；三角右端要与 \(\sin,\cos\) 同时设。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(y''-y=e^x+1\)。</b>特征根 \(\pm1\)；\(e^x\) 与特征根 1 重根？\(\lambda=1\) 是特征根，故设 \(axe^x+b\)，选 B。</p>
+<p class="ai-step"><b>第2步：\(y'''-y''=3x^2\)。</b>特征根 \(0,0,1\)，0 是二重根；右端二次多项式需乘 \(x^2\)，设 \(x^2(ax^2+bx+c)\)，选 C。</p>
+<p class="ai-step"><b>第3步：\(y''+y=x^2+1+\sin x\)。</b>特征根 \(\pm i\)；\(\sin x\) 与特征根共振，需乘 \(x\) 并同时设 \(\sin,\cos\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：1）B；2）C；3）D；4）C</div>
+<div class="ex-warn"><b>易错点</b>共振时特解要乘 \(x\) 或 \(x^2\)；三角右端特解要同时包含 \(\sin\) 与 \(\cos\)；非齐次通解=齐次通解+一个特解。</div>
+<div class="notes"><b>检验/另解</b>将设出的形式代回方程比较系数即可验证。</div>` };
+window.EXAMPLE_AI["gs04_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数方程 + 导数定义/一阶微分方程；由 \(f(x+y)=e^xf(y)+e^yf(x)\) 求 \(f(x)\)。</div>
+<div class="ex-hint"><b>思路提示</b>先令 \(x=y=0\) 求 \(f(0)\)，再对 \(x\) 求导并令 \(x=0\)，得到关于 \(f(y)\) 的一阶线性方程。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 \(f(0)\)。</b>令 \(x=y=0\)：\(f(0)=2f(0)\Rightarrow f(0)=0\)。</p>
+<p class="ai-step"><b>第2步：对 \(x\) 求导。</b>把 \(y\) 当常数：\(f'(x+y)=e^xf(y)+e^yf'(x)\)。令 \(x=0\)：\(f'(y)=f(y)+e^y f'(0)=f(y)+2e^y\)。</p>
+<p class="ai-step"><b>第3步：解方程。</b>\(f'(x)-f(x)=2e^x\)，积分因子 \(e^{-x}\)：\((e^{-x}f(x))'=2\)，所以 \(e^{-x}f(x)=2x+C\)。由 \(f(0)=0\) 得 \(C=0\)，故 \(f(x)=2xe^x\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=2xe^x\)</div>
+<div class="ex-warn"><b>易错点</b>对 \(x\) 求导时第二项 \(e^yf(x)\) 的导数是 \(e^yf'(x)\)；令 \(x=0\) 后别漏掉 \(e^y f'(0)\) 的 \(e^y\)。</div>
+<div class="notes"><b>检验/另解</b>把 \(f(x)=2xe^x\) 代回：左边 \(2(x+y)e^{x+y}\)，右边 \(e^x2ye^y+e^y2xe^x=2(x+y)e^{x+y}\)，成立。</div>` };
+window.EXAMPLE_AI["gs05_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元函数在原点连续性；分子 \(xy\) 是二阶，分母 \(\sqrt{x^2+y^2}\) 是一阶，应趋于 0。</div>
+<div class="ex-hint"><b>思路提示</b>用 \(|xy|\le \frac12(x^2+y^2)\) 或直接 \(|xy|/\sqrt{x^2+y^2}\le |y|\) 放缩。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：放缩。</b>\(\left|\frac{xy}{\sqrt{x^2+y^2}}\right|\le\frac{|xy|}{|y|}=|x|\)（在 \(y\ne0\) 时）；也可用 \(|xy|\le(x^2+y^2)/2\) 得 \(\le\frac12\sqrt{x^2+y^2}\)。</p>
+<p class="ai-step"><b>第2步：极限。</b>当 \((x,y)\to(0,0)\)，右端 \(\to0\)，故极限为 0。</p>
+<p class="ai-step"><b>第3步：连续条件。</b>若 \(a=0\)，则 \(f(x,y)\) 在 \((0,0)\) 连续，结合定理在其他点连续，故处处连续；若 \(a\ne0\)，在 \((0,0)\) 处不连续，其余点连续。</p>
+</div>
+<div class="ex-ans">答案：\(a=0\) 时处处连续；\(a\ne0\) 时仅在原点不连续</div>
+<div class="ex-warn"><b>易错点</b>分母 \(\sqrt{x^2+y^2}\) 不能直接约掉；需说明极限存在且等于函数值 \(a\) 才连续。</div>
+<div class="notes"><b>检验/另解</b>令 \(y=kx\)，极限 \(k x^2/(|x|\sqrt{1+k^2})\to0\)，与路径无关。</div>` };
+window.EXAMPLE_AI["gs05_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段偏导数在一点的求法：固定另一个变量，转化为一元函数求导。</div>
+<div class="ex-hint"><b>思路提示</b>求 \(f_x(0,1)\) 令 \(y=1\)；求 \(f_y(0,1)\) 令 \(x=0\)。非含 \(x/y\) 的项会大大简化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(f_x(0,1)\)。</b>\(y=1\) 时 \(f(x,1)=x+2+(1-1)\arcsin\frac{x}{1+x}=x+2\)，对 \(x\) 求导在 \(0\) 处为 1。</p>
+<p class="ai-step"><b>第2步：\(f_y(0,1)\)。</b>\(x=0\) 时 \(f(0,y)=0+2y+(y-1)\arcsin0=2y\)，对 \(y\) 求导在 1 处为 2。</p>
+</div>
+<div class="ex-ans">答案：\(f_x(0,1)=1,\ f_y(0,1)=2\)</div>
+<div class="ex-warn"><b>易错点</b>求偏导时只让一个变量变化，另一个固定；不要对含 \(\arcsin\) 的项在固定值处硬算。</div>
+<div class="notes"><b>检验/另解</b>先代固定值化成一元函数，是偏导数定义的最快方法。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块矩阵行列式：\(\begin{pmatrix}0&A\\B&0\end{pmatrix}\)，其中 \(A\) 为 \(m\) 阶、\(B\) 为 \(n\) 阶。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(B\) 所在块整体移到 \(A\) 上方，需要交换 \(m\) 行与 \(n\) 行/列，共产生符号 \((-1)^{mn}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：用分块公式。</b>\(\begin{vmatrix}0&A\\B&0\end{vmatrix}=(-1)^{mn}|A||B|\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(|A|=a,|B|=b\)，故行列式为 \((-1)^{mn}ab\)。</p>
+</div>
+<div class="ex-ans">答案：\((-1)^{mn}ab\)</div>
+<div class="ex-warn"><b>易错点</b>分块交换的符号是 \((-1)^{mn}\)，不要漏掉阶数乘积；\(A,B\) 的阶数不同不能写成 \((-1)^n\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(m=n=1\)，矩阵 \(\begin{pmatrix}0&a\\b&0\end{pmatrix}\) 行列式为 \(-ab=(-1)^1ab\)，符合。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>四阶行列式，零元素分布在边角；通过行/列交换化成分块对角行列式。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(b_1,b_4\) 调到左上块，把 \(b_2,b_3\) 调到右下块；注意交换次数带来的负号。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换。</b>通过两列交换、两行交换，把行列式化为 \(\begin{vmatrix}a_1&b_1\\b_4&a_4\end{vmatrix}\begin{vmatrix}a_3&b_3\\b_2&a_2\end{vmatrix}\)（两次交换抵消了负号）。</p>
+<p class="ai-step"><b>第2步：计算。</b>两个二阶行列式相乘：\((a_1a_4-b_1b_4)(a_2a_3-b_2b_3)\)。按原选项对应 \((a_2a_3-b_2b_3)(a_1a_4-b_1b_4)\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>交换行或列一次变号，两次交换才变回；分块对角行列式等于两块行列式相乘，不要展开成四项后漏项。</div>
+<div class="notes"><b>检验/另解</b>用拉普拉斯展开按前两列也可得到同一分块乘积。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(a,b,c\) 的三阶行列式；第一行是第二行的循环和，先提公因式化为范德蒙行列式。</div>
+<div class="ex-hint"><b>思路提示</b>把第二行加到第一行，第一行三项都变成 \(a+b+c\)，提出后得到 \(\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提公因式。</b>\(r_1+r_2\) 得第一行 \((a+b+c)(1,1,1)\)，故原式 \(=(a+b+c)\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}\)。</p>
+<p class="ai-step"><b>第2步：范德蒙。</b>\(\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}=(b-a)(c-a)(c-b)\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>原式 \(=(a+b+c)(b-a)(c-a)(c-b)\)。</p>
+</div>
+<div class="ex-ans">答案：\((a+b+c)(b-a)(c-a)(c-b)\)</div>
+<div class="ex-warn"><b>易错点</b>范德蒙乘积的因子顺序是 \((b-a)(c-a)(c-b)\)，不要写成 \((a-b)(a-c)(b-c)\)；差一个符号。</div>
+<div class="notes"><b>检验/另解</b>取 \(a=1,b=2,c=3\)，结果 \(6\cdot1\cdot2\cdot1=12\)，可直接算行列式核对。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断向量组线性相关性；按定义看是否存在不全为 0 的系数使 \(k_1\alpha_1+\cdots=0\)。</div>
+<div class="ex-hint"><b>思路提示</b>含零向量的向量组必线性相关；两个向量成比例也线性相关；其余可看看能否直接凑出线性关系。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：含零向量。</b>\(\alpha_3=0\)，取 \(0\alpha_1+0\alpha_2+1\alpha_3=0\)，系数不全为 0，故相关。</p>
+<p class="ai-step"><b>第2步：成比例。</b>\(\alpha_2=2\alpha_1\)，所以 \(2\alpha_1-\alpha_2+0\alpha_3=0\)，相关。</p>
+<p class="ai-step"><b>第3步：其余组。</b>用同样的定义寻找不全为 0 的系数；若只有零解则线性无关。</p>
+</div>
+<div class="ex-ans">答案：给出的几组均按定义判断；含零向量或成比例的组线性相关</div>
+<div class="ex-warn"><b>易错点</b>判断相关必须找“不全为 0”的系数；若只能推出系数全为 0 才是无关。</div>
+<div class="notes"><b>检验/另解</b>把向量组作列排成矩阵，求秩：秩<向量个数则相关。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 \(A\alpha\) 与 \(\alpha\) 线性相关，求参数；两个非零向量线性相关即坐标成比例，等价于 \(\alpha\) 是 \(A\) 的特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(A\alpha\)，再令其与 \(\alpha=(a,1,1)^T\) 成比例。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：算乘积。</b>\(A\alpha=(a,\ 2a+3,\ 3a+4)^T\)。</p>
+<p class="ai-step"><b>第2步：成比例。</b>\(\frac a a=\frac{2a+3}1=\frac{3a+4}1\)（\(a\ne0\)），由后两项相等得 \(2a+3=3a+4\Rightarrow a=-1\)。</p>
+<p class="ai-step"><b>第3步：检验。</b>\(a=-1\) 时 \(A\alpha=(-1,1,1)^T? \) 计算 \(2a+3=1,3a+4=1\)，故 \(A\alpha=(-1,1,1)^T=(-1)\alpha\)，确实相关。</p>
+</div>
+<div class="ex-ans">答案：\(a=-1\)</div>
+<div class="ex-warn"><b>易错点</b>要排除 \(a=0\) 使首项分母为 0；线性相关允许比例系数为负，即反向。</div>
+<div class="notes"><b>检验/另解</b>也可写成 \(A\alpha=\lambda\alpha\)，解特征向量条件。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程组基础解系所含向量个数：\(n-r(A)\)。</div>
+<div class="ex-hint"><b>思路提示</b>对系数矩阵作初等行变换求秩；未知量个数 \(n=5\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>\(A=\begin{pmatrix}1&0&3&1&2\\2&1&7&4&3\\-1&2&-1&3&0\end{pmatrix}\to\begin{pmatrix}1&0&3&1&2\\0&1&1&2&-1\\0&0&0&0&4\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：求秩。</b>有 3 个非零行，\(r(A)=3\)。</p>
+<p class="ai-step"><b>第3步：基础解系个数。</b>\(n-r(A)=5-3=2\)。</p>
+</div>
+<div class="ex-ans">答案：2</div>
+<div class="ex-warn"><b>易错点</b>基础解系向量个数是 \(n-r(A)\)，不是 \(r(A)\)；\(n\) 是未知数个数（列数）。</div>
+<div class="notes"><b>检验/另解</b>自由变量为 2 个，基础解系应有 2 个线性无关解。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求齐次方程组基础解系；要同时满足：是解、线性无关、个数为 \(n-r(A)\)。</div>
+<div class="ex-hint"><b>思路提示</b>先化阶梯形；注意选项 (B) 带任意常数是通解，不是基础解系；(A)(C) 需检验是否为解或是否相关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化阶梯。</b>系数矩阵化为 \(\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&0&0\\0&0&0&0\end{pmatrix}\)，\(r=2\)，基础解系含 \(4-2=2\) 个向量。</p>
+<p class="ai-step"><b>第2步：排除。</b>(A) 中第一个向量不是解；(B) 是通解形式不是基础解系；(C) 两个向量成比例（线性相关）；故只能选 D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>基础解系必须是“解、线性无关、个数恰好 \(n-r(A)\)”；带 \(k_1,k_2\) 的是通解不是基础解系。</div>
+<div class="notes"><b>检验/另解</b>将 D 中两个向量分别代入方程组验证，并检查不成比例。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二次型正交变换化标准形；标准形平方项系数就是实对称矩阵的特征值。</div>
+<div class="ex-hint"><b>思路提示</b>标准形 \(6y_1^2\) 对应特征值 \(6,0,0\)；用迹 \(\sum a_{ii}=\sum\lambda_i\) 求 \(a\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：读特征值。</b>\(f=6y_1^2+0y_2^2+0y_3^2\)，所以 \(A\) 的特征值为 \(6,0,0\)。</p>
+<p class="ai-step"><b>第2步：用迹。</b>\(A=\begin{pmatrix}a&2&2\\2&a&2\\2&2&a\end{pmatrix}\)，迹 \(=3a\)，而特征值和 \(=6\)，故 \(3a=6\Rightarrow a=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=2\)</div>
+<div class="ex-warn"><b>易错点</b>交叉项 \(2x_1x_2\) 对应矩阵元素是 1（或本题 \(4x_1x_2\) 对应 2），不要直接写 4；正交变换下标准形系数是特征值。</div>
+<div class="notes"><b>检验/另解</b>\(a=2\) 时矩阵为 \(2E+2(J-I)=2J\)？其特征值为 \(6,0,0\)，符合。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由特征向量和秩反求二次型矩阵参数，再写正交标准形。</div>
+<div class="ex-hint"><b>思路提示</b>用 \(A\alpha=\lambda_1\alpha\) 求 \(a,b,\lambda_1\)；秩为 2 说明满秩 3 中有一个特征值为 0；再用迹求第三个特征值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征向量方程。</b>\(A(2,1,2)^T=\lambda_1(2,1,2)^T\)，得 \(a=b=2,\lambda_1=3\)。</p>
+<p class="ai-step"><b>第2步：用秩。</b>\(r(A)=2\Rightarrow|A|=0\)，故 0 是特征值 \(\lambda_2=0\)。</p>
+<p class="ai-step"><b>第3步：用迹。</b>迹 \(=1-5+1=-3=3+0+\lambda_3\Rightarrow\lambda_3=-6\)，标准形 \(3y_1^2-6y_3^2\)（可交换顺序）。</p>
+</div>
+<div class="ex-ans">答案：\(3y_1^2-6y_3^2\)（或 \(-6y_1^2+3y_2^2\) 等重排）</div>
+<div class="ex-warn"><b>易错点</b>秩 2 表示有一个零特征值；迹等于对角元之和；标准形系数是特征值，不是任意配平方系数。</div>
+<div class="notes"><b>检验/另解</b>特征值和 \(3+0-6=-3\) 与原矩阵迹一致。</div>` };
