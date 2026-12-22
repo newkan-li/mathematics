@@ -1506,16 +1506,16 @@ window.EXAMPLE_AI["la04_s0|例4.13"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>系数为 0 时还要检查右端是否也为 0；只有 \(0=c\ne0\) 才无解。</div>
 <div class="notes"><b>检验/另解</b>代 \(a=-1\) 回矩阵，最后一行出现矛盾。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.14"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>增广矩阵已部分阶梯化，判断无解；找“系数全 0、右端非 0”的行。</div>
-<div class="ex-hint"><b>思路提示</b>看含参数的行：当 \(a=2\) 时第三行系数 \(a-2=0\)，右端 \(-2\)，出现 \(0=-2\)。</div>
+<div class="ex-type"><b>题型判断</b>含参数增广矩阵无解；看阶梯形中是否出现 \(0=\) 非零的矛盾行。</div>
+<div class="ex-hint"><b>思路提示</b>无解需 \(r(A)\ne r(\bar A)\)。逐步代入 a=-1,1,2,3：a=-1,1 秩相等且满秩；a=2 有无穷多解；a=3 出现矛盾行。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：\(a=-1\)。</b>各行系数仍独立，\(r(A)=r(\bar A)=4\)，有唯一解。</p>
-<p class="ai-step"><b>第2步：\(a=1\)。</b>各参数位置未使系数与右端矛盾，仍有解。</p>
-<p class="ai-step"><b>第3步：\(a=2\)。</b>第三行系数为 0 而右端为 -2，\(r(A)\ne r(\bar A)\)，无解，选 C。</p>
+<p class="ai-step"><b>第1步：a=-1,1。</b>第4行仍为 \(-3x_4=\cdots\)，秩相等，有解，排除 A、B。</p>
+<p class="ai-step"><b>第2步：a=2。</b>化简后 \(r(A)=r(\bar A)<4\)，有无穷多解，排除 C。</p>
+<p class="ai-step"><b>第3步：a=3。</b>第二、三行消元后出现矛盾/零系数非零右端，\(r(A)\ne r(\bar A)\)，无解，选 D。</p>
 </div>
-<div class="ex-ans">答案：C（\(a=2\)）</div>
-<div class="ex-warn"><b>易错点</b>不要把 \(-3x_4=0\) 与 \(0x_4=3\) 混淆；无解必须出现系数全 0 而右端非 0。</div>
-<div class="notes"><b>检验/另解</b>直接代入 \(a=2\) 看第三行矛盾。</div>` };
+<div class="ex-ans">答案：D（\(a=3\)）</div>
+<div class="ex-warn"><b>易错点</b>无解不是“秩小于4”，而是 \(r(A)\ne r(\bar A)\)；a=2 是无穷多解，a=3 才是无解。</div>
+<div class="notes"><b>检验/另解</b>代 a=3 回增广矩阵，第二、三行矛盾；代 a=2 最后行为 \(0=0\) 且秩相等。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.15"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>线性方程组解的存在/唯一性命题判断；注意 \(A\) 不一定是方阵。</div>
 <div class="ex-hint"><b>思路提示</b>逐项找反例：A 只说明 \(n\) 个未知数不说明 \(n\) 个方程；B 只说明 \(Ax=0\) 只有零解，不保证 \(Ax=b\) 有解；C 不保证有解。</div>
@@ -1690,15 +1690,16 @@ window.EXAMPLE_AI["la04_s0|例4.17"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>\(A^T\) 是 5×4，不要把它当方阵；\(Ax=b\) 对任意 b 有解需要 \(r(A)=m\)，这里 m=4 确实满足，故 C 对。</div>
 <div class="notes"><b>检验/另解</b>\(A^TA\) 与 \(A\) 同秩，\(r(A^TA)=4<5\)，所以 B 对。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.18"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>分块矩阵秩与方程组解的关系：\(\begin{pmatrix}A&\alpha\\\alpha^T&0\end{pmatrix}\) 的秩等于 \(r(A)\)。</div>
-<div class="ex-hint"><b>思路提示</b>增广矩阵秩不变说明新增列 \(\alpha\) 不增加秩，即 \(\alpha\) 在 \(A\) 的列空间中；同时 \(\alpha^T\) 也不增加行秩。</div>
+<div class="ex-type"><b>题型判断</b>分块齐次方程组是否有非零解；比较系数矩阵秩与未知数个数。</div>
+<div class="ex-hint"><b>思路提示</b>分块矩阵 \(\binom{A\ \alpha}{\alpha^T\ 0}\) 是 \(n+1\) 阶；其秩 \(=r(A)\le n<n+1\)，故齐次方程组必有非零解，选 D。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：列空间。</b>\(r([A,\alpha])=r(A)\Rightarrow \alpha\in C(A)\)，所以 \(Ax=\alpha\) 有解。</p>
-<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证由分块矩阵秩不变及对称结构可知相应齐次方程组有非零解，因此 \(Ax=\alpha\) 的解不唯一，即有无穷多解（选 A）。</p>
+<p class="ai-step"><b>第1步：阶数。</b>未知数 \((x,y)\) 共 n+1 个，系数矩阵为 n+1 阶分块矩阵。</p>
+<p class="ai-step"><b>第2步：秩。</b>已知秩 \(=r(A)\le n<n+1\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>系数矩阵秩小于未知数个数，齐次方程组必有非零解，选 D。</p>
 </div>
-<div class="ex-ans">答案：A（\(Ax=\alpha\) 必有无穷多解）</div>
-<div class="ex-warn"><b>易错点</b>需同时用 \(\alpha\) 属于列空间和分块矩阵的对称结构；不要只判断有解而忽略无穷多解。</div>
-<div class="notes"><b>检验/另解</b>用分块矩阵作初等变换可把结论化为 \(Ax=\alpha\) 的相容性。</div>` };
+<div class="ex-ans">答案：D（齐次方程组必有非零解）</div>
+<div class="ex-warn"><b>易错点</b>本题问的是分块矩阵作为系数的齐次方程组，不是 \(Ax=\alpha\)；仅由条件推不出 \(Ax=\alpha\) 一定有无穷多解。</div>
+<div class="notes"><b>检验/另解</b>若秩=n+1 才只有零解，但这里秩≤n。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.19"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>非齐次方程组解集中线性无关解的最大个数：\(n-r(A)+1\)。</div>
 <div class="ex-hint"><b>思路提示</b>\(r(A)=2,n=5\Rightarrow\) 齐次基础解系有 3 个；取一个特解 \(\alpha\)，则 \(\alpha,\alpha+\eta_1,\alpha+\eta_2,\alpha+\eta_3\) 线性无关。</div>
