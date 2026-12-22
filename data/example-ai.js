@@ -3578,3 +3578,135 @@ window.EXAMPLE_AI["gs05_s1|例7#1"] = { html: String.raw`
 <div class="ex-ans">答案：\(f(x,y)\) 在 \((x_0,y_0)\) 处可微</div>
 <div class="ex-warn"><b>易错点</b>要写 \(o(\rho)\) 而不是仅 \(o(|\Delta x|)+o(|\Delta y|)\)；利用 f_y 连续性控制误差系数。</div>
 <div class="notes"><b>检验/另解</b>这是“一偏导存在+另一偏导连续⇒可微”的标准定理。</div>` };
+/* 第十八批人工精讲（补齐剩余位置） */
+window.EXAMPLE_AI["gs03_s3|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>水压力几何应用；分别求矩形与抛物线下部的水压力，再按比例求 h。</div>
+<div class="ex-hint"><b>思路提示</b>设抛物线 \(y=x²\)，矩形宽2、高h；水压力微元 \(\rho g\cdot\) 深度 \(\cdot\) 宽度微元，积分上下限按图形。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：矩形部分。</b>\(P_1=2\int_1^{h+1}\rho g(h+1-y)dy=\rho g h²\)。</p>
+<p class="ai-step"><b>第2步：下部。</b>\(P_2=2\int_0^1\rho g(h+1-y)\sqrt y\,dy=4\rho g(\frac h3+\frac2{15})\)。</p>
+<p class="ai-step"><b>第3步：比例。</b>\(P_1:P_2=5:4\Rightarrow h²=5(\frac h3+\frac2{15})\Rightarrow3h²-5h-2=0\Rightarrow h=2\)（负根舍）。</p>
+</div>
+<div class="ex-ans">答案：\(h=2\text{ m}\)</div>
+<div class="ex-warn"><b>易错点</b>深度是 \(h+1-y\)；宽度函数在抛物线部分为 \(2\sqrt y\)；比例方程不要写反 \(P_1/P_2=5/4\)。</div>
+<div class="notes"><b>检验/另解</b>h=2 时 P1=4ρg,P2=16/5ρg? 比例5:4。</div>` };
+window.EXAMPLE_AI["gs05_s1|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在分界点求偏导；必须用偏导定义。</div>
+<div class="ex-hint"><b>思路提示</b>\(f_x(0,0)=\lim_{h\to0}\frac{f(h,0)}h\)；\(f(h,0)\sim\sqrt{|h|}\)，商发散；\(f(0,k)=0\) 故 fy=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：fx。</b>\(f(h,0)=\frac{\sqrt{|h|}}{h²}\sin h²\sim\sqrt{|h|}\)，除以 h 得 \(\sqrt{|h|}/h\to\pm\infty\)，不存在。</p>
+<p class="ai-step"><b>第2步：fy。</b>\(f(0,k)=\frac0{k²}=0\)，故 \(f_y(0,0)=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(f_x(0,0)\) 不存在；\(f_y(0,0)=0\)</div>
+<div class="ex-warn"><b>易错点</b>不要先对分式求导再代点；在原点邻域不连续/偏导可能不存在，必须用定义；注意 \(\sqrt{|h|}/h\) 左右发散。</div>
+<div class="notes"><b>检验/另解</b>sin h²~h² 是关键等价无穷小。</div>` };
+window.EXAMPLE_AI["gs05_s1|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数偏导与全微分；\(e^{-\arctan(y/x)}\) 对 x,y 分别用链式。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(r²=x²+y²\)，角度项导数：\((\arctan(y/x))_x=-y/r²\)，对 y 为 \(x/r²\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对 x。</b>\(z_x=2x e^{-θ}+r²e^{-θ}\cdot(y/r²)=(2x+y)e^{-θ}\)。</p>
+<p class="ai-step"><b>第2步：对 y。</b>\(z_y=2y e^{-θ}+r²e^{-θ}\cdot(-x/r²)=(2y-x)e^{-θ}\)。</p>
+<p class="ai-step"><b>第3步：全微分。</b>\(dz=z_xdx+z_ydy\)。</p>
+</div>
+<div class="ex-ans">答案：\(z_x=(2x+y)e^{-\arctan(y/x)}\)，\(z_y=(2y-x)e^{-\arctan(y/x)}\)；\(dz=(2x+y)e^{-\arctan(y/x)}dx+(2y-x)e^{-\arctan(y/x)}dy\)</div>
+<div class="ex-warn"><b>易错点</b>\(\arctan(y/x)\) 对 x 偏导是 \(-y/(x²+y²)\)，对 y 是 \(x/(x²+y²)\)；注意符号。</div>
+<div class="notes"><b>检验/另解</b>极坐标下 z=r²e^{-θ}，也可用极坐标微分验证。</div>` };
+window.EXAMPLE_AI["gs05_s1|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由抽象关系 \(f[xg(y),y]=x+g(y)\) 求混合偏导；先换元把 f 显式表达。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(u=xg(y),v=y\)，则 \(x=u/g(v)\)，故 \(f(u,v)=u/g(v)+g(v)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：显式。</b>\(f(u,v)=\frac{u}{g(v)}+g(v)\)。</p>
+<p class="ai-step"><b>第2步：对 u。</b>\(f_u=\frac1{g(v)}\)。</p>
+<p class="ai-step"><b>第3步：对 v。</b>\(f_{uv}=-\frac{g'(v)}{[g(v)]²}\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac{g'(v)}{[g(v)]²}\)</div>
+<div class="ex-warn"><b>易错点</b>换元时 \(xg(y)=u\) 得 \(x=u/g(y)\)，别忘除以 g；\(g(y)\ne0\) 保证可除。</div>
+<div class="notes"><b>检验/另解</b>直接链式也可求但显式化更快。</div>` };
+window.EXAMPLE_AI["gs05_s1|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 φ(x±y) 与变限积分 ψ 的 u，比较二阶偏导；用达朗贝尔形式。</div>
+<div class="ex-hint"><b>思路提示</b>\(u\) 的两项 φ 分别给 x+y、x-y；积分项上下限为 x±y，属于一维波动方程形式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(u_x=φ'(x+y)+φ'(x-y)+ψ(x+y)-ψ(x-y)\)；\(u_y=φ'(x+y)-φ'(x-y)+ψ(x+y)+ψ(x-y)\)。</p>
+<p class="ai-step"><b>第2步：二阶。</b>\(u_{xx}=φ''(x+y)+φ''(x-y)+ψ'(x+y)-ψ'(x-y)\)；\(u_{yy}=φ''(x+y)+φ''(x-y)+ψ'(x+y)-ψ'(x-y)\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(u_{xx}=u_{yy}\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>对 y 求导时 φ(x-y) 产生负号两次相乘恢复正；积分上限 x+y、下限 x-y 的 ψ 符号注意。</div>
+<div class="notes"><b>检验/另解</b>这是 \(u_{tt}=a²u_{xx}\) 型波动解的标准结构。</div>` };
+window.EXAMPLE_AI["gs05_s1|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数拉普拉斯算子变换；令 u=xy,v=(x²-y²)/2，用链式求 g_xx+g_yy。</div>
+<div class="ex-hint"><b>思路提示</b>u_x=y,u_y=x；v_x=x,v_y=-y；且 Δu=0,Δv=0，u_x²+u_y²=v_x²+v_y²=x²+y²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(g_x=y f_u+x f_v\)，\(g_y=x f_u-y f_v\)。</p>
+<p class="ai-step"><b>第2步：二阶组合。</b>\(g_{xx}+g_{yy}=(x²+y²)(f_{uu}+f_{vv})+(Δu)f_u+(Δv)f_v\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>Δu=Δv=0，\(f_{uu}+f_{vv}=1\)，故结果 \(x²+y²\)。</p>
+</div>
+<div class="ex-ans">答案：\(x²+y²\)</div>
+<div class="ex-warn"><b>易错点</b>u,v 都是调和函数（Δu=Δv=0）；一阶项消失；交叉项 f_uv 的系数为 \(2u_xv_x+2u_yv_y=0\)。</div>
+<div class="notes"><b>检验/另解</b>u,v 是解析函数实虚部（旋转伸缩），保角变换下 Laplacian 缩放。</div>` };
+window.EXAMPLE_AI["gs05_s1|例7#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶 PDE 通过线性变换化简为 \(u_{\xi\eta}=0\)；选择 a,b 消去二阶项。</div>
+<div class="ex-hint"><b>思路提示</b>\(\xi=x+ay,\eta=x+by\)；代入 \(4u_{xx}+12u_{xy}+5u_{yy}\)，令 \(\xi\xi,\eta\eta\) 系数为0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：系数。</b>\(\xi\xi\) 系数 \(4+12a+5a²=(5a+2)(a+2)\)；\(\eta\eta\) 系数 \(4+12b+5b²\)。</p>
+<p class="ai-step"><b>第2步：根。</b>a,b 分别取 \(-2,-2/5\) 且不同。</p>
+<p class="ai-step"><b>第3步：结论。</b>此时 \(\xi\eta\) 系数 \(8+12(a+b)+10ab\ne0\)，方程化为 \(u_{\xi\eta}=0\)。故 \(\{a,b\}=\{-2,-2/5\}\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=-2,b=-2/5\) 或 \(a=-2/5,b=-2\)</div>
+<div class="ex-warn"><b>易错点</b>两个根对应 a,b 顺序可交换；要确认混合项不也为0（否则退化）。</div>
+<div class="notes"><b>检验/另解</b>这是二阶线性 PDE 特征方程/因式分解法：\(4D_x²+12D_xD_y+5D_y²=(2D_x+D_y)(2D_x+5D_y)? \) 按方向分解。</div>` };
+window.EXAMPLE_AI["gs05_s1|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数+复合函数全微分；先由 \(xe^x-ye^y=ze^z\) 求 dz，再代入 du。</div>
+<div class="ex-hint"><b>思路提示</b>微分原方程：\(e^x(1+x)dx-e^y(1+y)dy=e^z(1+z)dz\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：dz。</b>\(dz=\frac{e^{x-z}(1+x)}{1+z}dx-\frac{e^{y-z}(1+y)}{1+z}dy\)。</p>
+<p class="ai-step"><b>第2步：du。</b>\(du=f_xdx+f_ydy+f_zdz\)，代入上式即可。</p>
+<p class="ai-step"><b>第3步：整理。</b>\(du=[f_x+f_z\frac{e^{x-z}(1+x)}{1+z}]dx+[f_y-f_z\frac{e^{y-z}(1+y)}{1+z}]dy\)。</p>
+</div>
+<div class="ex-ans">答案：\(du=[f_x+f_z\frac{1+x}{1+z}e^{x-z}]dx+[f_y-f_z\frac{1+y}{1+z}e^{y-z}]dy\)</div>
+<div class="ex-warn"><b>易错点</b>对 x 求导时右边 0；\(e^x(1+x)\) 是乘积导数；分母 \(e^z(1+z)\) 或 \(1+z\) 要保留。</div>
+<div class="notes"><b>检验/另解</b>也可用全微分算子 \(d(xe^x-y-e^y-ze^z)=0\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例4#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>一元复合链式：\(u=f(x,y,z),φ(x²,e^y,z)=0,y=\sin x\)，求 du/dx。</div>
+<div class="ex-hint"><b>思路提示</b>先 \(du/dx=f_x+f_y\cos x+f_z dz/dx\)；由 φ 隐式求 \(dz/dx\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：链式。</b>\(u'=f_x+f_y\cos x+f_z z'\)。</p>
+<p class="ai-step"><b>第2步：隐函数。</b>对 φ 求导：\(φ_1\cdot2x+φ_2 e^y\cos x+φ_3 z'=0\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(z'=-(2xφ_1+e^y\cos x φ_2)/φ_3\)，再代回 \(u'\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{du}{dx}=f_x+f_y\cos x-\frac{f_z}{φ_3}(2xφ_1+e^y\cos x\,φ_2)\)</div>
+<div class="ex-warn"><b>易错点</b>φ 的第一个变量 x² 导数为 2x；第二个 e^y 对 x 导数为 e^y cos x；φ_3≠0 保证可除。</div>
+<div class="notes"><b>检验/另解</b>写 \(u=f(x,\sin x,z(x))\) 后逐项链式。</div>` };
+window.EXAMPLE_AI["gs05_s1|例5#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由 \(y=f(x,t)\) 与 \(F(x,y,t)=0\) 确定 y=y(x)，求 dy/dx；全微分/链式消去 t。</div>
+<div class="ex-hint"><b>思路提示</b>\(t=t(x,y)\)，\(y=f(x,t(x,y))\)；对 x 求导得 \(y'=f_x+f_t(t_x+t_y y')\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：隐导。</b>\(t_x=-F_x/F_t,t_y=-F_y/F_t\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(y'(1-f_t t_y)=f_x+f_t t_x\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(y'=\frac{f_x+f_t t_x}{1-f_t t_y}=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{dy}{dx}=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}\)</div>
+<div class="ex-warn"><b>易错点</b>\(t_y\) 带负号，分母是 \(1-f_t(-F_y/F_t)=1+f_tF_y/F_t\)；不要漏负号。</div>
+<div class="notes"><b>检验/另解</b>解线性方程组对 dx 的微分形式也可得。</div>` };
+window.EXAMPLE_AI["gs05_s1|例6#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等值线 \(f(x,y)=C\) 为直线的充要条件；隐函数求 y'' 并令其为0。</div>
+<div class="ex-hint"><b>思路提示</b>\(f_y\ne0\) 可确定 y=y(x)；求导 \(f_x+f_y y'=0\)，再求 y''；直线 ⇔ y''=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(y'=-f_x/f_y\)。</p>
+<p class="ai-step"><b>第2步：二阶。</b>计算得 \(y''=-\frac{f_y²f_{xx}-2f_xf_yf_{xy}+f_x²f_{yy}}{f_y³}\)。</p>
+<p class="ai-step"><b>第3步：等价。</b>因 \(f_y\ne0\)，\(y''=0\Leftrightarrow\) 分子为0，即所给表达式 \(=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x,y)=C\) 为直线 \(\Leftrightarrow f_y²f_{xx}-2f_xf_yf_{xy}+f_x²f_{yy}=0\)</div>
+<div class="ex-warn"><b>易错点</b>要说明 \(f_y\ne0\) 才可写成 y=y(x)；分母 \(f_y^3\) 不为0；分子就是条件。</div>
+<div class="notes"><b>检验/另解</b>对 \(f_x dx+f_y dy=0\) 再微分可得同一式。</div>` };
+window.EXAMPLE_AI["gs05_s2|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限得 f 在原点的展开，再判断复合函数 \(g=f(e^{xy},x²+y²)\) 的极值。</div>
+<div class="ex-hint"><b>思路提示</b>极限式给出 \(f(x,y)=-(x-1)-y+o(ρ)\)，所以 f(1,0)=0,f_x(1,0)=f_y(1,0)=-1；把 u≈1+xy,v≈x²+y² 代入。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开 f。</b>在 (1,0)：\(f=-(x-1)-y+o(\sqrt{(x-1)²+y²})\)。</p>
+<p class="ai-step"><b>第2步：复合。</b>u=e^{xy}=1+xy+o(r²)，v=x²+y²；\(g=f(u,v)=-(u-1)-v+o(r²)=-(xy)-(x²+y²)+o(r²)\)。</p>
+<p class="ai-step"><b>第3步：极值。</b>\(g\approx-(x²+xy+y²)\)；二次型 \(x²+xy+y²\) 正定（矩阵 [[1,1/2],[1/2,1]]），故 g 在 (0,0) 取严格极大值 g(0,0)=f(1,0)=0。</p>
+</div>
+<div class="ex-ans">答案：(0,0) 为严格极大值点，极大值 \(0\)</div>
+<div class="ex-warn"><b>易错点</b>要先读出 f(1,0) 和梯度；u-1≈xy 是一阶项？在 (x,y) 二次；v=x²+y² 也是二次；比较二次型。</div>
+<div class="notes"><b>检验/另解</b>由极限可视为 f 在 (1,0) 的一阶近似，高阶余项为 o(r²) 不影响二次主部。</div>` };
