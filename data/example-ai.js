@@ -669,16 +669,16 @@ window.EXAMPLE_AI["la01_s0|例1.3"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>范德蒙乘积的因子顺序是 \((b-a)(c-a)(c-b)\)，不要写成 \((a-b)(a-c)(b-c)\)；差一个符号。</div>
 <div class="notes"><b>检验/另解</b>取 \(a=1,b=2,c=3\)，结果 \(6\cdot1\cdot2\cdot1=12\)，可直接算行列式核对。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.1"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>判断向量组线性相关性；按定义看是否存在不全为 0 的系数使 \(k_1\alpha_1+\cdots=0\)。</div>
-<div class="ex-hint"><b>思路提示</b>含零向量的向量组必线性相关；两个向量成比例也线性相关；其余可看看能否直接凑出线性关系。</div>
+<div class="ex-type"><b>题型判断</b>用定义判断具体向量组线性相关性；找不全为0的线性关系或验证定义。</div>
+<div class="ex-hint"><b>思路提示</b>(1)含零向量必相关；(2)α2=2α1；(3)α1+α2=α3；(4)写成上三角方程组验证只有零解。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：含零向量。</b>\(\alpha_3=0\)，取 \(0\alpha_1+0\alpha_2+1\alpha_3=0\)，系数不全为 0，故相关。</p>
-<p class="ai-step"><b>第2步：成比例。</b>\(\alpha_2=2\alpha_1\)，所以 \(2\alpha_1-\alpha_2+0\alpha_3=0\)，相关。</p>
-<p class="ai-step"><b>第3步：其余组。</b>用同样的定义寻找不全为 0 的系数；若只有零解则线性无关。</p>
+<p class="ai-step"><b>第1步：(1)。</b>α3=0 ⇒ 相关。</p>
+<p class="ai-step"><b>第2步：(2)(3)。</b>2α1-α2=0；α1+α2-α3=0 ⇒ 相关。</p>
+<p class="ai-step"><b>第3步：(4)。</b>α1=(1,2,3),α2=(0,4,5),α3=(0,0,6)；令组合为0得k1=0,k2=0,k3=0 ⇒ 线性无关。</p>
 </div>
-<div class="ex-ans">答案：给出的几组均按定义判断；含零向量或成比例的组线性相关</div>
-<div class="ex-warn"><b>易错点</b>判断相关必须找“不全为 0”的系数；若只能推出系数全为 0 才是无关。</div>
-<div class="notes"><b>检验/另解</b>把向量组作列排成矩阵，求秩：秩<向量个数则相关。</div>` };
+<div class="ex-ans">答案：(1)相关；(2)相关；(3)相关；(4)线性无关</div>
+<div class="ex-warn"><b>易错点</b>前3组写出非零线性关系即可；第4组是阶梯形基向量，必须验证只有零系数。</div>
+<div class="notes"><b>检验/另解</b>(4)行列式为1*4*6=24≠0，故无关。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>已知 \(A\alpha\) 与 \(\alpha\) 线性相关，求参数；两个非零向量线性相关即坐标成比例，等价于 \(\alpha\) 是 \(A\) 的特征向量。</div>
 <div class="ex-hint"><b>思路提示</b>先算 \(A\alpha\)，再令其与 \(\alpha=(a,1,1)^T\) 成比例。</div>
@@ -830,16 +830,15 @@ window.EXAMPLE_AI["la01_s0|例1.6"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>齐次方程组总有零解，题目说“有非零解”才要求系数行列式为 0；非方阵不能用行列式判。</div>
 <div class="notes"><b>检验/另解</b>分别代入 \(\lambda=1,2\)，求系数矩阵秩是否小于 3。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.3"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>向量组线性相关性的传递：相关组添加向量仍相关；删去向量则不确定。</div>
-<div class="ex-hint"><b>思路提示</b>用定义：若存在不全为 0 的 \(k_i\) 使 \(\sum_{i=1}^s k_i\alpha_i=0\)，添加 \(\alpha_{s+1}\) 时补 \(k_{s+1}=0\) 仍不全为 0。</div>
+<div class="ex-type"><b>题型判断</b>相关向量组添加/删去向量的相关性判定。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 原相关关系的系数补上0仍非零，故加向量后必相关；(2) 删去向量后原关系可能失效，不能确定。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：添加向量。</b>原相关关系 \(k_1\alpha_1+\cdots+k_s\alpha_s=0\) 可写成 \(k_1\alpha_1+\cdots+k_s\alpha_s+0\alpha_{s+1}=0\)，系数不全为 0，所以添加后仍相关。</p>
-<p class="ai-step"><b>第2步：删去向量。</b>去掉 \(\alpha_s\) 后，原来的非零关系可能不再成立，因此 \(\alpha_1,\dots,\alpha_{s-1}\) 的相关性不确定。</p>
-<p class="ai-step"><b>第3步：结论。</b>相关组的“超组”必相关；子组不一定相关。</p>
+<p class="ai-step"><b>第1步：(1)。</b>存在不全为0的k_i使∑k_iα_i=0；补k_{s+1}=0，新组仍有非零关系，必相关。</p>
+<p class="ai-step"><b>第2步：(2)。</b>例如α1=(1,0),α2=(0,1),α3=(1,1)相关，但删去α3后α1,α2无关；故不确定。</p>
 </div>
-<div class="ex-ans">答案：(1) 必相关；(2) 不确定</div>
-<div class="ex-warn"><b>易错点</b>“相关组加向量仍相关”成立；反过来“相关组删向量仍相关”不成立。</div>
-<div class="notes"><b>检验/另解</b>取 \(\alpha_1=(1,0),\alpha_2=(2,0)\) 相关，删去一个后只剩一个非零向量则无关。</div>` };
+<div class="ex-ans">答案：(1)必线性相关；(2)线性相关性不确定</div>
+<div class="ex-warn"><b>易错点</b>相关组添加向量必相关；删去向量可能变无关，不能直接断言。</div>
+<div class="notes"><b>检验/另解</b>用“部分组无关则原组无关”的逆否理解。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>正交矩阵的定义与性质：\(AA^T=A^TA=E\)。</div>
 <div class="ex-hint"><b>思路提示</b>由 \(AA^T=E\) 得 \(A^{-1}=A^T\)；两边取行列式得 \(|A|^2=1\)。</div>
@@ -2391,27 +2390,27 @@ window.EXAMPLE_AI["la02_s0|例2.34"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>提取后要检查左右因式顺序：\((A-B)X(A+B)\)；求逆后顺序保持左逆在左。</div>
 <div class="notes"><b>检验/另解</b>代回原方程验证。</div>` };
 window.EXAMPLE_AI["la02_s0|例2.35"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>已知伴随矩阵和矩阵方程求 \(B\)；先求 \(|A|\)，再化方程并用 \(A^*\) 消去 \(A\)。</div>
-<div class="ex-hint"><b>思路提示</b>\(|A^*|=|A|^{n-1}\)，这里 \(n=4\)；方程右乘 A 得 \((A-E)B=3A\)，再左乘 \(A^*\)。</div>
+<div class="ex-type"><b>题型判断</b>已知A*与矩阵方程求B；用|A*|=|A|^{n-1}和A*A=|A|E消A。</div>
+<div class="ex-hint"><b>思路提示</b>n=4，|A|³=8⇒|A|=2；原方程右乘A得(A-E)B=3A；左乘A*得(2E-A*)B=6E。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：\(|A|\)。</b>\(|A^*|=8=|A|^3\Rightarrow|A|=2\)。</p>
-<p class="ai-step"><b>第2步：化方程。</b>\(ABA^{-1}=BA^{-1}+3E\)，右乘 A：\(AB=B+3A\Rightarrow(A-E)B=3A\)。</p>
-<p class="ai-step"><b>第3步：消 A。</b>左乘 \(A^*\)：\((2E-A^*)B=6E\)，故 \(B=6(2E-A^*)^{-1}\)，代入矩阵计算得结果。</p>
+<p class="ai-step"><b>第1步：增广。</b>原式 \(ABA^{-1}=BA^{-1}+3E\)，右乘A：AB=B+3A ⇒ (A-E)B=3A。</p>
+<p class="ai-step"><b>第2步：消A。</b>左乘A*：A*A B-A* B=3A*A ⇒(2E-A*)B=6E。</p>
+<p class="ai-step"><b>第3步：求逆相乘。</b>2E-A*= [[1,0,0,0],[0,1,0,0],[-1,0,1,0],[0,3,0,-6]]，逆矩阵为 [[1,0,0,0],[0,1,0,0],[1,0,1,0],[0,1/2,0,-1/6]]；B=6倍，得答案矩阵。</p>
 </div>
-<div class="ex-ans">答案：按 \(B=6(2E-A^*)^{-1}\) 计算，结果为 \(\begin{pmatrix}6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1\end{pmatrix}\)</div>
-<div class="ex-warn"><b>易错点</b>\(|A^*|=|A|^{n-1}\) 中 \(n=4\) 不是 3；左乘 \(A^*\) 后 \(A^*A=|A|E=2E\)。</div>
-<div class="notes"><b>检验/另解</b>求出 B 后回代方程检验。</div>` };
+<div class="ex-ans">答案：\(B=\begin{pmatrix}6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(|A^*|=|A|^{n-1}\) 中 n=4；乘A*后 \(A^*A=2E\)；最后 6 倍不要漏。</div>
+<div class="notes"><b>检验/另解</b>验算 (2E-A*)B=6E。</div>` };
 window.EXAMPLE_AI["la02_s0|例2.36"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>解矩阵方程 \(AX=B\) 但 A 不可逆；按列解非齐次线性方程组。</div>
-<div class="ex-hint"><b>思路提示</b>把 X 按列分块，每一列解 \(Ax=b_j\)；对增广矩阵行化简求通解。</div>
+<div class="ex-type"><b>题型判断</b>矩阵方程AX=B且A不可逆；按列解非齐次线性方程组。</div>
+<div class="ex-hint"><b>思路提示</b>把X按列分块，每列解Ax=bj；增广矩阵行化简，自由变量分别记s1,s2,s3。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：行化简。</b>对 \((A|B)\) 作初等行变换，得行最简形。</p>
-<p class="ai-step"><b>第2步：按列解。</b>自由未知量取 0 得一个特解，齐次方向为 \((-3,1,0)^T\)。</p>
-<p class="ai-step"><b>第3步：写通解。</b>每一列 \(x=x_p+k(-3,1,0)^T\)，三列参数可分别取 \(k_1,k_2,k_3\)；取参数 0 得 \(X_0=\begin{pmatrix}-1&-7&4\\0&0&0\\1&2&-1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第1步：行化简。</b>(A|B)化简得每列一个特解加一维齐次方向(-3,1,0)。</p>
+<p class="ai-step"><b>第2步：三列。</b>x列=(-1,0,1)+s1(-3,1,0)；y列=(-7,0,2)+s2(-3,1,0)；z列=(4,0,-1)+s3(-3,1,0)。</p>
+<p class="ai-step"><b>第3步：矩阵形式。</b>直接写成X的通式。</p>
 </div>
-<div class="ex-ans">答案：按列解 \(Ax=b_j\)，通解含三个自由参数；一个特解为 \(X_0=\begin{pmatrix}-1&-7&4\\0&0&0\\1&2&-1\end{pmatrix}\)（再加零空间列组合）</div>
-<div class="ex-warn"><b>易错点</b>A 不可逆，不能写 \(X=A^{-1}B\)；X 的每一列可独立取不同自由参数。</div>
-<div class="notes"><b>检验/另解</b>把特解代回 \(AX=B\) 验证。</div>` };
+<div class="ex-ans">答案：\(X=\begin{pmatrix}-1-3s_1&-7-3s_2&4-3s_3\\s_1&s_2&s_3\\1&2&-1\end{pmatrix}\)（s1,s2,s3任意）</div>
+<div class="ex-warn"><b>易错点</b>A不可逆不能写A^{-1}B；每一列自由参数可不同；齐次方向是(-3,1,0)。</div>
+<div class="notes"><b>检验/另解</b>代回AX=B逐列验证。</div>` };
 window.EXAMPLE_AI["gs01_s0|例4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>变上限积分函数的奇偶性与单调性证明；先化简 \(F(x)=x\int_0^x f(t)dt-2\int_0^x t f(t)dt\)。</div>
 <div class="ex-hint"><b>思路提示</b>(1) 用换元 \(t=-u\) 证明 \(F(-x)=F(x)\)；(2) 求导 \(F'(x)=\int_0^x f(t)dt+x f(x)-2xf(x)=\int_0^x f(t)dt-xf(x)\)，再用积分中值/单调性判断符号。</div>
@@ -5662,15 +5661,16 @@ window.EXAMPLE_AI["gs06_s0|例3#4"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>f>0保证可积分1/f；也可以二重积分∫∫(f(x)/f(y)+f(y)/f(x))≥2。</div>
 <div class="notes"><b>检验/另解</b>取f=1等号成立。</div>` };
 window.EXAMPLE_AI["gs06_s0|例4#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>交换累次积分次序计算；化为一元积分。</div>
-<div class="ex-hint"><b>思路提示</b>1) 交换：∫0^2dy∫0^y e^{-y²}dx=∫0^2 y e^{-y²}dy=(1-e^{-4})/2；2) 合并区域后交换次序/分部。</div>
+<div class="ex-type"><b>题型判断</b>交换累次积分次序计算；画区域统一先对x或y积分。</div>
+<div class="ex-hint"><b>思路提示</b>1) 区域0≤x≤2,x≤y≤2→换序0≤y≤2,0≤x≤y；2) 两区域合并为1≤y≤2,y≤x≤y²；3) 极坐标化。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：(1)。</b>区域0≤x≤2,x≤y≤2；换序0≤y≤2,0≤x≤y；积分 (1-e^{-4})/2。</p>
-<p class="ai-step"><b>第2步：(2)。</b>两区域并/交换后对x先积，区域统一为y? 再对 sin 型积分作分部计算。</p>
+<p class="ai-step"><b>第1步：(1)。</b>∫0^2dy∫0^y e^{-y²}dx=∫0^2 y e^{-y²}dy=(1-e^{-4})/2。</p>
+<p class="ai-step"><b>第2步：(2)。</b>合并后∫1^2dy∫_y^{y²}sin(πx/(2y))dx=-(2/π)∫1^2 y cos(πy/2)dy=4/π²+8/π³。</p>
+<p class="ai-step"><b>第3步：(3)。</b>极坐标区域得 ∫_{-π/4}^0dθ∫_0^{-2asinθ} ρ/√(4a²-ρ²)dρ=(π-2√2)a/2。</p>
 </div>
-<div class="ex-ans">答案：1) \(\frac{1-e^{-4}}2\)；2) 交换次序后化为一元积分计算</div>
-<div class="ex-warn"><b>易错点</b>e^{-y²}无初等原函数，必须先换序；第二题区域要合并避免重复。</div>
-<div class="notes"><b>检验/另解</b>画区域辅助。</div>` };
+<div class="ex-ans">答案：1) \(\frac{1-e^{-4}}2\)；2) \(\frac4{\pi²}+\frac8{\pi³}\)；3) \(\frac{\pi-2\sqrt2}{2}a\)</div>
+<div class="ex-warn"><b>易错点</b>第2问两区域先合并成统一区域再换序；第3问极坐标上限 \(-2a\sinθ\)，θ∈[-π/4,0]。</div>
+<div class="notes"><b>检验/另解</b>画区域辅助换序。</div>` };
 window.EXAMPLE_AI["gs06_s0|例4#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>二重变限积分极限；分母等价无穷小，分子用中值/换序。</div>
 <div class="ex-hint"><b>思路提示</b>分母1-e^{-x³}~x³；内层 ∫_x^{√t} f≈f(0,0)(√t-x)=-(√t-x)（f(0,0)=-1）。</div>
