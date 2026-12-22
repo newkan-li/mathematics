@@ -8742,3 +8742,74 @@ window.EXAMPLE_AI["jc10_s0|例15"] = { html: String.raw`
 <div class="ex-ans">答案：\(\begin{cases}2x_1-3x_2+x_3=0\\-2x_1+2x_2+x_4=0\end{cases}\)</div>
 <div class="ex-warn"><b>易错点</b>基础解系2个向量⇒n-r=2⇒r=2，取两正交行即可。</div>
 <div class="notes"><b>检验/另解</b>代η1,η2验证为0。</div>` };
+/* 零基础 jc10_s0 前10题 */
+window.EXAMPLE_AI["jc10_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程组基础解系/通解；行最简形。</div>
+<div class="ex-hint"><b>思路提示</b>RREF：x1=8x3-7x4,x2=-6x3+5x4；自由x3,x4；基(8,-6,1,0),(-7,5,0,1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：RREF。</b>主元列1,2，自由3,4。</p><p class="ai-step"><b>第2步：通解。</b>两基向量线性组合。</p></div>
+<div class="ex-ans">答案：\(x=k_1(8,-6,1,0)^T+k_2(-7,5,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>自由变量赋值法；主元用自由变量表示。</div>
+<div class="notes"><b>检验/另解</b>代回方程。</div>` };
+window.EXAMPLE_AI["jc10_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程组求通解；行最简形。</div>
+<div class="ex-hint"><b>思路提示</b>RREF：x1=3x3,x2=-x3,x4=0；x3自由；基(3,-1,1,0)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：RREF。</b>主元1,2,4，自由3。</p><p class="ai-step"><b>第2步：基。</b>(3,-1,1,0)。</p></div>
+<div class="ex-ans">答案：\(x=k(3,-1,1,0)^T\)</div>
+<div class="ex-warn"><b>易错点</b>x4=0不是自由；n-r=1。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc10_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>选择系数矩阵使给定向量为解；列关系。</div>
+<div class="ex-hint"><b>思路提示</b>α1解⇒col1+2col3=0；α2解⇒col2-col3=0；检验选项，满足二者选D。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：条件。</b>Aα1=0,Aα2=0。</p><p class="ai-step"><b>第2步：检验。</b>列满足上述关系。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>逐个代Aα=0；注意α=(1,0,2)给第一列+2第三列。</div>
+<div class="notes"><b>检验/另解</b>矩阵乘向量。</div>` };
+window.EXAMPLE_AI["jc10_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>转置矩阵零空间维数；A 5x4。</div>
+<div class="ex-hint"><b>思路提示</b>A零空间维2 ⇒r(A)=4-2=2；A^T为4x5 ⇒维数5-r(A^T)=5-2=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：r(A)。</b>2。</p><p class="ai-step"><b>第2步：维数。</b>5-2=3。</p></div>
+<div class="ex-ans">答案：D（3个线性无关解）</div>
+<div class="ex-warn"><b>易错点</b>A^T是4×5，未知数5个，不是4个。</div>
+<div class="notes"><b>检验/另解</b>r(A^T)=r(A)。</div>` };
+window.EXAMPLE_AI["jc10_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次方程组通解；行最简形。</div>
+<div class="ex-hint"><b>思路提示</b>RREF主元1-4，自由x5；特解(2,-2,4,-2,0)，基(-4,8,-16,9,3)（乘3后）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特解。</b>x5=0得(2,-2,4,-2,0)。</p><p class="ai-step"><b>第2步：齐次基。</b>x5=1与通解系数得(-4/3,8/3,-16/3,3,1)。</p></div>
+<div class="ex-ans">答案：\((2,-2,4,-2,0)^T+k(-4,8,-16,9,3)^T\)</div>
+<div class="ex-warn"><b>易错点</b>自由变量x5；特解+齐次。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc10_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次方程组通解；两个自由变量。</div>
+<div class="ex-hint"><b>思路提示</b>RREF：x1=2/3-4/3x2+1/3x4，x3=1-3x4；x2,x4自由。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特解。</b>(2/3,0,1,0)。</p><p class="ai-step"><b>第2步：齐次基。</b>x2=1: (-4/3,1,0,0)；x4=1:(1/3,0,-3,1)。</p></div>
+<div class="ex-ans">答案：\((2/3,0,1,0)^T+k_1(-4/3,1,0,0)^T+k_2(1/3,0,-3,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>主元x1,x3；n-r=2。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc10_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数方程组无穷多解；det=0+相容检验。</div>
+<div class="ex-hint"><b>思路提示</b>det=-(a-4)(a+1)=0；a=-1代入矛盾无解；a=4相容；解x=(-3t,4-t,t)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：det。</b>a=4或-1。</p><p class="ai-step"><b>第2步：检验。</b>a=-1矛盾；a=4无穷多解。</p><p class="ai-step"><b>第3步：通解。</b>(-3t,4-t,t)。</p></div>
+<div class="ex-ans">答案：\(a=4\)；通解 \(x=(-3t,4-t,t)^T\)</div>
+<div class="ex-warn"><b>易错点</b>det=0只是候选，还要检查增广矩阵相容；a=-1无解。</div>
+<div class="notes"><b>检验/另解</b>增广矩阵行化简。</div>` };
+window.EXAMPLE_AI["jc10_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数方程组有解条件/通解。</div>
+<div class="ex-hint"><b>思路提示</b>消去x1得x2+2x3-2x4=-2与x2+a x3-a x4=-1 ⇒(a-2)(x3-x4)=1 ⇒a≠2时有解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：消元。</b>得(a-2)(x3-x4)=1。</p><p class="ai-step"><b>第2步：有解。</b>a≠2；令x4=t，x3=t+1/(a-2)，x2=-1-a/(a-2)，再求x1。</p></div>
+<div class="ex-ans">答案：\(a\ne2\) 时有解；通解含自由参数t（按上式回代）</div>
+<div class="ex-warn"><b>易错点</b>a=2出现0=1矛盾；x2由第二式回代。</div>
+<div class="notes"><b>检验/另解</b>增广矩阵秩。</div>` };
+window.EXAMPLE_AI["jc10_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次三个解求通解；差得齐次解。</div>
+<div class="ex-hint"><b>思路提示</b>n-r=1；A(α2+α3-2α1)=2b-2b=0，非零齐次解η=(-2,-3,-4,-5)；通解α1+kη。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：齐次方向。</b>α2+α3-2α1。</p><p class="ai-step"><b>第2步：通解。</b>α1+k(α2+α3-2α1)。</p></div>
+<div class="ex-ans">答案：\(x=(1,2,3,4)^T+k(-2,-3,-4,-5)^T\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接用α1,α2,α3；利用α2+α3=2α1+η。</div>
+<div class="notes"><b>检验/另解</b>非齐次解结构。</div>` };
+window.EXAMPLE_AI["jc10_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象方程组Ax=β通解；已知列关系。</div>
+<div class="ex-hint"><b>思路提示</b>β=α1+α2+α3+α4 ⇒特解(1,1,1,1)；齐次关系α1-2α2+α3=0给(1,-2,1,0)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特解。</b>(1,1,1,1)。</p><p class="ai-step"><b>第2步：零空间。</b>α1=2α2-α3 ⇒(1,-2,1,0)。</p><p class="ai-step"><b>第3步：通解。</b>相加k。</p></div>
+<div class="ex-ans">答案：\(x=(1,1,1,1)^T+k(1,-2,1,0)^T\)</div>
+<div class="ex-warn"><b>易错点</b>α2,α3,α4无关⇒零空间维1；β坐标(1,1,1,1)。</div>
+<div class="notes"><b>检验/另解</b>Ax=β验证。</div>` };
