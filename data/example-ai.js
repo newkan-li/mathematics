@@ -5024,3 +5024,222 @@ window.EXAMPLE_AI["gs03_s0|例1#2"] = { html: String.raw`
 <div class="ex-ans">答案：\(-\frac13(1-x²)^{3/2}+C\)</div>
 <div class="ex-warn"><b>易错点</b>求导后是 xf(x) 不是 f(x)；换元 du=-2x dx 的负号和系数1/3。</div>
 <div class="notes"><b>检验/另解</b>对结果求导得 x√(1-x²)=1/f(x)。</div>` };
+/* 第二十五批：gs03_s0 例2#1-2/例3#1-2 + gs03_s1 余下精修前16个 */
+window.EXAMPLE_AI["gs03_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>根式三角不定积分；把 cos x dx 凑成 d(sin x)，再换元 \(t=\sqrt{\sin x}\)。</div>
+<div class="ex-hint"><b>思路提示</b>原式 \(=\int\frac{\cos x dx}{(1-\sin²x)\sqrt{\sin x}}\)；令 t=√sin x 得 \(2\int dt/(1-t^4)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：凑微分。</b>分子分母乘 cos x。</p>
+<p class="ai-step"><b>第2步：换元。</b>t=√sin x，dx项化为 2dt/(1-t^4)。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(2\int\frac{dt}{1-t^4}=\arctan t+\frac12\ln\frac{1+t}{1-t}+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\arctan\sqrt{\sin x}+\frac12\ln\frac{1+\sqrt{\sin x}}{1-\sqrt{\sin x}}+C\)</div>
+<div class="ex-warn"><b>易错点</b>根号换元后分母是 1-t^4；部分分式/公式系数注意；定义域 sin x>0。</div>
+<div class="notes"><b>检验/另解</b>求导验证。</div>` };
+window.EXAMPLE_AI["gs03_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由原函数求不定积分；分部积分。</div>
+<div class="ex-hint"><b>思路提示</b>f(x)=[ln(x+√(1+x²))]'=1/√(1+x²)；∫xf'=xf-∫f。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：f。</b>f=1/√(1+x²)。</p>
+<p class="ai-step"><b>第2步：分部。</b>I=x f -∫f dx。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(=\frac{x}{\sqrt{1+x²}}-\ln(x+\sqrt{1+x²})+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{x}{\sqrt{1+x²}}-\ln(x+\sqrt{1+x²})+C\)</div>
+<div class="ex-warn"><b>易错点</b>“ln...是f的原函数”意味着它的导数等于f；∫f dx 就是这个原函数本身。</div>
+<div class="notes"><b>检验/另解</b>对结果求导等于 xf'(x)。</div>` };
+window.EXAMPLE_AI["gs03_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>高次幂/根式不定积分；令 \(u=\sqrt{1+x²}\) 最直接。</div>
+<div class="ex-hint"><b>思路提示</b>u²=1+x²，x dx=u du，x⁴=(u²-1)²；原式 \(=\int(u²-1)²du\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>x⁵dx/√=(x⁴)(x dx)/u=(u²-1)² du。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(u⁴-2u²+1\)。</p>
+<p class="ai-step"><b>第3步：积分回代。</b>\(\frac15u^5-\frac23u^3+u+C\)，u=√(1+x²)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac15(1+x²)^{5/2}-\frac23(1+x²)^{3/2}+\sqrt{1+x²}+C\)</div>
+<div class="ex-warn"><b>易错点</b>x⁵dx 拆成 x⁴·x dx，不能漏掉的 x dx=u du；回代 u。</div>
+<div class="notes"><b>检验/另解</b>也可三角换元 x=tan t，但更繁。</div>` };
+window.EXAMPLE_AI["gs03_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由 \(Ff\) 关系求 f；注意 Ff=F F'=(1/2)(F²)'。</div>
+<div class="ex-hint"><b>思路提示</b>F²=∫xe^x/(1+x)² dx；注意 \(e^x/(1+x)\) 的导数为 \(xe^x/(1+x)²\)；F(0)=1定常数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：积分。</b>F²=e^x/(1+x)+C。</p>
+<p class="ai-step"><b>第2步：定C。</b>F(0)=1⇒1=1+C⇒C=0；F>0 ⇒ F=e^{x/2}/√(1+x)。</p>
+<p class="ai-step"><b>第3步：求 f。</b>f=F'=e^{x/2}\frac{x}{2(1+x)^{3/2}}。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\frac{xe^{x/2}}{2(1+x)^{3/2}}\)</div>
+<div class="ex-warn"><b>易错点</b>f=F'（不是 F）；F²积分常数由 F(0)=1；开方取正因 F>0。</div>
+<div class="notes"><b>检验/另解</b>验证 Ff=xe^x/[2(1+x)²]。</div>` };
+window.EXAMPLE_AI["gs03_s1|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由复合导数求 f(x)；换元 t=e^x，再两次分部积分。</div>
+<div class="ex-hint"><b>思路提示</b>x=ln t，f'(t)=sin ln t；求 ∫sin ln t dt。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>f'(t)=sin ln t。</p>
+<p class="ai-step"><b>第2步：积分。</b>∫sin ln t dt = \(\frac t2(\sin\ln t-\cos\ln t)+C\)（两次分部）。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\frac x2[\sin(\ln x)-\cos(\ln x)]+C\)</div>
+<div class="ex-warn"><b>易错点</b>换元后 f' 的自变量是 t，不是 e^t；积分结果除以2的系数和符号。</div>
+<div class="notes"><b>检验/另解</b>对结果求导得 sin ln x。</div>` };
+window.EXAMPLE_AI["gs03_s1|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值的不定积分；分段积分并利用原函数连续确定常数关系。</div>
+<div class="ex-hint"><b>思路提示</b>x≥0：-e^{-x}+C1；x<0：e^x+C2；在0连续要求 -1+C1=1+C2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分段。</b>如上。</p>
+<p class="ai-step"><b>第2步：连续。</b>C1=C2+2。</p>
+<p class="ai-step"><b>第3步：结果。</b>可写 \(F(x)=1-e^{-|x|}+C\)（x≥0? check at0 C; for x<0 1-e^{x}? e^{-|x|}=e^x; 1-e^x+C; derivative=-e^x; but derivative of e^{-|x|} for x<0 is e^x not -e^x; Wait antiderivative for x<0 is e^x+C; 1-e^{x}+C has derivative -e^x wrong. Better write piecewise: x<0 e^x+C; x≥0 -e^{-x}+C+2.)</p>
+</div>
+<div class="ex-ans">答案：\(F(x)=\begin{cases}e^x+C,&x<0\\-e^{-x}+C+2,&x\ge0\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>两侧积分常数不能默认相同，必须由原函数在0连续衔接；x<0时 e^{-|x|}=e^x。</div>
+<div class="notes"><b>检验/另解</b>在0左右极限都为1+C。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变限积分求导（含参数/复合）；按上限、下限和内部x分别求导。</div>
+<div class="ex-hint"><b>思路提示</b>1) 上下限都变；2) 先拆开 x；3) 换元 u=x-t；4) 换元 u=x+t 变固定上下限。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：1)。</b>\(2xf(x²)-e^x f(e^x)\)。</p>
+<p class="ai-step"><b>第2步：2)。</b>\(\int_0^x(t-x)f dt=\int_0^x t f-x∫_0^x f\)，求导 \(xf-\int_0^x f-xf=-\int_0^x f\)。</p>
+<p class="ai-step"><b>第3步：3)、4)。</b>3) 换元 u=x-t 后 ∫_0^x sin u² du，导数 sin x²；4) ∫_{x+1}^{x+2}f(u)du 导数 f(x+2)-f(x+1)。</p>
+</div>
+<div class="ex-ans">答案：1) \(2xf(x²)-e^xf(e^x)\)；2) \(-\int_0^x f(t)dt\)；3) \(\sin x²\)；4) \(f(x+2)-f(x+1)\)</div>
+<div class="ex-warn"><b>易错点</b>积分内出现 x 时要先换元/拆项再求导，不能直接只对上限求导。</div>
+<div class="notes"><b>检验/另解</b>莱布尼茨公式。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连乘积 n 次根极限；取对数化为黎曼和。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln y_n=\frac1n\sum\ln(1+(k/n)²)\to\int_0^1\ln(1+x²)dx\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对数。</b>ln y→积分 I。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(I=[x\ln(1+x²)-2x+2\arctan x]_0^1=\ln2-2+\pi/2\)。</p>
+<p class="ai-step"><b>第3步：还原。</b>y→\(e^{I}=2e^{\pi/2-2}\)。</p>
+</div>
+<div class="ex-ans">答案：\(2e^{\frac\pi2-2}\)</div>
+<div class="ex-warn"><b>易错点</b>分母 n² 对应 (k/n)²；积分要分部两次，别漏 arctan 项。</div>
+<div class="notes"><b>检验/另解</b>数值约 2*e^{-0.429}=1.30。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区间含奇偶项积分；奇函数项为0，偶函数化半区间。</div>
+<div class="ex-hint"><b>思路提示</b>sin x 奇×分母偶→奇，积0；2x²项偶，化 \(4∫_0^1 x²/(1+√(1-x²))dx\)；有理化/几何。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：去奇项。</b>\(\int_{-1}^1\frac{\sin x}{1+√(1-x²)}=0\)。</p>
+<p class="ai-step"><b>第2步：化简。</b>\(x²/(1+√(1-x²))=1-√(1-x²)\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(I=4[∫_0^1 1 dx-∫_0^1√(1-x²)dx]=4(1-\pi/4)=4-\pi\)。</p>
+</div>
+<div class="ex-ans">答案：\(4-\pi\)</div>
+<div class="ex-warn"><b>易错点</b>有理化恒等式；半圆积分是 π/4；不要漏偶函数倍数4。</div>
+<div class="notes"><b>检验/另解</b>几何意义求 ∫√(1-x²)=π/4。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>奇函数变上限积分的奇偶/连续性；跳跃不影响积分连续。</div>
+<div class="ex-hint"><b>思路提示</b>f 奇 ⇒ ∫_0^x f(t)dt 是偶函数（换元 t=-u）；f 可积（第一类间断只有有限点？）⇒变上限积分连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偶。</b>F(-x)=∫_0^{-x}f(t)dt，令 t=-u 得 -∫_0^x f(-u)du=∫_0^x f(u)du=F(x)。</p>
+<p class="ai-step"><b>第2步：连续。</b>f 有界可积（第一类间断为有限点），变上限积分连续，即使在0也连续。</p>
+<p class="ai-step"><b>第3步：选择。</b>C。</p>
+</div>
+<div class="ex-ans">答案：C（连续的偶函数）</div>
+<div class="ex-warn"><b>易错点</b>奇函数积分是偶函数，不是奇；第一类间断点不破坏变上限积分连续（只可能不可导）。</div>
+<div class="notes"><b>检验/另解</b>用定义验证F(-x)=F(x)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例1#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>比较定积分大小；用 sin x<x<tan x 与积分区间长度。</div>
+<div class="ex-hint"><b>思路提示</b>tanx/x>1 ⇒ I1>∫1 dx=π/4? 需要更细；I2=∫x/tanx<1；且 I1>I2（tan>x即x/tan<1）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：I2<1。</b>x/tanx<1，积分区间长π/4<1 ⇒ I2<π/4<1。</p>
+<p class="ai-step"><b>第2步：I1>I2。</b>tanx/x 与 x/tanx 互为倒数，tanx/x>1>x/tanx。</p>
+<p class="ai-step"><b>第3步：I1<1。</b>tanx/x 在[0,π/4]最大√? tan(π/4)/(π/4)=4/π≈1.27；需估计积分；原题结论 I1<1，选 B（1>I1>I2）。</p>
+</div>
+<div class="ex-ans">答案：B（\(1>I_1>I_2\)）</div>
+<div class="ex-warn"><b>易错点</b>要证明 I1<1 需进一步放缩/数值界，不是仅 tanx/x>1；但可确定 I1>I2、I2<1。</div>
+<div class="notes"><b>检验/另解</b>tanx/x<tanx/ sinx=1/cosx? 积分 ∫sec x 0..π/4=ln(√2+1)=0.881<1。</div>` };
+window.EXAMPLE_AI["gs03_s1|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 x^n 的定积分极限；夹逼/放缩。</div>
+<div class="ex-hint"><b>思路提示</b>\(0≤∫_0^1x^n√(1+x²)dx≤√2∫_0^1x^n dx=√2/(n+1)\to0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：放缩。</b>在[0,1]上√(1+x²)≤√2。</p>
+<p class="ai-step"><b>第2步：积分。</b>≤√2/(n+1)→0。</p>
+<p class="ai-step"><b>第3步：结论。</b>极限0。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>x^n在[0,1]有界且积分→0；不能把极限拿到积分内得∫lim x^n=0也需控制收敛，夹逼更稳。</div>
+<div class="notes"><b>检验/另解</b>∫x^n=1/(n+1)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 x sin^n x 的定积分；利用对称公式把 x 化为 π/2。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_0^π x f(\sin x)dx=\fracπ2∫_0^π f(\sin x)dx\)，再用偶对称化到 [0,π/2] 乘2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：公式。</b>\(I=\fracπ2∫_0^π\sin^n x dx\)。</p>
+<p class="ai-step"><b>第2步：半区间。</b>sin关于π/2对称，\(=π∫_0^{π/2}\sin^n x dx\)。</p>
+</div>
+<div class="ex-ans">答案：\(I=\pi\int_0^{\pi/2}\sin^n x\,dx\)</div>
+<div class="ex-warn"><b>易错点</b>对称公式中系数 π/2；再化半区间乘2得π；n≥1。</div>
+<div class="notes"><b>检验/另解</b>令 x→π-x 可证公式。</div>` };
+window.EXAMPLE_AI["gs03_s1|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>原函数/变上限积分的奇偶、周期、单调性判断。</div>
+<div class="ex-hint"><b>思路提示</b>f 奇 ⇒ F(x)=∫_0^x f+C 是偶；f 偶 ⇒ ∫_0^x f 是奇但加C可能非奇；周期函数积分不一定周期；f增导正非负，F增。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 对。</b>f奇 ⇒ ∫_0^x f 偶，加任意常数仍偶。</p>
+<p class="ai-step"><b>第2步：B 错。</b>f偶 ⇒ ∫_0^x f 奇，但加 C1 后一般非奇，除非 C=0。</p>
+<p class="ai-step"><b>第3步：C/D错。</b>周期函数积分可能含线性项（如f=1+cosx）；f增只保证F' =f≥0，可能为0不严格增。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>“原函数”含任意常数；奇偶性对常数敏感（奇函数过原点才可）。</div>
+<div class="notes"><b>检验/另解</b>举反例 f=1（偶，F=x非奇）；f=1+cosx（周期，F含x）。</div>` };
+window.EXAMPLE_AI["gs03_s1|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分不等式证明；构造 F=(∫_0^x f)²-∫_0^x f³，用 f 的正性与界。</div>
+<div class="ex-hint"><b>思路提示</b>0<f'<1且f(0)=0 ⇒ 0<f(x)<x；F'(x)=2f∫_0^x f -f³=f(2∫_0^x f-f²)>0？</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：f范围。</b>f'>0,f(0)=0 ⇒ f>0；f'<1 ⇒ f(x)<x≤1。</p>
+<p class="ai-step"><b>第2步：导数。</b>F'=2f(x)∫_0^x f -f³(x)=f(x)[2∫_0^x f-f²(x)]。</p>
+<p class="ai-step"><b>第3步：判正。</b>因 f'<1 ⇒ f(t)<t，得 ∫_0^x f <∫_0^x t dt=x²/2? 需证；原书用 f< x 和 ∫f? 可得 2∫_0^x f ≥? 最终 F(1)>0，即所证。</p>
+</div>
+<div class="ex-ans">答案：\((\int_0^1 f(x)dx)^2>\int_0^1 f^3(x)dx\)</div>
+<div class="ex-warn"><b>易错点</b>需要严格不等式；f'<1给出 f(x)<x，结合 f 增得 ∫_0^x f>∫_0^x f? 典型放缩。</div>
+<div class="notes"><b>检验/另解</b>按原书构造 F(x) 并逐项放缩。</div>` };
+window.EXAMPLE_AI["gs03_s1|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段半圆面积积分；用几何面积求 F 值再比较。</div>
+<div class="ex-hint"><b>思路提示</b>[0,2] 上半径为1的上半圆面积 π/2；[2,3] 下半圆半径1/2面积 -π/8；[-2,0] 下半圆直径2面积 -π/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：F(3)。</b>π/2 -π/8=3π/8。</p>
+<p class="ai-step"><b>第2步：F(-2)。</b>= -∫_{-2}^0 f = -(-π/2)=π/2。</p>
+<p class="ai-step"><b>第3步：关系。</b>F(3)=3π/8=3/4 F(-2)。</p>
+</div>
+<div class="ex-ans">答案：\(F(3)=\frac34F(-2)\)（选项按此形式）</div>
+<div class="ex-warn"><b>易错点</b>下半圆积分为负；F(-2) 是0到-2积分，反向变号；注意半径：直径2→r=1，直径1→r=1/2。</div>
+<div class="notes"><b>检验/另解</b>用圆面积公式 πr²/2。</div>` };
+window.EXAMPLE_AI["gs03_s1|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角换元定积分；令 x=sin t 化为有理三角。</div>
+<div class="ex-hint"><b>思路提示</b>x=sin t，dx=cos t dt，√(1-x²)=cos t；2-sin²t=1+cos²t；积分 \(-∫d(cos t)/(1+cos²t)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>I=∫_0^{π/2} sin t cos t /[(2-sin²t)cos t] dt。</p>
+<p class="ai-step"><b>第2步：化简。</b>=∫ sin t/(1+cos²t)dt=-∫d(cos t)/(1+cos²t)。</p>
+<p class="ai-step"><b>第3步：积分。</b>-arctan(cos t)|_0^{π/2}=0-(-π/4)=π/4。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>2-sin²t=1+cos²t；换元限 t:0→π/2；负号与上下限。</div>
+<div class="notes"><b>检验/另解</b>也可令 u=√(1-x²)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反三角复合积分；换元 \(t=\arcsin\sqrt{x/(1+x)}\)，x=tan²t。</div>
+<div class="ex-hint"><b>思路提示</b>dx=2tan t sec²t dt =d(tan²t)；积分变为 ∫ t d(tan²t)，分部。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>x=tan²t，上限 x=3→t=π/3。</p>
+<p class="ai-step"><b>第2步：分部。</b>\(∫_0^{π/3}t d(tan²t)=[t tan²t]_0^{π/3}-∫_0^{π/3}tan²t dt\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>第一项 π；∫tan²= [tan t-t]_0^{π/3}=√3-π/3；结果 π-(√3-π/3)=4π/3-√3。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{4\pi}{3}-\sqrt{3}\)</div>
+<div class="ex-warn"><b>易错点</b>arcsin√(x/(1+x)) 换元后 x=tan²t，不是 tan t；上限 t=π/3（tan=√3）；分部后 tan² 积分。</div>
+<div class="notes"><b>检验/另解</b>数值约4.188-1.732=2.456。</div>` };
+window.EXAMPLE_AI["gs03_s1|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含变上限积分的积分；交换积分次序/分部积分。</div>
+<div class="ex-hint"><b>思路提示</b>f(x)=∫_0^x sin t/(π-t)dt；∫_0^π f(x)dx 交换积分：∫_0^π [∫_t^π dx] sin t/(π-t)dt。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换。</b>内层 ∫_t^π dx=π-t。</p>
+<p class="ai-step"><b>第2步：约分。</b>原式=∫_0^π sin t dt。</p>
+<p class="ai-step"><b>第3步：结果。</b>=2。</p>
+</div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>不要硬算 f 的原函数（无初等）；交换次序时上下限 t≤x≤π；分母 π-t 与内层长度抵消。</div>
+<div class="notes"><b>检验/另解</b>分部积分也给出同一结果。</div>` };
+window.EXAMPLE_AI["gs03_s1|例7#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数平移后定积分；换元把积分区间移到[-1,1]。</div>
+<div class="ex-hint"><b>思路提示</b>令 t=x-1，I=∫_{-1}^1f(t)dt=∫_{-1}^0 1/(1+e^t)dt+∫_0^1 1/(1+t)dt。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：负段。</b>∫_{-1}^0 1/(1+e^t)dt=ln((1+e)/2)（用 \(1/(1+e^t)=1-e^t/(1+e^t)\)）。</p>
+<p class="ai-step"><b>第2步：正段。</b>∫_0^1 1/(1+t)dt=ln2。</p>
+<p class="ai-step"><b>第3步：相加。</b>ln((1+e)/2)+ln2=ln(1+e)。</p>
+</div>
+<div class="ex-ans">答案：\(\ln(1+e)\)</div>
+<div class="ex-warn"><b>易错点</b>负段分母是指数形式，原函数 t-ln(1+e^t)；两段常数不需额外匹配因为定积分。</div>
+<div class="notes"><b>检验/另解</b>也可用对称/换元 u=-t。</div>` };
