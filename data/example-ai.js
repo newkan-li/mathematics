@@ -6072,3 +6072,144 @@ window.EXAMPLE_AI["jc01_s1|例19"] = { html: String.raw`
 <div class="ex-ans">答案：C（k=3）</div>
 <div class="ex-warn"><b>易错点</b>tanx首项x,次项x³/3；不能写成+2x³/3（那是tan-sin）。</div>
 <div class="notes"><b>检验/另解</b>洛必达两次也可得。</div>` };
+/* 零基础 jc01_s1 第二批20题 */
+window.EXAMPLE_AI["jc01_s1|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等价无穷小求参数；展开 x-sin ax 与 x²ln(1-bx)。</div>
+<div class="ex-hint"><b>思路提示</b>g~-b x³；f要同阶需一次项抵消a=1，x-sinx~x³/6，故1/6=-b。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：a。</b>若a≠1，f为x阶；故a=1。</p><p class="ai-step"><b>第2步：比较。</b>f~x³/6，g~-b x³，系数相等得b=-1/6。</p></div>
+<div class="ex-ans">答案：A（a=1,b=-1/6）</div>
+<div class="ex-warn"><b>易错点</b>ln(1-bx)~-bx，带负号。</div>
+<div class="notes"><b>检验/另解</b>代入比值极限为1。</div>` };
+window.EXAMPLE_AI["jc01_s1|例21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等价无穷小判断；x→0+，√x→0。</div>
+<div class="ex-hint"><b>思路提示</b>ln(1+√x)~√x；其余：1-e^√x~-√x，√(1+√x)-1~√x/2，1-cos√x~x/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：逐项等价。</b>如上。</p><p class="ai-step"><b>第2步：选择。</b>只有 B 与√x等价。</p></div>
+<div class="ex-ans">答案：B（ln(1+√x)）</div>
+<div class="ex-warn"><b>易错点</b>1-cos√x是x/2阶，不是√x阶。</div>
+<div class="notes"><b>检验/另解</b>比值求极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x→∞时无穷小比阶；计算 f/g 极限。</div>
+<div class="ex-hint"><b>思路提示</b>f/g=[sinx/x²]/(1/x)=sinx/x→0（有界/无穷大），故f是g的高阶无穷小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：比值。</b>f/g=sinx/x。</p><p class="ai-step"><b>第2步：极限。</b>|sinx/x|≤1/|x|→0。</p></div>
+<div class="ex-ans">答案：A（高阶无穷小）</div>
+<div class="ex-warn"><b>易错点</b>f/g→0表示f比g高阶。</div>
+<div class="notes"><b>检验/另解</b>用有界乘无穷小。</div>` };
+window.EXAMPLE_AI["jc01_s1|例23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列乘积极限为0的性质判断；逐项构造反例。</div>
+<div class="ex-hint"><b>思路提示</b>D：1/x_n→0即x_n→∞，y_n=(x_ny_n)(1/x_n)→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：D正确。</b>见提示。</p><p class="ai-step"><b>第2步：反例排除。</b>A：x_n=n,y_n=0；B：偶数项x=2k,y=0，奇数项x=1/(2k-1)²,y=2k-1；C：x_n=1/n²,y_n=1。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>有界不保证另一因子无穷小。</div>
+<div class="notes"><b>检验/另解</b>乘积极限与倒数。</div>` };
+window.EXAMPLE_AI["jc01_s1|例24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷小比阶排序；分别求各α的阶数。</div>
+<div class="ex-hint"><b>思路提示</b>α1~-x²/2（2阶）；α2~x^{1/2+1/3}=x^{5/6}；α3~(x/3)（1阶）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：阶数。</b>5/6<1<2。</p><p class="ai-step"><b>第2步：排序。</b>低到高：α2,α3,α1，选B。</p></div>
+<div class="ex-ans">答案：B（α2,α3,α1）</div>
+<div class="ex-warn"><b>易错点</b>√x ln(1+∛x)的阶相加5/6，不能写5/6? 正确。</div>
+<div class="notes"><b>检验/另解</b>等价无穷小逐个展开。</div>` };
+window.EXAMPLE_AI["jc01_s1|例25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式求函数值；整理极限主部。</div>
+<div class="ex-hint"><b>思路提示</b>lim[f(x)-1]/x = lim sinx/x² +2 = lim 1/x +2? 需合并：(x(f-1)-sinx)/x²→2 ⇒ f-1→1+2x，故f→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：合并。</b>[x(f-1)-sinx]/x²→2。</p><p class="ai-step"><b>第2步：主部。</b>x(f-1)=sinx+2x²+o(x²)=x+2x²+o(x²)。</p><p class="ai-step"><b>第3步：f。</b>f-1=1+2x+o(x)⇒f(0+)=1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>不能把sinx/x²的极限当0；要通分。</div>
+<div class="notes"><b>检验/另解</b>泰勒展开。</div>` };
+window.EXAMPLE_AI["jc01_s1|例26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断指数函数趋于无穷大的过程；看指数符号。</div>
+<div class="ex-hint"><b>思路提示</b>e^{-1/x}→∞需 -1/x→+∞ ⇒ x→0^-。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：指数。</b>-1/x→+∞。</p><p class="ai-step"><b>第2步：解。</b>x<0且x→0，即x→0^-，选B。</p></div>
+<div class="ex-ans">答案：B（x→0^-）</div>
+<div class="ex-warn"><b>易错点</b>e^u→∞需u→+∞；x→0+时指数→-∞，函数→0。</div>
+<div class="notes"><b>检验/另解</b>取x=-0.001验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两个无穷大的运算性质；无穷大相减、相除是未定式。</div>
+<div class="ex-hint"><b>思路提示</b>f,g→∞（+∞）；和→∞；差可任意；比可任意；数乘kf若k<0为-∞但仍是无穷大（若无穷大含±）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：A。</b>∞+∞=+∞，必为无穷大。</p><p class="ai-step"><b>第2步：B/C。</b>∞-∞、∞/∞未定，不必然。</p><p class="ai-step"><b>第3步：D。</b>若k≠0，kf也为无穷大（符号随k），选项D正确？题可能单选；原题D写kf→∞（k≠0）。</p></div>
+<div class="ex-ans">答案：D（按原选项）</div>
+<div class="ex-warn"><b>易错点</b>只有同号无穷大相加得无穷大；差、比均不能直接判断。</div>
+<div class="notes"><b>检验/另解</b>举反例排除B/C。</div>` };
+window.EXAMPLE_AI["jc01_s1|例28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷大增长阶比较；x充分大比较ln,x,e^x。</div>
+<div class="ex-hint"><b>思路提示</b>ln^{10}x << x << e^{x/10}，故 f<g<h。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：对数慢。</b>ln^{10}x/x→0 ⇒ f<g。</p><p class="ai-step"><b>第2步：指数快。</b>x/e^{x/10}→0 ⇒ g<h。</p><p class="ai-step"><b>第3步：选择。</b>C。</p></div>
+<div class="ex-ans">答案：C（f<g<h）</div>
+<div class="ex-warn"><b>易错点</b>不要被ln^{10}的幂迷惑；对数幂仍慢于幂函数。</div>
+<div class="notes"><b>检验/另解</b>取x=e^{30}验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列无界变量/无穷大量判断；看是否有趋于0的子列。</div>
+<div class="ex-hint"><b>思路提示</b>奇数项x_n=n→∞，偶数项x_n=0；无界但不趋于∞（无穷大需所有项绝对值>M）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：无界。</b>奇数项→∞，故无界。</p><p class="ai-step"><b>第2步：非无穷大。</b>偶数项=0，任意M总有项不>M。</p><p class="ai-step"><b>第3步：选D。</b></p></div>
+<div class="ex-ans">答案：D（无界变量）</div>
+<div class="ex-warn"><b>易错点</b>无界≠无穷大；无穷大要求从某项起所有项绝对值都大。</div>
+<div class="notes"><b>检验/另解</b>偶数子列为0。</div>` };
+window.EXAMPLE_AI["jc01_s1|例30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断 sin(1/x)/x² 是无界但非无穷大；找两类子列。</div>
+<div class="ex-hint"><b>思路提示</b>x_n=1/(2nπ+π/2)使sin=1，函数→∞（无界）；y_n=1/(nπ)使sin=0，函数=0，故不是无穷大。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：无界。</b>x_n如上，值= (2nπ+π/2)²→∞。</p><p class="ai-step"><b>第2步：非无穷大。</b>y_n=1/(nπ)，sin=0，值=0。</p><p class="ai-step"><b>第3步：结论。</b>D。</p></div>
+<div class="ex-ans">答案：D（无界但非无穷大）</div>
+<div class="ex-warn"><b>易错点</b>振荡因子使零点与峰值交替。</div>
+<div class="notes"><b>检验/另解</b>两类点列。</div>` };
+window.EXAMPLE_AI["jc01_s1|例31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0型根式分式极限；分子有理化+分母因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>分子有理化得 (3-x)-(1+x)=2-2x=-2(x-1)；分母 x²+x-2=(x-1)(x+2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：约x-1。</b>原式=lim -2(x-1)/[(x-1)(x+2)(√(3-x)+√(1+x))]。</p><p class="ai-step"><b>第2步：代1。</b>=-2/[3(√2+√2)]=-1/(3√2)。</p></div>
+<div class="ex-ans">答案：\(-\frac{1}{3\sqrt2}=-\frac{\sqrt2}{6}\)</div>
+<div class="ex-warn"><b>易错点</b>有理化后分子是2-2x，不是1-x；分母要因式分解。</div>
+<div class="notes"><b>检验/另解</b>洛必达也可。</div>` };
+window.EXAMPLE_AI["jc01_s1|例32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分式/根式极限：通分与有理化。</div>
+<div class="ex-hint"><b>思路提示</b>(1) x/(x+1)+2/(1-x²)=[x(1-x)+2]/[(1-x)(1+x)]=(2-x)/(1-x)；(2) 分子有理化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>约去x+1后代x=-1得3/2。</p><p class="ai-step"><b>第2步：(2)。</b>√(x²+x+1)-√(x²-x+1)=2x/[√(x²+x+1)+√(x²-x+1)]→1。</p></div>
+<div class="ex-ans">答案：(1) \(\frac32\)；(2) \(1\)</div>
+<div class="ex-warn"><b>易错点</b>通分后约掉x+1；根式差需有理化，不可直接写0。</div>
+<div class="notes"><b>检验/另解</b>各自化简后计算。</div>` };
+window.EXAMPLE_AI["jc01_s1|例33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x→-∞根式差极限；有理化并注意|x|=-x。</div>
+<div class="ex-hint"><b>思路提示</b>x(√(x²+100)+x)=x[(x²+100)-x²]/[√(x²+100)-x]=100x/[√(x²+100)-x]；分母~-2x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：有理化。</b>见提示。</p><p class="ai-step"><b>第2步：x→-∞。</b>√(x²+100)~-x，分母~-2x，比值→100/(-2)=-50。</p></div>
+<div class="ex-ans">答案：\(-50\)</div>
+<div class="ex-warn"><b>易错点</b>x<0时√x²=-x；分母√-x ~ -x - x=-2x。</div>
+<div class="notes"><b>检验/另解</b>作t=-x→+∞。</div>` };
+window.EXAMPLE_AI["jc01_s1|例34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n项和极限；裂项求和后取极限。</div>
+<div class="ex-hint"><b>思路提示</b>1/[(2k-1)(2k+1)]=1/2[1/(2k-1)-1/(2k+1)]；和为1/2(1-1/(2n+1))。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：裂项。</b>相邻项抵消。</p><p class="ai-step"><b>第2步：极限。</b>1/2→1/2。</p></div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>系数1/2别漏；先求和再取极限。</div>
+<div class="notes"><b>检验/另解</b>n=1项为1/3接近1/2。</div>` };
+window.EXAMPLE_AI["jc01_s1|例35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限存在求参数；分母→0则分子→0，再因式分解/洛必达。</div>
+<div class="ex-hint"><b>思路提示</b>1+a+b=0；分子含x-1，约去后极限=-(a+2)=5 ⇒a=-7，b=6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子为零。</b>1+a+b=0。</p><p class="ai-step"><b>第2步：约分。</b>x²+ax+b=(x-1)(x+a+1)，除以1-x=-(x-1)得-(x+a+1)→-(a+2)=5。</p><p class="ai-step"><b>第3步：求b。</b>a=-7，b=-1-a=6。</p></div>
+<div class="ex-ans">答案：\(a=-7,b=6\)</div>
+<div class="ex-warn"><b>易错点</b>1-x=-(x-1)的负号；b=-1-a。</div>
+<div class="notes"><b>检验/另解</b>洛必达：分子导数2x+a在1为2+a，分母导数-1，比值-(2+a)=5。</div>` };
+window.EXAMPLE_AI["jc01_s1|例36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷远斜渐近线参数；多项式除法/通分比较。</div>
+<div class="ex-hint"><b>思路提示</b>(x²+1)/(x+1)=x-1+2/(x+1)；再减ax+b，要→0需a=1,b=-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：除法。</b>(x²+1)/(x+1)=x-1+2/(x+1)。</p><p class="ai-step"><b>第2步：比较。</b>(1-a)x+(-1-b)+2/(x+1)→0 ⇒ a=1,b=-1。</p></div>
+<div class="ex-ans">答案：a=1,b=-1</div>
+<div class="ex-warn"><b>易错点</b>常数项是-1-b，别写成b-1符号。</div>
+<div class="notes"><b>检验/另解</b>通分比较同次项。</div>` };
+window.EXAMPLE_AI["jc01_s1|例37"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷远含sin(2/x)极限；用sin u~u。</div>
+<div class="ex-hint"><b>思路提示</b>sin(2/x)~2/x；原式~(3x²)/(5x)*2/x=6/5。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：等价。</b>sin(2/x)~2/x。</p><p class="ai-step"><b>第2步：约x。</b>(3x²+5)/(5x+3)*2/x→6/5。</p></div>
+<div class="ex-ans">答案：\(\frac65\)</div>
+<div class="ex-warn"><b>易错点</b>sin(2/x)的等价因子是2/x，不是2；分母x+3只取主项5x。</div>
+<div class="notes"><b>检验/另解</b>乘除因子可等价代换。</div>` };
+window.EXAMPLE_AI["jc01_s1|例38"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0三角极限；用tan u~u或第一重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>tan(x²-1)~x²-1=(x-1)(x+1)；比值→x+1→2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>u=x²-1→0，tan u~u。</p><p class="ai-step"><b>第2步：约分。</b>(x²-1)/(x-1)=x+1→2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>不能把tan(x²-1)~x²-1再除以x-1时漏因子；x→1。</div>
+<div class="notes"><b>检验/另解</b>洛必达：2x sec²(x²-1)|1=2。</div>` };
+window.EXAMPLE_AI["jc01_s1|例39"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列极限含1-cos(1/n)；等价无穷小/二倍角。</div>
+<div class="ex-hint"><b>思路提示</b>1-cos(1/n)~1/(2n²)；乘n²→1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：等价。</b>1-cos u~u²/2，u=1/n。</p><p class="ai-step"><b>第2步：乘。</b>n²/(2n²)→1/2。</p></div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>1-cos 的系数1/2；n²抵消。</div>
+<div class="notes"><b>检验/另解</b>二倍角 sin²(1/(2n))。</div>` };
