@@ -2698,3 +2698,225 @@ window.EXAMPLE_AI["la03_s0|例3.37"] = { html: String.raw`
 <div class="ex-ans">答案：\(A^*=0\)</div>
 <div class="ex-warn"><b>易错点</b>非齐次解本身不是齐次解，要作差；判断 r(A)≤2 用 n-r≥2 不是直接猜。</div>
 <div class="notes"><b>检验/另解</b>\(A^*\) 各元素为 3 阶子式（差符号），全为0。</div>` };
+/* 第十四批人工精讲 */
+window.EXAMPLE_AI["la03_s0|例3.38"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>Gram-Schmidt 正交化过程证明 \(\beta_1,\beta_2,\beta_3\) 线性无关/正交。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(\beta_2=\alpha_2-k\beta_1\) 得 \(\beta_2\perp\beta_1\)；由构造得 \(\beta_3\perp\beta_1,\beta_2\)；再利用 \(\alpha_i\) 无关说明 β 非零。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：正交性。</b>直接计算 \((\beta_2,\beta_1)=(\alpha_2,\beta_1)-k(\beta_1,\beta_1)=0\)；同理 \((\beta_3,\beta_1)=(\beta_3,\beta_2)=0\)。</p>
+<p class="ai-step"><b>第2步：非零性。</b>\(\beta_1=\alpha_1\ne0\)；若 \(\beta_2=0\) 则 \(\alpha_2\) 是 \(\alpha_1\) 的倍数，矛盾；\(\beta_3=0\) 则 \(\alpha_3\in\operatorname{span}(\alpha_1,\alpha_2)\)，矛盾。</p>
+<p class="ai-step"><b>第3步：结论。</b>三个非零且两两正交的向量线性无关，故 \(\beta_1,\beta_2,\beta_3\) 线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(\beta_1,\beta_2,\beta_3\) 线性无关（且两两正交）</div>
+<div class="ex-warn"><b>易错点</b>Gram-Schmidt 的关键是投影系数用内积除以 \((\beta_1,\beta_1)\)；要证非零，否则不能由“正交”直接得无关。</div>
+<div class="notes"><b>检验/另解</b>这是将无关组化为正交组的标准步骤。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.39"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求齐次方程组解空间的标准正交基；先求基础解系，再正交化、单位化。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 行化简得基础解系 \(\eta_1=(0,0,1,0)^T,\eta_2=(2,-1,0,1)^T\)；二者已正交，只需单位化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：基础解系。</b>解 \(Ax=0\) 得 \(\eta_1,\eta_2\)。</p>
+<p class="ai-step"><b>第2步：验证正交。</b>\(\eta_1^T\eta_2=0\)，已正交。</p>
+<p class="ai-step"><b>第3步：单位化。</b>\(\gamma_1=(0,0,1,0)^T\)，\(\gamma_2=\frac1{\sqrt6}(2,-1,0,1)^T\)。</p>
+</div>
+<div class="ex-ans">答案：标准正交基为 \(\gamma_1=(0,0,1,0)^T,\ \gamma_2=\frac1{\sqrt6}(2,-1,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>只有正交还不够，最后必须单位化；\(\|\eta_2\|=\sqrt{4+1+1}=\sqrt6\)。</div>
+<div class="notes"><b>检验/另解</b>解空间维数 \(4-r(A)=2\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.40"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求两组基之间的过渡矩阵；把新基用旧基线性表出，系数按列排。</div>
+<div class="ex-hint"><b>思路提示</b>解 \(\beta_1=2\alpha_1-\alpha_2\)，\(\beta_2=3\alpha_1-2\alpha_2\)，系数按列组成 C。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：表出。</b>\(\beta_1=(1,1)^T=2(1,0)^T-(1,-1)^T\)。</p>
+<p class="ai-step"><b>第2步：表出。</b>\(\beta_2=(1,2)^T=3(1,0)^T-2(1,-1)^T\)。</p>
+<p class="ai-step"><b>第3步：排矩阵。</b>\(C=\begin{pmatrix}2&3\\-1&-2\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(C=\begin{pmatrix}2&3\\-1&-2\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>系数要按列放（第一列是 β1 的坐标，第二列是 β2 的坐标）；不要按行放。</div>
+<div class="notes"><b>检验/另解</b>\((\beta_1,\beta_2)=(\alpha_1,\alpha_2)C\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.41"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求向量在给定基下的坐标；解线性组合方程组。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(u=x_1\alpha_1+x_2\alpha_2+x_3\alpha_3\)，按分量得三元一次方程组。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列方程。</b>\(\begin{cases}x_1+x_2=2\\x_1+x_3=0\\x_2+x_3=0\end{cases}\)</p>
+<p class="ai-step"><b>第2步：解方程。</b>由后两式得 \(x_2=x_1,x_3=-x_1\)，代入第一式得 \(x_1=1,x_2=1,x_3=-1\)。</p>
+<p class="ai-step"><b>第3步：坐标。</b>坐标为 \((1,1,-1)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\((1,1,-1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>坐标是组合系数，不是 u 本身；按分量列方程时注意 α3 缺少第一坐标等。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha_1+\alpha_2-\alpha_3=(1,1,0)+(1,0,1)-(0,1,1)=(2,0,0)\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.42"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求两组基下坐标相同的向量；坐标 x 需满足 \(Ax=Bx\)，即 \((A-B)x=0\)。</div>
+<div class="ex-hint"><b>思路提示</b>设 γ=A x=B x，解 \((A-B)x=0\) 得坐标 x；再算 γ=A x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列方程组。</b>\(A-B=\begin{pmatrix}-1&-3&2\\1&1&4\\0&1&-3\end{pmatrix}\)，解 \((A-B)x=0\)。</p>
+<p class="ai-step"><b>第2步：坐标。</b>得基础解系 \(x=(-7,3,1)^T\)（可乘非零倍数）。</p>
+<p class="ai-step"><b>第3步：向量。</b>\(\gamma=A x=(2,2,3)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\((2,2,3)^T\)</div>
+<div class="ex-warn"><b>易错点</b>“坐标相同”是组合系数相同，不是向量相同；要求解 \((A-B)x=0\) 而非 \(A=B\)。</div>
+<div class="notes"><b>检验/另解</b>\((-7)\alpha_1+3\alpha_2+\alpha_3=(-7)\beta_1+3\beta_2+\beta_3=(2,2,3)^T\)。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程组与一个方程有公共解，求参数及公共解；联立成增广矩阵讨论。</div>
+<div class="ex-hint"><b>思路提示</b>把 (1)(2) 联立，行化简；公共解即联立方程组的解，需分类讨论 \(a\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：联立行化简。</b>增广矩阵消元后出现第三、四行的因子 \((a-1)(a-2)\) 与 \(1-a\) 等。</p>
+<p class="ai-step"><b>第2步：分类。</b>要有公共解需相容；由行化简得 \(a=1\) 或 \(a=2\) 时相容。</p>
+<p class="ai-step"><b>第3步：公共解。</b>\(a=1\) 时公共解为 \(k(-1,0,1)^T\)；\(a=2\) 时公共解为 \((0,1,-1)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=1\)，公共解 \(k(-1,0,1)^T\)；\(a=2\)，公共解 \((0,1,-1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>公共解是联立后的解，不是分别求两组然后再取交集；参数不同公共解可能退化成唯一解。</div>
+<div class="notes"><b>检验/另解</b>把公共解代回两组方程验证。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>秩和条件证明两个齐次方程组有非零公共解；构造联立方程组用维数/秩。</div>
+<div class="ex-hint"><b>思路提示</b>联立方程组系数矩阵 \(C=\binom{A}{B}\)，证明 \(r(C)<n\)，则联立方程组有非零解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：秩上界。</b>\(C=\binom{A}{B}\) 的行向量组由 A、B 的行向量组成，故 \(r(C)\le r(A)+r(B)<n\)。</p>
+<p class="ai-step"><b>第2步：非零解。</b>联立方程组有 n 个未知数、系数矩阵秩小于 n，故有非零解。</p>
+<p class="ai-step"><b>第3步：结论。</b>该非零解同时满足 \(Ax=0\) 与 \(Bx=0\)，即非零公共解。</p>
+</div>
+<div class="ex-ans">答案：两方程组有非零公共解</div>
+<div class="ex-warn"><b>易错点</b>\(C\) 是上下分块拼接，行数是 m+s，不要误写成 \(r(C)=r(A)+r(B)\)；只能说不超过。</div>
+<div class="notes"><b>检验/另解</b>等价于 \(\dim N(A)\cap N(B)\ge n-r(A)-r(B)>0\)。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两个齐次方程组同解求参数；利用同解则秩相等、解空间相同。</div>
+<div class="ex-hint"><b>思路提示</b>(II) 方程数少于未知数，必有非零解，故 (I) 也须降秩；令 \(|A|=0\) 求 \(a\)，再求公共解空间。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 a。</b>\(|A|=2-a=0\Rightarrow a=2\)。</p>
+<p class="ai-step"><b>第2步：(I) 解空间。</b>\(A\to\begin{pmatrix}1&0&1\\0&1&1\\0&0&0\end{pmatrix}\)，通解 \(k(-1,-1,1)^T\)。</p>
+<p class="ai-step"><b>第3步：代入 (II)。</b>把 \((-1,-1,1)\) 代入两方程：\(-1-b+c=0,-2-b^2+c+1=0\)，且要求 (II) 秩2；解得 \(b=1,c=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=2,b=1,c=2\)</div>
+<div class="ex-warn"><b>易错点</b>仅让向量满足方程还不够，还要保证 (II) 的秩与 (I) 相同（不能退化成同一方程）。</div>
+<div class="notes"><b>检验/另解</b>\(b=0,c=1\) 时两行成比例，秩1，解空间维数2，不同解，舍去。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(A^TAx=0\) 与 \(Ax=0\) 同解；一个方向显然，另一方向用内积正定。</div>
+<div class="ex-hint"><b>思路提示</b>若 \(A^TA\alpha=0\)，左乘 \(\alpha^T\) 得 \((A\alpha)^T(A\alpha)=0\)，故 \(A\alpha=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(II) 推出 (I)。</b>\(Ax=0\Rightarrow A^TAx=0\) 显然。</p>
+<p class="ai-step"><b>第2步：(I) 推出 (II)。</b>若 \(A^TA\alpha=0\)，则 \(0=\alpha^TA^TA\alpha=(A\alpha)^T(A\alpha)=\|A\alpha\|^2\)，所以 \(A\alpha=0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>两方程组的解集相同，即同解。</p>
+</div>
+<div class="ex-ans">答案：\(A^TAx=0\) 与 \(Ax=0\) 同解</div>
+<div class="ex-warn"><b>易错点</b>必须左乘 \(\alpha^T\) 构造平方和；仅由 \(A^TA\alpha=0\) 不能直接消去 A。</div>
+<div class="notes"><b>检验/另解</b>实向量 \(v^Tv=0\Leftrightarrow v=0\)。</div>` };
+window.EXAMPLE_AI["gs02_s1|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分等式证明；构造辅助函数用罗尔定理。</div>
+<div class="ex-hint"><b>思路提示</b>要证 \(\int_0^\xi f-\xi f(\xi)=0\)，令 \(F(x)=\frac{\int_0^x f(t)dt}{x}\)（x>0），\(F(0)=0\)，则 \(F(1)=0\)，用罗尔。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：辅助函数。</b>\(F(x)=\frac1x\int_0^x f(t)dt\)（x>0），补充 \(F(0)=0\)。</p>
+<p class="ai-step"><b>第2步：端点值。</b>由 \(f(0)=0\) 得 \(\lim_{x\to0^+}F(x)=f(0)=0\)；\(F(1)=\int_0^1f=0\)。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 \(\xi\in(0,1)\) 使 \(F'(\xi)=0\)：\(\xi f(\xi)-\int_0^\xi f=0\)，即 \(\int_0^\xi f=\xi f(\xi)\)。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(\int_0^\xi f(x)dx=\xi f(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>\(F(0)\) 需由极限补充定义；\(F(1)=0\) 用积分条件；求导用商的导数。</div>
+<div class="notes"><b>检验/另解</b>也可令 \(G(x)=\int_0^x f - x f(x)\) 并积分因子，但不如 F 简洁。</div>` };
+window.EXAMPLE_AI["gs03_s1|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含定积分常数的函数方程求 \(f(x)\)；设常数 \(I=\int_{-\pi}^\pi f(x)\sin x dx\)，两边乘积分。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(I=\int_{-\pi}^\pi f(x)\sin x dx\)，两边乘 \(\sin x\) 后积分求 I。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定常数。</b>\(f(x)=\frac{x}{1+\cos^2x}-I\)。</p>
+<p class="ai-step"><b>第2步：乘 sin 积分。</b>\(I=\int_{-\pi}^\pi\frac{x\sin x}{1+\cos^2x}dx-I\int_{-\pi}^\pi\sin x dx\)，第二项为0。</p>
+<p class="ai-step"><b>第3步：计算。</b>利用对称性得 \(I=2\int_0^\pi\frac{x\sin x}{1+\cos^2x}dx=\frac{\pi^2}{2}\)，故 \(f(x)=\frac{x}{1+\cos^2x}-\frac{\pi^2}{2}\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\frac{x}{1+\cos^2x}-\frac{\pi^2}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>先设常数 I；不要漏掉 \(-I\int\sin x=0\)；计算 \(x\sin x/(1+\cos²x)\) 的积分用对称/arctan。</div>
+<div class="notes"><b>检验/另解</b>\(\int_0^\pi\frac{\sin x}{1+\cos^2x}dx=\pi/2\)。</div>` };
+window.EXAMPLE_AI["gs03_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷区间广义积分；用分部积分（把 \(\frac{e^x}{(1+e^x)^2}\) 看成导数）。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{e^x}{(1+e^x)^2}dx=-d\frac1{1+e^x}\)，分部积分后算剩余积分。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>原式 \(=-\int_0^{+\infty}x\,d\frac1{1+e^x}\)。</p>
+<p class="ai-step"><b>第2步：分部。</b>\(=-\frac{x}{1+e^x}\big|_0^{+\infty}+\int_0^{+\infty}\frac{dx}{1+e^x}\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>边界项为0；剩余 \(=\ln2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\ln2\)</div>
+<div class="ex-warn"><b>易错点</b>负号不要丢；\(\lim_{x\to+\infty}x/(1+e^x)=0\)；剩余积分可写 \(\frac{e^{-x}}{1+e^{-x}}\)。</div>
+<div class="notes"><b>检验/另解</b>也可换元 \(t=e^{-x}\)。</div>` };
+window.EXAMPLE_AI["gs03_s2|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>广义积分对称换元与配对求值；令 \(x=1/t\) 证明两积分相等。</div>
+<div class="ex-hint"><b>思路提示</b>换元 \(x=1/t\) 得左边=右边；然后把两者相加，利用 \(x^2+1\) 与 \(x^2+1/x^2\) 配方。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>\(I=\int_0^{+\infty}\frac{x^2}{1+x^4}dx\)，令 \(x=1/t\) 得 \(I=\int_0^{+\infty}\frac{1}{1+t^4}dt\)，故两积分相等。</p>
+<p class="ai-step"><b>第2步：相加。</b>\(2I=\int_0^\infty\frac{x^2+1}{x^4+1}dx=\int_0^\infty\frac{1+1/x^2}{x^2+1/x^2}dx\)。</p>
+<p class="ai-step"><b>第3步：凑微分。</b>分母 \(=(x-1/x)^2+2\)，令 \(u=x-1/x\)，得 \(2I=\int_{-\infty}^{+\infty}\frac{du}{u^2+2}=\frac{\pi}{\sqrt2}\)，故 \(I=\frac{\pi}{2\sqrt2}\)。</p>
+</div>
+<div class="ex-ans">答案：两积分相等，值为 \(\frac{\pi}{2\sqrt2}\)</div>
+<div class="ex-warn"><b>易错点</b>分母配方是 \((x-1/x)^2+2\)，不是加 1；换元后积分限为 \(-\infty\) 到 \(+\infty\)。</div>
+<div class="notes"><b>检验/另解</b>标准结果也可用 Beta/Gamma 函数验证。</div>` };
+window.EXAMPLE_AI["gs03_s2|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分不等式证明；用 \(f(x)=\int_0^x f'\) 与柯西积分不等式。</div>
+<div class="ex-hint"><b>思路提示</b>\(f^2(x)=(\int_0^x f')^2\le x\int_0^x f'^2\le x\int_0^1 f'^2\)，再对 x 积分。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：表示。</b>\(f(x)=\int_0^x f'(t)dt\)。</p>
+<p class="ai-step"><b>第2步：柯西。</b>\(f^2(x)\le \left(\int_0^x1^2dt\right)\left(\int_0^x f'^2(t)dt\right)\le x\int_0^1f'^2(t)dt\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(\int_0^1f^2(x)dx\le \int_0^1x dx\int_0^1f'^2(t)dt=\frac12\int_0^1f'^2(x)dx\)。</p>
+</div>
+<div class="ex-ans">答案：\(\int_0^1f^2(x)dx\le\frac12\int_0^1f'^2(x)dx\)</div>
+<div class="ex-warn"><b>易错点</b>关键是用 \(f(0)=0\) 把 f 表示成 f' 的积分；柯西不等式不要漏掉 \(\int_0^x1^2dt=x\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=x\)，两边分别为 1/3 与 1/2，不等式成立。</div>` };
+window.EXAMPLE_AI["gs03_s3|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>平面图形绕竖直直线 \(x=2\) 旋转体积；用柱壳微元 \(dV=2\pi(2-x)h(x)dx\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(x^2+y^2\le2x\) 即 \((x-1)^2+y^2\le1\)；与 y=x 交于 (0,0),(1,1)，区域为下方/上方确定，按 \(0\le x\le1\) 积柱壳。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：高度。</b>区域 \(0\le x\le1\)，\(x\le y\le\sqrt{2x-x^2}\)，高度 \(h=\sqrt{2x-x^2}-x\)。</p>
+<p class="ai-step"><b>第2步：柱壳。</b>\(V=2\pi\int_0^1(2-x)(\sqrt{2x-x^2}-x)dx\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>拆项积分（利用圆面积 \(\int_0^1\sqrt{2x-x^2}dx=\pi/4\)）得 \(V=\frac{\pi^2}{2}-\frac{2\pi}{3}\)。</p>
+</div>
+<div class="ex-ans">答案：\(V=\frac{\pi^2}{2}-\frac{2\pi}{3}\)</div>
+<div class="ex-warn"><b>易错点</b>柱壳半径是 \(2-x\)，不是 x；高度要用上减下；\(\sqrt{2x-x^2}\) 的半圆积分是 \(\pi/4\)。</div>
+<div class="notes"><b>检验/另解</b>也可对 y 积分用垫片法。</div>` };
+window.EXAMPLE_AI["gs03_s3|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>切线围成区域面积与旋转体体积；先求切线，再建立区域积分表达式。</div>
+<div class="ex-hint"><b>思路提示</b>切点 \((x_0,x_0^2)\)，斜率 \(2x_0\)，切线过 \((1,0)\) 得 \(x_0^2=2x_0(x_0-1)\)，解 \(x_0=2\)，切线 \(y=4(x-1)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：切线。</b>解得切点 \((2,4)\)，切线 \(y=4(x-1)\)。</p>
+<p class="ai-step"><b>第2步：面积。</b>\(A=\int_0^4[(1+y/4)-\sqrt y]dy=\frac23\)（或分段对 x 积）。</p>
+<p class="ai-step"><b>第3步：旋转体。</b>绕 x 轴：\(V_x=\pi\int_0^4[(1+y/4)^2-y]dy=\frac{4\pi}{3}\)；绕 y 轴与 \(y=4\) 按柱壳/垫片法列式积分。</p>
+</div>
+<div class="ex-ans">答案：(1) \(A=\frac23\)；(2) \(V_x=\frac{4\pi}{3}\)；(3) \(V_y=\frac{4\pi}{3}\)；(4) 绕 \(y=4\)：\(V=\frac{64\pi}{15}\)</div>
+<div class="ex-warn"><b>易错点</b>区域边界在 \(x=1\) 处分段：\(0\le x\le1\) 时下边界是 x 轴，\(1\le x\le2\) 时下边界是切线；不要用单一函数表达式。</div>
+<div class="notes"><b>检验/另解</b>绕 \(y=4\) 用竖直垫片：\(\pi\int[(4-y_{\rm 下})^2-(4-y_{\rm 上})^2]dx\)。</div>` };
+window.EXAMPLE_AI["gs03_s3|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标曲线围成面积与绕极轴旋转体积；用极坐标二重积分/微元。</div>
+<div class="ex-hint"><b>思路提示</b>面积 \(S=\frac12\int_0^\pi\rho^2d\theta\)；绕极轴体积 \(V=2\pi\iint_D y\,d\sigma\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：面积。</b>\(S=\frac12\int_0^\pi e^{2\theta}d\theta=\frac14(e^{2\pi}-1)\)。</p>
+<p class="ai-step"><b>第2步：体积。</b>\(V=2\pi\int_0^\pi\int_0^{e^\theta}(\rho\sin\theta)\rho\,d\rho\,d\theta\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(=\frac{2\pi}{3}\int_0^\pi e^{3\theta}\sin\theta d\theta=\frac{\pi}{15}(e^{3\pi}+1)\)。</p>
+</div>
+<div class="ex-ans">答案：(1) \(S=\frac14(e^{2\pi}-1)\)；(2) \(V=\frac{\pi}{15}(e^{3\pi}+1)\)</div>
+<div class="ex-warn"><b>易错点</b>极坐标面积微元多一个 \(\rho\)：\(d\sigma=\rho d\rho d\theta\)；体积公式中 \(y=\rho\sin\theta\)，再多一个 \(\rho\)。</div>
+<div class="notes"><b>检验/另解</b>\(\int e^{3\theta}\sin\theta d\theta=\frac{e^{3\theta}(3\sin\theta-\cos\theta)}{10}\)。</div>` };
+window.EXAMPLE_AI["gs03_s3|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>星形线面积、弧长、旋转体体积与侧面积；用参数方程与对称性（只算第一象限乘倍数）。</div>
+<div class="ex-hint"><b>思路提示</b>\(x=a\cos^3t,y=a\sin^3t\)，\(0\le t\le\pi/2\) 为第一象限，乘 4；面积用 \(\int y dx\)，弧长用 \(\int\sqrt{x'^2+y'^2}dt\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：面积。</b>\(A=4\int_0^a y dx=12a^2\int_0^{\pi/2}(\sin^4t-\sin^6t)dt=\frac{3\pi a^2}{8}\)。</p>
+<p class="ai-step"><b>第2步：弧长。</b>\(x'=-3a\cos^2t\sin t,y'=3a\sin^2t\cos t\)，\(ds=3a\sin t\cos t dt\)，\(L=4\int_0^{\pi/2}3a\sin t\cos t dt=6a\)。</p>
+<p class="ai-step"><b>第3步：旋转体。</b>\(V_x=2\int_0^a\pi y^2dx=\frac{32}{105}\pi a^3\)；侧面积 \(S=2\pi\int_0^a y\sqrt{1+y'^2}dx=\frac{12}{5}\pi a^2\)（按对称两倍）。</p>
+</div>
+<div class="ex-ans">答案：(1) \(\frac{3\pi a^2}{8}\)；(2) \(6a\)；(3) \(V_x=\frac{32\pi a^3}{105}\)，侧面积 \(S=\frac{12\pi a^2}{5}\)</div>
+<div class="ex-warn"><b>易错点</b>星形线只算第一象限再乘 4；弧长/侧面积注意参数导数和对称倍数；体积用 \(2\int_0^a\pi y^2dx\)。</div>
+<div class="notes"><b>检验/另解</b>常用公式：星形线面积 \(3\pi a^2/8\)、周长 \(6a\)、旋转体体积 \(32\pi a^3/105\)。</div>` };
+window.EXAMPLE_AI["gs04_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反函数二阶导数变换微分方程；用 \(dx/dy=1/y'\) 与二阶链式法则。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{dx}{dy}=\frac1{y'}\)，\(\frac{d^2x}{dy^2}=\frac d{dx}(\frac1{y'})\cdot\frac{dx}{dy}=-\frac{y''}{y'^3}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(\frac{dx}{dy}=\frac1{y'}\)。</p>
+<p class="ai-step"><b>第2步：二阶。</b>\(\frac{d^2x}{dy^2}=\frac d{dx}(y'^{-1})\frac{dx}{dy}=(-y''/y'^2)\cdot(1/y')=-y''/y'^3\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>原方程化为 \(-y''/y'^3+(y+\sin x)(1/y'^3)=0\)，即 \(y''-y=\sin x\)。</p>
+<p class="ai-step"><b>第4步：求解。</b>齐次通解 \(C_1e^x+C_2e^{-x}\)，特解 \(-\frac12\sin x\)；由 \(y(0)=0,y'(0)=3/2\) 得 \(C_1=1,C_2=-1\)。</p>
+</div>
+<div class="ex-ans">答案：(1) \(y''-y=\sin x\)；(2) \(y=e^x-e^{-x}-\frac12\sin x\)</div>
+<div class="ex-warn"><b>易错点</b>二阶反函数导数不要写成 \(1/y''\)；\(y''\) 的符号和 \(y'^3\) 分母是关键；代入初值解 C1,C2。</div>
+<div class="notes"><b>检验/另解</b>代回 \(y''-y=\sin x\) 及初值验证。</div>` };
+window.EXAMPLE_AI["gs05_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式识别全微分；比较增量与线性主部，读出偏导数。</div>
+<div class="ex-hint"><b>思路提示</b>极限分母是 \(\rho\)，分子应写成 \([f(x,y)-f(0,1)]-[2x-(y-1)]\)；先由连续性得 \(f(0,1)=1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：函数值。</b>极限存在且分母→0，分子→0；代入 x=0,y=1 得 \(f(0,1)-0+1-2=0\Rightarrow f(0,1)=1\)。</p>
+<p class="ai-step"><b>第2步：线性主部。</b>改写为 \(f(x,y)-f(0,1)=2x-(y-1)+o(\rho)\)。</p>
+<p class="ai-step"><b>第3步：微分。</b>对照 \(dz=f_x dx+f_y dy\)，得 \(f_x(0,1)=2,f_y(0,1)=-1\)，故 \(dz=2dx-dy\)。</p>
+</div>
+<div class="ex-ans">答案：\(dz|_{(0,1)}=2dx-dy\)</div>
+<div class="ex-warn"><b>易错点</b>\(y-1\) 是增量 \(\Delta y\)，对应系数 \(-1\)；常数项 \(y-2\) 中的 2 用于求 \(f(0,1)=1\)，不是微分系数。</div>
+<div class="notes"><b>检验/另解</b>可微定义：\(\Delta z=A\Delta x+B\Delta y+o(\rho)\)。</div>` };
