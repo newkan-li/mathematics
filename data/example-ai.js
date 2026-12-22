@@ -1278,7 +1278,7 @@ window.EXAMPLE_AI["la05_s0|例5.17"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>分别代入 \(a\) 计算 \((\lambda E-A)\) 的秩。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.18"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>判断矩阵能否对角化，并求可逆矩阵 \(P\)；先求特征值，再求重特征值的特征向量个数。</div>
-<div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\) 是否等于 \(3-2=1\)？若为 1 则有 2 个特征向量可对角化。</div>
+<div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\)：若 \(r(E-A)=3-2=1\)，则对应两个线性无关特征向量，可对角化。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：特征值。</b>\(|\lambda E-A|=(\lambda-1)^2(\lambda+2)\)，\(\lambda=1,1,-2\)。</p>
 <p class="ai-step"><b>第2步：\(\lambda=1\)。</b>解 \((E-A)x=0\)，若基础解系含 2 个向量则可对角化；原题解可验证 \(A\) 可对角化。</p>
@@ -2333,7 +2333,7 @@ window.EXAMPLE_AI["la02_s0|例2.29"] = { html: String.raw`
 <p class="ai-step"><b>第3步：相乘。</b>\(Q=P_{12}E_{23}(1)=\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}\)，选 D。</p>
 </div>
 <div class="ex-ans">答案：D（\(\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}\)）</div>
-<div class="ex-warn"><b>易错点</b>列变换是右乘，变换顺序从左到右对应矩阵从右到左？本题先 \(P_{12}\) 再 \(E_{23}\)，故 \(Q=P_{12}E_{23}\)（右乘顺序为左乘到右）。</div>
+<div class="ex-warn"><b>易错点</b>列变换是右乘；先作 \(P_{12}\) 再作 \(E_{23}\)，故 \(Q=P_{12}E_{23}\)。</div>
 <div class="notes"><b>检验/另解</b>用具体 A 测试两次列变换结果。</div>` };
 window.EXAMPLE_AI["la02_s0|例2.30"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>行交换对伴随矩阵的影响；用 \(B=E_{12}A\)、\(B^*=|B|B^{-1}\) 推导。</div>
@@ -4875,7 +4875,7 @@ window.EXAMPLE_AI["gs02_s1|例3#7"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(\max_{[0,1]}f''(x)\ge8\)</div>
 <div class="ex-warn"><b>易错点</b>最小值点内部（因端点值0>-1）故 f'(c)=0；二阶余项用拉格朗日形式，两个 ξ 可能不同。</div>
-<div class="notes"><b>检验/另解</b>取 f(x)=4(x-1/2)²-1 可达等号？f''=8。</div>` };
+<div class="notes"><b>检验/另解</b>取 f(x)=4(x-1/2)²-1，满足条件且 f''=8，等号可取。</div>` };
 window.EXAMPLE_AI["gs02_s1|例4#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>由微分方程判断极值类型；在驻点处代入方程求 f'' 符号。</div>
 <div class="ex-hint"><b>思路提示</b>极值点 f'=0；方程 \((x-1)f''-2(x-1)f'=1-e^{1-x}\)。a≠1 时 \(f''(a)=\frac{1-e^{1-a}}{a-1}>0\)；a=1 时取极限得 f''(1)=1。</div>
@@ -5492,7 +5492,7 @@ window.EXAMPLE_AI["gs05_s0|例4#1"] = { html: String.raw`
 <p class="ai-step"><b>第2步：fy。</b>f(0,y)=2y，导数2。</p>
 </div>
 <div class="ex-ans">答案：\(f_x(0,1)=1,\ f_y(0,1)=2\)</div>
-<div class="ex-warn"><b>易错点</b>代入 y=1 时 arcsin(x/(1+x)) 项不是0？注意 (y-1)=0 乘 arcsin，故该项为0；f(x,1)=x+2 对。</div>
+<div class="ex-warn"><b>易错点</b>代入 y=1 时 (y-1)=0，含 arcsin 的项消失，故 f(x,1)=x+2。</div>
 <div class="notes"><b>检验/另解</b>定义法。</div>` };
 window.EXAMPLE_AI["gs05_s0|例4#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>由连续及极限形式判断可微命题。</div>
@@ -5540,7 +5540,7 @@ window.EXAMPLE_AI["gs06_s0|例3#1"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>取f=1验证。</div>` };
 window.EXAMPLE_AI["gs06_s0|例4#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>区域拆分/奇偶对称处理含抽象函数的二重积分。</div>
-<div class="ex-hint"><b>思路提示</b>D: -1≤x≤1, x³≤y≤1；x项积分∫x(1-x³)dx=-2/5；xy f(x²+y²)关于x为奇且x区间对称？y上下限不关于0但化为偶函数差后奇→0。</div>
+<div class="ex-hint"><b>思路提示</b>D: -1≤x≤1, x³≤y≤1；x项积分∫x(1-x³)dx=-2/5；xy f(x²+y²)关于x为奇；虽然y上下限不关于0，但对y积分后得到x乘偶函数，整体关于x为奇，在[-1,1]积分为0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：拆积分。</b>I=∫∫x dσ +∫∫xy f(x²+y²)dσ。</p>
 <p class="ai-step"><b>第2步：第一项。</b>∫_{-1}^1 x(1-x³)dx=-2/5。</p>
