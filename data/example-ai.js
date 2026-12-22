@@ -5727,3 +5727,135 @@ window.EXAMPLE_AI["gs06_s0|例6#2"] = { html: String.raw`
 <div class="ex-ans">答案：\(\left|\iint_Df(x,y)dxdy\right|\le\frac M4\)</div>
 <div class="ex-warn"><b>易错点</b>边界为零保证 f 可由 f_xy 从原点积分两次表示；重积分区域是单位正方形，两个积分各给1/2。</div>
 <div class="notes"><b>检验/另解</b>若用四角 min 估计还可得到更强上界 M/16。</div>` };
+/* 零基础 jc01_s0 首批人工精讲 */
+window.EXAMPLE_AI["jc01_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求含根式与对数的函数定义域；各限制条件取交集。</div>
+<div class="ex-hint"><b>思路提示</b>分母根式需 \(3-x>0\)，对数需 \(x-2>0\)，再取交集。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：根式与分母。</b>\(3-x>0\Rightarrow x<3\)。</p>
+<p class="ai-step"><b>第2步：对数。</b>\(x-2>0\Rightarrow x>2\)。</p>
+<p class="ai-step"><b>第3步：交集。</b>\(2<x<3\)，定义域 \((2,3)\)。</p>
+</div>
+<div class="ex-ans">答案：\((2,3)\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sqrt{3-x}\) 在分母中，不能只要求 \(3-x\ge0\)，需 \(3-x>0\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(x=2.5\) 两项均有意义。</div>` };
+window.EXAMPLE_AI["jc01_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数定义与去绝对值化为分段式。</div>
+<div class="ex-hint"><b>思路提示</b>含 \(|1-x^2|\)，按 \(1-x^2\) 的正负在 \(x=\pm1\) 分段。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分界。</b>\(1-x^2=0\Rightarrow x=\pm1\)。</p>
+<p class="ai-step"><b>第2步：讨论。</b>|x|>1 时 \(1-x^2<0\)，f=2-(x²-1)=3-x²；|x|≤1 时 f=2-(1-x²)=1+x²。</p>
+<p class="ai-step"><b>第3步：写分段。</b>\(f=\begin{cases}3-x²,&x<-1\\1+x²,&-1≤x≤1\\3-x²,&x>1\end{cases}\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\begin{cases}3-x²,&x<-1\\1+x²,&|x|\le1\\3-x²,&x>1\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>\(|1-x²|\) 在 \(|x|≤1\) 内为正，得 \(2-(1-x²)=1+x²\)，符号不要反。</div>
+<div class="notes"><b>检验/另解</b>取 \(x=0\) 得1，取 \(x=2\) 得-1? f(2)=3-4=-1，符合原式 2-|1-4|=2-3=-1。</div>` };
+window.EXAMPLE_AI["jc01_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求复合函数 \(f(\sqrt x)\) 的定义域与分段表达式。</div>
+<div class="ex-hint"><b>思路提示</b>内层 \(u=\sqrt x\ge0\)，且需 \(u\in[-1,2]\)；再按 \(u\le1\) 或 \(u>1\) 代对应分支。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义域。</b>\(0≤√x≤2\Rightarrow 0≤x≤4\)。</p>
+<p class="ai-step"><b>第2步：分段。</b>\(0≤√x≤1\Rightarrow0≤x≤1\)，用 \(u+1\)；\(1<√x≤2\Rightarrow1<x≤4\)，用 \(u-1\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(f(\sqrt x)=\begin{cases}\sqrt x+1,&0≤x≤1\\\sqrt x-1,&1<x≤4\end{cases}\)。</p>
+</div>
+<div class="ex-ans">答案：定义域 \([0,4]\)；\(f(\sqrt x)=\begin{cases}\sqrt x+1,&0≤x≤1\\\sqrt x-1,&1<x≤4\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>\(f\) 定义域是 \([-1,2]\)，但内层 \(\sqrt x\ge0\)，故交集是 \([0,2]\)，对应 \(x\in[0,4]\)。</div>
+<div class="notes"><b>检验/另解</b>\(x=1\) 得2；\(x=4\) 得1，符合 f(1)=2,f(2)=1。</div>` };
+window.EXAMPLE_AI["jc01_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>换元求函数解析式及由复合函数反解内层函数。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(t=x-1\) 求 f(t)；再由 \(f[\varphi(x)]=\ln x\) 得 \(\frac{\varphi+1}{\varphi-1}=x\) 反解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 f。</b>x=t+1 代入 \(f(x-1)=\ln\frac{x}{x-2}\)，得 \(f(t)=\ln\frac{t+1}{t-1}\)，即 \(f(x)=\ln\frac{x+1}{x-1}\)（|x|>1）。</p>
+<p class="ai-step"><b>第2步：复合。</b>\(\ln\frac{\varphi+1}{\varphi-1}=\ln x\Rightarrow\frac{\varphi+1}{\varphi-1}=x\)。</p>
+<p class="ai-step"><b>第3步：反解。</b>\(\varphi(x)=\frac{x+1}{x-1}\)，定义域 \(x>0,x\ne1\)（保证 |φ|>1）。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\ln\frac{x+1}{x-1}\)（|x|>1）；\(\varphi(x)=\frac{x+1}{x-1}\)（x>0,x≠1）</div>
+<div class="ex-warn"><b>易错点</b>换元后要把 t 换回 x；反解 φ 时注意定义域和分母 x-1≠0。</div>
+<div class="notes"><b>检验/另解</b>代回 \(\frac{φ+1}{φ-1}=x\)。</div>` };
+window.EXAMPLE_AI["jc01_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数的复合 \(f[f(x)]\)；先确定内层值域。</div>
+<div class="ex-hint"><b>思路提示</b>f 只取0或1，而 |0|,|1|≤1，故外层恒取1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：内层值域。</b>对任意 x，f(x)∈{0,1}，故 |f(x)|≤1。</p>
+<p class="ai-step"><b>第2步：外层。</b>f(f(x))=1（因 |f(x)|≤1 时 f=1）。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>不要按 x 的范围分层；只需看内层 f(x) 的值始终在 [-1,1]。</div>
+<div class="notes"><b>检验/另解</b>分别取 x=0 与 x=10，f(x)分别1,0，外层次都为1。</div>` };
+window.EXAMPLE_AI["jc01_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数求 \(f(-x)\)；把 -x 代入并按新变量符号分段。</div>
+<div class="ex-hint"><b>思路提示</b>f(u)=u²(u≤0), u²+u(u>0)；令 u=-x，则按 -x≤0（x≥0）与 -x>0（x<0）分别代。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x≥0。</b>-x≤0 ⇒ f(-x)=(-x)²=x²。</p>
+<p class="ai-step"><b>第2步：x<0。</b>-x>0 ⇒ f(-x)=(-x)²+(-x)=x²-x。</p>
+<p class="ai-step"><b>第3步：写答案。</b>\(f(-x)=\begin{cases}x²-x,&x<0\\x²,&x≥0\end{cases}\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(-x)=\begin{cases}x²-x,&x<0\\x²,&x\ge0\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>分段条件要跟着内层 -x 的符号走，最容易把 x<0 用成分支 x²。</div>
+<div class="notes"><b>检验/另解</b>取 x=-1：f(1)=2，右边 (-1)²-(-1)=2。</div>` };
+window.EXAMPLE_AI["jc01_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求反函数；解出 x 后交换 x,y。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(y=\frac{e^x}{e^x+1}\) 解 \(e^x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：解指数。</b>y(e^x+1)=e^x ⇒ e^x(1-y)=y ⇒ e^x=\frac y{1-y}。</p>
+<p class="ai-step"><b>第2步：取对数。</b>x=\ln\frac y{1-y}（0<y<1）。</p>
+<p class="ai-step"><b>第3步：互换。</b>反函数 \(y=\ln\frac x{1-x}\)，定义域 (0,1)。</p>
+</div>
+<div class="ex-ans">答案：\(y=\ln\frac{x}{1-x}\)（0<x<1）</div>
+<div class="ex-warn"><b>易错点</b>原函数值域0<y<1，交换后变成反函数定义域；分母1-y≠0。</div>
+<div class="notes"><b>检验/另解</b>代 y=1/2 得 x=ln1=0。</div>` };
+window.EXAMPLE_AI["jc01_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断对数复合函数奇偶性；先看定义域是否关于原点对称。</div>
+<div class="ex-hint"><b>思路提示</b>计算 f(-x) 并用 \((\sqrt{1+x²}-x)(\sqrt{1+x²}+x)=1\) 化简。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义域。</b>\(\sqrt{1+x²}>|x|\)，真数恒正；定义域 R，关于原点对称。</p>
+<p class="ai-step"><b>第2步：f(-x)。</b>\(f(-x)=\ln(\sqrt{1+x²}+x)=\ln\frac1{\sqrt{1+x²}-x}=-f(x)\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>f 为奇函数。</p>
+</div>
+<div class="ex-ans">答案：奇函数</div>
+<div class="ex-warn"><b>易错点</b>应先将真数有理化/配对，不能直接说 ln 是奇函数。</div>
+<div class="notes"><b>检验/另解</b>f(0)=0；f(x)+f(-x)=0。</div>` };
+window.EXAMPLE_AI["jc01_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由抽象函数方程判断 g 的奇偶性，再判断 f(x)=g(x)sin x 的奇偶性。</div>
+<div class="ex-hint"><b>思路提示</b>令 y=0 得 g(0)=0；令 y=-x 得 g(-x)=-g(x)；再用奇×奇=偶。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：g(0)。</b>令 y=0：g(x)=g(x)+g(0) ⇒ g(0)=0。</p>
+<p class="ai-step"><b>第2步：g 奇。</b>令 y=-x：g(0)=g(x)+g(-x) ⇒ g(-x)=-g(x)。</p>
+<p class="ai-step"><b>第3步：f 偶。</b>\(f(-x)=g(-x)\sin(-x)=(-g)(-\sin)=g\sin=f(x)\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)\) 为偶函数</div>
+<div class="ex-warn"><b>易错点</b>不要忽略 sin(-x)=-sin x；两个奇函数乘积为偶。</div>
+<div class="notes"><b>检验/另解</b>取 g(x)=kx（满足可加）验证 f=kx sinx 偶。</div>` };
+window.EXAMPLE_AI["jc01_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求三角多项式周期；各项周期取公共最小正周期。</div>
+<div class="ex-hint"><b>思路提示</b>sin3x 周期 2π/3；cos2x 周期 π；tan(4x+1) 周期 π/4；找三者的最小公共倍数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：各项周期。</b>\(T_1=2π/3,T_2=π,T_3=π/4\)。</p>
+<p class="ai-step"><b>第2步：公共周期。</b>需 T 与每个周期之比为整数；最小 T=2π（2π/(2π/3)=3, 2π/π=2, 2π/(π/4)=8）。</p>
+<p class="ai-step"><b>第3步：结论。</b>周期为 2π。</p>
+</div>
+<div class="ex-ans">答案：\(2\pi\)</div>
+<div class="ex-warn"><b>易错点</b>周期是 π 的有理倍数，不能直接取 π/4 与 π 的“最大”；要所有项都回到原值。</div>
+<div class="notes"><b>检验/另解</b>验证 2π 是公共周期且没有更小的。</div>` };
+window.EXAMPLE_AI["jc01_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断分式函数有界；拆分绝对值并分别放大。</div>
+<div class="ex-hint"><b>思路提示</b>\(|x|/(x²+1)≤1/2\)（由 \((|x|-1)^2≥0\)），\(3/(x²+1)≤3\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分。</b>\(|(x+3)/(x²+1)|≤|x|/(x²+1)+3/(x²+1)\)。</p>
+<p class="ai-step"><b>第2步：界。</b>第一项≤1/2；第二项≤3。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(|f(x)|≤7/2\)，有界。</p>
+</div>
+<div class="ex-ans">答案：有界（\(|f(x)|\le\frac72\)）</div>
+<div class="ex-warn"><b>易错点</b>\(x²+1>0\) 恒成立；\(|x|/(x²+1)\) 的最大值在 |x|=1 处为1/2。</div>
+<div class="notes"><b>检验/另解</b>也可用求导求最大/最小值。</div>` };
+window.EXAMPLE_AI["jc01_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明无界函数；找一列点使函数值绝对值任意大。</div>
+<div class="ex-hint"><b>思路提示</b>在 \(x_n=2nπ+π/2\) 处 \(|f(x_n)|=2nπ+π/2\to∞\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取点列。</b>取 \(x_n=2nπ+π/2\)，则 sin x_n=1。</p>
+<p class="ai-step"><b>第2步：函数值。</b>\(f(x_n)=x_n=2nπ+π/2\)。</p>
+<p class="ai-step"><b>第3步：无界。</b>对任意 M>0，取 n 足够大，|f(x_n)|>M，故无界。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=x\sin x\) 无界</div>
+<div class="ex-warn"><b>易错点</b>无界需存在点列使函数值超出任意 M；不能只说“sin 振荡”。</div>
+<div class="notes"><b>检验/另解</b>点列取 2nπ+π/2 是最直接。</div>` };
