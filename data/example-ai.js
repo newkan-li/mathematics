@@ -6633,3 +6633,116 @@ window.EXAMPLE_AI["jc01_s2|例18"] = { html: String.raw`
 <div class="ex-ans">答案：(1) x=0可去，x=-1无穷；(2) x=1跳跃</div>
 <div class="ex-warn"><b>易错点</b>(2) 绝对值拆成左右符号；(1) x=0、-1两处都要看。</div>
 <div class="notes"><b>检验/另解</b>分别求左右极限。</div>` };
+/* 零基础 jc01_s2 最后16题 */
+window.EXAMPLE_AI["jc01_s2|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求复合指数分式间断点类型；分别看x=0,1。</div>
+<div class="ex-hint"><b>思路提示</b>x→0: e^{x/(x-1)}-1~ -x, f~-1/x→∞；x→1: 左e^{-∞}→0 f→-1，右e^{+∞}→∞ f→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x=0。</b>f→±∞，第二类（无穷）间断点。</p><p class="ai-step"><b>第2步：x=1。</b>左极限-1，右极限0，跳跃间断点（第一类）。</p></div>
+<div class="ex-ans">答案：D（x=0第二类，x=1第一类）</div>
+<div class="ex-warn"><b>易错点</b>x→1两侧指数分别→±∞；f右→0、左→-1。</div>
+<div class="notes"><b>检验/另解</b>分左右极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>间断点分类；x=0,1无定义。</div>
+<div class="ex-hint"><b>思路提示</b>x→0：ln|x|·sinx~xln|x|→0（可去）；x→1：左右极限±sin1（跳跃）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x=0。</b>极限0，可去。</p><p class="ai-step"><b>第2步：x=1。</b>左右- sin1与+sin1，跳跃。</p></div>
+<div class="ex-ans">答案：A（1个可去+1个跳跃）</div>
+<div class="ex-warn"><b>易错点</b>x=1分母|x-1|导致左右异号；x=0 ln|x|乘sin x→0。</div>
+<div class="notes"><b>检验/另解</b>分类定义。</div>` };
+window.EXAMPLE_AI["jc01_s2|例21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数可去间断点个数；考察-1,0,1。</div>
+<div class="ex-hint"><b>思路提示</b>x→0: |x|^x→1，分子~xln|x|，分母~xln|x| ⇒1（可去）；x→1: 分子~x-1，分母~2(x-1) ⇒1/2（可去）；x→-1→无穷。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x=0。</b>极限1，可去。</p><p class="ai-step"><b>第2步：x=1。</b>极限1/2，可去。</p><p class="ai-step"><b>第3步：x=-1。</b>分母(x+1)ln|x|~-(x+1)²，分子~x+1，极限∞，非可去。</p></div>
+<div class="ex-ans">答案：C（2个）</div>
+<div class="ex-warn"><b>易错点</b>|x|^x=e^{xln|x|}；x=-1时ln|x|~-(x+1)。</div>
+<div class="notes"><b>检验/另解</b>逐点求极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极限定义函数 f(x) 的连续性；先求极限表达式。</div>
+<div class="ex-hint"><b>思路提示</b>t→0：(1+sin t/x)^{x²/t}→e^{lim (x²/t)(sin t/x)}=e^x（x≠0）；x=0无定义，x→0 e^x→1可去。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求f。</b>x≠0时f(x)=e^x。</p><p class="ai-step"><b>第2步：间断点。</b>x=0无定义，但极限1存在 ⇒ 可去间断点。</p></div>
+<div class="ex-ans">答案：B（有可去间断点）</div>
+<div class="ex-warn"><b>易错点</b>x=0处原式含1/x无定义；其他点e^x连续。</div>
+<div class="notes"><b>检验/另解</b>重要极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极限定义函数求间断点；按x=0分类。</div>
+<div class="ex-hint"><b>思路提示</b>x≠0：f=lim (1-1/n)x/(x²+1/n)=x/x²=1/x；x=0时f=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x≠0。</b>f=1/x。</p><p class="ai-step"><b>第2步：x=0。</b>f(0)=0，但1/x→±∞，故x=0为无穷间断点。</p></div>
+<div class="ex-ans">答案：\(x=0\)（无穷间断点）</div>
+<div class="ex-warn"><b>易错点</b>需单独算x=0的极限（分子为0）；其余点为1/x连续。</div>
+<div class="notes"><b>检验/另解</b>分类讨论。</div>` };
+window.EXAMPLE_AI["jc01_s2|例24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数可去间断点求参数；左右极限相等且≠6?</div>
+<div class="ex-hint"><b>思路提示</b>左：ln(1+ax³)/(x-arcsinx)~a x³/(-x³/6)=-6a；右：(e^{ax}+x²-ax-1)/(x sin(x/4))~(a²/2+1)x²/(x²/4)=4+2a²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左右极限。</b>L左=-6a；L右=4+2a²。</p><p class="ai-step"><b>第2步：相等。</b>-6a=4+2a² ⇒ a²+3a+2=0 ⇒ a=-1或-2。</p><p class="ai-step"><b>第3步：可去。</b>a=-1给极限6=f(0)（连续）；a=-2给极限12≠6（可去）。</p></div>
+<div class="ex-ans">答案：\(a=-2\)</div>
+<div class="ex-warn"><b>易错点</b>可去间断点要求左右极限相等且不等于f(0)；a=-1是连续不是可去。</div>
+<div class="notes"><b>检验/另解</b>泰勒展开。</div>` };
+window.EXAMPLE_AI["jc01_s2|例25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连续+间断组合判断；反证法。</div>
+<div class="ex-hint"><b>思路提示</b>若φ/f连续，则φ=f·(φ/f)连续，矛盾；故D必有间断点。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：D。</b>反证如提示。</p><p class="ai-step"><b>第2步：其余排除。</b>φ²可连续/复合可磨平。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>f(x)≠0且连续保证1/f连续。</div>
+<div class="notes"><b>检验/另解</b>同之前例2.1。</div>` };
+window.EXAMPLE_AI["jc01_s2|例26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极限定义分段函数求间断点；按|x|与1比较。</div>
+<div class="ex-hint"><b>思路提示</b>|x|<1:x^{2n}→0 ⇒f=1+x；|x|>1 ⇒f=0；x=1:f=1；x=-1:f=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：写f。</b>|x|<1:1+x；|x|>1:0；x=1:1；x=-1:0。</p><p class="ai-step"><b>第2步：x=1。</b>左极限2，右0，跳跃。</p><p class="ai-step"><b>第3步：x=-1。</b>左右都0且f(-1)=0，连续。</p></div>
+<div class="ex-ans">答案：\(x=1\)，跳跃间断点（x=-1连续）</div>
+<div class="ex-warn"><b>易错点</b>x=-1代入要小心：分子1+x=0；x=1处f=1不是0。</div>
+<div class="notes"><b>检验/另解</b>分段讨论。</div>` };
+window.EXAMPLE_AI["jc01_s2|例27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>零点定理证明方程有根。</div>
+<div class="ex-hint"><b>思路提示</b>f=e^x-2-x；f(0)=-1<0,f(2)=e²-4>0；连续→零点。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：函数。</b>F(x)=e^x-2-x在[0,2]连续。</p><p class="ai-step"><b>第2步：变号。</b>F(0)=-1<0,F(2)>0。</p><p class="ai-step"><b>第3步：结论。</b>存在ξ∈(0,2)使F=0。</p></div>
+<div class="ex-ans">答案：方程在(0,2)内至少有一根</div>
+<div class="ex-warn"><b>易错点</b>区间端点取闭区间连续；变号给开区间内根。</div>
+<div class="notes"><b>检验/另解</b>零点定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>零点定理证明正根存在（含参数）。</div>
+<div class="ex-hint"><b>思路提示</b>F=x-a sinx-b；F(0)=-b<0；F(a+b)=a[1-sin(a+b)]≥0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：端点。</b>F(0)=-b<0；F(a+b)≥0。</p><p class="ai-step"><b>第2步：讨论。</b>若F(a+b)=0取x=a+b；若>0由零点定理取x∈(0,a+b)。</p></div>
+<div class="ex-ans">答案：存在不超过a+b的正根</div>
+<div class="ex-warn"><b>易错点</b>a,b>0；F(a+b)可能等于0，需单独说明。</div>
+<div class="notes"><b>检验/另解</b>零点定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>周期性平移等式证明；构造辅助函数用零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>F(x)=f(x)-f(x+a)在[0,a]连续；F(0)=f(0)-f(a)，F(a)=f(a)-f(0)=-F(0)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>F(x)=f(x)-f(x+a)。</p><p class="ai-step"><b>第2步：端点。</b>F(0)+F(a)=0，若为零直接得；否则异号。</p><p class="ai-step"><b>第3步：结论。</b>存在ξ∈[0,a]使F(ξ)=0，即f(ξ)=f(ξ+a)。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in[0,a]\) 使 \(f(\xi)=f(\xi+a)\)</div>
+<div class="ex-warn"><b>易错点</b>利用f(0)=f(2a)；若F(0)=0取0或a。</div>
+<div class="notes"><b>检验/另解</b>零点定理/罗尔思想。</div>` };
+window.EXAMPLE_AI["jc01_s2|例30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不动点存在性；零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>F(x)=f(x)-x；F(0)=f(0)≥0，F(1)=f(1)-1≤0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：端点。</b>F(0)≥0，F(1)≤0。</p><p class="ai-step"><b>第2步：讨论。</b>端点为零即得；否则异号，零点定理给ξ∈(0,1)。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in[0,1]\) 使 \(f(\xi)=\xi\)</div>
+<div class="ex-warn"><b>易错点</b>0≤f≤1保证端点符号方向；等号情形单独说明。</div>
+<div class="notes"><b>检验/另解</b>零点定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>加权平均值的介值定理证明。</div>
+<div class="ex-hint"><b>思路提示</b>m≤f(x_i)≤M；k_i>0且和为1 ⇒ m≤加权平均≤M；由介值定理存在ξ。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：最值。</b>f在[a,b]连续，设m,M。</p><p class="ai-step"><b>第2步：加权。</b>∑k_i f(x_i)∈[m,M]。</p><p class="ai-step"><b>第3步：介值。</b>存在ξ使f(ξ)=该加权平均。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in[a,b]\) 使 \(f(\xi)=k_1f(x_1)+k_2f(x_2)+k_3f(x_3)\)</div>
+<div class="ex-warn"><b>易错点</b>k_i正且和为1；介值定理给出f的值可取遍[m,M]。</div>
+<div class="notes"><b>检验/另解</b>介值定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明f(ξ)=1-ξ；构造F=f+x，用介值定理。</div>
+<div class="ex-hint"><b>思路提示</b>F(0)=0，F(1)=2；需F(ξ)=1，由介值定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>F(x)=f(x)+x在[0,1]连续。</p><p class="ai-step"><b>第2步：端点。</b>F(0)=0，F(1)=2。</p><p class="ai-step"><b>第3步：结论。</b>0<1<2，存在ξ∈(0,1)使F(ξ)=1 ⇒ f(ξ)=1-ξ。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(f(\xi)=1-\xi\)</div>
+<div class="ex-warn"><b>易错点</b>定理给出F=1不是F=0；目标值1在端点值之间。</div>
+<div class="notes"><b>检验/另解</b>也可令G=f+x-1用零点定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>加权平均值介值证明（在[c,d]上）。</div>
+<div class="ex-hint"><b>思路提示</b>f在[c,d]连续，最值m,M；加权平均(pf(c)+qf(d))/(p+q)∈[m,M]；介值定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：最值。</b>m≤f(c),f(d)≤M。</p><p class="ai-step"><b>第2步：加权。</b>p,q>0 ⇒ m≤(pf(c)+qf(d))/(p+q)≤M。</p><p class="ai-step"><b>第3步：结论。</b>存在ξ∈[c,d]使f(ξ)=该值。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in[c,d]\) 使 \(pf(c)+qf(d)=(p+q)f(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>区间是[c,d]；等号情形自然成立。</div>
+<div class="notes"><b>检验/另解</b>介值定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明积分中值定理；最值+介值+积分不等式。</div>
+<div class="ex-hint"><b>思路提示</b>m≤f(x)≤M ⇒ m(b-a)≤∫f≤M(b-a)；除(b-a)得平均值η∈[m,M]；介值定理求ξ。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：不等式。</b>m(b-a)≤∫_a^b f≤M(b-a)。</p><p class="ai-step"><b>第2步：平均值。</b>η=∫f/(b-a)∈[m,M]。</p><p class="ai-step"><b>第3步：介值。</b>存在ξ∈[a,b]使f(ξ)=η。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in[a,b]\) 使 \(\int_a^b f(x)dx=f(\xi)(b-a)\)</div>
+<div class="ex-warn"><b>易错点</b>用最值定理需f连续闭区间；除以b-a>0。</div>
+<div class="notes"><b>检验/另解</b>积分中值定理。</div>` };
