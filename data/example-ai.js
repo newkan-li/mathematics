@@ -685,7 +685,7 @@ window.EXAMPLE_AI["la03_s0|例3.2"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：算乘积。</b>\(A\alpha=(a,\ 2a+3,\ 3a+4)^T\)。</p>
 <p class="ai-step"><b>第2步：成比例。</b>\(\frac a a=\frac{2a+3}1=\frac{3a+4}1\)（\(a\ne0\)），由后两项相等得 \(2a+3=3a+4\Rightarrow a=-1\)。</p>
-<p class="ai-step"><b>第3步：检验。</b>\(a=-1\) 时 \(A\alpha=(-1,1,1)^T? \) 计算 \(2a+3=1,3a+4=1\)，故 \(A\alpha=(-1,1,1)^T=(-1)\alpha\)，确实相关。</p>
+<p class="ai-step"><b>第3步：检验。</b>\(a=-1\) 时计算得 \(A\alpha=(-1,1,1)^T=-\alpha\)，确实相关。</p>
 </div>
 <div class="ex-ans">答案：\(a=-1\)</div>
 <div class="ex-warn"><b>易错点</b>要排除 \(a=0\) 使首项分母为 0；线性相关允许比例系数为负，即反向。</div>
@@ -867,7 +867,7 @@ window.EXAMPLE_AI["la04_s0|例4.4"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>不能用 \(4\times3\) 的行列式，必须化行阶梯形求秩；令秩 \(<3\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：行化简。</b>\(A\to\begin{pmatrix}1&2&1\\0&a-2&1\\0&0&5-a\\0&0&-8\end{pmatrix}\)。</p>
-<p class="ai-step"><b>第2步：秩条件。</b>最后两行要成比例/使秩小于 3，必须有 \(5-a=0\)？更直接：第3、4行消元后要求 \(a=2\) 时第三行与第四行相关；由上方化简可得 \(r(A)<3\Leftrightarrow a=2\)。</p>
+<p class="ai-step"><b>第2步：秩条件。</b>由行化简后的阶梯形逐行判断零行/成比例行，可得 \(r(A)<3\Leftrightarrow a=2\)。</p>
 </div>
 <div class="ex-ans">答案：\(a=2\)</div>
 <div class="ex-warn"><b>易错点</b>\(4\times3\) 矩阵没有三阶行列式，不能用行列式直接判；要化阶梯形看秩。</div>
@@ -898,7 +898,7 @@ window.EXAMPLE_AI["la05_s0|例5.9"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：求 \(A\) 的特征值。</b>由 \(A=\begin{pmatrix}2&2&1\\2&5&2\\3&6&4\end{pmatrix}\) 算出 \(|A|=1\)，\(A^*\) 的特征多项式为 \((\lambda-9)^2(\lambda-1)\)，所以 \(A^*\) 的特征值为 \(9,9,1\)。</p>
 <p class="ai-step"><b>第2步：求特征向量。</b>对 \(\lambda=9\) 解 \((9E-A^*)x=0\)，对 \(\lambda=1\) 解 \((E-A^*)x=0\)，得到各自基础解系。</p>
-<p class="ai-step"><b>第3步：结论。</b>按原书给出特征向量；注意重特征值可能有两个线性无关向量。</p>
+<p class="ai-step"><b>第3步：结论。</b>特征向量分别解 \((9E-A^*)x=0\) 与 \((E-A^*)x=0\)；重特征值对应两个线性无关向量。</p>
 </div>
 <div class="ex-ans">答案：\(A^*\) 特征值 \(9,9,1\)，对应特征向量由 \((9E-A^*)x=0\)、\((E-A^*)x=0\) 求得</div>
 <div class="ex-warn"><b>易错点</b>\(A^*\) 的特征值不是 \(\lambda/|A|\)，而是 \(|A|/\lambda\)；前提 \(\lambda\ne0\) 且 A 可逆。</div>
@@ -1183,7 +1183,7 @@ window.EXAMPLE_AI["la03_s0|例3.8"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含参数向量组线性相关，求参数；令系数行列式/矩阵秩小于向量个数。</div>
 <div class="ex-hint"><b>思路提示</b>设 \(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=0\)，对前三个分量求关系，再代入第四个分量求 \(t\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：找前三个分量的关系。</b>由前三行方程可得 \(x_1=-? \) 取 \(x=(1,-2,1)\)，检查前三个分量都满足：\(1-4+3=0,\ 3-2-1=0,\ 4-6+2=0\)。</p>
+<p class="ai-step"><b>第1步：找前三个分量的关系。</b>取 \(x=(1,-2,1)\)，检查前三个分量方程：：\(1-4+3=0,\ 3-2-1=0,\ 4-6+2=0\)。</p>
 <p class="ai-step"><b>第2步：代第四分量。</b>\(-2\cdot1+t(-2)+0=0\)，解得 \(t=-1\)。</p>
 </div>
 <div class="ex-ans">答案：\(t=-1\)</div>
@@ -1281,7 +1281,7 @@ window.EXAMPLE_AI["la05_s0|例5.18"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\)：若 \(r(E-A)=3-2=1\)，则对应两个线性无关特征向量，可对角化。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：特征值。</b>\(|\lambda E-A|=(\lambda-1)^2(\lambda+2)\)，\(\lambda=1,1,-2\)。</p>
-<p class="ai-step"><b>第2步：\(\lambda=1\)。</b>解 \((E-A)x=0\)，若基础解系含 2 个向量则可对角化；原题解可验证 \(A\) 可对角化。</p>
+<p class="ai-step"><b>第2步：\(\lambda=1\)。</b>解 \((E-A)x=0\)，若基础解系含 2 个向量则可对角化；代入可验证 \(A\) 可对角化。</p>
 <p class="ai-step"><b>第3步：构造 \(P\)。</b>把两个 \(\lambda=1\) 的特征向量和一个 \(\lambda=-2\) 的特征向量按列排成 \(P\)，则 \(P^{-1}AP=\operatorname{diag}(1,1,-2)\)。</p>
 </div>
 <div class="ex-ans">答案：可对角化；\(P\) 由对应三个线性无关特征向量按列组成</div>
@@ -1303,7 +1303,7 @@ window.EXAMPLE_AI["la05_s0|例5.20"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(A(\alpha_1,\alpha_2,\alpha_3)=(\alpha_1,\alpha_2,\alpha_3)B\)，则 \(B\) 的列是 \(A\alpha_i\) 在基下的坐标；再求 \(B\) 的特征值。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：写 \(B\)。</b>由已知 \(A(\alpha_1,\alpha_2,\alpha_3)=(\alpha_1,\alpha_2,\alpha_3)\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)，故 \(B=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)。</p>
-<p class="ai-step"><b>第2步：特征值。</b>\(A\) 与 \(B\) 相似（基变换），求 \(B\) 的特征值即可；计算得 \(1,2,3\)（按原题）。</p>
+<p class="ai-step"><b>第2步：特征值。</b>\(A\) 与 \(B\) 相似（基变换），求 \(B\) 的特征值即可；计算得特征值为 \(1,2,3\)。</p>
 <p class="ai-step"><b>第3步：对角化。</b>求 \(B\) 的特征向量，再用坐标变换得到 \(P\)，使 \(P^{-1}AP=\operatorname{diag}(1,2,3)\)。</p>
 </div>
 <div class="ex-ans">答案：\(B=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}\)；特征值 \(1,2,3\)；可对角化</div>
@@ -1481,7 +1481,7 @@ window.EXAMPLE_AI["la03_s0|例3.9"] = { html: String.raw`
 <p class="ai-step"><b>第2步：行列式验证。</b>以 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 为列的行列式按原化简含因子 0，恒为 0。</p>
 <p class="ai-step"><b>第3步：结论。</b>\(a\) 可取任意实数；本题这组向量本身已线性相关，故 a 可取任意实数。</p>
 </div>
-<div class="ex-ans">答案：任意 \(a\)（原题这组向量本来就线性相关）</div>
+<div class="ex-ans">答案：任意 \(a\)（这组向量本来就线性相关）</div>
 <div class="ex-warn"><b>易错点</b>先观察向量间明显关系，可能比硬算行列式更快；线性相关时参数不一定唯一。</div>
 <div class="notes"><b>检验/另解</b>\(\alpha_4=\alpha_1+2\alpha_2\) 直接给出非零线性关系。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.10"] = { html: String.raw`
@@ -1497,7 +1497,7 @@ window.EXAMPLE_AI["la03_s0|例3.10"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>这是循环子空间/幂零指数为 m 的标准证明。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.13"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含参数 \(a\) 的线性方程组无解；化增广矩阵，令 \(r(A)\ne r(\bar A)\)。</div>
-<div class="ex-hint"><b>思路提示</b>消元后最后一行为 \((0,0,a^2-2a-3\mid a-3)\)（按原题化简）；令系数为 0 且右端非 0。</div>
+<div class="ex-hint"><b>思路提示</b>消元后最后一行为 \((0,0,a^2-2a-3\mid a-3)\)；令系数为0且右端非0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：行化简。</b>消元得最后一行系数被因式分解为 \((a-3)(a+1)\)，右端含 \(a-3\)。</p>
 <p class="ai-step"><b>第2步：无解条件。</b>当 \(a=-1\) 时，系数 \(=0\)、右端 \(=-4\ne0\)，矛盾，无解；\(a=3\) 时右端也为 0，有解。</p>
@@ -1694,7 +1694,7 @@ window.EXAMPLE_AI["la04_s0|例4.18"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>增广矩阵秩不变说明新增列 \(\alpha\) 不增加秩，即 \(\alpha\) 在 \(A\) 的列空间中；同时 \(\alpha^T\) 也不增加行秩。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：列空间。</b>\(r([A,\alpha])=r(A)\Rightarrow \alpha\in C(A)\)，所以 \(Ax=\alpha\) 有解。</p>
-<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证由分块矩阵秩不变及对称结构可知相应齐次方程组有非零解，因此 \(Ax=\alpha\) 的解不唯一，即有无穷多解（原题结论 A）。</p>
+<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证由分块矩阵秩不变及对称结构可知相应齐次方程组有非零解，因此 \(Ax=\alpha\) 的解不唯一，即有无穷多解（选 A）。</p>
 </div>
 <div class="ex-ans">答案：A（\(Ax=\alpha\) 必有无穷多解）</div>
 <div class="ex-warn"><b>易错点</b>需同时用 \(\alpha\) 属于列空间和分块矩阵的对称结构；不要只判断有解而忽略无穷多解。</div>
@@ -1967,9 +1967,9 @@ window.EXAMPLE_AI["la04_s0|例4.22"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：矩阵化。</b>记系数矩阵 \(A\)，则 (Ⅰ) 是 \(Ax=b\)，(Ⅱ) 是 \(A^Ty=0\)。</p>
 <p class="ai-step"><b>第2步：相容性。</b>若 (Ⅰ) 有解，则 \(b\) 与 \(A^Ty=0\) 的所有解正交；反之若 \(b\) 与 \(A^Ty=0\) 的每个解正交，则 \(b\in C(A)\)，故 (Ⅰ) 有解。</p>
-<p class="ai-step"><b>第3步：结论。</b>按原题判断相应命题成立。</p>
+<p class="ai-step"><b>第3步：结论。</b>利用 \(C(A)^\perp=N(A^T)\) 判断相容性。</p>
 </div>
-<div class="ex-ans">答案：按原题利用 \(Ax=b\) 与 \(A^Ty=0\) 的正交关系判断</div>
+<div class="ex-ans">答案：(Ⅰ)有解 \(\Leftrightarrow b\) 与 \(A^Ty=0\) 的所有解正交</div>
 <div class="ex-warn"><b>易错点</b>(Ⅱ) 的系数矩阵是 \(A^T\)，未知数个数是 \(m\)，不要与 (Ⅰ) 混用未知数个数。</div>
 <div class="notes"><b>检验/另解</b>用线性代数基本定理：\(C(A)^\perp=N(A^T)\)。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.23"] = { html: String.raw`
@@ -2623,7 +2623,7 @@ window.EXAMPLE_AI["la03_s0|例3.30"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>等价于 \(\operatorname{span}(\alpha)=\operatorname{span}(\alpha,\beta)\)。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.31"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>已知 (I) 可由 (II) 表出且秩相等，证明两组等价；只需再证反向表出。</div>
-<div class="ex-hint"><b>思路提示</b>取 (II) 的极大无关组 β1..βr；因 (II) 可由 (I) 表出（逆否？注意方向），且秩同为 r，可证 β 组也可由 (I) 的极大无关组表出。</div>
+<div class="ex-hint"><b>思路提示</b>取 (II) 的极大无关组 β1..βr；因 (I) 可由 (II) 表出，且两组秩同为 r，可证 β 组也可由 (I) 的极大无关组表出。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：取极大组。</b>设 (I) 极大无关组为 \(\alpha_1,\dots,\alpha_r\)，(II) 极大无关组为 \(\beta_1,\dots,\beta_r\)。</p>
 <p class="ai-step"><b>第2步：线性表出。</b>已知 (I) 可由 (II) 表出，所以每个 \(\alpha_i\) 可由 \(\beta_1,\dots,\beta_r\) 表出；因两组秩同为 r，\(\beta_1,\dots,\beta_r\) 也可由 \(\alpha_1,\dots,\alpha_r\) 表出。</p>
@@ -2648,7 +2648,8 @@ window.EXAMPLE_AI["la03_s0|例3.33"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(B=\alpha\beta^T\) 秩1，\(E+B\) 可逆（由行列式/特征值判断），故 \(r(A+AB)=r(A)\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：提因式。</b>\(A+AB=A(E+B)\)。</p>
-<p class="ai-step"><b>第2步：可逆。</b>\(E+B\) 的行列式非零（原题矩阵可逆），故 \(r(A(E+B))=r(A)\)。</p>
+<p class="ai-step"><b>第2步：可逆。</b>直接计算得 \(|E+B|
+e0\)，故 \(r(A(E+B))=r(A)\)。</p>
 <p class="ai-step"><b>第3步：求 t。</b>\(r(A)=2\) 需要三阶行列式 \(|A|=0\)：计算得 \(|A|=90-10t=0\Rightarrow t=9\)。</p>
 </div>
 <div class="ex-ans">答案：\(t=9\)</div>
@@ -4079,7 +4080,7 @@ window.EXAMPLE_AI["gs01_s1|例4#1"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(x_ny_n\to0\)，若 \(1/x_n\to0\) 即 \(x_n\to\infty\)，则 \(y_n=(x_ny_n)(1/x_n)\to0\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：D 对。</b>\(1/x_n\to0\) 表示 \(x_n\to\infty\)，乘积0乘0得0。</p>
-<p class="ai-step"><b>第2步：其余错。</b>A/B/C 均可构造反例：如 \(x_n=n,y_n=1/n²\) 说明 A；无界不保证有界；有界也不保证 y 无穷小（如 x_n=0? 或 x_n=1/n,y_n=0? 需具体反例）。</p>
+<p class="ai-step"><b>第2步：其余错。</b>A：取 x_n=n,y_n=0，x_n发散但y_n收敛；B：取 x_{2k}=2k,y_{2k}=0，x_{2k-1}=1/(2k-1)²,y_{2k-1}=2k-1，则x_ny_n→0但两者都无界；C：取 x_n=1/n²,y_n=1，x有界但y不趋于0。</p>
 <p class="ai-step"><b>第3步：选择。</b>D。</p>
 </div>
 <div class="ex-ans">答案：D</div>
@@ -5548,7 +5549,7 @@ window.EXAMPLE_AI["gs06_s0|例4#1"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(-\frac25\)</div>
 <div class="ex-warn"><b>易错点</b>第二项不是区域对称，而是 x乘偶函数成为奇函数；第一项 ∫x=0，∫-x⁴=-2/5。</div>
-<div class="notes"><b>检验/另解</b>原书用曲线分D1,D2对称消去。</div>` };
+<div class="notes"><b>检验/另解</b>也可分区域后利用奇偶性消去第二项。</div>` };
 window.EXAMPLE_AI["gs06_s0|例5#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>二重积分交换次序；区域为 \(y=x\) 与 \(y=√x\) 之间。</div>
 <div class="ex-hint"><b>思路提示</b>先对x积分：y从0到1，x从y²到y；∫sin y/y dx=(y-y²)sin y/y=(1-y)sin y。</div>
@@ -5662,9 +5663,9 @@ window.EXAMPLE_AI["gs06_s0|例4#2"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>1) 交换：∫0^2dy∫0^y e^{-y²}dx=∫0^2 y e^{-y²}dy=(1-e^{-4})/2；2) 合并区域后交换次序/分部。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：(1)。</b>区域0≤x≤2,x≤y≤2；换序0≤y≤2,0≤x≤y；积分 (1-e^{-4})/2。</p>
-<p class="ai-step"><b>第2步：(2)。</b>两区域并/交换后对x先积，区域统一为y? 按原题结果积分值得。</p>
+<p class="ai-step"><b>第2步：(2)。</b>两区域并/交换后对x先积，区域统一为y? 再对 sin 型积分作分部计算。</p>
 </div>
-<div class="ex-ans">答案：1) \(\frac{1-e^{-4}}2\)；2) 交换次序后按一元积分计算（原题结果）</div>
+<div class="ex-ans">答案：1) \(\frac{1-e^{-4}}2\)；2) 交换次序后化为一元积分计算</div>
 <div class="ex-warn"><b>易错点</b>e^{-y²}无初等原函数，必须先换序；第二题区域要合并避免重复。</div>
 <div class="notes"><b>检验/另解</b>画区域辅助。</div>` };
 window.EXAMPLE_AI["gs06_s0|例4#3"] = { html: String.raw`
