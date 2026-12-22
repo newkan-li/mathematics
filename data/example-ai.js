@@ -60,7 +60,7 @@ window.EXAMPLE_AI["gs01_s1|例6"] = { html: `
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：证明不等式。</b>存在 $\\xi\\in(n,n+1)$，使 $\\ln(1+\\frac1n)=\\frac1\\xi$。因为 $n<\\xi<n+1$，所以 $\\frac1{n+1}<\\frac1\\xi<\\frac1n$，即 $\\frac1{n+1}<\\ln(1+\\frac1n)<\\frac1n$。</p>
 <p class="ai-step"><b>第2步：证明 $a_n$ 单调。</b>$a_{n+1}-a_n=\\frac1{n+1}-\\ln(1+\\frac1n)<0$，所以 $a_n$ 单调递减。</p>
-<p class="ai-step"><b>第3步：证明有下界。</b>由 $\\ln(1+\\frac1n)>\\frac1{n+1}$ 得 $a_n=\\sum_{k=1}^n\\frac1k-\\ln n>\\ln(n+1)-\\ln n>0$，所以 $a_n$ 有下界。</p>
+<p class="ai-step"><b>第3步：证明有下界。</b>由第1步的右侧不等式 $\\frac1k>\\ln(1+\\frac1k)$，对 $k=1,\\dots,n$ 求和得 $H_n=\\sum_{k=1}^n\\frac1k>\\sum_{k=1}^n\\ln(1+\\frac1k)=\\ln(n+1)$。于是 $a_n=H_n-\\ln n>\\ln(n+1)-\\ln n=\\ln(1+\\frac1n)>0$，所以 $a_n$ 有下界。</p>
 <p class="ai-step"><b>第4步：结论。</b>单调递减且有下界，由单调有界准则 $a_n$ 收敛。</p>
 </div>
 <div class="ex-ans">答案：略（见证明）</div>
