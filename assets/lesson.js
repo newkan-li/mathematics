@@ -279,7 +279,14 @@
         ex = { q: true, a: false };
         return;
       }
-      if (/^【(解|证|分析|证明|解法|证法|详解)/.test(text)) {
+      if (/^【分析/.test(text)) {
+        if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
+        if (ex.q) { html.push("</div>"); ex.q = false; }
+        var ma = /^【([^】]+)】\s*(.*)$/.exec(text);
+        html.push('<div class="ex-hint ex-analysis"><b>' + ih(ma ? ma[1] : "思路分析") + '</b>' + ih(ma ? ma[2] : text) + "</div>");
+        return;
+      }
+      if (/^【(解|证|证明|解法|证法|详解)/.test(text)) {
         if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
         if (ex.q) { html.push("</div>"); ex.q = false; }
         if (!ex.a) { html.push('<div class="ex-a">'); ex.a = true; }
@@ -582,6 +589,33 @@
     if (/间断点/.test(text)) return "先找无定义点，再分别求左右极限，按第一/第二类分类。";
     return "";
   }
+  function stepLabel(text) {
+    if (/等价|\\sim|~/.test(text)) return "等价代换";
+    if (/洛必达/.test(text)) return "洛必达法则";
+    if (/泰勒|展开/.test(text)) return "泰勒展开";
+    if (/有理化/.test(text)) return "有理化";
+    if (/夹逼/.test(text)) return "夹逼";
+    if (/分部/.test(text)) return "分部积分";
+    if (/换元|令|设/.test(text)) return "设元/换元";
+    if (/代入/.test(text)) return "代入";
+    if (/求导|导数/.test(text)) return "求导";
+    if (/积分/.test(text)) return "积分";
+    if (/化简|整理/.test(text)) return "化简";
+    if (/所以|则|故|因此/.test(text)) return "推出结论";
+    return "";
+  }
+  function stepBasis(text) {
+    if (/洛必达/.test(text)) return "依据：0/0 或 ∞/∞ 型，分子分母分别求导";
+    if (/等价|\\sim|~/.test(text)) return "依据：等价无穷小代换（注意只对乘除因子）";
+    if (/泰勒|展开/.test(text)) return "依据：泰勒展开到所需阶数";
+    if (/有理化/.test(text)) return "依据：根式有理化后化简";
+    if (/夹逼/.test(text)) return "依据：夹逼准则，上下界极限相同";
+    if (/分部/.test(text)) return "依据：分部积分公式";
+    if (/换元|令|设/.test(text)) return "依据：换元/设变量后统一变量";
+    if (/单调有界/.test(text)) return "依据：单调有界准则";
+    if (/间断点/.test(text)) return "依据：左右极限判断间断点类型";
+    return "";
+  }
   function initInteractiveExamples(root) {
     if (!root) return;
     var exs = root.querySelectorAll(".ex");
@@ -610,6 +644,13 @@
         var m = /(?:故应选|答案选|答案为|应选|答案)\s*[（(]?\s*([A-D])\s*[）)]?/.exec(txt);
         return m ? m[1] : "";
       }
+      var solps = Array.prototype.slice.call(sol.querySelectorAll(".solp:not(.ex-ans)"));
+      solps.forEach(function (p, i) {
+        var lab = stepLabel(p.textContent || "");
+        p.dataset.stepLabel = "步骤 " + (i + 1) + (lab ? " · " + lab : "");
+        var basis = stepBasis(p.textContent || "");
+        if (basis) { var bs = document.createElement("div"); bs.className = "sol-basis"; bs.textContent = basis; p.appendChild(bs); }
+      });
       if (opts.length === 4) {
         var ans = answerLetter();
         if (!ans) return;

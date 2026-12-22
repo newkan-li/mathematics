@@ -324,3 +324,6 @@ html[data-theme="dark"] .mm-msg::after{background:#322c1b;border-color:#6a5a2c;c
 .ex-selfcheck{font-size:12.5px;line-height:1.75;color:var(--sub);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:7px 10px;margin:8px 0}
 .ex-selfcheck b{color:var(--acc);margin-right:8px}
 @media(max-width:600px){.ex-a .solp:not(.ex-ans){padding-left:50px}.ex-a .solp:not(.ex-ans)::before{font-size:10.5px;padding:1px 4px}}
+.ex-a .solp:not(.ex-ans)::before{content:attr(data-step-label)}
+.sol-basis{margin-top:4px;padding:2px 8px;border-left:2px solid var(--line);color:var(--sub);font-size:12px;line-height:1.6;background:var(--bg);border-radius:0 6px 6px 0}
+.ex-analysis{margin:0 0 10px}
