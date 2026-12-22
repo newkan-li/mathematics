@@ -7308,7 +7308,7 @@ window.EXAMPLE_AI["jc02_s1|例41"] = { html: String.raw`
 window.EXAMPLE_AI["jc02_s1|例42"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>隐函数在一点二阶导；先求点、一阶、二阶。</div>
 <div class="ex-hint"><b>思路提示</b>x=0⇒y=0；y'=1；二阶式2y'+xy''+e^y(y'^2+y'')=0 ⇒ y''=-3。</div>
-<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：y(0)。</b>0。</p><p class="ai-step"><b>第2步：一阶。</b>y+x y'+e^y y'=1 ⇒ y'(0)=1。</p><p class="ai-step"><b>第3步：二阶。</b>2y'+x y''+e^y(y'^2+y'')=0 ⇒2+1+y''? Wait 2y'=2, e^y(y'^2+y'')=1*(1+y'') ⇒3+y''=0 ⇒-3。</p></div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：y(0)。</b>0。</p><p class="ai-step"><b>第2步：一阶。</b>y+x y'+e^y y'=1 ⇒ y'(0)=1。</p><p class="ai-step"><b>第3步：二阶。</b>2y'+xy''+e^y(y'^2+y'')=0；代 y=0,y'=1 得 2+(1+y'')=0 ⇒ y''=-3。</p></div>
 <div class="ex-ans">答案：\(-3\)</div>
 <div class="ex-warn"><b>易错点</b>xy求导产生y+y'；e^y y'再导出e^y(y'^2+y'')。</div>
 <div class="notes"><b>检验/另解</b>代点列方程。</div>` };
