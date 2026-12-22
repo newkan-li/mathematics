@@ -6746,3 +6746,144 @@ window.EXAMPLE_AI["jc01_s2|例34"] = { html: String.raw`
 <div class="ex-ans">答案：存在 \(\xi\in[a,b]\) 使 \(\int_a^b f(x)dx=f(\xi)(b-a)\)</div>
 <div class="ex-warn"><b>易错点</b>用最值定理需f连续闭区间；除以b-a>0。</div>
 <div class="notes"><b>检验/另解</b>积分中值定理。</div>` };
+/* 零基础 jc02_s0 第一批20题 */
+window.EXAMPLE_AI["jc02_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用导数定义求一点导数；含根式因子。</div>
+<div class="ex-hint"><b>思路提示</b>f(2)=0；f'(2)=lim f(x)/(x-2)=lim ∛((x+1)²(x-1))=∛(9)=∛9。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：定义。</b>f'(2)=lim_{x→2}[f(x)-0]/(x-2)=lim∛((x+1)²(x-1))。</p><p class="ai-step"><b>第2步：代入。</b>=(3²*1)^{1/3}=∛9。</p></div>
+<div class="ex-ans">答案：\(\sqrt[3]9\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接对乘积含根式求导后漏项；用定义最快。</div>
+<div class="notes"><b>检验/另解</b>f(2)=0是前提。</div>` };
+window.EXAMPLE_AI["jc02_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>乘积函数f'(0)；只有第一个因子在0为零。</div>
+<div class="ex-hint"><b>思路提示</b>f'(0)=lim f(x)/x=lim (e^x-1)/x·∏_{k=2}^n(e^{kx}-k)=∏(1-k)=(-1)^{n-1}(n-1)!。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：第一因子。</b>(e^x-1)/x→1。</p><p class="ai-step"><b>第2步：其余因子。</b>在0为1-k；乘积∏_{k=2}^n(1-k)=(-1)^{n-1}(n-1)!。</p></div>
+<div class="ex-ans">答案：A（\((-1)^{n-1}(n-1)!\)）</div>
+<div class="ex-warn"><b>易错点</b>零因子只有一个k=1；符号个数n-1。</div>
+<div class="notes"><b>检验/另解</b>n=2 时 f'(0)=(1-2)=-1。</div>` };
+window.EXAMPLE_AI["jc02_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在0的导数；定义+等价。</div>
+<div class="ex-hint"><b>思路提示</b>f(0)=0；f'(0)=lim (1-e^{-x²})/x² ~ x²/x²=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：定义。</b>f'(0)=lim[f(x)-0]/x=lim(1-e^{-x²})/x²。</p><p class="ai-step"><b>第2步：等价。</b>1-e^{-x²}~x²，极限1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>定义式分母多一个x，整体变成x²。</div>
+<div class="notes"><b>检验/另解</b>洛必达也可。</div>` };
+window.EXAMPLE_AI["jc02_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段点可导性；左右导数。</div>
+<div class="ex-hint"><b>思路提示</b>左：[2x/(1+e^x)]/x=2/(1+e^x)→1；右：x²sin(1/x)/x=x sin(1/x)→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左导数。</b>1。</p><p class="ai-step"><b>第2步：右导数。</b>0。</p><p class="ai-step"><b>第3步：结论。</b>左右不等，不可导。</p></div>
+<div class="ex-ans">答案：\(f'_-(0)=1,f'_+(0)=0\)，故在0不可导</div>
+<div class="ex-warn"><b>易错点</b>分段点必须分别求左右导数。</div>
+<div class="notes"><b>检验/另解</b>用定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段点可导与导数；左右导数相等。</div>
+<div class="ex-hint"><b>思路提示</b>f(0)=0；左x/x=1；右xe^x/x=e^x→1；故f'(0)=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左。</b>1。</p><p class="ai-step"><b>第2步：右。</b>e^0=1。</p><p class="ai-step"><b>第3步：选择。</b>B。</p></div>
+<div class="ex-ans">答案：B（\(f'(0)=1\)）</div>
+<div class="ex-warn"><b>易错点</b>f(0)=0，直接用差商。</div>
+<div class="notes"><b>检验/另解</b>左右导数。</div>` };
+window.EXAMPLE_AI["jc02_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式判断可导并求导数。</div>
+<div class="ex-hint"><b>思路提示</b>lim(f+2)/x=3，分母→0 ⇒ f(0)=-2；导数=lim(f(x)-f(0))/x=lim(f+2)/x=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：f(0)。</b>-2。</p><p class="ai-step"><b>第2步：导数。</b>f'(0)=3。</p></div>
+<div class="ex-ans">答案：可导，\(f'(0)=3\)</div>
+<div class="ex-warn"><b>易错点</b>先求f(0)再套导数定义。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>振荡分段函数连续性/可导性。</div>
+<div class="ex-hint"><b>思路提示</b>x→0 x sin(1/x)→0=f(0)连续；差商=x sin(1/x)/x=sin(1/x)无极限，不可导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：连续。</b>有界×无穷小→0。</p><p class="ai-step"><b>第2步：不可导。</b>差商sin(1/x)振荡。</p></div>
+<div class="ex-ans">答案：在0连续但不可导</div>
+<div class="ex-warn"><b>易错点</b>f(0)=0给了连续；导数差商仍振荡。</div>
+<div class="notes"><b>检验/另解</b>取子列。</div>` };
+window.EXAMPLE_AI["jc02_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断在0不可导的函数；用定义。</div>
+<div class="ex-hint"><b>思路提示</b>D：cos√|x|-1~-|x|/2；右导数-1/2，左导数+1/2，不相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：D。</b>差值~-|x|/2；左右导数异号。</p><p class="ai-step"><b>第2步：其余。</b>A/B为高阶项导数0；C cos|x|=cosx光滑。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>|x|的一次项导致左右差商异号。</div>
+<div class="notes"><b>检验/另解</b>定义比较左右导数。</div>` };
+window.EXAMPLE_AI["jc02_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段点左右导数存在性。</div>
+<div class="ex-hint"><b>思路提示</b>f(1)=2/3；左导数(2/3x³)'|1=2；右导数(x²)'|1=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左。</b>2。</p><p class="ai-step"><b>第2步：右。</b>2。</p><p class="ai-step"><b>第3步：选择。</b>A（左右导数都存在）。</p></div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>f(1)=2/3用左分支；右导数用x²在1为2。</div>
+<div class="notes"><b>检验/另解</b>连续也可验证。</div>` };
+window.EXAMPLE_AI["jc02_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限判断f(0)及单侧导数。</div>
+<div class="ex-hint"><b>思路提示</b>h²→0+；f(h²)/h²→1 ⇒ f(0)=0且f'_+(0)=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：f(0)。</b>极限1有限，分子→0 ⇒ f(0)=0。</p><p class="ai-step"><b>第2步：右导数。</b>t=h²→0+，f(t)/t→1 ⇒ f'_+(0)=1。</p></div>
+<div class="ex-ans">答案：C（f(0)=0且f'_+(0)存在）</div>
+<div class="ex-warn"><b>易错点</b>h²只取非负，只能得右导数。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>绝对值因子可导条件；比较左右导数。</div>
+<div class="ex-hint"><b>思路提示</b>f=|x³-1|φ(x)=|x-1|(x²+x+1)φ；右导数3φ(1)，左导数-3φ(1)；可导⇔φ(1)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：右。</b>3φ(1)。</p><p class="ai-step"><b>第2步：左。</b>-3φ(1)。</p><p class="ai-step"><b>第3步：相等。</b>φ(1)=0，充分必要选A。</p></div>
+<div class="ex-ans">答案：A（充分必要条件）</div>
+<div class="ex-warn"><b>易错点</b>φ仅连续；但系数(x²+x+1)→3可提出。</div>
+<div class="notes"><b>检验/另解</b>左右导数定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>导数定义充分条件；选项对应差商。</div>
+<div class="ex-hint"><b>思路提示</b>D：lim [f(a)-f(a-h)]/h = lim [f(a-h)-f(a)]/(-h)=f'(a)（h→0两侧）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：A。</b>只h→+∞给右导数，不充分。</p><p class="ai-step"><b>第2步：B/C。</b>中心差分/双步差分不控制全部；D就是导数定义（代t=-h）。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>h→0包括正负；A的h→+∞只有单侧。</div>
+<div class="notes"><b>检验/另解</b>令t=-h看D。</div>` };
+window.EXAMPLE_AI["jc02_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由可导性求差商极限；凑定义系数相加。</div>
+<div class="ex-hint"><b>思路提示</b>(1)3f'；(2)2f'；(3)(2+5)f'=7f'；(4)[-1-1/2]f'=-3/2 f'。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)(2)。</b>增量系数分别3、2。</p><p class="ai-step"><b>第2步：(3)。</b>拆成2h与-5h两段：2f'+5f'=7f'。</p><p class="ai-step"><b>第3步：(4)。</b>t=1/n：[-t与+t/2]系数 -1-1/2=-3/2。</p></div>
+<div class="ex-ans">答案：(1) \(3f'\)；(2) \(2f'\)；(3) \(7f'\)；(4) \(-\frac32f'\)</div>
+<div class="ex-warn"><b>易错点</b>差商中两个增量方向相反时系数要相减/相加带符号。</div>
+<div class="notes"><b>检验/另解</b>加减f(x0)拆项。</div>` };
+window.EXAMPLE_AI["jc02_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知导数求差商极限；凑定义。</div>
+<div class="ex-hint"><b>思路提示</b>f(x0-2x)-f(x0-x)~f'(x0)(-x)；f'=-1 ⇒ 分母~x；比值→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶展开。</b>差≈-x f'(x0)=x（因f'=-1）。</p><p class="ai-step"><b>第2步：结果。</b>x/x=1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>增量差(-2x)-(-x)=-x；f'=-1给正x。</div>
+<div class="notes"><b>检验/另解</b>加分拆项。</div>` };
+window.EXAMPLE_AI["jc02_s0|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>利用f(0)=0与导数定义求极限。</div>
+<div class="ex-hint"><b>思路提示</b>f(x)~f'(0)x；f(x³)~f'(0)x³；分子~f'(0)x³-2f'(0)x³=-f'(0)x³。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>如上。</p><p class="ai-step"><b>第2步：比值。</b>->-f'(0)。</p></div>
+<div class="ex-ans">答案：B（\(-f'(0)\)）</div>
+<div class="ex-warn"><b>易错点</b>f(x³)~f'(0)x³；x²f(x)~f'x³。</div>
+<div class="notes"><b>检验/另解</b>同之前题。</div>` };
+window.EXAMPLE_AI["jc02_s0|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>公共切线给f(1),f'(1)，求数列极限。</div>
+<div class="ex-hint"><b>思路提示</b>f(1)=0,f'(1)=1；n f(n/(n+2))=n f(1-2/(n+2))~n(-2/(n+2))→-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：条件。</b>f(1)=0,f'(1)=(2x-1)|1=1。</p><p class="ai-step"><b>第2步：增量。</b>≈-2/n；乘n→-2。</p></div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>增量负；f'(1)=1。</div>
+<div class="notes"><b>检验/另解</b>同前面题。</div>` };
+window.EXAMPLE_AI["jc02_s0|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>导数定义处理x^n差；因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>x^{2023}-1=(x-1)(x^{2022}+...+1)；比值为f'(1)/2023=1/2023。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：因式分解。</b>分母=(x-1)Σ_{k=0}^{2022}x^k。</p><p class="ai-step"><b>第2步：极限。</b>f'(1)/2023。</p></div>
+<div class="ex-ans">答案：\(\frac1{2023}\)</div>
+<div class="ex-warn"><b>易错点</b>分母在1的导数为2023；f(1)无需值。</div>
+<div class="notes"><b>检验/另解</b>洛必达。</div>` };
+window.EXAMPLE_AI["jc02_s0|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>差商极限；凑f'(0)。</div>
+<div class="ex-hint"><b>思路提示</b>[f(4x)-f(-2x)]/x=[f(4x)-f(0)]/x-[f(-2x)-f(0)]/x→4f'(0)+2f'(0)=6f'(0)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆。</b>加f(0)减f(0)。</p><p class="ai-step"><b>第2步：系数。</b>4+2=6。</p></div>
+<div class="ex-ans">答案：\(6f'(0)\)</div>
+<div class="ex-warn"><b>易错点</b>f(-2x)项减后变号正；增量系数-2，但外面负号得+2。</div>
+<div class="notes"><b>检验/另解</b>加法拆项。</div>` };
+window.EXAMPLE_AI["jc02_s0|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式求f'(6)；配方分母。</div>
+<div class="ex-hint"><b>思路提示</b>x²-4=(x-2)(x+2)；[f(6+2(x-2))-f(6)]/[2(x-2)]→f'(6)；乘2/(x+2)在2为1/2；f'/2=5 ⇒ f'=10。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆分母。</b>2(x-2)与x+2。</p><p class="ai-step"><b>第2步：极限。</b>f'(6)/2=5 ⇒10。</p></div>
+<div class="ex-ans">答案：\(10\)</div>
+<div class="ex-warn"><b>易错点</b>系数2与x+2→4给1/2。</div>
+<div class="notes"><b>检验/另解</b>导数定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求与已知直线垂直的切线；导数为斜率。</div>
+<div class="ex-hint"><b>思路提示</b>直线斜率-1，切线斜率1；lnx导数1/x=1⇒x=1，切点(1,0)，切线y=x-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：斜率。</b>k=1。</p><p class="ai-step"><b>第2步：切点。</b>1/x0=1 ⇒x0=1,y=0。</p><p class="ai-step"><b>第3步：方程。</b>y=x-1。</p></div>
+<div class="ex-ans">答案：\(y=x-1\)</div>
+<div class="ex-warn"><b>易错点</b>垂直斜率负倒数：(-1)的负倒数为1。</div>
+<div class="notes"><b>检验/另解</b>点斜式。</div>` };
