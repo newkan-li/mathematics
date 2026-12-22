@@ -30,7 +30,7 @@ window.LESSONS = window.LESSONS || {};
 $$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$$
 $$\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}=a_1b_2c_3+a_2b_3c_1+a_3b_1c_2-a_3b_2c_1-a_2b_1c_3-a_1b_3c_2$$
 这样的计算方法对 4 阶及 4 阶以上行列式不适用。
-(2) 对行列式的性质 3 要理解正确。例如
+(2) 对行列式的性质 3 要理解正确，例如：
 $$\begin{vmatrix}a_1+b_1&a_2+b_2&a_3+b_3\\c_1&c_2&c_3\\d_1&d_2&d_3\end{vmatrix}=\begin{vmatrix}a_1&a_2&a_3\\c_1&c_2&c_3\\d_1&d_2&d_3\end{vmatrix}+\begin{vmatrix}b_1&b_2&b_3\\c_1&c_2&c_3\\d_1&d_2&d_3\end{vmatrix}$$
 对于 $n$ 阶矩阵 $A=(a_{ij}),B=(b_{ij})$，有 $A+B=(a_{ij}+b_{ij})$，由于行列式 $|A+B|$ 中每一行都是两个数的和，所以若用性质 3 把行列式 $|A+B|$ 拆开，则 $|A+B|$ 应当是 $2^n$ 个 $n$ 阶行列式之和。因此 $|A+B|\neq|A|+|B|$。
 特别地，
@@ -124,7 +124,7 @@ $$\begin{vmatrix}a_1&0&0&b_1\\0&a_2&b_2&0\\0&b_3&a_3&0\\b_4&0&0&a_4\end{vmatrix}
 (D) $(a_2a_3-b_2b_3)(a_1a_4-b_1b_4)$
 【分析】本题解法较多，较简单的方法是用两列对换，两行对换，把零元素调至行列式的一角，就可用拉普拉斯展开式，例如
 $$\begin{vmatrix}a_1&0&0&b_1\\0&a_2&b_2&0\\0&b_3&a_3&0\\b_4&0&0&a_4\end{vmatrix}=-\begin{vmatrix}a_1&b_1&0&0\\0&0&b_2&a_2\\0&0&a_3&b_3\\b_4&a_4&0&0\end{vmatrix}=\begin{vmatrix}a_1&b_1&0&0\\b_4&a_4&0&0\\0&0&a_3&b_3\\0&0&b_2&a_2\end{vmatrix}=\begin{vmatrix}a_1&b_1\\b_4&a_4\end{vmatrix}\begin{vmatrix}a_3&b_3\\b_2&a_2\end{vmatrix}$$
-而知应选 (D)。
+由此可知应选 (D)。
 【例1.3】$\begin{vmatrix}b+c&c+a&a+b\\a&b&c\\a^2&b^2&c^2\end{vmatrix}=$______。
 注：(1992,3) 意为本题选自 1992 年数学三真题，下同。` },
       { p: 17, md: R`【分析】把第 2 行加至第 1 行，提取公因式，即为范德蒙行列式
@@ -228,7 +228,7 @@ $$=[a+(n-1)b]\begin{vmatrix}1&1&1&\cdots&1\\0&a-b&0&\cdots&0\\0&0&a-b&\cdots&0\\
 【分析】这是 $\lambda$ 的三次方程，对于三次方程尽力用因式分解法求其根。
 $$\begin{vmatrix}\lambda-3&1&-1\\1&\lambda-5&1\\-1&1&\lambda-3\end{vmatrix}=\begin{vmatrix}\lambda-2&0&2-\lambda\\1&\lambda-5&1\\-1&1&\lambda-3\end{vmatrix}=\begin{vmatrix}\lambda-2&0&0\\1&\lambda-5&2\\-1&1&\lambda-4\end{vmatrix}=(\lambda-2)\begin{vmatrix}\lambda-5&2\\1&\lambda-4\end{vmatrix}=(\lambda-2)(\lambda-3)(\lambda-6)$$` },
       { p: 24, md: R`所以 $\lambda$ 为 2,3 和 6。
-本题的解法很多，例如
+本题的解法很多，例如下面这种行列变换：
 $$\begin{vmatrix}\lambda-3&1&-1\\1&\lambda-5&1\\-1&1&\lambda-3\end{vmatrix}=\begin{vmatrix}\lambda-3&\lambda-3&\lambda-3\\1&\lambda-5&1\\-1&1&\lambda-3\end{vmatrix}=\begin{vmatrix}\lambda-3&0&0\\1&\lambda-6&0\\-1&2&\lambda-2\end{vmatrix}=(\lambda-3)(\lambda-6)(\lambda-2)$$
 【评注】对于特征多项式应两行（或列）加加减减，至多是三行（或列）的加加减减找出 $\lambda-a$ 的公因式，然后再解一个二次方程，就可求出矩阵 $A$ 的三个特征值，这一类行列式的计算要掌握好。
 【例1.16】若 $\begin{vmatrix}\lambda-3&-2&2\\k&\lambda+1&-k\\-4&-2&\lambda+3\end{vmatrix}=0$，则 $\lambda=$______。

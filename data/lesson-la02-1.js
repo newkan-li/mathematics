@@ -58,11 +58,7 @@ $$C=(c_{ij})=(a_{ij}+b_{ij})$$
 $$\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}$$
 称为 $n$ 阶矩阵 $A$ 的行列式，记成 $|A|$ 或 $\det A$。如果 $A$ 是 $n$ 阶矩阵，则
 $$|kA|=k^n|A|.$$
-【评注】矩阵是表格，行列式是数，这两个概念要区分清楚，当矩阵 $A\ne B$ 时，行列式 $|A|$ 与 $|B|$ 是否相等是不清楚的。例如
-$$A=\begin{pmatrix}1&0\\0&2\end{pmatrix},\ B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$$
-虽 $A\ne B$，但 $|A|=|B|$。特别地，当 $A\ne0$ 时，行列式 $|A|$ 是否为 $0$ 是不清楚的。例如
-$$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}\text{ 或 }A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$$
-虽均有 $A\ne0$，但行列式 $|A|$ 前者为 $0$，后者不为 $0$。
+【评注】矩阵是表格，行列式是数，这两个概念要区分清楚，当矩阵 $A\ne B$ 时，行列式 $|A|$ 与 $|B|$ 是否相等是不清楚的。例如 $A=\begin{pmatrix}1&0\\0&2\end{pmatrix},B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$，虽 $A\ne B$，但 $|A|=|B|$。特别地，当 $A\ne0$ 时，行列式 $|A|$ 是否为 $0$ 是不清楚的。例如 $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 或 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，虽均有 $A\ne0$，但行列式 $|A|$ 前者为 $0$，后者不为 $0$。
 **定义 2.5** 设 $A=(a_{ij})$ 是 $m\times n$ 矩阵，$B=(b_{ij})$ 是 $n\times s$ 矩阵，那么 $m\times s$ 矩阵 $C=(c_{ij})$，其中
 $$c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}=\sum_{k=1}^{n}a_{ik}b_{kj}\qquad(2.2)$$
 称为 $A$ 与 $B$ 的乘积，记为 $C=AB$。
@@ -83,10 +79,8 @@ $$BA=\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\b
 $$(A+B)^2=(A+B)(A+B)=A^2+AB+BA+B^2\ne A^2+2AB+B^2$$
 但 $(A+E)^2=A^2+2A+E$
 (2) 由 $AB=0\not\Rightarrow A=0$ 或 $B=0$
-例如
-$$A=\begin{pmatrix}1&1\\2&2\end{pmatrix},B=\begin{pmatrix}1&-3\\-1&3\end{pmatrix}\text{ 虽 }A\ne0,B\ne0,$$
-但
-$$AB=\begin{pmatrix}1&1\\2&2\end{pmatrix}\begin{pmatrix}1&-3\\-1&3\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}=\mathbf{0}$$
+例如取 $A=\begin{pmatrix}1&1\\2&2\end{pmatrix},B=\begin{pmatrix}1&-3\\-1&3\end{pmatrix}$，虽 $A\ne0,B\ne0$，但
+$$AB=\begin{pmatrix}1&1\\2&2\end{pmatrix}\begin{pmatrix}1&-3\\-1&3\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}=\mathbf{0}.$$
 在这里，矩阵运算与数的运算不要混淆。
 (3) 由 $AB=AC,A\ne0\not\Rightarrow B=C$
 例如，$A=\begin{pmatrix}1&2\\3&6\end{pmatrix},B=\begin{pmatrix}3&4\\-1&2\end{pmatrix},C=\begin{pmatrix}1&2\\0&3\end{pmatrix}$

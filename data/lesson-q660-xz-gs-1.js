@@ -12,7 +12,7 @@ window.LESSONS = window.LESSONS || {};
 ① $\lim\limits_{x\to a}(f(x)\cdot g(x))$ 不 $\exists$。 ② $\lim\limits_{x\to a}(g(x)+h(x))$ 不 $\exists$。
 ③ $\lim\limits_{x\to a}(h(x)\cdot g(x))$ 不 $\exists$。 ④ $\lim\limits_{x\to a}(g(x)+f(x))$ 不 $\exists$。
 则以上命题中正确的个数是
-(A) 0。 (B) 1。 (C) 2。 (D) 3。`, a: R`(B)`, sol: R`【分析】举反例说明 ①、②、③ 均错。例如
+(A) 0。 (B) 1。 (C) 2。 (D) 3。`, a: R`(B)`, sol: R`【分析】举反例说明 ①、②、③ 均错。例如取
 $$g(x)=\begin{cases}1,&x>0,\\-1,&x<0,\end{cases}\qquad h(x)=\begin{cases}-1,&x>0,\\1,&x<0,\end{cases}$$
 则 $\lim\limits_{x\to0}g(x),\lim\limits_{x\to0}h(x)$ 均不 $\exists$，但
 $$\lim_{x\to0}(g(x)+h(x))=0,\qquad\lim_{x\to0}(g(x)\cdot h(x))=-1,$$

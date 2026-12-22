@@ -265,12 +265,8 @@ $$|\lambda E-B|=\begin{vmatrix}\lambda-2&0&-1\\1&\lambda-3&-1\\-2&0&\lambda-1\en
 $$|\lambda E-A|=\begin{vmatrix}\lambda-2&-1&1\\-1&\lambda-2&-1\\1&-1&\lambda-2\end{vmatrix}=\begin{vmatrix}\lambda-3&\lambda-3&0\\-1&\lambda-2&-1\\0&\lambda-3&\lambda-3\end{vmatrix}=\lambda(\lambda-3)^2,$$
 所以 $A\sim B$。
 理由：$A,B$ 均可对角化，且都与 $\begin{pmatrix}3&&\\&3&\\&&0\end{pmatrix}$ 相似。
-【评注】特征值相同是矩阵相似的必要条件（定理 5.5）。例如
-$$\begin{pmatrix}1&\\&2\end{pmatrix}\text{与}\begin{pmatrix}2&\\&3\end{pmatrix}$$
-肯定不相似。因为它们的特征值不同。
-可是特征值相同的矩阵不一定相似。例如
-$$C=\begin{pmatrix}3&1&-1\\0&3&2\\0&0&0\end{pmatrix}$$
-的特征值也是 3,3,0。但因 $r(3E-C)=2\neq n-n_i$，所以 $C$ 不能对角化，那么 $C$ 与 $A,B$ 均不相似。
+【评注】特征值相同是矩阵相似的必要条件（定理 5.5）。例如 $\begin{pmatrix}1&\\&2\end{pmatrix}$ 与 $\begin{pmatrix}2&\\&3\end{pmatrix}$ 的特征值不同，肯定不相似。
+可是特征值相同的矩阵不一定相似。例如 $C=\begin{pmatrix}3&1&-1\\0&3&2\\0&0&0\end{pmatrix}$ 的特征值也是 3,3,0。但因 $r(3E-C)=2\neq n-n_i$，所以 $C$ 不能对角化，那么 $C$ 与 $A,B$ 均不相似。
 但若 $A,B$ 是实对称矩阵，$A$ 与 $B$ 有相同的特征值是 $A$ 与 $B$ 相似的充分必要条件。
 【例5.17】已知矩阵 $A=\begin{pmatrix}1&a&-3\\-1&4&-3\\1&-2&5\end{pmatrix}$ 的特征值有重根，判断矩阵 $A$ 能否相似对角化，并说明理由。
 【解】由矩阵 $A$ 的特征多项式
