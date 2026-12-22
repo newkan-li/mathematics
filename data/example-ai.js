@@ -8927,3 +8927,74 @@ window.EXAMPLE_AI["jc11_s0|例16"] = { html: String.raw`
 <div class="ex-ans">答案：λ=0特征向量 \(k_1(1,-1,0)^T+k_2(1,0,-1)^T\)；\(A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)；\(Q=(\frac1{\sqrt3}(1,1,1),\frac1{\sqrt2}(1,-1,0),\frac1{\sqrt6}(1,1,-2))\)</div>
 <div class="ex-warn"><b>易错点</b>λ=0空间维2；A全1矩阵秩1，特征值3,0,0。</div>
 <div class="notes"><b>检验/另解</b>Aα1=3α1。</div>` };
+/* 零基础 jc12_s0 10题 */
+window.EXAMPLE_AI["jc12_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二次型矩阵/秩为2求参数、惯性指数。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[1,1,-1],[1,-1,3],[-1,3,c]]；det=-2c-14=0⇒c=-7；二阶顺序主子式<0，p=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：det。</b>c=-7。</p><p class="ai-step"><b>第2步：惯性。</b>秩2且二阶子式负⇒一正一负：p=1,q=1。</p></div>
+<div class="ex-ans">答案：c=-7；p=1</div>
+<div class="ex-warn"><b>易错点</b>c=-7时rank2；p+q=2。</div>
+<div class="notes"><b>检验/另解</b>顺序主子式/配方。</div>` };
+window.EXAMPLE_AI["jc12_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>配方法化标准形；写坐标变换。</div>
+<div class="ex-hint"><b>思路提示</b>f=2(x1+x2-x3)²+(x2-2x3)²-x3²；令 y1=x1+x2-x3,y2=x2-2x3,y3=x3，C=[[1,-1,-1],[0,1,2],[0,0,1]]，Λ=diag(2,1,-1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：配方。</b>先含x1项，再含x2项。</p><p class="ai-step"><b>第2步：验证。</b>CᵀAC=diag(2,1,-1)。</p></div>
+<div class="ex-ans">答案：标准形 \(2y_1²+y_2²-y_3²\)；变换 \(x_1=y_1-y_2-y_3,x_2=y_2+2y_3,x_3=y_3\)</div>
+<div class="ex-warn"><b>易错点</b>配方符号；C列按变换系数排。</div>
+<div class="notes"><b>检验/另解</b>展开验证。</div>` };
+window.EXAMPLE_AI["jc12_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由正交标准形反求参数；特征值/行列式。</div>
+<div class="ex-hint"><b>思路提示</b>标准形y1²+4y2² ⇒特征值1,4,0（秩2）；trace=5自动；det=-(a-1)²=0⇒a=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>1,4,0。</p><p class="ai-step"><b>第2步：参数。</b>det=0⇒a=1。</p></div>
+<div class="ex-ans">答案：\(a=1\)</div>
+<div class="ex-warn"><b>易错点</b>missing y3²项意味着一个特征值0；det=0。</div>
+<div class="notes"><b>检验/另解</b>特征多项式。</div>` };
+window.EXAMPLE_AI["jc12_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正交变换化二次型；矩阵特征值/特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[1,0,0],[0,-1,2],[0,2,2]]；特征值3,1,-2；向量(0,1,2),(1,0,0),(0,2,-1)；单位化Q。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>块[[-1,2],[2,2]]得3,-2，加1。</p><p class="ai-step"><b>第2步：Q。</b>列归一化。</p></div>
+<div class="ex-ans">答案：标准形 \(3y_1²+y_2²-2y_3²\)；\(Q=\begin{pmatrix}0&1&0\\1/\sqrt5&0&2/\sqrt5\\2/\sqrt5&0&-1/\sqrt5\end{pmatrix}\)（列序对应3,1,-2）</div>
+<div class="ex-warn"><b>易错点</b>单位化/列序对应特征值顺序；正交矩阵列必须两两正交。</div>
+<div class="notes"><b>检验/另解</b>QᵀAQ=Λ。</div>` };
+window.EXAMPLE_AI["jc12_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>合同矩阵判断；看惯性指数（正/负特征值个数）。</div>
+<div class="ex-hint"><b>思路提示</b>A=diag(B,2)，B=[[1,2],[2,1]]特征3,-1，加2 ⇒A特征3,2,-1，p=2,q=1，与diag(1,1,-1)合同选B。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>3,-1,2。</p><p class="ai-step"><b>第2步：惯性。</b>p=2,q=1。</p></div>
+<div class="ex-ans">答案：B（diag(1,1,-1)）</div>
+<div class="ex-warn"><b>易错点</b>合同看惯性指数，不一一要求特征值相同；相似才要求相同特征值。</div>
+<div class="notes"><b>检验/另解</b>惯性定理。</div>` };
+window.EXAMPLE_AI["jc12_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断正定矩阵；顺序主子式或特征值。</div>
+<div class="ex-hint"><b>思路提示</b>A顺序主子式1,-1负；B有特征/对角负-3；C三阶det0半正定；D顺序主子式全正⇒正定。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：排除。</b>A/B/C不满足。</p><p class="ai-step"><b>第2步：D。</b>各阶顺序主子式>0。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>顺序主子式需全部>0；有0只是半正定。</div>
+<div class="notes"><b>检验/另解</b>特征值全正。</div>` };
+window.EXAMPLE_AI["jc12_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判别二次型正定性；顺序主子式。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[2,2,-2],[2,5,-4],[-2,-4,5]]；Δ1=2>0,Δ2=6>0,Δ3=10>0 ⇒正定。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：主子式。</b>2,6,10均正。</p><p class="ai-step"><b>第2步：结论。</b>正定。</p></div>
+<div class="ex-ans">答案：正定</div>
+<div class="ex-warn"><b>易错点</b>矩阵写对；三次行列式10。</div>
+<div class="notes"><b>检验/另解</b>特征值全正。</div>` };
+window.EXAMPLE_AI["jc12_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数二次型正定求范围；顺序主子式全正。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[1,t,-1],[t,4,2],[-1,2,4]]；Δ2=4-t²>0；Δ3=-4(t+2)(t-1)>0；交集 -2<t<1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：Δ2。</b>|t|<2。</p><p class="ai-step"><b>第2步：Δ3。</b>8-4t²-4t>0 ⇒-2<t<1。</p><p class="ai-step"><b>第3步：交集。</b>(-2,1)。</p></div>
+<div class="ex-ans">答案：\(-2<t<1\)</div>
+<div class="ex-warn"><b>易错点</b>Δ3展开符号；取交集。</div>
+<div class="notes"><b>检验/另解</b>特征值。</div>` };
+window.EXAMPLE_AI["jc12_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>A+kE正定；A对称特征值+平移。</div>
+<div class="ex-hint"><b>思路提示</b>A特征值3,-1,0；A+kE特征k+3,k-1,k；全正需k>1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：A特征值。</b>3,-1,0。</p><p class="ai-step"><b>第2步：平移。</b>最小k-1>0⇒k>1。</p></div>
+<div class="ex-ans">答案：\(k>1\)</div>
+<div class="ex-warn"><b>易错点</b>不是k>-3，要所有特征值正；k>1。</div>
+<div class="notes"><b>检验/另解</b>顺序主子式。</div>` };
+window.EXAMPLE_AI["jc12_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明正定矩阵的伴随矩阵正定。</div>
+<div class="ex-hint"><b>思路提示</b>A*=|A|A^{-1}；对称；x^TA*x=|A|x^TA^{-1}x>0（|A|>0且A^{-1}正定）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：对称。</b>(A*)ᵀ=(Aᵀ)*=A*。</p><p class="ai-step"><b>第2步：正定。</b>任非零x：x^TA*x=|A|x^TA^{-1}x>0。</p></div>
+<div class="ex-ans">答案：A*对称且正定</div>
+<div class="ex-warn"><b>易错点</b>A正定⇒|A|>0,A^{-1}正定；利用x^TA^{-1}x>0。</div>
+<div class="notes"><b>检验/另解</b>特征值：A*特征|A|/λ_i>0。</div>` };
