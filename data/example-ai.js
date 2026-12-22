@@ -7297,3 +7297,60 @@ window.EXAMPLE_AI["jc02_s1|例40"] = { html: String.raw`
 <div class="ex-ans">答案：\(2f'(x²)\cos f(x²)+4x²f''(x²)\cos f(x²)-4x²[f'(x²)]²\sin f(x²)\)</div>
 <div class="ex-warn"><b>易错点</b>内层f(x²)求导2x f'；sin导数带负号；三项都别漏。</div>
 <div class="notes"><b>检验/另解</b>逐项链式。</div>` };
+/* 零基础 jc02_s1 最后8题 */
+window.EXAMPLE_AI["jc02_s1|例41"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数二阶导；求一阶后继续隐式求导。</div>
+<div class="ex-hint"><b>思路提示</b>y'+xy'? 方程求导：e^y y'+y+xy'=0 ⇒ y'=-y/(x+e^y)；再求导整理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶。</b>y'=-y/D，D=x+e^y。</p><p class="ai-step"><b>第2步：二阶。</b>y''=[2xy+(2y-y²)e^y]/D³（化简后）。</p></div>
+<div class="ex-ans">答案：\(\frac{2xy+(2y-y^2)e^y}{(x+e^y)^3}\)</div>
+<div class="ex-warn"><b>易错点</b>e^y求导带y'；商法则别漏项。</div>
+<div class="notes"><b>检验/另解</b>先求y'再对x求导，利用原方程化简。</div>` };
+window.EXAMPLE_AI["jc02_s1|例42"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数在一点二阶导；先求点、一阶、二阶。</div>
+<div class="ex-hint"><b>思路提示</b>x=0⇒y=0；y'=1；二阶式2y'+xy''+e^y(y'^2+y'')=0 ⇒ y''=-3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：y(0)。</b>0。</p><p class="ai-step"><b>第2步：一阶。</b>y+x y'+e^y y'=1 ⇒ y'(0)=1。</p><p class="ai-step"><b>第3步：二阶。</b>2y'+x y''+e^y(y'^2+y'')=0 ⇒2+1+y''? Wait 2y'=2, e^y(y'^2+y'')=1*(1+y'') ⇒3+y''=0 ⇒-3。</p></div>
+<div class="ex-ans">答案：\(-3\)</div>
+<div class="ex-warn"><b>易错点</b>xy求导产生y+y'；e^y y'再导出e^y(y'^2+y'')。</div>
+<div class="notes"><b>检验/另解</b>代点列方程。</div>` };
+window.EXAMPLE_AI["jc02_s1|例43"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数二阶导；先求y(0)与y'(0)。</div>
+<div class="ex-hint"><b>思路提示</b>x=0⇒y=0；2x-y'=e^y y' ⇒y'(0)=0；再导2-y''=e^y(y'^2+y'') ⇒y''=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶。</b>y'(0)=0。</p><p class="ai-step"><b>第2步：二阶。</b>2-y''=y'' ⇒ y''=1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>2x求导为2；e^y y'再导有y'^2项，但y'=0消掉。</div>
+<div class="notes"><b>检验/另解</b>代点。</div>` };
+window.EXAMPLE_AI["jc02_s1|例44"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程二阶导在一点；dy/dx=t；再除x'(t)。</div>
+<div class="ex-hint"><b>思路提示</b>dy/dt=t cos t, dx/dt=cos t ⇒dy/dx=t；d²y/dx²=1/cos t；t=π/4得√2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶。</b>y'=t。</p><p class="ai-step"><b>第2步：二阶。</b>(dt/dx)=1/cos t。</p><p class="ai-step"><b>第3步：代值。</b>1/(√2/2)=√2。</p></div>
+<div class="ex-ans">答案：\(\sqrt2\)</div>
+<div class="ex-warn"><b>易错点</b>y=t sin t+cos t导数=t cos t；二阶不能直接再对t.</div>
+<div class="notes"><b>检验/另解</b>参数公式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例45"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程二阶导；先化简一阶再除dx/dt。</div>
+<div class="ex-hint"><b>思路提示</b>dx/dt=t/(t-1)，dy/dt=t(3t+2)；y'=(t-1)(3t+2)=3t²-t-2；再导(6t-1)/(t/(t-1))。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶。</b>3t²-t-2。</p><p class="ai-step"><b>第2步：二阶。</b>dy'/dt=6t-1；除以dx/dt=t/(t-1)得(6t-1)(t-1)/t。</p></div>
+<div class="ex-ans">答案：\(\frac{(6t-1)(t-1)}{t}\)</div>
+<div class="ex-warn"><b>易错点</b>t>1；二阶公式是对一阶再对t求导除以x'(t)。</div>
+<div class="notes"><b>检验/另解</b>参数求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例46"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求微分；先求导再乘dx。</div>
+<div class="ex-hint"><b>思路提示</b>y'=2xe^x+x²e^x+1；dy=(x²+2x)e^x dx+dx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>乘积+1。</p><p class="ai-step"><b>第2步：微分。</b>乘dx。</p></div>
+<div class="ex-ans">答案：\(dy=[(x²+2x)e^x+1]dx\)</div>
+<div class="ex-warn"><b>易错点</b>(x²e^x)'=2xe^x+x²e^x；x-3求导1。</div>
+<div class="notes"><b>检验/另解</b>微分线性性。</div>` };
+window.EXAMPLE_AI["jc02_s1|例47"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分式三角求微分；化简导数为-1/(1+sinx)。</div>
+<div class="ex-hint"><b>思路提示</b>y'=[-sin(1+sin)-cos²]/(1+sin)²=-(1+sin)/(1+sin)²=-1/(1+sin)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：商法则。</b>分子=-sin-sin²-cos²=-(1+sin)。</p><p class="ai-step"><b>第2步：约分。</b>-1/(1+sin)。</p></div>
+<div class="ex-ans">答案：\(dy=-\frac1{1+\sin x}dx\)</div>
+<div class="ex-warn"><b>易错点</b>sin²+cos²=1；分母约去一个(1+sin)。</div>
+<div class="notes"><b>检验/另解</b>微分法。</div>` };
+window.EXAMPLE_AI["jc02_s1|例48"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反三角复合函数微分在一点；先求导。</div>
+<div class="ex-hint"><b>思路提示</b>x>0时√(1-x²)正；y'=(1/|x|)*(-x/√(1-x²))=-1/√(1-x²)；x=1/2得-2/√3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数。</b>arcsin u导数1/√(1-u²)*u'；u=√(1-x²)，u'=-x/√(1-x²)，分母|x|。</p><p class="ai-step"><b>第2步：化简。</b>-1/√(1-x²)（x>0）。</p><p class="ai-step"><b>第3步：代值。</b>-2/√3 dx。</p></div>
+<div class="ex-ans">答案：\(dy=-\frac{2}{\sqrt3}dx\)</div>
+<div class="ex-warn"><b>易错点</b>√(x²)=|x|；在x=1/2取正，化简负号。</div>
+<div class="notes"><b>检验/另解</b>直接复合求导。</div>` };
