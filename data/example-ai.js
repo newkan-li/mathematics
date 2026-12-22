@@ -8436,3 +8436,81 @@ window.EXAMPLE_AI["jc08_s0|例21"] = { html: String.raw`
 <div class="ex-ans">答案：\(-24\)</div>
 <div class="ex-warn"><b>易错点</b>n=4，数乘行列式因子2^4；|A^{-1}|=-3/2。</div>
 <div class="notes"><b>检验/另解</b>公式法。</div>` };
+/* 零基础 jc02_s3 全部11题 */
+window.EXAMPLE_AI["jc02_s3|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段/幂指函数极值；分别求导判符号。</div>
+<div class="ex-hint"><b>思路提示</b>x>0: (x^{2x})'=x^{2x}(2lnx+2)，驻点x=e^{-1}；x<0导1>0；极小值e^{-2/e}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x>0。</b>导数负(0,e^{-1})，正(e^{-1},∞) ⇒极小。</p><p class="ai-step"><b>第2步：值。</b>f(e^{-1})=e^{-2/e}。</p></div>
+<div class="ex-ans">答案：极小值 \(e^{-2/e}\)</div>
+<div class="ex-warn"><b>易错点</b>x<0分支递增；在0处左右极限不等(2 vs1)不连续，需注意极值定义域分段。</div>
+<div class="notes"><b>检验/另解</b>对数求导。</div>` };
+window.EXAMPLE_AI["jc02_s3|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三次多项式极值；导数因式分解+二阶判别。</div>
+<div class="ex-hint"><b>思路提示</b>f'=3(x+4)(x-2)；f''=6x+6；x=-4极大，x=2极小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：驻点。</b>-4,2。</p><p class="ai-step"><b>第2步：判别/值。</b>f(-4)=60极大；f(2)=-48极小。</p></div>
+<div class="ex-ans">答案：极大值 \(60\)，极小值 \(-48\)</div>
+<div class="ex-warn"><b>易错点</b>f''(-4)<0极大；f''(2)>0极小。</div>
+<div class="notes"><b>检验/另解</b>代值。</div>` };
+window.EXAMPLE_AI["jc02_s3|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>闭区间最值；求驻点+端点比较。</div>
+<div class="ex-hint"><b>思路提示</b>f'=6(x+2)(x-1)；候选-3,-2,1,4；f值23,34,7,142。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：候选。</b>四个点。</p><p class="ai-step"><b>第2步：比较。</b>max142 min7。</p></div>
+<div class="ex-ans">答案：最大值 \(142\)，最小值 \(7\)</div>
+<div class="ex-warn"><b>易错点</b>闭区间要查端点；f(4)最大。</div>
+<div class="notes"><b>检验/另解</b>单调性。</div>` };
+window.EXAMPLE_AI["jc02_s3|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限判断可导/极值；等价无穷小。</div>
+<div class="ex-hint"><b>思路提示</b>1-cosx~x²/2；f/(x²/2)→2 ⇒f~x²；f(0)=0；f'(0)=0；局部f≥0，极小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>f~2*(x²/2)=x²。</p><p class="ai-step"><b>第2步：可导。</b>f'(0)=lim f/x=0。</p></div>
+<div class="ex-ans">答案：D（取得极小值）</div>
+<div class="ex-warn"><b>易错点</b>f~x² ⇒f'(0)=0但f''(0)?极限系数给f''(0)=2？故选极小。</div>
+<div class="notes"><b>检验/另解</b>泰勒。</div>` };
+window.EXAMPLE_AI["jc02_s3|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>球内接圆锥最大体积；建立一元函数。</div>
+<div class="ex-hint"><b>思路提示</b>球心到底面距离x∈[0,R)；V=(1/3)π(R²-x²)(R+x)；V'=0⇒x=R/3；Vmax=32πR³/81。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：建模。</b>底面半径√(R²-x²)，高R+x。</p><p class="ai-step"><b>第2步：求导。</b>V'∝2(R²-x²)-(R+x)²? 得x=R/3。</p><p class="ai-step"><b>第3步：值。</b>32πR³/81。</p></div>
+<div class="ex-ans">答案：\(\frac{32\pi R³}{81}\)</div>
+<div class="ex-warn"><b>易错点</b>高是R+x；x=R/3时半径√8R/3? 半径²=8R²/9。</div>
+<div class="notes"><b>检验/另解</b>均值/导数。</div>` };
+window.EXAMPLE_AI["jc02_s3|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断曲线拐点个数；对称+二阶导符号。</div>
+<div class="ex-hint"><b>思路提示</b>y=(x-1)²(x-3)²对称x=2；y'=4(x-1)(x-2)(x-3)；y''=4(3x²-12x+11)，判别式>0有两根且变号。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：二阶导。</b>y''=4(3x²-12x+11)。</p><p class="ai-step"><b>第2步：根。</b>Δ=144-132=12>0，两根且变号。</p></div>
+<div class="ex-ans">答案：C（2个）</div>
+<div class="ex-warn"><b>易错点</b>拐点需y''变号；判别式正给两个。</div>
+<div class="notes"><b>检验/另解</b>对称性。</div>` };
+window.EXAMPLE_AI["jc02_s3|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>绝对值函数极值与拐点。</div>
+<div class="ex-hint"><b>思路提示</b>f=|x||1-x|≥0，f(0)=0 ⇒极小值；0左侧f=x²-x(凹上)，右侧f=x-x²(凹下)，凹凸性改变，为拐点。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极值。</b>f(0)=0最小。</p><p class="ai-step"><b>第2步：拐点。</b>左右二阶导符号改变。</p></div>
+<div class="ex-ans">答案：C（既是极值点，也是拐点）</div>
+<div class="ex-warn"><b>易错点</b>不可导点也可能是拐点（连续+凹凸性改变）。</div>
+<div class="notes"><b>检验/另解</b>分段写f。</div>` };
+window.EXAMPLE_AI["jc02_s3|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理函数渐近线条数；约分找洞/垂直/水平。</div>
+<div class="ex-hint"><b>思路提示</b>y=x/(x-1)（x≠-1）；x=1垂直；y→1水平；x=-1为可去间断（洞）不是渐近线；共2条。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：约分。</b>y=x/(x-1)。</p><p class="ai-step"><b>第2步：渐近。</b>x=1, y=1。</p></div>
+<div class="ex-ans">答案：C（2条）</div>
+<div class="ex-warn"><b>易错点</b>x=-1分子分母同零，极限有限，不是垂直渐近线。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s3|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断曲线有渐近线；逐项检查水平/垂直/斜。</div>
+<div class="ex-hint"><b>思路提示</b>C：y=x+sin(1/x)；x→∞时 sin(1/x)→0，y-x→0 ⇒斜渐近线y=x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：C。</b>lim(y-x)=lim sin(1/x)=0。</p><p class="ai-step"><b>第2步：其余。</b>A/B/D差项振荡或增长无有限b。</p></div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>x→0+时sin(1/x)有界不爆炸，无垂直。</div>
+<div class="notes"><b>检验/另解</b>渐近线定义。</div>` };
+window.EXAMPLE_AI["jc02_s3|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>曲率圆信息推f'(1),f''(1)符号再判极值/零点。</div>
+<div class="ex-hint"><b>思路提示</b>圆x²+y²=2在(1,1)切线斜率-1；f'(1)=-1；曲率半径√2，κ=1/√2 ⇒|f''|=2；f''不变号且弯向圆心⇒f''<0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数。</b>f'(1)=-1，f''(1)<0。</p><p class="ai-step"><b>第2步：单调。</b>x>1时f'<-1，无驻点无极值。</p><p class="ai-step"><b>第3步：零点。</b>f(1)=1，按f'<-1估计f(2)<0，故有零点。</p></div>
+<div class="ex-ans">答案：B（无极值点，有零点）</div>
+<div class="ex-warn"><b>易错点</b>曲率半径√2给|f''|/(1+f'^2)^{3/2}=1/√2；方向定负号。</div>
+<div class="notes"><b>检验/另解</b>曲率公式。</div>` };
+window.EXAMPLE_AI["jc02_s3|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相关变化率；l=√(x²+y²)。</div>
+<div class="ex-hint"><b>思路提示</b>y=x³，l=√(x²+x⁶)；dl/dx=(x+3x⁵)/l；在(1,1)l=√2，dx/dt=v0 ⇒dl/dt=4v0/√2=2√2v0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：l(x)。</b>√(x²+x⁶)。</p><p class="ai-step"><b>第2步：链式。</b>dl/dt=(dl/dx)v0。</p><p class="ai-step"><b>第3步：代x=1。</b>2√2v0。</p></div>
+<div class="ex-ans">答案：\(2\sqrt2 v_0\)</div>
+<div class="ex-warn"><b>易错点</b>l²=x²+x⁶；求导/2l；x=1时l=√2。</div>
+<div class="notes"><b>检验/另解</b>隐函数求导2l l'=2x x'+6x⁵x'。</div>` };
