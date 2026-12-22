@@ -653,11 +653,27 @@
             hintEl.innerHTML = "<b>思路提示</b>" + A.esc(hh);
           }
         }
-        if (tp || hintEl) {
-          var ab = ensureAI("学生版提示（展开）").querySelector(".manual-body");
-          if (tp) ab.appendChild(tp);
-          if (hintEl) ab.appendChild(hintEl);
+        var ab = ensureAI("学生版分步精讲（展开）").querySelector(".manual-body");
+        if (tp) ab.appendChild(tp);
+        if (hintEl) ab.appendChild(hintEl);
+        var solpsAll = Array.prototype.slice.call(sol.querySelectorAll(".solp:not(.ex-ans)"));
+        if (solpsAll.length) {
+          var stepsBox = document.createElement("div"); stepsBox.className = "ex-a";
+          stepsBox.innerHTML = '<div class="ex-a-h">分步拆解</div>';
+          solpsAll.forEach(function (p, i) {
+            var d = document.createElement("div"); d.className = "ai-step";
+            var lab = stepLabel(p.textContent || "");
+            d.innerHTML = "<b>步骤 " + (i + 1) + (lab ? " · " + lab : "") + "：</b>" + p.innerHTML;
+            stepsBox.appendChild(d);
+          });
+          ab.appendChild(stepsBox);
+        } else {
+          var p0 = document.createElement("div"); p0.className = "ai-step"; p0.textContent = "原书解析较短，请重点看上方原书解析并完成自评。";
+          ab.appendChild(p0);
         }
+        var sc = document.createElement("div"); sc.className = "ex-selfcheck";
+        sc.innerHTML = "<b>自评要点</b>① 思路方法选对了吗？② 公式/定理条件满足吗？③ 关键变形和步骤写全了吗？④ 最后检验/特值检查了吗？";
+        ab.appendChild(sc);
       }
       function answerLetter() {
         var txt = sol.textContent || "";
