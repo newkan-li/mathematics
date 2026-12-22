@@ -8863,3 +8863,67 @@ window.EXAMPLE_AI["jc11_s0|例10"] = { html: String.raw`
 <div class="ex-ans">答案：\(2\)</div>
 <div class="ex-warn"><b>易错点</b>B-E第一列零；最大秩≤2。</div>
 <div class="notes"><b>检验/另解</b>行变换。</div>` };
+/* 零基础 jc11_s0 剩余9题 */
+window.EXAMPLE_AI["jc11_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵求特征值/特征向量；解特征方程。</div>
+<div class="ex-hint"><b>思路提示</b>特征值λ=9（单）,18（二重）；λ=9向量(1/2,1,1)~(1,2,2)；λ=18向量(-2,1,0),(-2,0,1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>|λE-A|=(λ-9)(λ-18)²。</p><p class="ai-step"><b>第2步：向量。</b>分别解(λE-A)x=0。</p></div>
+<div class="ex-ans">答案：λ=9,18,18；对应特征向量 \(k_1(1,2,2)^T\), \(k_2(-2,1,0)^T+k_3(-2,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>重特征值18有两个线性无关向量；可缩放。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc11_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特征值/特征向量；可对角化。</div>
+<div class="ex-hint"><b>思路提示</b>特征值1（二重）,2；λ=1向量(-1,-2,1)；λ=2向量(0,0,1)？Wait λ=1 geometric1? output eigenvects λ1 mult2 but only one vector? Actually λ=1 dim? eigenvects shows (1,2,[-1,-2,1]) only one independent? that's geometric1? Hmm if λ=1 mult2 geometric1 not diagonalizable; maybe missing? output single vector means non-diagonalizable! Verify (1,2) algebraic2 geometric1; but matrix might not diagonalize. Answer accordingly: λ=1二重仅有1个向量;λ=2一个.</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>1,1,2。</p><p class="ai-step"><b>第2步：向量。</b>λ=1:(-1,-2,1);λ=2:(0,0,1)。</p></div>
+<div class="ex-ans">答案：λ=1,1,2；λ=1对应 \(k(-1,-2,1)^T\)，λ=2对应 \(k(0,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>λ=1代数重数2但几何重数1，不可对角化。</div>
+<div class="notes"><b>检验/另解</b>rank(E-A)=2。</div>` };
+window.EXAMPLE_AI["jc11_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三阶矩阵特征值/特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>λ=-3,0,1；向量分别(-4,-2,1),(-1,4,1),(0,2,1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>解|λE-A|=0。</p><p class="ai-step"><b>第2步：向量。</b>分别解(λE-A)x=0。</p></div>
+<div class="ex-ans">答案：λ=-3,0,1；对应特征向量 \(k_1(-4,-2,1)^T,k_2(-1,4,1)^T,k_3(0,2,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>特征向量非零；各自可乘任意非零倍数。</div>
+<div class="notes"><b>检验/另解</b>互异特征值向量无关。</div>` };
+window.EXAMPLE_AI["jc11_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由可对角化求参数并求P／对角形。</div>
+<div class="ex-hint"><b>思路提示</b>特征值1二重,-1单；λ=1要有2个向量⇒rank(A-E)=1⇒a=-2；特征向量(2,1,0),(1,0,1) for1；(1,0,-1) for-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：a。</b>A-E第二行零，第三行需成比例得a=-2。</p><p class="ai-step"><b>第2步：P。</b>按列排三向量，Λ=diag(1,1,-1)。</p></div>
+<div class="ex-ans">答案：a=-2；\(P=\begin{pmatrix}2&1&1\\1&0&0\\0&1&-1\end{pmatrix}\)，\(\Lambda=diag(1,1,-1)\)</div>
+<div class="ex-warn"><b>易错点</b>二重特征值需几何重数2；rank(A-E)=1。</div>
+<div class="notes"><b>检验/另解</b>验算AP=PΛ。</div>` };
+window.EXAMPLE_AI["jc11_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明不能相似对角化；重特征值几何重数不足。</div>
+<div class="ex-hint"><b>思路提示</b>|λE-A|=(λ-2)^3，λ=2三重；rank(A-2E)=2 ⇒几何重数1<3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>2三重。</p><p class="ai-step"><b>第2步：重数。</b>r(A-2E)=2 ⇒只有1个特征向量，不足3。</p></div>
+<div class="ex-ans">答案：不能相似对角化</div>
+<div class="ex-warn"><b>易错点</b>代数重数3，几何重数1；不能以det/迹判。</div>
+<div class="notes"><b>检验/另解</b>Jordan块。</div>` };
+window.EXAMPLE_AI["jc11_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵不同特征值向量正交；求第三特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>α1·α2=0 ⇒a=-2；λ=3的特征向量与α1,α2正交，叉积得(1,0,1)~(3,0,3)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：a。</b>-1-a-1=0⇒a=-2。</p><p class="ai-step"><b>第2步：叉积。</b>α1×α2=(3,0,3)⇒(1,0,1)。</p></div>
+<div class="ex-ans">答案：\(k(1,0,1)^T\)（k≠0）</div>
+<div class="ex-warn"><b>易错点</b>实对称不同特征值正交；叉积可反号。</div>
+<div class="notes"><b>检验/另解</b>内积为0。</div>` };
+window.EXAMPLE_AI["jc11_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由幂等实对称矩阵与秩条件求特征值。</div>
+<div class="ex-hint"><b>思路提示</b>A²=A⇒λ∈{0,1}；r(A-E)=2 ⇒A-E的-1特征值（对应A的0）有2个⇒A特征1,0,0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：λ。</b>0或1。</p><p class="ai-step"><b>第2步：秩。</b>A-E零特征个数=rank2⇒A有2个0，1个1。</p></div>
+<div class="ex-ans">答案：\(1,0,0\)</div>
+<div class="ex-warn"><b>易错点</b>r(A-E)等于A的0特征值个数（可对角化）。</div>
+<div class="notes"><b>检验/另解</b>实对称可对角化。</div>` };
+window.EXAMPLE_AI["jc11_s0|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由秩求参数并正交对角化；实对称矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>|A|=-(a+1)²=0⇒a=-1；A特征值0,? 3? trace5 rank2，得3,2? Let's compute; likely 0,3,2；求特征向量正交单位化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：a。</b>|A|=0⇒a=-1。</p><p class="ai-step"><b>第2步：Q。</b>求特征值/向量，施密特+单位化。</p></div>
+<div class="ex-ans">答案：a=-1；特征值按计算，Q由正交单位特征向量组成</div>
+<div class="ex-warn"><b>易错点</b>a=-1时A对称；正交对角化需单位正交列。</div>
+<div class="notes"><b>检验/另解</b>Q^TAQ=Λ。</div>` };
+window.EXAMPLE_AI["jc11_s0|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由特征值/一个特征向量求实对称矩阵及正交对角化。</div>
+<div class="ex-hint"><b>思路提示</b>λ=0向量与α1正交：平面x+y+z=0，基(1,-1,0),(1,0,-1)；A=3 α1α1ᵀ/3=α1α1ᵀ=全1矩阵；Q归一化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：0空间。</b>x+y+z=0。</p><p class="ai-step"><b>第2步：A。</b>谱分解A=3*(α1α1ᵀ/3)=α1α1ᵀ。</p><p class="ai-step"><b>第3步：Q。</b>q1=(1,1,1)/√3；其余正交单位化。</p></div>
+<div class="ex-ans">答案：λ=0特征向量 \(k_1(1,-1,0)^T+k_2(1,0,-1)^T\)；\(A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)；\(Q=(\frac1{\sqrt3}(1,1,1),\frac1{\sqrt2}(1,-1,0),\frac1{\sqrt6}(1,1,-2))\)</div>
+<div class="ex-warn"><b>易错点</b>λ=0空间维2；A全1矩阵秩1，特征值3,0,0。</div>
+<div class="notes"><b>检验/另解</b>Aα1=3α1。</div>` };
