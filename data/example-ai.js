@@ -3710,3 +3710,224 @@ window.EXAMPLE_AI["gs05_s2|例4#1"] = { html: String.raw`
 <div class="ex-ans">答案：(0,0) 为严格极大值点，极大值 \(0\)</div>
 <div class="ex-warn"><b>易错点</b>要先读出 f(1,0) 和梯度；u-1≈xy 是一阶项？在 (x,y) 二次；v=x²+y² 也是二次；比较二次型。</div>
 <div class="notes"><b>检验/另解</b>由极限可视为 f 在 (1,0) 的一阶近似，高阶余项为 o(r²) 不影响二次主部。</div>` };
+/* 第十九批：gs01_s1 同编号例题逐位置精讲 */
+window.EXAMPLE_AI["gs01_s1|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列极限保号性；\(a_n\to a\ne0\) 时判断充分大时绝对值下界。</div>
+<div class="ex-hint"><b>思路提示</b>取 \(\varepsilon=|a|/2>0\)，存在 N 使 \(|a_n-a|<|a|/2\)，则 \(|a_n|>|a|/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取 ε。</b>令 \(\varepsilon=|a|/2\)。</p>
+<p class="ai-step"><b>第2步：不等式。</b>充分大时 \(|a_n|>|a|-|a|/2=|a|/2\)。</p>
+<p class="ai-step"><b>第3步：选择。</b>只有 A 必然成立；C、D 对任意 n 不一定。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>极限只控制“充分大”，不能断言对所有 n 成立；B 方向相反。</div>
+<div class="notes"><b>检验/另解</b>取 \(a_n=a+(-1)^n/n\) 可检验。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数极限 \(0/0\)；等价无穷小/洛必达处理 \(\ln\cos u\) 与 \(1-\sin(\pi x/2)\)。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(u=x-1\to0\)：\(\ln\cos u\sim-u²/2\)；\(1-\sin(\pi/2+\pi u/2)=1-\cos(\pi u/2)\sim\pi²u²/8\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>令 u=x-1。</p>
+<p class="ai-step"><b>第2步：等价。</b>分子 \(\sim-u²/2\)，分母 \(\sim\pi²u²/8\)。</p>
+<p class="ai-step"><b>第3步：比值。</b>\((-1/2)/(\pi²/8)=-4/\pi²\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac{4}{\pi²}\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sin(\pi/2+\alpha)=\cos\alpha\)，故 \(1-\sin\to1-\cos\sim\alpha²/2\)；符号为负。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次也可得。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>根式差+分母展开的 \(0/0\) 极限；分子有理化，分母用泰勒。</div>
+<div class="ex-hint"><b>思路提示</b>\(\sqrt{1+\tan x}-\sqrt{1+\sin x}\sim\frac{\tan x-\sin x}{2}\sim\frac{x³}{4}\)；\(x\ln(1+x)-x²\sim -x³/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分子。</b>tan-sin~x³/2，开方差~x³/4。</p>
+<p class="ai-step"><b>第2步：分母。</b>ln(1+x)=x-x²/2+o(x²)，故分母~-x³/2。</p>
+<p class="ai-step"><b>第3步：结果。</b>比值 \(-1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>分母是负的，别只算成 x³/2；开方差要除以 \(\sqrt{1+\tan}+\sqrt{1+\sin}\sim2\)。</div>
+<div class="notes"><b>检验/另解</b>分子有理化后再等价无穷小。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分/指数函数的 \(\infty/\infty\) 极限；洛必达比较最高阶项。</div>
+<div class="ex-hint"><b>思路提示</b>分子导数 \((1+x²)e^{x²}\sim x²e^{x²}\)；分母导数 \(e^{x²}+2x²e^{x²}+2x\sim2x²e^{x²}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：洛必达。</b>\(\lim \frac{e^{x²}(1+x²)}{e^{x²}+2x²e^{x²}+2x}\)。</p>
+<p class="ai-step"><b>第2步：主项。</b>分子主项 \(x²e^{x²}\)，分母主项 \(2x²e^{x²}\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>比值 \(1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>变上限积分求导不要漏被积函数；分母 x² 求导产生 2x 项是低阶可忽略。</div>
+<div class="notes"><b>检验/另解</b>分子分母同除 x²e^{x²}。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角分式相减的 \(\infty-\infty\) 极限；通分后用泰勒展开。</div>
+<div class="ex-hint"><b>思路提示</b>通分 \(1/x²-\cot²x=(\tan²x-x²)/(x²\tan²x)\)；tan x=x+x³/3+..., tan²-x²~2x⁴/3，分母~x⁴。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：通分。</b>原式 \(=\frac{\tan²x-x²}{x²\tan²x}\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>tan²=x²+2x⁴/3+o(x⁴)，分母~x⁴。</p>
+<p class="ai-step"><b>第3步：结果。</b>\((2/3)x⁴/x⁴=2/3\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac23\)</div>
+<div class="ex-warn"><b>易错点</b>\(\cot²x=1/\tan²x\)，通分后分母是 \(x²\tan²x\sim x⁴\)；不能直接把 cot² 展开到 1/x² 就停。</div>
+<div class="notes"><b>检验/另解</b>也可用 cot 展开式。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含对数绝对值的极限；换元 u=x-1 后用 u ln|u|→0。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln x=\ln(1+u)\sim u\)；\(u\ln|u|\to0\)（标准极限）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>u=x-1→0。</p>
+<p class="ai-step"><b>第2步：等价。</b>原式 \(\lim u\ln|u|\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>0。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>\(\ln|1-x|\) 在 x→1 时趋于 -∞，但与 ln x~u 相乘后为 0；洛必达时注意 \(\ln|u|' =1/u\)。</div>
+<div class="notes"><b>检验/另解</b>令 u=1-x 也可。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(1^\infty\) 型极限；\(\cos\sqrt x-1\sim -x/2\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln(\cos\sqrt x)^{1/x}=\frac{\cos\sqrt x-1}{x}\to-1/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>\(\ln y=\frac{\ln\cos\sqrt x}{x}\)。</p>
+<p class="ai-step"><b>第2步：等价。</b>\(\ln\cos\sqrt x\sim\cos\sqrt x-1\sim(x/2)?\) 注意 \(\cos\sqrt x-1\sim -(\sqrt x)^2/2=-x/2\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>极限 \(e^{-1/2}\)。</p>
+</div>
+<div class="ex-ans">答案：\(e^{-1/2}\)</div>
+<div class="ex-warn"><b>易错点</b>\(\cos\sqrt x-1\sim -x/2\)（不是 -x²/2）；指数是 1/x。</div>
+<div class="notes"><b>检验/另解</b>标准形式 \((1+u)^{1/u}\to e\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指复合 \(x^{(x^x-1)}\)；先求 \(x^x\to1\)，再取对数。</div>
+<div class="ex-hint"><b>思路提示</b>\(x^x=e^{x\ln x}\to1\)；\(x^x-1\sim x\ln x\)；\(x^{(x^x-1)}=e^{(x^x-1)\ln x}\)，指数 \(\sim x(\ln x)^2\to0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(x^x\)。</b>\(x\ln x\to0\Rightarrow x^x\to1\)。</p>
+<p class="ai-step"><b>第2步：对数。</b>\(\ln y=(x^x-1)\ln x\)。</p>
+<p class="ai-step"><b>第3步：估计。</b>\(x^x-1\sim x\ln x\)，故 \(\ln y\sim x(\ln x)^2\to0\)，y→1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>\(x^x-1\) 等价于 \(x\ln x\)（因为 e^v-1~v）；\(\lim x(\ln x)^2=0\) 虽 ln→-∞ 但 x 压过。</div>
+<div class="notes"><b>检验/另解</b>用 \(v=x\ln x\) 表示。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 项和极限；夹逼准则，分母同次缩放。</div>
+<div class="ex-hint"><b>思路提示</b>每项 \(\frac{n}{n²+k}\)，分母介于 n²+1 与 n²+n，共 n 项；上下界均→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：下界。</b>\(\ge \frac{n\cdot n}{n²+n}\to1\)。</p>
+<p class="ai-step"><b>第2步：上界。</b>\(\le \frac{n^2}{n²+1}\to1\)。</p>
+<p class="ai-step"><b>第3步：夹逼。</b>极限为1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>共有 n 项且每项分子 n；下界分母最大取 n²+n，上界分母最小取 n²+1。</div>
+<div class="notes"><b>检验/另解</b>也可视为黎曼和但项数/尺度不同；夹逼更直接。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 次根号下乘积数列极限；取对数/夹逼说明趋于1。</div>
+<div class="ex-hint"><b>思路提示</b>\(a_n^n=\frac{(2n)!}{2^{2n}(n!)²}\cdot? \) 即 \(\prod_{k=1}^n\frac{2k-1}{2k}\)，介于 0 与1；其 n 次根→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：范围。</b>\(0<a_n<1\)，故 \(a_n\) 有上界1。</p>
+<p class="ai-step"><b>第2步：估计。</b>利用乘积/配对放缩得 \(a_n\to1\)（如取对数后用积分/斯特林 \(a_n^n\sim1/\sqrt{\pi n}\)）。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(\lim a_n=\lim(\pi n)^{-1/(2n)}=1\)。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>不能因为每个因子<1就猜极限<1；n 次根号使乘积趋于1。</div>
+<div class="notes"><b>检验/另解</b>标准 Wallis 公式：\(\prod_{k=1}^n\frac{2k-1}{2k}\sim\frac1{\sqrt{\pi n}}\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推数列极限存在性；先证有界，再证单调，最后解极限方程。</div>
+<div class="ex-hint"><b>思路提示</b>\(x_{n+1}=\sqrt{x_n(3-x_n)}\le\frac{x_n+(3-x_n)}2=\frac32\)；研究 \(x_{n+1}-x_n\) 符号或用单调收敛。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：有界。</b>由均值不等式 \(x_{n+1}\le3/2\)，且显然非负，有界。</p>
+<p class="ai-step"><b>第2步：单调。</b>对 \(n\ge2\)，\(0<x_n\le3/2\)，此时 \(x_{n+1}²-x_n²=x_n(3-2x_n)\ge0\)，故从第二项起 \(x_n\) 单调增，且上有界，故极限存在。</p>
+<p class="ai-step"><b>第3步：解方程。</b>设极限 L≥0，则 \(L=\sqrt{L(3-L)}\Rightarrow L=3/2\)。</p>
+</div>
+<div class="ex-ans">答案：极限存在，\(\lim x_n=\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>必须证明单调有界才能取极限；解方程时 L=0 可能是不合初值/单调性的根，按单调方向取 3/2。</div>
+<div class="notes"><b>检验/另解</b>函数 f(x)=√(x(3-x)) 的不动点 0,3/2。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含变上限积分极限求参数；洛必达比较阶数。</div>
+<div class="ex-hint"><b>思路提示</b>极限为1；分子导数 \(x²/\sqrt{a²+x²}\sim x²/a\)，分母 \(bx-\sin x\) 的导数 \(b-\cos x\)；需 b=1 后分母~x³/6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶比较。</b>分母 \(bx-\sin x=(b-1)x+x³/6+\cdots\)；要有有限非零极限需 b=1。</p>
+<p class="ai-step"><b>第2步：洛必达。</b>原极限 \(=\lim\frac{x²/\sqrt{a²+x²}}{1-\cos x}=\frac{x²/a}{x²/2}=\frac2a\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(2/a=1\Rightarrow a=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=2,b=1\)</div>
+<div class="ex-warn"><b>易错点</b>不能仅由洛必达一次就结束；需要先确认 b-1=0（否则分母低阶 x 导致极限∞或0）；\(1-\cos x\sim x²/2\)。</div>
+<div class="notes"><b>检验/另解</b>代入 a=2,b=1 验证极限 1。</div>` };
+window.EXAMPLE_AI["gs01_s1|例1#13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分无穷小比阶；分别用被积函数等价估阶。</div>
+<div class="ex-hint"><b>思路提示</b>\(\alpha\sim x\)；\(\beta\sim\int_0^{x²}\sqrt t dt=\frac23x³\)；\(\gamma\sim\int_0^{\sqrt x}t³dt=\frac14x²\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：α。</b>\(\cos t²\to1\Rightarrow α\sim x\)。</p>
+<p class="ai-step"><b>第2步：β、γ。</b>\(\tan\sqrt t\sim\sqrt t\Rightarrow β\sim x³\)；\(\sin t³\sim t³\Rightarrow γ\sim x²\)。</p>
+<p class="ai-step"><b>第3步：排序。</b>低阶到高阶：α(x),γ(x²),β(x³)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（α,γ,β）</div>
+<div class="ex-warn"><b>易错点</b>β 的上限是 x²，γ 的上限是 √x，代入积分阶数时指数要乘/算对；后面是高阶即阶数更大。</div>
+<div class="notes"><b>检验/另解</b>阶数分别是1,3,2。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列极限性质判断；利用极限四则运算与反例排除。</div>
+<div class="ex-hint"><b>思路提示</b>\(a_n\to0,b_n\to1,c_n\to\infty\)，则 \(b_nc_n\to\infty\)，极限不存在，选 D。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：D 对。</b>\(b_nc_n\sim1\cdot c_n\to\infty\)，发散，极限不存在。</p>
+<p class="ai-step"><b>第2步：A、B 错。</b>不等式只保证充分大，不能对任意 n 成立；可构造前几项反例。</p>
+<p class="ai-step"><b>第3步：C 错。</b>\(a_nc_n\) 是 \(0\cdot\infty\) 型，可能不存在也可能存在（如 a_n=1/c_n 得1），不必然不存在。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>极限存在只控制充分大的项，不是任意 n；\(0\cdot\infty\) 未定式不能直接说发散。</div>
+<div class="notes"><b>检验/另解</b>取 \(a_n=1/n,b_n=1,c_n=n\) 可检验。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指函数在无穷远的极限；取对数化为 \(\ln(2x)/x\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(x+\sqrt{1+x²}\sim2x\)；\(\frac{\ln(2x)}x\to0\)，故极限 \(e^0=1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>\(\ln y=\frac{\ln(x+\sqrt{1+x²})}{x}\)。</p>
+<p class="ai-step"><b>第2步：增长阶。</b>分子~ln(2x)，除以 x 趋于0。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(y\to e^0=1\)。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>底数趋于∞但指数1/x趋于0，是∞^0型未定式；取对数不能忘。</div>
+<div class="notes"><b>检验/另解</b>洛必达求 \(\ln(2x)/x\) 也为0。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>指数差极限；提公因子后利用 \(e^v-1\sim v\) 和余弦展开。</div>
+<div class="ex-hint"><b>思路提示</b>\(e^{x²}-e^{2-2\cos x}=e^{2-2\cos x}(e^{x²-2+2\cos x}-1)\)；指数差~x⁴/12。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提因子。</b>\(e^{2-2\cos x}\to1\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(x²-2+2\cos x=x²-2+2(1-x²/2+x⁴/24+\cdots)=x⁴/12+\cdots\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>极限 \(1/12\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{1}{12}\)</div>
+<div class="ex-warn"><b>易错点</b>要展开到 x⁴，只算到 x² 会得0；提出指数因子极限先求。</div>
+<div class="notes"><b>检验/另解</b>两次洛必达也可但较繁。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>指数/幂函数/对数混合的无穷远极限；比较增长速度。</div>
+<div class="ex-hint"><b>思路提示</b>分子除以 e^x：\((2/e)^x+x^{100}/e^x\to0\)；分母→2，故极限0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：同除。</b>分子分母同除 e^x。</p>
+<p class="ai-step"><b>第2步：各项。</b>\((2/e)^x\to0\)（2/e<1）；\(x^{100}/e^x\to0\)；分母 \(2+\ln^{10}x/e^x\to2\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>0/2=0。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>不能只看 \(2^x\)；e^x 增长更快于 2^x 和多项式/对数幂。</div>
+<div class="notes"><b>检验/另解</b>用“指数增长最快于多项式，多项式快于对数”排序。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(\infty-\infty\) 根式差；有理化后抓主项。</div>
+<div class="ex-hint"><b>思路提示</b>原式 \(=\frac{\sqrt{x+\sqrt x}}{\sqrt{x+\sqrt{x+\sqrt x}}+\sqrt x}\)；分子~√x，分母~2√x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：有理化。</b>乘共轭得 \(\frac{x+\sqrt{x+\sqrt x}-x}{\cdots}\) 注意实际是 \(\sqrt{x+\sqrt{x+\sqrt x}}^2-x = \sqrt{x+\sqrt x}\)。</p>
+<p class="ai-step"><b>第2步：主项。</b>分子~√x，分母~2√x。</p>
+<p class="ai-step"><b>第3步：结果。</b>极限 \(1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>三次嵌套，有理化后分子是 \(\sqrt{x+\sqrt{x}}\) 而不是 \(\sqrt x\)；但主项仍√x。</div>
+<div class="notes"><b>检验/另解</b>提出√x 后比较 \((1+o(1))^{1/2}\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(1^\infty\) 型极限；\(\arcsin x-x\sim x³/6\)，\(1-\cos x\sim x²/2\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\ln y=\frac{\arcsin x-x}{x(1-\cos x)}\)；分子~x³/6，分母~x³/2，故对数极限1/3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>底数 \(1+(\arcsin x-x)/x\)。</p>
+<p class="ai-step"><b>第2步：等价。</b>\(\ln y\sim \frac{(\arcsin x-x)/x}{1-\cos x}\sim\frac{x²/6}{x²/2}=1/3\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(y\to e^{1/3}\)。</p>
+</div>
+<div class="ex-ans">答案：\(e^{1/3}\)</div>
+<div class="ex-warn"><b>易错点</b>\(\arcsin x=x+x³/6+\cdots\)；指数是 \(1/(1-\cos x)\sim2/x²\)，合并后 1/3。</div>
+<div class="notes"><b>检验/另解</b>用标准 \((1+u)^{1/u}\to e\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 项和极限转定积分（黎曼和）；分母/项结构为 \(1+(k/n)²\)。</div>
+<div class="ex-hint"><b>思路提示</b>原式 \(=\frac1n\sum_{k=1}^n\frac{1}{1+(k/n)²}\to\int_0^1\frac{dx}{1+x²}=\pi/4\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提 1/n。</b>每项 \(n/(n²+k²)=\frac1n\frac{1}{1+(k/n)²}\)。</p>
+<p class="ai-step"><b>第2步：黎曼和。</b>积分区间 [0,1]，被积函数 \(1/(1+x²)\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(\arctan1-\arctan0=\pi/4\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>分母是 \(n²+k²\) 而非 \(n²+k\)，所以可以凑成 k/n；不要用夹逼得0/1。</div>
+<div class="notes"><b>检验/另解</b>对比例1#9分母一次项用夹逼，本题二次项用积分。</div>` };
