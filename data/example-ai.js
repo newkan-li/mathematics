@@ -6358,3 +6358,137 @@ window.EXAMPLE_AI["jc01_s1|例59"] = { html: String.raw`
 <div class="ex-ans">答案：\(\frac4\pi\)</div>
 <div class="ex-warn"><b>易错点</b>tan(π/2-α)=cotα，cot(πt/2)~2/(πt)。</div>
 <div class="notes"><b>检验/另解</b>洛必达/倒数化简。</div>` };
+/* 零基础 jc01_s1 最后19题 */
+window.EXAMPLE_AI["jc01_s1|例60"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞-∞型极限；通分后用泰勒。</div>
+<div class="ex-hint"><b>思路提示</b>分母~x²；分子x+x²+e^{-x}-1~(3/2)x²；极限3/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：通分。</b>原式=[x+x²+e^{-x}-1]/[x(1-e^{-x})]。</p><p class="ai-step"><b>第2步：展开。</b>e^{-x}=1-x+x²/2-x³/6+...；分子~x+x²-x+x²/2=3x²/2。</p><p class="ai-step"><b>第3步：分母。</b>1-e^{-x}~x ⇒ 分母~x²。</p></div>
+<div class="ex-ans">答案：\(\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>分子 x 项抵消，保留 x² 项；1-e^{-x}~x。</div>
+<div class="notes"><b>检验/另解</b>洛必达/等价。</div>` };
+window.EXAMPLE_AI["jc01_s1|例61"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞-∞极限；换元t=1/x，ln展开。</div>
+<div class="ex-hint"><b>思路提示</b>t→0：1/t-ln(1+t)/t²=[t-ln(1+t)]/t²~1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>x=1/t→0。</p><p class="ai-step"><b>第2步：展开。</b>ln(1+t)=t-t²/2+...；分子~t²/2。</p></div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>ln展开二次项是-t²/2，相减变正。</div>
+<div class="notes"><b>检验/另解</b>洛必达。</div>` };
+window.EXAMPLE_AI["jc01_s1|例62"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞-∞极限；通分后分子展开到x²。</div>
+<div class="ex-hint"><b>思路提示</b>分母~x²；分子ln(1+x)-e^x+1~(x-x²/2)-(1+x+x²/2)+1=-x²；极限-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：通分。</b>原式=[ln(1+x)-e^x+1]/[(e^x-1)ln(1+x)]。</p><p class="ai-step"><b>第2步：展开。</b>ln= x-x²/2+...；e^x=1+x+x²/2+...；分子~-x²。</p></div>
+<div class="ex-ans">答案：\(-1\)</div>
+<div class="ex-warn"><b>易错点</b>两项x抵消，x²系数-1/2-1/2=-1；分母~x²。</div>
+<div class="notes"><b>检验/另解</b>洛必达。</div>` };
+window.EXAMPLE_AI["jc01_s1|例63"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型极限；取对数后等价。</div>
+<div class="ex-hint"><b>思路提示</b>log=lncosx/ln(1+x²)~(-x²/2)/x²=-1/2；极限e^{-1/2}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y=lncosx/ln(1+x²)。</p><p class="ai-step"><b>第2步：等价。</b>lncosx~cosx-1~-x²/2；ln(1+x²)~x²。</p></div>
+<div class="ex-ans">答案：\(e^{-1/2}\)</div>
+<div class="ex-warn"><b>易错点</b>分母ln(1+x²)~x²，不是x²/2。</div>
+<div class="notes"><b>检验/另解</b>洛必达求对数极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例64"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞^0型极限；取对数变为x ln x。</div>
+<div class="ex-hint"><b>思路提示</b>ln y=tanx ln(1/x)=-tanx lnx~-xlnx→0；极限1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y=-tanx lnx。</p><p class="ai-step"><b>第2步：极限。</b>tanx~x；xlnx→0（0+）；故ln y→0。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>x→0+时ln(1/x)=-lnx→∞，但乘tanx~x后为0。</div>
+<div class="notes"><b>检验/另解</b>标准极限xlnx→0。</div>` };
+window.EXAMPLE_AI["jc01_s1|例65"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式反推f的渐近展开；展开sin6x。</div>
+<div class="ex-hint"><b>思路提示</b>sin6x+xf=o(x³)；sin6x=6x-36x³+...；f=-6+36x²+o(x²)；故(6+f)/x²→36。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>sin6x=6x-(6x)³/6+...=6x-36x³+...。</p><p class="ai-step"><b>第2步：解f。</b>xf=-sin6x+o(x³)=-6x+36x³+... ⇒ f=-6+36x²+...。</p></div>
+<div class="ex-ans">答案：C（36）</div>
+<div class="ex-warn"><b>易错点</b>sin6x的三次项系数36，不是6³/6=36? 正是36。</div>
+<div class="notes"><b>检验/另解</b>用泰勒/洛必达分析。</div>` };
+window.EXAMPLE_AI["jc01_s1|例66"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>阶乘分式极限；夹逼/比值。</div>
+<div class="ex-hint"><b>思路提示</b>0<2^n/n! =? 从某项起≤(4/5)*(2/5)^{n-?}; 或比值a_{n+1}/a_n=2/(n+1)<1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：有界。</b>a_{n+1}/a_n=2/(n+1)→0。</p><p class="ai-step"><b>第2步：夹逼。</b>n≥4时a_n≤(1/2)^{n-3}a_4→0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>阶乘增长快于指数；不要误判发散。</div>
+<div class="notes"><b>检验/另解</b>用斯特林近似。</div>` };
+window.EXAMPLE_AI["jc01_s1|例67"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n项和夹逼；分母缩放。</div>
+<div class="ex-hint"><b>思路提示</b>和介于∑k/(n²+2n)与∑k/(n²+n+1)之间；∑k=n(n+1)/2；两端→1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：界。</b>SUM/(n²+2n) < S < SUM/(n²+n+1)。</p><p class="ai-step"><b>第2步：极限。</b>两端极限均1/2。</p></div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>∑k=n(n+1)/2；分母最大n²+2n、最小n²+n+1。</div>
+<div class="notes"><b>检验/另解</b>夹逼。</div>` };
+window.EXAMPLE_AI["jc01_s1|例68"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n次根号下指数和极限；夹逼到最大项。</div>
+<div class="ex-hint"><b>思路提示</b>令a=max a_i；a≤n次根≤m^{1/n}a→a。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：下界。</b>∑a_i^n≥a^n ⇒ 根≥a。</p><p class="ai-step"><b>第2步：上界。</b>∑≤m a^n ⇒ 根≤m^{1/n}a→a。</p></div>
+<div class="ex-ans">答案：\(\max\{a_1,\dots,a_m\}\)</div>
+<div class="ex-warn"><b>易错点</b>a_i>0；m^{1/n}→1。</div>
+<div class="notes"><b>检验/另解</b>指数和极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例69"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>根号下指数和极限；用上题结论取最大项。</div>
+<div class="ex-hint"><b>思路提示</b>最大项为max{1,x,x²/2}；按x区间比较。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：比较。</b>x∈(0,1):1最大；x∈[1,2]:x最大；x≥2:x²/2最大。</p><p class="ai-step"><b>第2步：写分段。</b>作为答案。</p></div>
+<div class="ex-ans">答案：\(1(0<x<1);\ x(1\le x\le2);\ \frac{x²}{2}(x\ge2)\)</div>
+<div class="ex-warn"><b>易错点</b>边界1和2可归任一侧；x²/2与x相等在x=2。</div>
+<div class="notes"><b>检验/另解</b>取x=1,2,3验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例70"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指极限；底数→2/3<1，指数→∞。</div>
+<div class="ex-hint"><b>思路提示</b>2^x+3^x <2*3^x ⇒ ((...)/3)^{1/x} < (2*3^{x-1})^{1/x}=3*(2/3)^{1/x}→0；且>0，故极限0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：放缩。</b>见提示。</p><p class="ai-step"><b>第2步：夹逼。</b>0<y<3*(2/3)^{1/x}→0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>底数不是→1，而是2/3；指数1/x→+∞。</div>
+<div class="notes"><b>检验/另解</b>取对数也可。</div>` };
+window.EXAMPLE_AI["jc01_s1|例71"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>取整函数极限；利用不等式夹逼。</div>
+<div class="ex-hint"><b>思路提示</b>1/x-1<[1/x]≤1/x，乘x>0得1-x<x[1/x]≤1；夹逼→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：不等式。</b>u-1<[u]≤u，取u=1/x。</p><p class="ai-step"><b>第2步：乘x。</b>1-x<x[1/x]≤1；两端→1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>x→0+保证x>0，乘x不等号不变。</div>
+<div class="notes"><b>检验/另解</b>夹逼准则。</div>` };
+window.EXAMPLE_AI["jc01_s1|例72"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推数列极限；单调有界+解不动点。</div>
+<div class="ex-hint"><b>思路提示</b>x_{n+1}=√(2+x_n)，0<x_n<2且递增；极限L=√(2+L)⇒L=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：有界。</b>归纳0<x_n<2。</p><p class="ai-step"><b>第2步：单调。</b>x_{n+1}²-x_n²=2+x_n-x_n²=(2-x_n)(x_n+1)>0 ⇒ 增。</p><p class="ai-step"><b>第3步：极限。</b>L²=2+L ⇒ L=2（负根舍）。</p></div>
+<div class="ex-ans">答案：\(\lim x_n=2\)</div>
+<div class="ex-warn"><b>易错点</b>先证单调有界；解方程L²-L-2=0根2,-1。</div>
+<div class="notes"><b>检验/另解</b>f(x)=√(2+x)压缩。</div>` };
+window.EXAMPLE_AI["jc01_s1|例73"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>牛顿迭代型递推极限；均值不等式+单调有界。</div>
+<div class="ex-hint"><b>思路提示</b>x_{n+1}=(x_n+1/x_n)/2≥1；且x_{n+1}≤x_n（x_n≥1）；极限L=(L+1/L)/2⇒L=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：下界。</b>x_{n+1}≥√(x_n·1/x_n)=1。</p><p class="ai-step"><b>第2步：单调。</b>x_{n+1}-x_n=(1-x_n²)/(2x_n)≤0（x_n≥1）。</p><p class="ai-step"><b>第3步：极限。</b>L=(L+1/L)/2 ⇒ L²=1 ⇒ L=1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>先说明x_1>0后各项≥1；极限非负取舍1。</div>
+<div class="notes"><b>检验/另解</b>这是求√a的牛顿法（a=1）。</div>` };
+window.EXAMPLE_AI["jc01_s1|例74"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推数列极限；单调递减有下界，解不动点。</div>
+<div class="ex-hint"><b>思路提示</b>x1=10,x2=4<x1；归纳递减；下界? x_n>0；极限L=√(6+L)⇒L=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：单调。</b>数学归纳可得x_n递减且正。</p><p class="ai-step"><b>第2步：极限。</b>L²=6+L ⇒ L²-L-6=0 ⇒ L=3（-2舍）。</p></div>
+<div class="ex-ans">答案：极限存在，\(\lim x_n=3\)</div>
+<div class="ex-warn"><b>易错点</b>该题从x1=10递减，与另一题x1=√6递增不同，但不动点都是3。</div>
+<div class="notes"><b>检验/另解</b>单调有界准则。</div>` };
+window.EXAMPLE_AI["jc01_s1|例75"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷小乘有界量极限。</div>
+<div class="ex-hint"><b>思路提示</b>分式次数分子2分母3 =>→0；|5+cos3x|≤6；乘积→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：无穷小。</b>有理分式→0。</p><p class="ai-step"><b>第2步：有界。</b>绝对值≤6。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>cos3x在x→∞振荡无极限，但有界，乘无穷小得0。</div>
+<div class="notes"><b>检验/另解</b>有界×无穷小。</div>` };
+window.EXAMPLE_AI["jc01_s1|例76"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等函数在连续点极限；直接代入。</div>
+<div class="ex-hint"><b>思路提示</b>lg(100)=2；2^0+arcsin0=1；比值2，开平方√2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>lg(100+0)=2。</p><p class="ai-step"><b>第2步：分母。</b>1+0=1。</p><p class="ai-step"><b>第3步：结果。</b>√2。</p></div>
+<div class="ex-ans">答案：\(\sqrt2\)</div>
+<div class="ex-warn"><b>易错点</b>lg100=2（以10为底）；分母2^0+arcsin0=1。</div>
+<div class="notes"><b>检验/另解</b>连续性直接代入。</div>` };
+window.EXAMPLE_AI["jc01_s1|例77"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型极限；第二重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>(1+3x)^{2/sinx}=[(1+3x)^{1/(3x)}]^{6x/sinx}；底→e，指数→6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：凑形式。</b>指数分解为 1/(3x) 与 6x/sinx。</p><p class="ai-step"><b>第2步：极限。</b>底→e；指数6x/sinx→6。</p></div>
+<div class="ex-ans">答案：\(e^6\)</div>
+<div class="ex-warn"><b>易错点</b>3x与sinx~x给最终指数3*2=6。</div>
+<div class="notes"><b>检验/另解</b>取对数。</div>` };
+window.EXAMPLE_AI["jc01_s1|例78"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；泰勒展开到x⁴。</div>
+<div class="ex-hint"><b>思路提示</b>cosx=1-x²/2+x⁴/24+...；e^{-x²/2}=1-x²/2+x⁴/8+...；差=(1/24-1/8)x⁴=-x⁴/12。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>如上。</p><p class="ai-step"><b>第2步：相减。</b>x²项抵消，x⁴系数1/24-1/8=-1/12。</p></div>
+<div class="ex-ans">答案：\(-\frac1{12}\)</div>
+<div class="ex-warn"><b>易错点</b>e^{-x²/2}的x⁴项是(+1/8)，因为 (x²/2)²/2=1/8。</div>
+<div class="notes"><b>检验/另解</b>洛必达四次也可。</div>` };
