@@ -8096,3 +8096,144 @@ window.EXAMPLE_AI["jc06_s0|例7"] = { html: String.raw`
 <div class="ex-ans">答案：\(\alpha=3\)；\(u=x^5/5+2x²y³-y^5=C\)</div>
 <div class="ex-warn"><b>易错点</b>P_y对x? P=x⁴+4xy³ =>P_y=12xy²? Wait P_y=4x*3y²=12xy²；Q_x=6(α-1)x^{α-2}y²；条件6(α-1)x^{α-2}=12x ⇒ α-2=1,6(α-1)=12 ⇒ α=3 yes。</div>
 <div class="notes"><b>检验/另解</b>d u=Pdx+Qdy。</div>` };
+/* 零基础 jc06_s1 第一批10题 */
+window.EXAMPLE_AI["jc06_s1|例8#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角复合微分方程；令u=2x-y。</div>
+<div class="ex-hint"><b>思路提示</b>u=2x-y，y'=2-u'；原方程化 -xu'+sinu=0；du/sinu=dx/x；得tan((2x-y)/2)=Cx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>u=2x-y。</p><p class="ai-step"><b>第2步：分离。</b>∫cscu du=∫dx/x；ln|tan(u/2)|=ln|x|+C。</p></div>
+<div class="ex-ans">答案：\(\tan((2x-y)/2)=Cx\)</div>
+<div class="ex-warn"><b>易错点</b>u'=2-y'；分离后常数C在tan里面。</div>
+<div class="notes"><b>检验/另解</b>求导回代。</div>` };
+window.EXAMPLE_AI["jc06_s1|例9#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>卷积型积分方程求f；求导化ODE。</div>
+<div class="ex-hint"><b>思路提示</b>左=∫0^x f(u)du；右=x∫0^x f-∫0^t f+e^{-x}-1；求导 f=∫0^x f-e^{-x}；再导 f'=f+e^{-x}；f(0)=-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>f=∫0^x f-e^{-x}。</p><p class="ai-step"><b>第2步：再导。</b>f'-f=e^{-x}；解 f=Ce^x-1/2 e^{-x}；f(0)=-1⇒C=-1/2。</p></div>
+<div class="ex-ans">答案：\(f(x)=-\frac12(e^x+e^{-x})=-\cosh x\)</div>
+<div class="ex-warn"><b>易错点</b>卷积换元；求导两次；初值f(0)=-1。</div>
+<div class="notes"><b>检验/另解</b>代回原方程。</div>` };
+window.EXAMPLE_AI["jc06_s1|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶线性非齐次解结构；三个解构造通解。</div>
+<div class="ex-hint"><b>思路提示</b>差 y1-y2,y2-y3 是齐次解且不成比例（线性无关）；y=y2+C1(y1-y2)+C2(y2-y3)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：差。</b>两差为齐次解。</p><p class="ai-step"><b>第2步：无关。</b>比值不是常数⇒线性无关。</p><p class="ai-step"><b>第3步：通解。</b>特解+两个齐次基。</p></div>
+<div class="ex-ans">答案：\(y=y_2+C_1(y_1-y_2)+C_2(y_2-y_3)\)</div>
+<div class="ex-warn"><b>易错点</b>非齐次解之差是齐次解；通解需两个独立齐次解。</div>
+<div class="notes"><b>检验/另解</b>线性叠加原理。</div>` };
+window.EXAMPLE_AI["jc06_s1|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由特解反求三阶常系数齐次方程。</div>
+<div class="ex-hint"><b>思路提示</b>xe^{-x} ⇒ r=-1二重根；e^x ⇒ r=1；特征方程(λ+1)²(λ-1)=λ³+λ²-λ-1=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：根。</b>-1二重，1单根。</p><p class="ai-step"><b>第2步：展开。</b>λ³+λ²-λ-1。</p></div>
+<div class="ex-ans">答案：\(y'''+y''-y'-y=0\)</div>
+<div class="ex-warn"><b>易错点</b>xe^{-x}说明-1至少重根；三阶恰好二重。</div>
+<div class="notes"><b>检验/另解</b>代特解验证。</div>` };
+window.EXAMPLE_AI["jc06_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶常系数齐次方程重根通解。</div>
+<div class="ex-hint"><b>思路提示</b>λ²-6λ+9=(λ-3)²；通解(C1+C2x)e^{3x}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征根。</b>3二重。</p><p class="ai-step"><b>第2步：通解。</b>(C1+C2x)e^{3x}。</p></div>
+<div class="ex-ans">答案：\(y=(C_1+C_2x)e^{3x}\)</div>
+<div class="ex-warn"><b>易错点</b>重根要乘x，不能写两个相同指数项。</div>
+<div class="notes"><b>检验/另解</b>标准公式。</div>` };
+window.EXAMPLE_AI["jc06_s1|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶常系数非齐次通解；解含sin+x²。</div>
+<div class="ex-hint"><b>思路提示</b>齐次C1e^{-x}+C2e^{-2x}；三角特解(1/10)sinx+(3/10)cosx；多项式特解x²/2-3x/2+7/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：齐次。</b>r=-1,-2。</p><p class="ai-step"><b>第2步：特解。</b>分别设Asin+Bcos和ax²+bx+c，比较系数。</p></div>
+<div class="ex-ans">答案：\(y=C_1e^{-x}+C_2e^{-2x}+\frac1{10}\sin x+\frac3{10}\cos x+\frac{x²}{2}-\frac32x+\frac74\)</div>
+<div class="ex-warn"><b>易错点</b>非齐次拆为sin和x²分别求特解再相加。</div>
+<div class="notes"><b>检验/另解</b>代入比较系数。</div>` };
+window.EXAMPLE_AI["jc06_s1|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>共振型非齐次通解；RHS cos2x与齐次特征±2i重合。</div>
+<div class="ex-hint"><b>思路提示</b>齐次C1cos2x+C2sin2x；特解设(1/4)x sin2x（因共振乘x）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：齐次。</b>±2i。</p><p class="ai-step"><b>第2步：特解。</b>y*=x(Acos2x+Bsin2x)算出A=0,B=1/4。</p></div>
+<div class="ex-ans">答案：\(y=C_1\cos2x+C_2\sin2x+\frac x4\sin2x\)</div>
+<div class="ex-warn"><b>易错点</b>共振特解必须乘x；sin项系数1/4。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc06_s1|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>直接积分三次求通解。</div>
+<div class="ex-hint"><b>思路提示</b>y'''=e^x+x；逐次积分 y=e^x+x⁴/24+C1 x²/2+C2 x+C3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：三次。</b>每积分一次出现常数并升阶。</p></div>
+<div class="ex-ans">答案：\(y=e^x+\frac{x^4}{24}+\frac{C_1}{2}x²+C_2x+C_3\)</div>
+<div class="ex-warn"><b>易错点</b>x积分三次得x⁴/24；三个任意常数。</div>
+<div class="notes"><b>检验/另解</b>求导三次。</div>` };
+window.EXAMPLE_AI["jc06_s1|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>缺y型可降阶方程；令p=y'。</div>
+<div class="ex-hint"><b>思路提示</b>xp'-p=x²⇒p'-p/x=x；IF1/x；(p/x)'=1⇒p=x²+C1x；y=x³/3+C1x²/2+C2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：降阶。</b>p=y'。</p><p class="ai-step"><b>第2步：解p。</b>p=x²+C1x。</p><p class="ai-step"><b>第3步：积分。</b>y。</p></div>
+<div class="ex-ans">答案：\(y=\frac{x^3}{3}+\frac{C_1}{2}x²+C_2\)</div>
+<div class="ex-warn"><b>易错点</b>p'-p/x=x线性；p/x积分x。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc06_s1|例8#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>缺x型可降阶；yy''=2(y')²。</div>
+<div class="ex-hint"><b>思路提示</b>p=y',y''=p dp/dy；y p dp/dy=2p² ⇒dp/p=2dy/y ⇒p=Cy² ⇒y=-1/(C1x+C2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：降阶。</b>缺x用p dp/dy。</p><p class="ai-step"><b>第2步：分离。</b>dp/p=2dy/y。</p><p class="ai-step"><b>第3步：积分。</b>y=-1/(C1x+C2)（含y=0）。</p></div>
+<div class="ex-ans">答案：\(y=-\frac1{C_1x+C_2}\)（另有特解 \(y=0\)）</div>
+<div class="ex-warn"><b>易错点</b>p=0需单独；缺x型 y''=p dp/dy。</div>
+<div class="notes"><b>检验/另解</b>代回原方程。</div>` };
+window.EXAMPLE_AI["jc06_s1|例9#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>欧拉方程；t=ln|x|化常系数线性ODE。</div>
+<div class="ex-hint"><b>思路提示</b>x²y''=y_tt-y_t,xy'=y_t ⇒y_tt+y=2e^t；通解C1cos t+C2sin t+e^t；回代t=ln|x|。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：换元。</b>t=ln|x|。</div><p class="ai-step"><b>第2步：解。</b>y=C1cos t+C2sin t+e^t。</p></div>
+<div class="ex-ans">答案：\(y=C_1\cos(\ln|x|)+C_2\sin(\ln|x|)+x\)（x>0时）</div>
+<div class="ex-warn"><b>易错点</b>x²y''=y_tt-y_t；xy'=y_t；RHS 2x=2e^t。</div>
+<div class="notes"><b>检验/另解</b>欧拉方程标准变换。</div>` };
+window.EXAMPLE_AI["jc06_s1|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由特解反求二阶常系数方程参数。</div>
+<div class="ex-hint"><b>思路提示</b>e^{2x}在解中但RHS仅ce^x⇒2为齐次根；x e^x项共振⇒1为单根；余项-1/3e^x齐次；特征(λ-2)(λ-1)=λ²-3λ+2 ⇒a=-3,b=2；L[xe^x]=-e^x ⇒c=-1。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：根。</b>1,2。</div><p class="ai-step"><b>第2步：c。</b>代x e^x入L得-e^x⇒c=-1。</p></div>
+<div class="ex-ans">答案：A（a=-3,b=2,c=-1）</div>
+<div class="ex-warn"><b>易错点</b>e^{2x}/2是齐次解；x e^x来自RHS c e^x共振。</div>
+<div class="notes"><b>检验/另解</b>直接代回。</div>` };
+window.EXAMPLE_AI["jc06_s2|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>几何条件建立微分方程；切线截距。</div>
+<div class="ex-hint"><b>思路提示</b>M(x,y)，切线y轴截距y-xy'；条件 y-xy'=x√(1+y'^2)；令p=tanθ得x²+y²=Cx；过(3/2,3/2)得C=3。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：条件。</b>|OA|=|y-xy'|，|MA|=x√(1+y'^2)。</div><p class="ai-step"><b>第2步：解ODE。</b>换元p=tanθ得圆族。</p><p class="ai-step"><b>第3步：初值。</b>C=3。</p></div>
+<div class="ex-ans">答案：\(x²+y²=3x\)（第一象限内）</div>
+<div class="ex-warn"><b>易错点</b>切线与y轴交点A(0,y-xy')；OA长度绝对值。</div>
+<div class="notes"><b>检验/另解</b>换元/圆验证。</div>` };
+window.EXAMPLE_AI["jc06_s2|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段微分方程+几何条件；先负半轴再正半轴拼接。</div>
+<div class="ex-hint"><b>思路提示</b>x<0法线过原点⇒y'=-x/y⇒x²+y²=C；过点得C=π²/2。x≥0解y''+y=-x，初值y(0)=π/√2,y'(0)=0。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：负段。</b>y=√(π²/2-x²)。</div><p class="ai-step"><b>第2步：正段。</b>齐次+特解-x；y=C1cosx+C2sinx-x；初值得C1=π/√2,C2=1。</p></div>
+<div class="ex-ans">答案：\(y=\begin{cases}\sqrt{\pi²/2-x²},&-\pi<x<0\\ \frac{\pi}{\sqrt2}\cos x+\sin x-x,&0\le x<\pi\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>法线过原点给y-? y/x=-1/y'；正段特解-x。</div>
+<div class="notes"><b>检验/另解</b>拼接处连续光滑：y(0),y'(0)匹配。</div>` };
+window.EXAMPLE_AI["jc06_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>几何建模+变量分离；半球融化。</div>
+<div class="ex-hint"><b>思路提示</b>V=(2/3)πr³，S=2πr²；dV/dt=-kS ⇒2πr²r'=-2kπr²⇒r'=-k；3h融7/8⇒剩1/8⇒r=r0/2⇒k=r0/6；全融需 r0/k=6h。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：方程。</b>r'=-k常数。</div><p class="ai-step"><b>第2步：定k。</b>3小时半径减半⇒k=r0/6。</p><p class="ai-step"><b>第3步：总时间。</b>6小时。</p></div>
+<div class="ex-ans">答案：\(6\) 小时</div>
+<div class="ex-warn"><b>易错点</b>体积7/8对应半径1/2（立方关系）；表面积取半球面2πr²。</div>
+<div class="notes"><b>检验/另解</b>线性融化半径。</div>` };
+window.EXAMPLE_AI["jc07_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反三角行列式计算；列指标排列逆序数。</div>
+<div class="ex-hint"><b>思路提示</b>非零项只能取a14 a23 a32 a41；排列(4,3,2,1)逆序数6偶，符号正，积abcd。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：非零项。</b>每行每列恰一个非零。</p><p class="ai-step"><b>第2步：符号。</b>(-1)^6=+。</p></div>
+<div class="ex-ans">答案：\(abcd\)</div>
+<div class="ex-warn"><b>易错点</b>排列4321逆序数6，符号正，不是负。</div>
+<div class="notes"><b>检验/另解</b>交换行/列成对角。</div>` };
+window.EXAMPLE_AI["jc07_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>行列式定义项符号/多项式系数。</div>
+<div class="ex-hint"><b>思路提示</b>(1)含a12a34另一排列a23a41：排列(2,3,4,1)逆序3奇，项-a12a23a34a41；(2)展开多项式x³系数=8。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：(1)。</b>补足行列指标。</p><p class="ai-step"><b>第2步：(2)。</b>按定义/展开取三次项。</p></div>
+<div class="ex-ans">答案：(1) \(-a_{12}a_{23}a_{34}a_{41}\)；(2) \(8\)</div>
+<div class="ex-warn"><b>易错点</b>排列逆序数决定符号；x³项需乘对应符号。</div>
+<div class="notes"><b>检验/另解</b>按行展开。</div>` };
+window.EXAMPLE_AI["jc07_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>行列式恒等式证明；行线性相关。</div>
+<div class="ex-hint"><b>思路提示</b>第三行(b+c,c+a,a+b)=(a+b+c)(1,1,1)-(a,b,c)= (a+b+c)R1-R2，故R1,R2,R3线性相关，行列式0。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：关系。</b>R3=(a+b+c)R1-R2。</p><p class="ai-step"><b>第2步：结论。</b>行列式0。</p></div>
+<div class="ex-ans">答案：\(\begin{vmatrix}1&1&1\\a&b&c\\b+c&c+a&a+b\end{vmatrix}=0\)</div>
+<div class="ex-warn"><b>易错点</b>直接展开也可，但行关系最快。</div>
+<div class="notes"><b>检验/另解</b>列变换C1+C2+C3？</div>` };
+window.EXAMPLE_AI["jc07_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>行列式性质证明；列变换提系数。</div>
+<div class="ex-hint"><b>思路提示</b>每列拆分/或写为新列=(b+c,c+a,a+b) 的行列式；系数矩阵[[0,1,1],[1,0,1],[1,1,0]]行列式2，故D=2原行列式。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：列变换。</b>新列是(a,b,c)的线性组合。</p><p class="ai-step"><b>第2步：系数行列式。</b>=2。</p></div>
+<div class="ex-ans">答案：\(D=2\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>系数矩阵是0-1对称矩阵，det=2，不是1或-2。</div>
+<div class="notes"><b>检验/另解</b>列拆分。</div>` };
+window.EXAMPLE_AI["jc07_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反对称行列式证明为0；转置性质。</div>
+<div class="ex-hint"><b>思路提示</b>D^T=-D；det(D^T)=detD ⇒ detD=(-1)^3 detD=-detD ⇒2detD=0 ⇒detD=0。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：反对称。</b>D^T=-D。</p><p class="ai-step"><b>第2步：行列式。</b>奇数阶反对称行列式为0。</p></div>
+<div class="ex-ans">答案：\(D=0\)</div>
+<div class="ex-warn"><b>易错点</b>阶数3为奇数；偶数阶不一定0。</div>
+<div class="notes"><b>检验/另解</b>展开也可。</div>` };
