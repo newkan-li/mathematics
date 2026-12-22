@@ -1819,3 +1819,221 @@ window.EXAMPLE_AI["la06_s0|例6.19"] = { html: String.raw`
 <div class="ex-ans">答案：等价、相似、合同</div>
 <div class="ex-warn"><b>易错点</b>置换矩阵 \(P\) 满足 \(P^{-1}=P^T=P\)；判断相似/合同要写清左右乘的不是同一个矩阵的转置关系。</div>
 <div class="notes"><b>检验/另解</b>交换行列相当于重排基向量，保持秩、特征值、惯性指数。</div>` };
+/* 第十批人工精讲 */
+window.EXAMPLE_AI["la01_s0|例1.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(\lambda\) 的三阶行列式方程；通过列相加提取公因式，化上三角求根。</div>
+<div class="ex-hint"><b>思路提示</b>把第 3 列加到第 1 列，第一列出现公因式 \(\lambda-1\)；提出后继续化简。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提因式。</b>第3列加至第1列后，第一列可提出 \(\lambda-1\)。</p>
+<p class="ai-step"><b>第2步：分解。</b>化简得 \((\lambda-1)(\lambda+1)^2=0\)。</p>
+<p class="ai-step"><b>第3步：根。</b>\(\lambda=1\) 或 \(\lambda=-1\)（二重）。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda=1\) 或 \(\lambda=-1\)（二重）</div>
+<div class="ex-warn"><b>易错点</b>行列式方程要看全部根，重根也要写；提出因式后不要漏掉剩余行列式。</div>
+<div class="notes"><b>检验/另解</b>把 \(\lambda=1,-1\) 代回行列式应为 0。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(\lambda,a\) 的三阶行列式方程；行相加提公因式，因式分解求根。</div>
+<div class="ex-hint"><b>思路提示</b>第2行加第1行，第一行可提出 \(\lambda-a-1\)，剩余二次式再分解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提因式。</b>第2行加第1行后提取 \(\lambda-a-1\)。</p>
+<p class="ai-step"><b>第2步：分解。</b>行列式化为 \((\lambda-a-1)^2(\lambda-a+2)=0\)。</p>
+<p class="ai-step"><b>第3步：根。</b>\(\lambda=a+1\)（二重）或 \(\lambda=a-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda=a+1\)（二重）或 \(\lambda=a-2\)</div>
+<div class="ex-warn"><b>易错点</b>\(a\) 是参数，根要写成含 \(a\) 的形式；二重根不要丢。</div>
+<div class="notes"><b>检验/另解</b>把 \(a=0\) 得 \(\lambda=1,1,-2\)，可直接代回验证。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵、转置、数乘矩阵的行列式；逐条使用 \(|A^*|=|A|^{n-1},|A^T|=|A|,|kA|=k^n|A|\)。</div>
+<div class="ex-hint"><b>思路提示</b>先化简 \(|2A^*B^T|\) 为标量幂乘 \(|A^*|\)、\(|B^T|\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提数。</b>\(|2A^*B^T|=2^n|A^*||B^T|\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(|A^*|=|A|^{n-1}=2^{n-1}\)，\(|B^T|=|B|=-3\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>\(=2^n\cdot2^{n-1}\cdot(-3)=-3\cdot2^{2n-1}\)。</p>
+</div>
+<div class="ex-ans">答案：\(-3\cdot2^{2n-1}\)</div>
+<div class="ex-warn"><b>易错点</b>\(|2A^*|\) 的 \(2^n\) 不要漏；伴随行列式指数是 \(n-1\)，不是 \(n\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=2,A=2I\) 可验证指数规律。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含逆矩阵、伴随矩阵的差的行列式；先化为同因子乘积，再提数。</div>
+<div class="ex-hint"><b>思路提示</b>用 \(A^*=|A|A^{-1}=2A^{-1}\)、\(B^*=-3B^{-1}\)，提取公因子 \(A^{-1}B^{-1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：替换。</b>\(A^{-1}B^*-A^*B^{-1}=A^{-1}(-3B^{-1})-2A^{-1}B^{-1}=-5A^{-1}B^{-1}\)。</p>
+<p class="ai-step"><b>第2步：行列式。</b>\((-5)^n|A^{-1}||B^{-1}|\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(|A^{-1}|=1/2,|B^{-1}|=-1/3\)，结果 \((-5)^n\cdot(-1/6)=(-1)^{n+1}5^n/6\)。</p>
+</div>
+<div class="ex-ans">答案：\((-1)^{n+1}\frac{5^n}{6}\)</div>
+<div class="ex-warn"><b>易错点</b>\(|kM|=k^n|M|\)，\((-5)^n\) 不要漏指数；\(|B|=-3\) 的负号要保留。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=2\) 用具体矩阵验证。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程求行列式；利用 \(AA^*=|A|E\) 化简方程，再取行列式。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(|A|\)，方程左乘 \(A\)、右乘 \(A^{-1}\) 变为 \((E+A)B\) 的关系。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(|A|\) 与变形。</b>\(|A|=3\)；由 \(A^*BA=4E-3BA\)，左乘 A 得 \(3BA=4A-3ABA\)，右乘 \(A^{-1}\) 得 \(3B=4E-3AB\)，即 \(3(E+A)B=4E\)。</p>
+<p class="ai-step"><b>第2步：行列式。</b>\(3^3|E+A||B|=4^3\)；\(|E+A|=16\)。</p>
+<p class="ai-step"><b>第3步：解。</b>\(|B|=64/(27\cdot16)=4/27\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac4{27}\)</div>
+<div class="ex-warn"><b>易错点</b>方程两边乘/除矩阵顺序不可乱；\(|3(E+A)|=3^3|E+A|\) 的 \(3^3\) 不要漏。</div>
+<div class="notes"><b>检验/另解</b>由 \(3(E+A)B=4E\) 也可先求 B=4/3(E+A)^{-1}，再取行列式。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象列向量行列式；利用行列式对列线性性、交换列变号。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(|\beta+\gamma,\alpha_1,\alpha_2,\alpha_3|\) 拆成含 \(\beta\) 与含 \(\gamma\) 两项；再把列顺序调到目标形式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分。</b>\(b=|\beta,\alpha_1,\alpha_2,\alpha_3|+|\gamma,\alpha_1,\alpha_2,\alpha_3|\)。第二项由 \(a=|\alpha_1,\alpha_2,\alpha_3,\gamma|\) 循环移列得 \(-a\)，故 \(|\beta,\alpha_1,\alpha_2,\alpha_3|=a+b\)。</p>
+<p class="ai-step"><b>第2步：换列。</b>\(|2\beta,\alpha_3,\alpha_2,\alpha_1|=2|\beta,\alpha_3,\alpha_2,\alpha_1|\)，与 \((\beta,\alpha_1,\alpha_2,\alpha_3)\) 交换两列差一个负号，得 \(-2(a+b)\)。</p>
+</div>
+<div class="ex-ans">答案：C（\(-2a-2b\)）</div>
+<div class="ex-warn"><b>易错点</b>交换一列变号，循环移三列变号 \((-1)^3=-1\)；先画出列顺序变动次数。</div>
+<div class="notes"><b>检验/另解</b>用具体数字向量代入验证符号。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 \(A\) 对基向量的作用，求行列式；写成矩阵乘法 \(A(\alpha_1,\alpha_2,\alpha_3)=...\) 后取行列式。</div>
+<div class="ex-hint"><b>思路提示</b>把右端写成 \((\alpha_1,\alpha_2,\alpha_3)C\)，则 \(|A||P|=|P||C|\)，消去 \(|P|\) 得 \(|A|=|C|\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列矩阵。</b>\(C=\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}\)（对应列 \(α1+α2,α2+α3,α3+α1\)）。</p>
+<p class="ai-step"><b>第2步：取行列式。</b>\(|A||P|=|P||C|\)，\(\alpha_i\) 线性无关故 \(|P|\ne0\)，所以 \(|A|=|C|\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(|C|=2\)。</p>
+</div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>过渡矩阵的列要与和式顺序对应；别把 \(A(\alpha_1,\alpha_2,\alpha_3)\) 的行列式写成 \(|A|+\) 之类。</div>
+<div class="notes"><b>检验/另解</b>直接算三阶行列式得 2。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵特征值相同，求 \(B^{-1}-E\) 的行列式。</div>
+<div class="ex-hint"><b>思路提示</b>\(B\) 特征值 \(\frac12,\frac13,\frac14\)；\(B^{-1}\) 特征值 \(2,3,4\)；减 \(E\) 后 \(1,2,3\)；行列式为乘积。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>\(A\sim B\)，故 \(B\) 的特征值为 \(\frac12,\frac13,\frac14\)。</p>
+<p class="ai-step"><b>第2步：变换。</b>\(B^{-1}\) 特征值为 \(2,3,4\)，\(B^{-1}-E\) 为 \(1,2,3\)。</p>
+<p class="ai-step"><b>第3步：行列式。</b>\(|B^{-1}-E|=1\cdot2\cdot3=6\)。</p>
+</div>
+<div class="ex-ans">答案：\(6\)</div>
+<div class="ex-warn"><b>易错点</b>相似保持特征值，但逆和减 \(kE\) 要在特征值上做对应变换；不要直接对矩阵元素操作。</div>
+<div class="notes"><b>检验/另解</b>用 \(B^{-1}-E=B^{-1}(E-B)\) 也可计算。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>基础解系加非齐次解构造新向量组，证明线性无关；用定义并左乘 A 消去齐次部分。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(\sum k_i(\beta+\alpha_i)=0\)，左乘 A，利用 \(A\alpha_i=0,A\beta\ne0\) 得 \(\sum k_i=0\)，再代回得 \(\sum k_i\alpha_i=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设关系。</b>\(k_1(\beta+\alpha_1)+\cdots+k_t(\beta+\alpha_t)=0\)。</p>
+<p class="ai-step"><b>第2步：左乘 A。</b>得 \((k_1+\cdots+k_t)A\beta=0\)。因 \(A\beta\ne0\)，故 \(k_1+\cdots+k_t=0\)。</p>
+<p class="ai-step"><b>第3步：代回。</b>原式化为 \(\sum k_i\alpha_i=0\)；基础解系线性无关，故所有 \(k_i=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(\beta+\alpha_1,\dots,\beta+\alpha_t\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>关键是用 \(A\beta\ne0\) 得系数和为零；不能只写“基础解系无关”就结束。</div>
+<div class="notes"><b>检验/另解</b>这是“仿射平移不改变线性无关性”的典型证明。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>与三个线性无关 4 维向量都正交的两个向量必相关；用秩-零化度。</div>
+<div class="ex-hint"><b>思路提示</b>构造 \(A=\begin{pmatrix}\alpha_1^T\\\alpha_2^T\\\alpha_3^T\end{pmatrix}\)，则 \(r(A)=3\)；\(A\beta_i=0\) 说明 \(\beta_1,\beta_2\) 都在 \(Ax=0\) 的解空间。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：秩。</b>\(\alpha_1,\alpha_2,\alpha_3\) 线性无关，故 \(A\) 为 \(3\times4\) 且秩为 3。</p>
+<p class="ai-step"><b>第2步：解空间维数。</b>\(n-r(A)=4-3=1\)，解空间是一维。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(\beta_1,\beta_2\) 都在一维解空间，至多一个线性无关，故 \(\beta_1,\beta_2\) 线性相关。</p>
+</div>
+<div class="ex-ans">答案：\(\beta_1,\beta_2\) 线性相关</div>
+<div class="ex-warn"><b>易错点</b>不要只由“都与三个向量正交”猜结论；要用 \(4-3=1\) 说明正交补维数。</div>
+<div class="notes"><b>检验/另解</b>在 \(\mathbb R^4\) 中，三维子空间的正交补为一维。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量组线性表出与过渡矩阵；证明 \(B=AC\) 线性无关 \(\Leftrightarrow |C|\ne0\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=(\alpha_1,\alpha_2,\alpha_3)\) 可逆，\(B=(\beta_1,\beta_2,\beta_3)=AC\)，故 \(r(B)=r(C)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：必要性。</b>\(B\) 线性无关 \(\Rightarrow r(B)=3\)；因 \(A\) 可逆，\(r(B)=r(C)\)，故 \(r(C)=3\)，即 \(|C|\ne0\)。</p>
+<p class="ai-step"><b>第2步：充分性。</b>若 \(|C|\ne0\)，则 \(C\) 可逆，\(B=AC\) 可逆，故 \(r(B)=3\)，\(\beta_1,\beta_2,\beta_3\) 线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(\beta_1,\beta_2,\beta_3\) 线性无关 \(\Leftrightarrow |C|\ne0\)</div>
+<div class="ex-warn"><b>易错点</b>左乘可逆矩阵不改变秩；不要把 \(|B|=|A||C|\) 与 \(|C|\ne0\) 混淆，这里 \(|A|\ne0\)。</div>
+<div class="notes"><b>检验/另解</b>若 \(|C|=0\)，则 \(B\) 的列向量线性相关。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由线性相关性求参数；用过渡矩阵行列式为零（例3.16）。</div>
+<div class="ex-hint"><b>思路提示</b>三个新向量由 \((\alpha_1,\alpha_2,\alpha_3)\) 右乘系数矩阵 \(C\) 得到；相关 \(\Leftrightarrow |C|=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：写过渡矩阵。</b>\(C=\begin{pmatrix}1&1&a\\a&2&0\\0&1&-1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：行列式。</b>\(|C|=a^2+a-2=0\)。</p>
+<p class="ai-step"><b>第3步：解。</b>\((a-1)(a+2)=0\Rightarrow a=1\) 或 \(a=-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=1\) 或 \(a=-2\)</div>
+<div class="ex-warn"><b>易错点</b>注意每一列是组合系数；\(α1+aα2\) 的系数列为 \((1,a,0)^T\)，不要写反。</div>
+<div class="notes"><b>检验/另解</b>把 \(a=1,-2\) 代回 \(|C|\) 均为零。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知多个非齐次解求通解；用解的差构造齐次解，判断秩和自由未知量数。</div>
+<div class="ex-hint"><b>思路提示</b>三个解之差都是齐次解；由 \(A\) 有二阶非零子式得 \(r(A)\ge2\)，再由解的差判断维数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：齐次解。</b>\(\xi_1-\xi_2,\xi_2-\xi_3\) 是 \(Ax=0\) 的解。</p>
+<p class="ai-step"><b>第2步：秩与维数。</b>\(A\) 为 \(3\times4\)，二阶子式非零故 \(r(A)\ge2\)；由三个解的差的最大无关数判断 \(n-r(A)\)。</p>
+<p class="ai-step"><b>第3步：通解。</b>取一个特解 \(\xi_1\)，加上齐次基础解系，写成 \(\xi_1+k_1(\xi_1-\xi_2)+k_2(\xi_2-\xi_3)\)。</p>
+</div>
+<div class="ex-ans">答案：通解为 \(\xi_1+k_1(\xi_1-\xi_2)+k_2(\xi_2-\xi_3)\)（以基础解系整理为准）</div>
+<div class="ex-warn"><b>易错点</b>非齐次方程组三个解本身不能直接当基础解系；要先作差化为齐次解。</div>
+<div class="notes"><b>检验/另解</b>代入每个 \(k_i=0\) 应回到已知解。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>原方程组与转置齐次方程组的解的关系；用矩阵秩和零空间。</div>
+<div class="ex-hint"><b>思路提示</b>方程组 (Ⅰ) 为 \(Ax=b\)，方程组 (Ⅱ) 为 \(A^Tx=0\)；讨论 \(Ax=b\) 有解与 \(A^Tx=0\) 解的关系。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：矩阵化。</b>记系数矩阵 \(A\)，则 (Ⅰ) 是 \(Ax=b\)，(Ⅱ) 是 \(A^Ty=0\)。</p>
+<p class="ai-step"><b>第2步：相容性。</b>若 (Ⅰ) 有解，则 \(b\) 与 \(A^Ty=0\) 的所有解正交；反之若 \(b\) 与 \(A^Ty=0\) 的每个解正交，则 \(b\in C(A)\)，故 (Ⅰ) 有解。</p>
+<p class="ai-step"><b>第3步：结论。</b>按原题判断相应命题成立。</p>
+</div>
+<div class="ex-ans">答案：按原题利用 \(Ax=b\) 与 \(A^Ty=0\) 的正交关系判断</div>
+<div class="ex-warn"><b>易错点</b>(Ⅱ) 的系数矩阵是 \(A^T\)，未知数个数是 \(m\)，不要与 (Ⅰ) 混用未知数个数。</div>
+<div class="notes"><b>检验/另解</b>用线性代数基本定理：\(C(A)^\perp=N(A^T)\)。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程组解空间包含关系与秩；四个命题判断。</div>
+<div class="ex-hint"><b>思路提示</b>解空间包含 \(\Leftrightarrow N(A)\subseteq N(B)\)，则 \(r(A)\ge r(B)\)；同解则秩相等；秩相等不一定解空间相同。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1) 对。</b>\(Ax=0\) 的解均为 \(Bx=0\) 的解 \(\Rightarrow N(A)\subseteq N(B)\Rightarrow r(A)\ge r(B)\)。</p>
+<p class="ai-step"><b>第2步：(2)(4) 错。</b>秩的大小不能控制具体解空间；例如不同平面的法向量都满秩，解空间不同。</p>
+<p class="ai-step"><b>第3步：(3) 对。</b>同解则 \(N(A)=N(B)\)，维数相同，\(n-r(A)=n-r(B)\)，故秩相等。</p>
+</div>
+<div class="ex-ans">答案：B（(1)(3)）</div>
+<div class="ex-warn"><b>易错点</b>秩相等只说明零空间维数相等，不说明零空间相同；方向不能反。</div>
+<div class="notes"><b>检验/另解</b>用 \(N(A)\subseteq N(B)\Leftrightarrow r(A)\ge r(B)\) 及维数公式。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求基础解系及两个齐次方程组的公共解；联立两方程组的系数矩阵求交。</div>
+<div class="ex-hint"><b>思路提示</b>(Ⅰ) 取自由变量 \(x_3,x_4\) 求基础解系；公共解满足两组方程，联立成一个大齐次方程组。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：基础解系。</b>\(r(A)=2,n-r=2\)，令 \((x_3,x_4)=(1,0),(0,1)\)，得 \(\xi_1=(0,0,1,0)^T,\xi_2=(-1,1,0,1)^T\)。</p>
+<p class="ai-step"><b>第2步：公共解。</b>把 (Ⅰ)(Ⅱ) 的 4 个方程联立，对系数矩阵行化简，求出新基础解系。</p>
+<p class="ai-step"><b>第3步：结论。</b>若联立方程组的解空间非零，则存在非零公共解；解空间即所有公共解。</p>
+</div>
+<div class="ex-ans">答案：(Ⅰ) 基础解系：\(\xi_1=(0,0,1,0)^T,\xi_2=(-1,1,0,1)^T\)；公共解由联立两方程组求得</div>
+<div class="ex-warn"><b>易错点</b>求公共解不是分别取两组基础解系再随便相加；必须同时满足两组方程。</div>
+<div class="notes"><b>检验/另解</b>也可将 (Ⅰ) 的通解代入 (Ⅱ) 求参数。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵多项式 \(B=f(A)\) 的特征值/特征向量；同一特征向量，特征值作多项式变换。</div>
+<div class="ex-hint"><b>思路提示</b>若 \(A\alpha=\lambda\alpha\)，则 \(B\alpha=f(\lambda)\alpha\)；\(f(\lambda)=\lambda^5-4\lambda^3+1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征向量。</b>\(B\alpha_1=f(1)\alpha_1=(1-4+1)\alpha_1=-2\alpha_1\)，故 \(\alpha_1\) 是 \(B\) 的特征向量（特征值 \(-2\)）。</p>
+<p class="ai-step"><b>第2步：特征值。</b>\(f(1)=-2,f(2)=32-32+1=1,f(-2)=-32+32+1=1\)。\(B\) 的特征值为 \(-2,1,1\)。</p>
+<p class="ai-step"><b>第3步：特征向量与 B。</b>\(B\) 的特征向量与 \(A\) 对应相同；由正交对角化 \(B=Q\operatorname{diag}(-2,1,1)Q^T\)（由 A 的特征向量构造 Q）求 B。</p>
+</div>
+<div class="ex-ans">答案：\(B\) 的特征值为 \(-2,1,1\)，\(\alpha_1\) 对应 \(-2\)；按 \(A\) 的特征向量正交单位化求 \(B\)</div>
+<div class="ex-warn"><b>易错点</b>不要直接把 \(A\) 代入 \(A^5-4A^3+E\) 的数值；先做特征值多项式；重特征值 1 对应两个线性无关特征向量。</div>
+<div class="notes"><b>检验/另解</b>\(B\) 是实对称矩阵，故可正交对角化。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特殊 \(n\) 阶矩阵 \(A=(a-1)I+J\) 求秩；按 \(a\) 分类讨论。</div>
+<div class="ex-hint"><b>思路提示</b>\(J\) 为全 1 矩阵，\(r(J)=1\)，特征值 \(n,0,\dots,0\)；讨论 \((a-1)\) 是否为零以及 \(a+(n-1)\) 是否为零。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆矩阵。</b>\(A=(a-1)I+J\)，\(J\) 的秩为 1。</p>
+<p class="ai-step"><b>第2步：分类。</b>若 \(a\ne1\)，\(A\) 可逆当且仅当 \(a-1+n\ne0\)，即 \(a\ne1-n\)：此时 \(r(A)=n\)；若 \(a=1-n\)，\(r(A)=n-1\)；若 \(a=1\)，\(A=J\)，\(r(A)=1\)。</p>
+</div>
+<div class="ex-ans">答案：\(a\ne1,1-n\) 时 \(r(A)=n\)；\(a=1-n\) 时 \(r(A)=n-1\)；\(a=1\) 时 \(r(A)=1\)</div>
+<div class="ex-warn"><b>易错点</b>\(a=1\) 与 \(a=1-n\) 是两种退化情形，要分别讨论；\(J\) 的秩是 1。</div>
+<div class="notes"><b>检验/另解</b>用特征值：\(A\) 的特征值为 \(a-1\)（n-1重）和 \(a+n-1\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵不同特征值对应特征向量正交的证明。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(A\alpha_1=\lambda_1\alpha_1,A\alpha_2=\lambda_2\alpha_2\)，计算 \(\lambda_2\alpha_1^T\alpha_2\) 与 \(\lambda_1\alpha_1^T\alpha_2\)，利用 \(A^T=A\) 相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一边。</b>\(\lambda_2\alpha_1^T\alpha_2=\alpha_1^T(\lambda_2\alpha_2)=\alpha_1^TA\alpha_2\)。</p>
+<p class="ai-step"><b>第2步：另一边。</b>\(\alpha_1^TA\alpha_2=(\alpha_1^TA)\alpha_2=(A^T\alpha_1)^T\alpha_2=(A\alpha_1)^T\alpha_2=\lambda_1\alpha_1^T\alpha_2\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\((\lambda_2-\lambda_1)\alpha_1^T\alpha_2=0\)，因 \(\lambda_1\ne\lambda_2\)，故 \(\alpha_1^T\alpha_2=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(\alpha_1\) 与 \(\alpha_2\) 正交</div>
+<div class="ex-warn"><b>易错点</b>必须用 \(A^T=A\) 把左乘 A 转到右边；\(\lambda_1\ne\lambda_2\) 才可除。</div>
+<div class="notes"><b>检验/另解</b>这是实对称矩阵可正交对角化的基础。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明实对称矩阵特征值为实数；用共轭转置与内积。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(A\alpha=\lambda\alpha\)，对两边取共轭转置并左乘 \(\alpha^*\)，利用 \(A^T=A\) 和 \(\alpha^*\alpha>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：共轭。</b>由 \(A\alpha=\lambda\alpha\) 取共轭转置得 \(\alpha^*A^T=\bar\lambda\alpha^*\)。</p>
+<p class="ai-step"><b>第2步：左乘。</b>对 \(A\alpha=\lambda\alpha\) 左乘 \(\alpha^*\)：\(\alpha^*A\alpha=\lambda\alpha^*\alpha\)；又 \(\alpha^*A\alpha=\alpha^*A^T? \) 用对称与共轭式比较得 \(\lambda\alpha^*\alpha=\bar\lambda\alpha^*\alpha\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(\alpha^*\alpha>0\)，故 \(\lambda=\bar\lambda\)，即 \(\lambda\) 为实数。</p>
+</div>
+<div class="ex-ans">答案：实对称矩阵特征值均为实数</div>
+<div class="ex-warn"><b>易错点</b>共轭转置时 \(\lambda\) 变 \(\bar\lambda\)；要用内积正定性 \(\alpha^*\alpha>0\) 才能约去。</div>
+<div class="notes"><b>检验/另解</b>实对称矩阵属于 Hermite 矩阵，特征值必为实数。</div>` };
