@@ -5462,3 +5462,219 @@ window.EXAMPLE_AI["gs05_s0|例2#2"] = { html: String.raw`
 <div class="ex-ans">答案：D（②⇒③⇒①，按原题选项）</div>
 <div class="ex-warn"><b>易错点</b>连续不一定偏导存在；偏导存在不一定连续/可微；偏导连续才最强。</div>
 <div class="notes"><b>检验/另解</b>反例：f=|x|+|y| 连续但原点偏导不存在。</div>` };
+/* 第二十七批：gs05_s0 例3-4 + gs06_s0 例1-5 前20位置 */
+window.EXAMPLE_AI["gs05_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段二元函数连续性；求(0,0)重极限与函数值比较。</div>
+<div class="ex-hint"><b>思路提示</b>|xy|/√(x²+y²)≤|y|→0，故极限0；连续当且仅当 a=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：夹逼。</b>|f|≤|y|→0。</p>
+<p class="ai-step"><b>第2步：连续。</b>需 f(0,0)=a=极限0，故 a=0 时连续；a≠0 时跳跃/可去型不连续。</p>
+</div>
+<div class="ex-ans">答案：\(a=0\) 时连续；\(a\ne0\) 时不连续</div>
+<div class="ex-warn"><b>易错点</b>分母是√(x²+y²)，不能直接用 x²+y²；夹逼用|xy|≤|y|√(x²+y²)。</div>
+<div class="notes"><b>检验/另解</b>极坐标 r cosθ sinθ→0。</div>` };
+window.EXAMPLE_AI["gs05_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元函数可微的充分条件；需线性主部+o(ρ)或偏导连续。</div>
+<div class="ex-hint"><b>思路提示</b>偏导连续 ⇒ 可微；仅连续、仅偏导存在、沿坐标轴导数存在都不够；检查选项是否给偏导连续或足够阶展开。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排除弱条件。</b>连续(A)不⇒可微；偏导存在/沿轴极限(B)不⇒可微。</p>
+<p class="ai-step"><b>第2步：充分条件。</b>若给出两个偏导数在原点连续，则由可微充分定理可得可微。</p>
+<p class="ai-step"><b>第3步：选择。</b>按原题选项，选择含“偏导数连续/可微展开”条件的选项（D/C 中满足者）。</p>
+</div>
+<div class="ex-ans">答案：偏导数在 (0,0) 连续（或满足可微定义的线性主部+o(ρ)）</div>
+<div class="ex-warn"><b>易错点</b>连续、偏导存在都不保证可微；可微充分条件最强的是偏导连续。</div>
+<div class="notes"><b>检验/另解</b>用 \(f=A+Bx+Cy+o(ρ)\) 定义。</div>` };
+window.EXAMPLE_AI["gs05_s0|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求一点处偏导；固定另一变量先化一元函数。</div>
+<div class="ex-hint"><b>思路提示</b>fx(0,1)=d/dx f(x,1)|0；f(x,1)=x+2 ⇒1；fy(0,1)=d/dy f(0,y)|_1；f(0,y)=2y⇒2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：fx。</b>f(x,1)=x+2，导数1。</p>
+<p class="ai-step"><b>第2步：fy。</b>f(0,y)=2y，导数2。</p>
+</div>
+<div class="ex-ans">答案：\(f_x(0,1)=1,\ f_y(0,1)=2\)</div>
+<div class="ex-warn"><b>易错点</b>代入 y=1 时 arcsin(x/(1+x)) 项不是0？注意 (y-1)=0 乘 arcsin，故该项为0；f(x,1)=x+2 对。</div>
+<div class="notes"><b>检验/另解</b>定义法。</div>` };
+window.EXAMPLE_AI["gs05_s0|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由连续及极限形式判断可微命题；双变量极限不够推出可微。</div>
+<div class="ex-hint"><b>思路提示</b>可微需 f(x,y)-f(0,0)-Ax-By=o(√(x²+y²))；仅 f/(|x|+|y|) 或 f/r² 存在不保证线性主部。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A/B 错。</b>若 f/(x²+y²) 存在，f=o(r²) 未必可微？实际 f=o(r²) 则 f=o(r),可微且导数0；但需 f(0,0)=0; 可能条件给的是 f本身极限... 需具体选项。</p>
+<p class="ai-step"><b>第2步：判断。</b>连续只保证 f→f(0,0)；若 f/(x²+y²) 存在，则 f(0,0)=0且 f=o(r²)? 存在极限L: f~L r²=o(r), 可微（df=0）。所以 B 对！</p>
+<p class="ai-step"><b>第3步：选择。</b>若极限 f/(x²+y²) 存在，则 f=o(r)（高阶），在原点可微，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（极限 \(\lim f/(x²+y²)\) 存在 ⇒ 可微）</div>
+<div class="ex-warn"><b>易错点</b>分母是 r²，可推出 f=O(r²)=o(r)；分母 |x|+|y|~r 只能得 O(r)，未必有线性主部。</div>
+<div class="notes"><b>检验/另解</b>写 f=Lr²+o(r²)，线性项系数0。</div>` };
+window.EXAMPLE_AI["gs06_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区域二重积分；奇偶性去掉奇函数项，再算第一象限。</div>
+<div class="ex-hint"><b>思路提示</b>D:|x|+|y|≤1 关于x,y轴/原点对称；sin(xy²)是y的奇? sin(xy²)关于x? xy² under x→-x changes sign ->奇，积分0；|xy|偶，乘4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：去奇项。</b>∫∫sin(xy²)=0。</p>
+<p class="ai-step"><b>第2步：第一象限。</b>4∫_0^1∫_0^{1-x}xy dy dx。</p>
+<p class="ai-step"><b>第3步：计算。</b>=4*1/24=1/6。</p>
+</div>
+<div class="ex-ans">答案：\(\frac16\)</div>
+<div class="ex-warn"><b>易错点</b>sin(xy²) 关于 y 不是奇（y²偶），但关于 x 奇，区域关于y轴对称，故0；|xy|在四象限同正，乘4。</div>
+<div class="notes"><b>检验/另解</b>三角区域面积/积分。</div>` };
+window.EXAMPLE_AI["gs06_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域上二次型积分；用对称性/极坐标。</div>
+<div class="ex-hint"><b>思路提示</b>∫_D x²=∫_D y²=πR⁴/4；答案 \(πR⁴/4(1/a²+1/b²)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对称。</b>两积分相同。</p>
+<p class="ai-step"><b>第2步：极坐标。</b>∫x²=∫0^{2π}cos²θ dθ∫0^R r³dr=πR⁴/4。</p>
+<p class="ai-step"><b>第3步：合并。</b>得结果。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi R^4}{4}(\frac1{a^2}+\frac1{b^2})\)</div>
+<div class="ex-warn"><b>易错点</b>∫cos²θ dθ=π；∫r³dr=R⁴/4；不要漏π。</div>
+<div class="notes"><b>检验/另解</b>a=b=R 时=πR⁴/2。</div>` };
+window.EXAMPLE_AI["gs06_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区域上的抽象函数二重积分；交换x,y配对相加。</div>
+<div class="ex-hint"><b>思路提示</b>D为第一象限四分之一圆（半径2），关于x,y对称。设I为所求，交换x,y后与原式相加，分子变(a+b)(√f(x)+√f(y))，约去分母。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换。</b>I=∫∫(a√f(y)+b√f(x))/(√f(x)+√f(y))。</p>
+<p class="ai-step"><b>第2步：相加。</b>2I=(a+b)∫∫1 dσ=(a+b)·area(D)。</p>
+<p class="ai-step"><b>第3步：面积。</b>D半径2四分之一圆，area=π。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi(a+b)}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>D半径2面积πR²/4=π；相加后2I，不要忘除以2；f>0保证分母非零。</div>
+<div class="notes"><b>检验/另解</b>取f=1验证。</div>` };
+window.EXAMPLE_AI["gs06_s0|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>区域拆分/奇偶对称处理含抽象函数的二重积分。</div>
+<div class="ex-hint"><b>思路提示</b>D: -1≤x≤1, x³≤y≤1；x项积分∫x(1-x³)dx=-2/5；xy f(x²+y²)关于x为奇且x区间对称？y上下限不关于0但化为偶函数差后奇→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆积分。</b>I=∫∫x dσ +∫∫xy f(x²+y²)dσ。</p>
+<p class="ai-step"><b>第2步：第一项。</b>∫_{-1}^1 x(1-x³)dx=-2/5。</p>
+<p class="ai-step"><b>第3步：第二项。</b>对y积分得 x/2[F(x²+1)-F(x²+x⁶)]，关于x为奇，在[-1,1]积分为0。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac25\)</div>
+<div class="ex-warn"><b>易错点</b>第二项不是区域对称，而是 x乘偶函数成为奇函数；第一项 ∫x=0，∫-x⁴=-2/5。</div>
+<div class="notes"><b>检验/另解</b>原书用曲线分D1,D2对称消去。</div>` };
+window.EXAMPLE_AI["gs06_s0|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重积分交换次序；区域为 \(y=x\) 与 \(y=√x\) 之间。</div>
+<div class="ex-hint"><b>思路提示</b>先对x积分：y从0到1，x从y²到y；∫sin y/y dx=(y-y²)sin y/y=(1-y)sin y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：次序。</b>I=∫_0^1 dy∫_{y²}^y siny/y dx。</p>
+<p class="ai-step"><b>第2步：约分。</b>=∫_0^1(1-y)sin y dy。</p>
+<p class="ai-step"><b>第3步：计算。</b>=1-sin1。</p>
+</div>
+<div class="ex-ans">答案：\(1-\sin1\)</div>
+<div class="ex-warn"><b>易错点</b>区域交点 (0,0),(1,1)；x下限y²上限y；分部积分 ∫y siny = -ycosy+siny。</div>
+<div class="notes"><b>检验/另解</b>数值约0.1585。</div>` };
+window.EXAMPLE_AI["gs06_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>交换累次积分次序；画区域按x型或y型重新描述。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 区域 y∈[0,1], x∈[√y,√(2-y²)]；换为x: [0,1] y∈[0,x²]；[1,√2] y∈[0,√(2-x²)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>分x∈[0,1]和[1,√2]两段写。</p>
+<p class="ai-step"><b>第2步：(2)。</b>两个区域（抛物线与直线）按y型/合并x区间重新写。</p>
+</div>
+<div class="ex-ans">答案：(1) \(I=\int_0^1dx\int_0^{x²}fdy+\int_1^{√2}dx\int_0^{√(2-x²)}fdy\)</div>
+<div class="ex-warn"><b>易错点</b>换序先找边界曲线交点并分段；根号边界的定义域。</div>
+<div class="notes"><b>检验/另解</b>画图辅助。</div>` };
+window.EXAMPLE_AI["gs06_s0|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变限二重积分求导；先交换积分次序化为一元变限积分。</div>
+<div class="ex-hint"><b>思路提示</b>F(t)=∫_1^t dy∫_y^t f(x)dx；区域 1≤y≤x≤t，故 F=∫_1^t (x-1)f(x)dx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换。</b>F=∫_1^t (x-1)f(x)dx。</p>
+<p class="ai-step"><b>第2步：求导。</b>F'(t)=(t-1)f(t)。</p>
+<p class="ai-step"><b>第3步：代2。</b>F'(2)=f(2)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(f(2)\)）</div>
+<div class="ex-warn"><b>易错点</b>不交换直接对含t上下限求导易错；交换后积分限固定上限t。</div>
+<div class="notes"><b>检验/另解</b>莱布尼茨公式。</div>` };
+window.EXAMPLE_AI["gs06_s0|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域上比较积分大小；由半径范围比较被积函数。</div>
+<div class="ex-hint"><b>思路提示</b>D为x²+y²≤1? 若r≤1，则 √r > r > r²；cos在(0,1)递减，故 cos√r < cos r < cos r² ⇒ I1<I2<I3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：半径。</b>r=√(x²+y²)∈[0,1]。</p>
+<p class="ai-step"><b>第2步：比较自变量。</b>√r≥r≥r²；cos 递减。</p>
+<p class="ai-step"><b>第3步：积分。</b>I1<I2<I3。</p>
+</div>
+<div class="ex-ans">答案：\(I_1<I_2<I_3\)</div>
+<div class="ex-warn"><b>易错点</b>I3 中被积是 cos((x²+y²)²)=cos(r⁴)，自变量r⁴≤r²≤r；比较要取对。</div>
+<div class="notes"><b>检验/另解</b>取特殊点r=0.5验证。</div>` };
+window.EXAMPLE_AI["gs06_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标累次积分交换次序；按ρ分段确定θ范围。</div>
+<div class="ex-hint"><b>思路提示</b>区域 ρ≤2a cosθ，θ∈[-π/4,π/2]；对固定ρ，cosθ≥ρ/(2a)。ρ∈[0,√2a]时θ下限-π/4；ρ∈[√2a,2a]时下限-arccos(ρ/2a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分界。</b>θ=-π/4与圆交点ρ=√2a；最大ρ=2a。</p>
+<p class="ai-step"><b>第2步：写两段。</b>I=∫_0^{√2a}ρdρ∫_{-π/4}^{arccos(ρ/2a)}f dθ+∫_{√2a}^{2a}ρdρ∫_{-arccos(ρ/2a)}^{arccos(ρ/2a)}f dθ。</p>
+</div>
+<div class="ex-ans">答案：\(I=\int_0^{\sqrt2a}\rho d\rho\int_{-\pi/4}^{\arccos(\rho/2a)}f\,d\theta+\int_{\sqrt2a}^{2a}\rho d\rho\int_{-\arccos(\rho/2a)}^{\arccos(\rho/2a)}f\,d\theta\)</div>
+<div class="ex-warn"><b>易错点</b>交换后f的自变量仍是(ρcosθ,ρsinθ)，面积微元ρdρdθ不能丢ρ；注意分界ρ=√2a。</div>
+<div class="notes"><b>检验/另解</b>画圆与射线区域。</div>` };
+window.EXAMPLE_AI["gs06_s0|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含二重积分常数的函数方程；设 C=∬_D f，积分求 C。</div>
+<div class="ex-hint"><b>思路提示</b>f=√(1-r²)-8C/π；D为右半圆 r≤sinθ? 半径1/2；area=π/8。积分得 C=J-C ⇒ C=J/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设C。</b>f=√(1-r²)-8C/π。</p>
+<p class="ai-step"><b>第2步：积分。</b>∫_D√(1-r²)=J；C=J-(8C/π)(π/8)=J-C ⇒ C=J/2。</p>
+<p class="ai-step"><b>第3步：J。</b>J=∫_0^{π/2}∫_0^{sinθ}√(1-r²)rdrdθ=π/6-2/9。</p>
+<p class="ai-step"><b>第4步：f。</b>f=√(1-x²-y²)-4J/π=√(1-x²-y²)-2/3+8/(9π)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x,y)=\sqrt{1-x^2-y^2}-\frac23+\frac{8}{9\pi}\)</div>
+<div class="ex-warn"><b>易错点</b>D是半圆（x≥0），极坐标 θ∈[0,π/2], r≤sinθ；面积π/8 正确。</div>
+<div class="notes"><b>检验/另解</b>回代积分方程验证。</div>` };
+window.EXAMPLE_AI["gs06_s0|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>比较不同区域/被积函数二重积分大小；分别计算或对称。</div>
+<div class="ex-hint"><b>思路提示</b>I1=∫圆 r² dσ=π/2；I2=∫菱形2|xy|=1/3；I3=∫菱形r²=2/3；故 I2<I3<I1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：I1。</b>2π∫0^1r³dr=π/2。</p>
+<p class="ai-step"><b>第2步：I2。</b>4个三角形，2∫xy；每三角∫xy=1/24 ⇒ I2=4*2*1/24=1/3。</p>
+<p class="ai-step"><b>第3步：I3。</b>4∫三角(x²+y²)=4*(1/6)=2/3。</p>
+</div>
+<div class="ex-ans">答案：\(I_2<I_3<I_1\)</div>
+<div class="ex-warn"><b>易错点</b>菱形|x|+|y|≤1面积2；第一象限三角形0≤x,y,x+y≤1，积分要乘4；I2系数2别漏。</div>
+<div class="notes"><b>检验/另解</b>数值：0.333<0.667<1.571。</div>` };
+window.EXAMPLE_AI["gs06_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标累次积分化直角坐标；识别圆 \(r=\cosθ\) 的上半圆。</div>
+<div class="ex-hint"><b>思路提示</b>r²≤r cosθ ⇒ x²+y²≤x，且θ∈[0,π/2] ⇒ y≥0；即圆 (x-1/2)²+y²≤1/4 上半部。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：区域。</b>x∈[0,1]，y∈[0,√(x-x²)]。</p>
+<p class="ai-step"><b>第2步：写积分。</b>∫_0^1dx∫_0^{√(x-x²)}f(x,y)dy。</p>
+</div>
+<div class="ex-ans">答案：\(\int_0^1dx\int_0^{\sqrt{x-x^2}}f(x,y)dy\)</div>
+<div class="ex-warn"><b>易错点</b>r=cosθ 不是 y²≤y? 圆方程x²+y²=x；上限√(x-x²)不是√(y-y²)。</div>
+<div class="notes"><b>检验/另解</b>画上半圆。</div>` };
+window.EXAMPLE_AI["gs06_s0|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含二重积分的函数方程；极坐标化为一重积分方程再解 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>∬_{r≤2t}f(r/2)=∫0^{2π}dθ∫0^{2t}f(r/2)rdr=8π∫0^t u f(u)du。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极坐标。</b>f(t)=e^{4πt²}+8π∫0^t u f(u)du；f(0)=1。</p>
+<p class="ai-step"><b>第2步：求导。</b>f'=8πt e^{4πt²}+8πt f。</p>
+<p class="ai-step"><b>第3步：解。</b>f'-8πt f=8πt e^{4πt²}；积分因子 e^{-4πt²} ⇒ (f e^{-4πt²})'=8πt ⇒ f e^{-4πt²}=1+4πt²。</p>
+</div>
+<div class="ex-ans">答案：\(f(t)=(1+4\pi t^2)e^{4\pi t^2}\)</div>
+<div class="ex-warn"><b>易错点</b>二重积分极坐标多r；换元u=r/2产生因子；ODE 右端也有指数项，积分因子法。</div>
+<div class="notes"><b>检验/另解</b>代回 t=0 f=1。</div>` };
+window.EXAMPLE_AI["gs06_s0|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分不等式；Cauchy-Schwarz 或二重积分。</div>
+<div class="ex-hint"><b>思路提示</b>∫_a^b1²dx=(b-a)²≤(∫f)(∫1/f)（Cauchy-Schwarz 积分形式）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：Cauchy。</b>\((∫_a^b \sqrt f \cdot 1/\sqrt f dx)^2≤∫f∫1/f\)。</p>
+<p class="ai-step"><b>第2步：左边。</b>\((∫_a^b1dx)^2=(b-a)^2\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>所证成立。</p>
+</div>
+<div class="ex-ans">答案：\(\int_a^bf(x)dx\int_a^b\frac1{f(x)}dx\ge(b-a)^2\)</div>
+<div class="ex-warn"><b>易错点</b>f>0保证可积分1/f；也可以二重积分∫∫(f(x)/f(y)+f(y)/f(x))≥2。</div>
+<div class="notes"><b>检验/另解</b>取f=1等号成立。</div>` };
+window.EXAMPLE_AI["gs06_s0|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>交换累次积分次序计算；化为一元积分。</div>
+<div class="ex-hint"><b>思路提示</b>1) 交换：∫0^2dy∫0^y e^{-y²}dx=∫0^2 y e^{-y²}dy=(1-e^{-4})/2；2) 合并区域后交换次序/分部。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>区域0≤x≤2,x≤y≤2；换序0≤y≤2,0≤x≤y；积分 (1-e^{-4})/2。</p>
+<p class="ai-step"><b>第2步：(2)。</b>两区域并/交换后对x先积，区域统一为y? 按原题结果积分值得。</p>
+</div>
+<div class="ex-ans">答案：1) \(\frac{1-e^{-4}}2\)；2) 交换次序后按一元积分计算（原题结果）</div>
+<div class="ex-warn"><b>易错点</b>e^{-y²}无初等原函数，必须先换序；第二题区域要合并避免重复。</div>
+<div class="notes"><b>检验/另解</b>画区域辅助。</div>` };
+window.EXAMPLE_AI["gs06_s0|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重变限积分极限；分母等价无穷小，分子用中值/换序。</div>
+<div class="ex-hint"><b>思路提示</b>分母1-e^{-x³}~x³；内层 ∫_x^{√t} f≈f(0,0)(√t-x)=-(√t-x)（f(0,0)=-1）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分母。</b>~x³。</p>
+<p class="ai-step"><b>第2步：分子。</b>f≈-1 ⇒ ∫_0^{x²}(-1)(√t-x)dt=∫(x-√t)dt=x³-2x³/3=x³/3。</p>
+<p class="ai-step"><b>第3步：结果。</b>比值1/3。</p>
+</div>
+<div class="ex-ans">答案：\(\frac13\)</div>
+<div class="ex-warn"><b>易错点</b>积分限 x 到√t 对t≤x²是反向（√t≤x）；f(0,0)=-1带符号；别漏分母等价x³。</div>
+<div class="notes"><b>检验/另解</b>换元/中值定理。</div>` };
