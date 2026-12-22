@@ -562,6 +562,69 @@
     stats();
   }
 
+  function initInteractiveExamples(root) {
+    if (!root) return;
+    var exs = root.querySelectorAll(".ex");
+    Array.prototype.forEach.call(exs, function (ex) {
+      var opts = Array.prototype.slice.call(ex.querySelectorAll(".ex-opt"));
+      var sol = ex.querySelector(".ex-a");
+      if (!sol) return;
+      function answerLetter() {
+        var txt = sol.textContent || "";
+        var m = /(?:故应选|答案选|答案为|应选|答案)\s*[（(]?\s*([A-D])\s*[）)]?/.exec(txt);
+        return m ? m[1] : "";
+      }
+      if (opts.length === 4) {
+        var ans = answerLetter();
+        if (!ans) return;
+        ex.classList.add("ex-interactive");
+        sol.style.display = "none";
+        var fb = document.createElement("div"); fb.className = "ex-feedback";
+        var acts = document.createElement("div"); acts.className = "ex-actions";
+        var show = document.createElement("button"); show.type = "button"; show.className = "ex-showbtn"; show.textContent = "查看答案与解析";
+        show.onclick = function () {
+          var closed = sol.style.display === "none";
+          sol.style.display = closed ? "block" : "none";
+          show.textContent = closed ? "收起解析" : "查看答案与解析";
+        };
+        acts.appendChild(show);
+        opts.forEach(function (p) {
+          var tag = p.querySelector(".ex-opt-tag");
+          var L = tag ? tag.textContent.trim() : "";
+          p.classList.add("ex-opt-click"); p.setAttribute("role", "button"); p.tabIndex = 0;
+          function choose() {
+            if (ex.dataset.done === "1") return;
+            opts.forEach(function (x) { x.classList.remove("sel"); });
+            p.classList.add("sel");
+            if (L === ans) {
+              ex.dataset.done = "1"; p.classList.add("right"); fb.className = "ex-feedback ok"; fb.textContent = "✅ 正确！已展开解析";
+              sol.style.display = "block"; show.textContent = "收起解析";
+            } else {
+              p.classList.add("wrong"); fb.className = "ex-feedback bad"; fb.textContent = "❌ 再想想，可以先看题干或重新选择";
+            }
+          }
+          p.onclick = choose;
+          p.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
+        });
+        ex.insertBefore(fb, sol); ex.insertBefore(acts, sol);
+        return;
+      }
+      // 非选择题/填空/解答题：提供输入区与解析折叠，学生先写再自评
+      ex.classList.add("ex-interactive");
+      sol.style.display = "none";
+      var ta = document.createElement("textarea"); ta.className = "ex-input"; ta.rows = 3; ta.placeholder = "先写出你的答案或关键步骤，再查看解析自评";
+      var acts2 = document.createElement("div"); acts2.className = "ex-actions";
+      var show2 = document.createElement("button"); show2.type = "button"; show2.className = "ex-showbtn"; show2.textContent = "查看答案与解析";
+      show2.onclick = function () {
+        var closed = sol.style.display === "none";
+        sol.style.display = closed ? "block" : "none";
+        show2.textContent = closed ? "收起解析" : "查看答案与解析";
+      };
+      acts2.appendChild(show2);
+      ex.insertBefore(ta, sol); ex.insertBefore(acts2, sol);
+    });
+  }
+
   /* ---------- 章节整页模式（gs01.html 等） ---------- */
   var chapterHost = document.getElementById("chapter");
   if (chapterHost) {
@@ -622,6 +685,7 @@
     }
     html = '<p class="hint-swipe">📱 较宽公式可在公式区域左右滑动查看完整内容。</p>' + html;
     chapterHost.innerHTML = html;
+    initInteractiveExamples(chapterHost);
     Array.prototype.forEach.call(chapterHost.querySelectorAll("[data-bvid]"), function (b) {
       b.onclick = function () {
         if (window.openVideoModal) window.openVideoModal(b.getAttribute("data-bvid"), b.getAttribute("data-vtitle"));
@@ -804,6 +868,7 @@
   }
 
   host.innerHTML = lessonHtml(L);
+  initInteractiveExamples(host);
   typeset([host]);
   makeQuiz(L, document.getElementById("quiz"), document.getElementById("quizscore"), document.getElementById("quizreset"));
   initProblems(host, L);

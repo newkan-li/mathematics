@@ -303,3 +303,15 @@ html[data-theme="dark"] .mm-msg::after{background:#322c1b;border-color:#6a5a2c;c
 @media(max-width:600px){.ex{padding:12px 12px 10px;margin:14px 0}.ex-q{font-size:14px}.ex-q .ex-opt{padding:6px 8px}}
 .ex-hint{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:3px solid var(--acc);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.8}
 .ex-warn{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-left:3px solid var(--warn);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.8}
+/* 例题互动 */
+.ex-interactive .ex-opt-click{cursor:pointer;transition:border-color .15s,background .15s}
+.ex-opt-click:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.ex-opt-click.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}
+.ex-opt-click.right{border-color:var(--ok);background:rgba(31,157,85,.12)}
+.ex-opt-click.wrong{border-color:var(--no);background:rgba(214,69,69,.12)}
+.ex-feedback{margin:8px 0;font-size:13.5px;font-weight:600}
+.ex-feedback.ok{color:var(--ok)}
+.ex-feedback.bad{color:var(--no)}
+.ex-actions{margin:8px 0}
+.ex-showbtn{border:1px solid var(--acc);border-radius:8px;background:var(--card);color:var(--acc);padding:6px 12px;font-size:13px;cursor:pointer}
+.ex-input{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px 10px;font:14px/1.6 inherit;margin:8px 0}
