@@ -287,3 +287,232 @@ window.EXAMPLE_AI["la05_s0|例5.2"] = { html: String.raw`
 <div class="ex-ans">答案：\(\lambda=1,3,6\)，对应特征向量分别为各自的基础解系非零倍数</div>
 <div class="ex-warn"><b>易错点</b>下三角矩阵可立即读出特征值，但特征向量仍要解齐次方程；重根时不要只写一个向量。</div>
 <div class="notes"><b>检验/另解</b>把每个特征向量代回 \(Ax=\lambda x\) 检查。</div>` };
+/* 第三批人工精讲 */
+window.EXAMPLE_AI["gs03_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不定积分，含 \(x^5/\sqrt{1+x^2}\)；根式与高次幂，优先把 \(x^2\) 或 \(\sqrt{1+x^2}\) 作为新变量。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(u=\sqrt{1+x^2}\)，则 \(x^2=u^2-1\)，\(x\,dx=u\,du\)，把 \(x^5dx\) 拆成 \(x^4\cdot x\,dx\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>\(u=\sqrt{1+x^2}\)，\(x^2=u^2-1\)，\(x\,dx=u\,du\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(I=\int\frac{(u^2-1)^2\cdot u\,du}{u}=\int(u^2-1)^2du=\int(u^4-2u^2+1)du\)。</p>
+<p class="ai-step"><b>第3步：积分回代。</b>\(I=\frac15u^5-\frac23u^3+u+C\)，再代 \(u=\sqrt{1+x^2}\) 化简。</p>
+</div>
+<div class="ex-ans">答案：\(\frac1{15}(3x^4-4x^2+8)\sqrt{1+x^2}+C\)</div>
+<div class="ex-warn"><b>易错点</b>\(x^5dx\) 要拆出 \(x\,dx\)，否则换元不干净；最后要用 \(x\) 回代。</div>
+<div class="notes"><b>检验/另解</b>令 \(x=\tan t\) 也可化为 \(\int\tan^4t\,d(\sec t)\)，但计算更长。</div>` };
+window.EXAMPLE_AI["gs03_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不定积分，含 \(e^x\) 与 \(\sqrt{e^x-1}\)；先凑 \(d\sqrt{e^x-1}\)，再对剩余部分换元。</div>
+<div class="ex-hint"><b>思路提示</b>\(d\sqrt{e^x-1}=\frac{e^x}{2\sqrt{e^x-1}}dx\)，所以 \(xe^x/\sqrt{e^x-1}dx=2x\,d\sqrt{e^x-1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>\(I=2\int x\,d\sqrt{e^x-1}=2x\sqrt{e^x-1}-2\int\sqrt{e^x-1}dx\)。</p>
+<p class="ai-step"><b>第2步：算剩余积分。</b>令 \(t=\sqrt{e^x-1}\)，则 \(e^x=t^2+1\)，\(dx=\frac{2t}{t^2+1}dt\)，\(\int\sqrt{e^x-1}dx=\int\frac{2t^2}{t^2+1}dt=2t-2\arctan t+C\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>代回 \(t\)，\(I=2x\sqrt{e^x-1}-4\sqrt{e^x-1}+4\arctan\sqrt{e^x-1}+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(2x\sqrt{e^x-1}-4\sqrt{e^x-1}+4\arctan\sqrt{e^x-1}+C\)</div>
+<div class="ex-warn"><b>易错点</b>第二项前的系数 \(-2\) 要乘到整个剩余积分上；换元 \(t=\sqrt{e^x-1}\) 时 \(dx\) 不要漏 \(2t\)。</div>
+<div class="notes"><b>检验/另解</b>对结果求导，利用 \(d\sqrt{e^x-1}\) 回看可验证。</div>` };
+window.EXAMPLE_AI["gs03_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不定积分 \(\ln x/\sqrt{1+x}\)，含对数与根式；先分部把 \(\ln x\) 降下来，再对根式换元。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(1/\sqrt{1+x}dx\) 看成 \(2d\sqrt{1+x}\)，分部积分后处理 \(\sqrt{1+x}/x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>原式 \(=2\sqrt{1+x}\ln x-2\int\frac{\sqrt{1+x}}{x}dx\)。</p>
+<p class="ai-step"><b>第2步：换元算剩余。</b>令 \(t=\sqrt{1+x}\)，则 \(x=t^2-1\)，\(dx=2t\,dt\)，\(\int\frac{\sqrt{1+x}}xdx=\int\frac{2t^2}{t^2-1}dt=2t+\ln\left|\frac{t-1}{t+1}\right|+C\)。</p>
+<p class="ai-step"><b>第3步：回代。</b>代入 \(t=\sqrt{1+x}\)，整理得答案。</p>
+</div>
+<div class="ex-ans">答案：\(2\sqrt{1+x}\ln x-4\sqrt{1+x}-2\ln\left|\frac{\sqrt{1+x}-1}{\sqrt{1+x}+1}\right|+C\)</div>
+<div class="ex-warn"><b>易错点</b>\(\int\frac{\sqrt{1+x}}xdx\) 换元后是 \(\frac{2t^2}{t^2-1}\)，不是 \(\frac{2t}{t^2-1}\)；绝对值不能漏。</div>
+<div class="notes"><b>检验/另解</b>另一条路：令 \(t=\sqrt{1+x}\) 后直接算 \(2\int\ln(t^2-1)dt\)。</div>` };
+window.EXAMPLE_AI["gs03_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不定积分 \(\arctan(e^x)e^{-2x}\)，含反三角函数与指数；先分部把 \(\arctan(e^x)\) 求导降次。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(e^{-2x}dx\) 看成 \(-\frac12 d(e^{-2x})\)，分部后出现 \(\frac{e^{-x}}{1+e^{2x}}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>原式 \(=-\frac12e^{-2x}\arctan e^x+\frac12\int\frac{e^{-x}}{1+e^{2x}}dx\)。</p>
+<p class="ai-step"><b>第2步：换元。</b>令 \(t=e^x\)，则 \(dx=dt/t\)，\(\frac{e^{-x}}{1+e^{2x}}dx=\frac{1}{t^2(1+t^2)}dt\)，再拆项。</p>
+<p class="ai-step"><b>第3步：回代整理。</b>积分得 \(-\frac12[e^{-2x}\arctan e^x+e^{-x}+\arctan e^x]+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac12[e^{-2x}\arctan e^x+e^{-x}+\arctan e^x]+C\)</div>
+<div class="ex-warn"><b>易错点</b>分部时 \(d(e^{-2x})=-2e^{-2x}dx\)，符号和系数 1/2 易错；第二项换元后不要漏。</div>
+<div class="notes"><b>检验/另解</b>直接令 \(t=e^x\)，原积分化为 \(\int\arctan t/t^3dt\)，再分部也可。</div>` };
+window.EXAMPLE_AI["gs03_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理函数积分 \(1/(x+x^9)\)；分子分母同乘 \(x^7\) 凑 \(d(x^8)\)。</div>
+<div class="ex-hint"><b>思路提示</b>提出 \(x\)，令 \(u=x^8\)，则 \(du=8x^7dx\)，分母 \(x^8(1+x^8)=u(1+u)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：凑微分。</b>\(\frac1{x+x^9}=\frac{x^7}{x^8(1+x^8)}\)。</p>
+<p class="ai-step"><b>第2步：换元。</b>令 \(u=x^8\)，\(du=8x^7dx\)，原式 \(=\frac18\int\frac{du}{u(1+u)}\)。</p>
+<p class="ai-step"><b>第3步：拆项。</b>\(\frac1{u(1+u)}=\frac1u-\frac1{1+u}\)，积分得 \(\frac18(\ln u-\ln(1+u))+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac18\ln\frac{x^8}{1+x^8}+C\)</div>
+<div class="ex-warn"><b>易错点</b>同乘 \(x^7\) 后分子变为 \(x^7\)，不要漏；换元系数 \(1/8\) 要保留。</div>
+<div class="notes"><b>检验/另解</b>拆成 \(\frac1x-\frac{x^7}{1+x^8}\) 也可直接积分。</div>` };
+window.EXAMPLE_AI["gs03_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理式积分，分母 \(1+x^6=(1+x^2)(1-x^2+x^4)\)；利用恒等变形拆成两个标准积分。</div>
+<div class="ex-hint"><b>思路提示</b>把分子 \(1+x^4\) 凑成 \((1-x^2+x^4)+x^2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分子。</b>\(1+x^4=(1-x^2+x^4)+x^2\)。</p>
+<p class="ai-step"><b>第2步：约分。</b>第一部分除以 \(1+x^6=(1+x^2)(1-x^2+x^4)\) 得 \(\frac1{1+x^2}\)；第二部分 \(\frac{x^2}{1+x^6}=\frac13\frac{d(x^3)}{1+(x^3)^2}\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>原式 \(=\arctan x+\frac13\arctan x^3+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\arctan x+\frac13\arctan x^3+C\)</div>
+<div class="ex-warn"><b>易错点</b>分母 \(1+x^6\) 因式分解为 \((1+x^2)(1-x^2+x^4)\)，不要写成 \((1+x^2)(1+x^4)\)。</div>
+<div class="notes"><b>检验/另解</b>对结果求导：\(\frac1{1+x^2}+\frac13\cdot\frac{3x^2}{1+x^6}=\frac{1+x^4}{1+x^6}\)。</div>` };
+window.EXAMPLE_AI["gs06_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区域上的二重积分，含 \(f(x),f(y)\) 对称式；利用区域关于 \(y=x\) 对称，交换 \(x,y\) 后与原积分相加。</div>
+<div class="ex-hint"><b>思路提示</b>记 \(I=\iint_D\frac{a\sqrt{f(x)}+b\sqrt{f(y)}}{\sqrt{f(x)}+\sqrt{f(y)}}d\sigma\)，令 \(x,y\) 互换得另一个表达式，两者相加即可消去 \(f\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：利用对称。</b>\(D\) 是第一象限半径 2 的四分之一圆盘，关于 \(y=x\) 对称；交换 \(x,y\) 积分值不变。</p>
+<p class="ai-step"><b>第2步：两式相加。</b>\(2I=\iint_D\frac{a\sqrt{f(x)}+b\sqrt{f(y)}+a\sqrt{f(y)}+b\sqrt{f(x)}}{\sqrt{f(x)}+\sqrt{f(y)}}d\sigma=(a+b)\iint_D1\,d\sigma\)。</p>
+<p class="ai-step"><b>第3步：算面积。</b>\(D\) 面积为 \(\frac14\pi\cdot2^2=\pi\)，所以 \(I=\frac{a+b}{2}\pi\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\(\frac{a+b}{2}\pi\)）</div>
+<div class="ex-warn"><b>易错点</b>区域是四分之一圆盘，面积是 \(\pi\)；不要误写成 \(\pi/2\)。要先说明对称性才能交换 \(x,y\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(f(x)=1\)，积分化为 \(\frac12(a+b)\) 乘面积 \(\pi\)，同样得 D。</div>` };
+window.EXAMPLE_AI["gs06_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重积分含未知函数 \(f(x^2+y^2)\) 的奇偶对称消去；区域为 \(y=x^3,y=1,x=-1\) 围成。</div>
+<div class="ex-hint"><b>思路提示</b>拆成 \(\iint_Dx\,d\sigma+\iint_Dxyf(x^2+y^2)d\sigma\)；第二个积分用区域关于原点的对称分割消去。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆积分。</b>原式 \(=\iint_Dx\,dxdy+\iint_Dxyf(x^2+y^2)dxdy\)。</p>
+<p class="ai-step"><b>第2步：消去未知项。</b>把区域按曲线 \(y=-x^3\) 分成关于原点对称的两部分；在对应点 \((x,y)\) 与 \((-x,-y)\) 处，\(xyf(x^2+y^2)\) 变号，积分抵消为 0。</p>
+<p class="ai-step"><b>第3步：算剩余。</b>\(D\) 可写成 \(-1\le x\le1,\ x^3\le y\le1\)：\(\int_{-1}^1x(1-x^3)dx=\left[\frac{x^2}{2}-\frac{x^5}{5}\right]_{-1}^1=-\frac25\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac25\)</div>
+<div class="ex-warn"><b>易错点</b>不能把含未知 \(f\) 的项直接丢掉，必须说明对称抵消；上下界 \(y\) 从 \(x^3\) 到 1 要画区域确认。</div>
+<div class="notes"><b>检验/另解</b>第一项为奇函数乘对称区间型区域积分，结果负值合理。</div>` };
+window.EXAMPLE_AI["gs06_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重积分含 \(\sin y/y\)，先对 \(y\) 积不动，需交换积分次序。</div>
+<div class="ex-hint"><b>思路提示</b>区域边界 \(y=\sqrt{x}\Rightarrow x=y^2\)，\(y=x\Rightarrow x=y\)；把先 \(y\) 后 \(x\) 改成先 \(x\) 后 \(y\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定新限。</b>\(0\le y\le1,\ y^2\le x\le y\)。</p>
+<p class="ai-step"><b>第2步：交换次序。</b>原式 \(=\int_0^1\int_{y^2}^y\frac{\sin y}{y}dx\,dy=\int_0^1\frac{\sin y}{y}(y-y^2)dy=\int_0^1(1-y)\sin y\,dy\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(\int_0^1\sin y\,dy-\int_0^1y\sin y\,dy=1-\sin1\)。</p>
+</div>
+<div class="ex-ans">答案：\(1-\sin1\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sin y/y\) 对 \(y\) 没有初等原函数，必须交换次序；新限是 \(x\) 从 \(y^2\) 到 \(y\)，不要写反。</div>
+<div class="notes"><b>检验/另解</b>数值上 \(1-\sin1\approx0.1585\)，区域面积为 \(\int_0^1(y-y^2)dy=1/6\)，被积函数在 0~1 约为 0.84~1，结果合理。</div>` };
+window.EXAMPLE_AI["gs06_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域偏心 \(x^2+y^2=2ay\) 上的二重积分，含 \(\sqrt{x^2+y^2}\)，用极坐标。</div>
+<div class="ex-hint"><b>思路提示</b>代入极坐标：\(x^2+y^2=2ay\Rightarrow r^2=2ar\sin\theta\Rightarrow r=2a\sin\theta\)，且 \(0\le\theta\le\pi\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极坐标定限。</b>\(D:0\le\theta\le\pi,\ 0\le r\le2a\sin\theta\)，被积函数 \(\sqrt{x^2+y^2}=r\)，面积元 \(r\,dr\,d\theta\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(\int_0^\pi\int_0^{2a\sin\theta}r^2dr\,d\theta=\frac{8a^3}{3}\int_0^\pi\sin^3\theta d\theta\)。</p>
+<p class="ai-step"><b>第3步：算三角函数。</b>\(\int_0^\pi\sin^3\theta d\theta=\frac43\)，所以原式 \(=\frac{32a^3}{9}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{32}{9}a^3\)</div>
+<div class="ex-warn"><b>易错点</b>偏心圆不是 \(0\le r\le a\)；\(r=2a\sin\theta\) 的角度范围是 \(0\sim\pi\)；面积元有 \(r\)。</div>
+<div class="notes"><b>检验/另解</b>也可平移圆心到 \((0,a)\) 后用极坐标；量级 \(a^3\) 合理。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用初等矩阵表示行/列变换；看 \(B\) 相对 \(A\) 做了哪两次操作。</div>
+<div class="ex-hint"><b>思路提示</b>\(B\) 的第二、三列互换，且第三行加上第一行的 2 倍；左乘做行变换，右乘做列变换。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列变换。</b>\(A\) 的第 2、3 列互换得到 \(AP_1\)，其中 \(P_1=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：行变换。</b>再把第一行的 2 倍加到第三行，相当于左乘 \(P_3\)。</p>
+<p class="ai-step"><b>第3步：顺序。</b>\(B=P_3AP_1\)，选 C。注意行变换在左，列变换在右。</div>
+<div class="ex-ans">答案：C（\(P_3AP_1\)）</div>
+<div class="ex-warn"><b>易错点</b>左乘初等矩阵做行变换，右乘做列变换；两步顺序不能随意交换。</div>
+<div class="notes"><b>检验/另解</b>直接按 \(A\to AP_1\to P_3AP_1\) 检查第三行元素即可。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵等价：两矩阵等价当且仅当同型且秩相等。</div>
+<div class="ex-hint"><b>思路提示</b>先求 \(r(A)\)。\(A=\begin{pmatrix}1&2&0\\2&4&0\\0&0&9\end{pmatrix}\) 的第二行是 2 倍第一行，且右下角 9 非零，因此秩为 2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求秩。</b>行变换 \(r_2-2r_1\) 得 \(\begin{pmatrix}1&2&0\\0&0&0\\0&0&9\end{pmatrix}\)，非零行有 2 行，\(r(A)=2\)。</p>
+<p class="ai-step"><b>第2步：看选项秩。</b>A 的秩为 1；B 的秩为 2；C 的秩为 3；所以与 \(A\) 等价的是 B。</p>
+</div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>等价看秩，不要求特征值/行列式相同；相似才要求更多条件。</div>
+<div class="notes"><b>检验/另解</b>初等变换不改变秩，A 与 B 都可化为同一标准形 \(\operatorname{diag}(1,1,0)\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>秩一矩阵的幂：\(A=\alpha\beta^T\)，其中 \(\beta^T\alpha\) 是数，利用结合律。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(\beta^T\alpha\)，再看 \(A^2=\alpha(\beta^T\alpha)\beta^T=(\beta^T\alpha)A\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：算数。</b>\(\beta^T\alpha=1\cdot1+\frac12\cdot2+0\cdot1=2\)。</p>
+<p class="ai-step"><b>第2步：递推。</b>\(A^2=2A\)，于是 \(A^3=2A^2=4A\)，\(A^4=8A\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(A^4=8\alpha\beta^T=8\begin{pmatrix}1&1/2&0\\2&1&0\\1&1/2&0\end{pmatrix}=\begin{pmatrix}8&4&0\\16&8&0\\8&4&0\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}8&4&0\\16&8&0\\8&4&0\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(\beta^T\alpha\) 是数不是矩阵；不要写成 \(\alpha^T\beta\) 的维度误解，二者在这里数值相同。</div>
+<div class="notes"><b>检验/另解</b>秩一矩阵满足 \(A^2=(\operatorname{tr}A)A\)，本题 \(\operatorname{tr}A=2\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>秩一矩阵的幂：先把 \(A\) 写成列向量乘行向量 \(\alpha\beta^T\)。</div>
+<div class="ex-hint"><b>思路提示</b>观察各行成比例：\(A=\begin{pmatrix}2\\1\\4\end{pmatrix}(1,2,-3)\)；再算 \(\beta^T\alpha\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分解。</b>\(A=\alpha\beta^T\)，\(\alpha=(2,1,4)^T\)，\(\beta=(1,2,-3)\)。</p>
+<p class="ai-step"><b>第2步：算特征标量。</b>\(\beta^T\alpha=2+2-12=-8\)，所以 \(A^2=-8A\)。</p>
+<p class="ai-step"><b>第3步：递推。</b>\(A^n=(-8)^{n-1}A\)（\(n\ge1\)）。</p>
+</div>
+<div class="ex-ans">答案：\(A^n=(-8)^{n-1}A\)</div>
+<div class="ex-warn"><b>易错点</b>不要漏负号；指数是 \(n-1\)，因为 \(A^1=(-8)^0A\)。</div>
+<div class="notes"><b>检验/另解</b>\(A^2\) 的每个元素应是 \(-8\) 倍 \(A\) 的对应元素，可抽一个元素核对。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂零矩阵的幂；直接按矩阵乘法计算，注意非零元素位置逐次下降。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 是严格下三角，\(A^2\) 只有第三行第一列可能有值，\(A^3\) 全部为 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：算 \(A^2\)。</b>\(A^2=\begin{pmatrix}0&0&0\\2&0&0\\1&3&0\end{pmatrix}^2=\begin{pmatrix}0&0&0\\0&0&0\\6&0&0\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：算 \(A^3\)。</b>\(A^3=A^2A=\begin{pmatrix}0&0&0\\0&0&0\\6&0&0\end{pmatrix}A=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(A^2=\begin{pmatrix}0&0&0\\0&0&0\\6&0&0\end{pmatrix}\)，\(A^3=0\)</div>
+<div class="ex-warn"><b>易错点</b>严格下三角矩阵不是一次幂就为 0，要看阶数和具体位置；\(A^2\) 的第3行第1列由第三行 \((1,3,0)\) 乘第一列 \((0,2,1)^T=0+6+0=6\) 得到。</div>
+<div class="notes"><b>检验/另解</b>也可观察 \(A\) 的幂零指数为 3。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>上三角矩阵的高次幂；令 \(A=E+B\)，其中 \(B\) 幂零，用二项式展开。</div>
+<div class="ex-hint"><b>思路提示</b>\(B=\begin{pmatrix}0&2&3\\0&0&4\\0&0&0\end{pmatrix}\)，\(B^2=\begin{pmatrix}0&0&8\\0&0&0\\0&0&0\end{pmatrix}\)，\(B^3=0\)。因为 \(E\) 与 \(B\) 可交换，可用二项式定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分解。</b>\(A=E+B\)，\(B^3=0\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(A^n=E+nB+\frac{n(n-1)}2B^2\)（更高次为 0）。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(E+nB+\frac{n(n-1)}2B^2=\begin{pmatrix}1&2n&4n^2-n\\0&1&4n\\0&0&1\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}1&2n&4n^2-n\\0&1&4n\\0&0&1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>二项式展开需要 \(E\) 与 \(B\) 可交换；\(B^2\) 右上角是 8，乘 \(C_n^2\) 后变成 \(4n(n-1)\)，再加 \(3n\) 得 \(4n^2-n\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=1\) 应回到 \(A\)；取 \(n=2\) 可手算核对。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三阶矩阵特征值与特征向量；矩阵各行成比例，秩为 1，必有零特征值。</div>
+<div class="ex-hint"><b>思路提示</b>先看秩：\(A=(2,4,6)^T(1,\frac12,\frac32)\) 秩为 1，故 0 至少是二重特征值，再用迹求另一个特征值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>\(\operatorname{tr}A=2+2+9=13\)，秩为 1 所以 \(\lambda_1=13,\lambda_2=\lambda_3=0\)。</p>
+<p class="ai-step"><b>第2步：\(\lambda=13\) 特征向量。</b>解 \((13E-A)x=0\)，得基础解系，例如 \((1,2,3)^T\)。</p>
+<p class="ai-step"><b>第3步：\(\lambda=0\)。</b>解 \(Ax=0\)，即 \(x_1+\frac12x_2+\frac32x_3=0\)，基础解系可取 \((-1,2,0)^T,(-3,0,2)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda=13\) 对应 \((1,2,3)^T\)；\(\lambda=0\) 对应 \((-1,2,0)^T,(-3,0,2)^T\) 的线性组合（非零）</div>
+<div class="ex-warn"><b>易错点</b>秩一矩阵有零特征值，但不要因为秩 1 就认为只有一个特征值；非零特征值由迹给出。</div>
+<div class="notes"><b>检验/另解</b>代回 \(Ax=\lambda x\) 检查；\(\lambda=0\) 的特征向量就是 \(Ax=0\) 的非零解。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块上三角矩阵特征值；行列式按分块展开，再用同一特征值求特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 分成两个 \(2\times2\) 块，\(|\lambda E-A|\) 为两个块行列式乘积；看是否可对角化要看几何重数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求特征值。</b>两块特征多项式都是 \((\lambda-2)^2\)，故 \(\lambda=2\) 是四重特征值。</p>
+<p class="ai-step"><b>第2步：求特征向量。</b>解 \((2E-A)x=0\)，系数矩阵秩为 2，得到两个线性无关的特征向量 \(\alpha_1=(1,1,0,0)^T,\alpha_2=(-3,0,1,1)^T\)。</p>
+<p class="ai-step"><b>第3步：判可对角化。</b>四重特征值只有 2 个线性无关特征向量（几何重数 2<4），所以 \(A\) 不可对角化，只能写出特征向量。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda=2\)（四重）；特征向量 \(k_1\alpha_1+k_2\alpha_2\)（\(k_1,k_2\) 不全为 0）</div>
+<div class="ex-warn"><b>易错点</b>特征值重数不等于特征向量个数；必须看 \((\lambda E-A)\) 的秩/基础解系个数。</div>
+<div class="notes"><b>检验/另解</b>对两个向量分别验证 \((2E-A)\alpha_i=0\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特征值、特征向量的性质证明：由 \(A\alpha=\lambda\alpha\) 推导 \(A+kE,A^2,A^{-1},P^{-1}AP\) 的特征值。</div>
+<div class="ex-hint"><b>思路提示</b>始终围绕 \(A\alpha=\lambda\alpha\)，把新矩阵作用在 \(\alpha\) 或其变换上。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：平移。</b>\((A+kE)\alpha=A\alpha+k\alpha=(\lambda+k)\alpha\)，故 \(A+kE\) 的特征值为 \(\lambda+k\)，特征向量仍为 \(\alpha\)。</p>
+<p class="ai-step"><b>第2步：幂与逆。</b>\(A^2\alpha=\lambda A\alpha=\lambda^2\alpha\)；若 \(A\) 可逆且 \(\lambda\ne0\)，由 \(A\alpha=\lambda\alpha\) 得 \(A^{-1}\alpha=\frac1\lambda\alpha\)。</p>
+<p class="ai-step"><b>第3步：相似。</b>若 \(P^{-1}AP=B\)，则 \(B(P^{-1}\alpha)=P^{-1}A\alpha=\lambda(P^{-1}\alpha)\)，故特征值不变，特征向量变为 \(P^{-1}\alpha\)。</p>
+</div>
+<div class="ex-ans">答案：\(A+kE\to\lambda+k,\ A^2\to\lambda^2,\ A^{-1}\to1/\lambda,\ P^{-1}AP\to\lambda\)</div>
+<div class="ex-warn"><b>易错点</b>\(A^{-1}\) 要求 \(\lambda\ne0\)；相似变换后的特征向量也要左乘 \(P^{-1}\)，不能仍写 \(\alpha\)。</div>
+<div class="notes"><b>检验/另解</b>用具体 \(2\times2\) 矩阵验证 \(A^2\) 的特征值是 \(\lambda^2\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂等矩阵 \(A^2=A\) 的特征值范围；用特征向量定义 \(A\alpha=\lambda\alpha,\alpha\ne0\) 推导。</div>
+<div class="ex-hint"><b>思路提示</b>对 \(A\alpha=\lambda\alpha\) 两边左乘 \(A\)，利用 \(A^2=A\) 比较系数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>设 \(A\alpha=\lambda\alpha,\alpha\ne0\)，则 \(A^2\alpha=\lambda A\alpha=\lambda^2\alpha\)。</p>
+<p class="ai-step"><b>第2步：用条件。</b>\(A^2=A\Rightarrow A^2\alpha=A\alpha\Rightarrow\lambda^2\alpha=\lambda\alpha\)。</p>
+<p class="ai-step"><b>第3步：解。</b>\((\lambda^2-\lambda)\alpha=0\)，因 \(\alpha\ne0\)，\(\lambda(\lambda-1)=0\)，故 \(\lambda=0\) 或 \(1\)。</p>
+</div>
+<div class="ex-ans">答案：特征值只能取 \(0\) 或 \(1\)</div>
+<div class="ex-warn"><b>易错点</b>不能断定 \(A\) 只有一个特征值；幂等矩阵可以特征值 0、1 同时出现，具体个数取决于矩阵。</div>
+<div class="notes"><b>检验/另解</b>例如 \(A=\operatorname{diag}(1,0)\) 满足 \(A^2=A\)，特征值为 1 和 0。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵 \(A^*\) 的特征值：若 \(A\) 可逆、\(\lambda\) 是 \(A\) 的特征值，则 \(A^*\) 对应特征值为 \(\frac{|A|}{\lambda}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A+E\) 不可逆说明 \(-1\) 是 \(A\) 的特征值；再用 \(AA^*=|A|E\) 推伴随矩阵特征值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：由不可逆得特征值。</b>\(|A+E|=0\Rightarrow|-E-A|=0\)，即 \(\lambda=-1\) 是 \(A\) 的特征值。</p>
+<p class="ai-step"><b>第2步：用公式。</b>若 \(A\alpha=\lambda\alpha\)，则 \(A^*\alpha=\frac{|A|}{\lambda}\alpha=\frac2{-1}\alpha=-2\alpha\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(A^*\) 必有一个特征值 \(-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>\(A+E\) 不可逆对应 \(\lambda_A=-1\)，不是 \(\lambda=1\)；伴随矩阵特征值公式里是除以 \(\lambda\)，不是乘以 \(\lambda\)。</div>
+<div class="notes"><b>检验/另解</b>用 \(AA^*=|A|E\) 在特征向量上作用即可验证。</div>` };
