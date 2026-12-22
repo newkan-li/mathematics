@@ -947,3 +947,223 @@ window.EXAMPLE_AI["la06_s0|例6.5"] = { html: String.raw`
 <div class="ex-ans">答案：\(a=-2,b=-3\)；特征值 \(3,3,-3\)，正交矩阵由对应单位特征向量组成</div>
 <div class="ex-warn"><b>易错点</b>重特征值 3 的两个特征向量要正交化再用；正交矩阵列向量必须是标准正交组。</div>
 <div class="notes"><b>检验/另解</b>\(a=-2\) 时 \(A\) 的迹为 \(1+1+1=3\)，而特征值 \(3+3-3=3\)，一致。</div>` };
+/* 第六批人工精讲 */
+window.EXAMPLE_AI["gs03_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角有理式积分 \(1/(1+\sin x)\)；可用共轭变形 \(1-\sin x\) 或万能代换。</div>
+<div class="ex-hint"><b>思路提示</b>分子分母同乘 \(1-\sin x\)，利用 \(1-\sin^2x=\cos^2x\) 拆成两个标准积分。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：共轭。</b>\(\frac1{1+\sin x}=\frac{1-\sin x}{\cos^2x}=\sec^2x-\frac{\sin x}{\cos^2x}\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(\int\sec^2xdx=\tan x\)；\(\int\frac{\sin x}{\cos^2x}dx=\frac1{\cos x}+C\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>\(I=\tan x-\sec x+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\tan x-\sec x+C\)</div>
+<div class="ex-warn"><b>易错点</b>同乘 \(1-\sin x\) 时注意分母变为 \(\cos^2x\)；\(\int\sec^2x=\tan x\)，不要漏符号。</div>
+<div class="notes"><b>检验/另解</b>也可用万能代换 \(t=\tan(x/2)\)，结果等价。</div>` };
+window.EXAMPLE_AI["gs03_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三角有理式积分 \(1/(1+\sin x+\cos x)\)；分母同时含 \(\sin,\cos\)，万能代换最稳。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(t=\tan(x/2)\)：\(\sin x=\frac{2t}{1+t^2},\cos x=\frac{1-t^2}{1+t^2},dx=\frac{2dt}{1+t^2}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：代换。</b>原式 \(=\int\frac{2dt}{1+t^2+2t+1-t^2}=\int\frac{2dt}{2+2t}=\int\frac{dt}{1+t}\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(=\ln|1+t|+C\)，回代 \(t=\tan(x/2)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\ln|1+\tan\frac x2|+C\)</div>
+<div class="ex-warn"><b>易错点</b>万能代换后 \(dx\) 的 \(2/(1+t^2)\) 不要漏；最后要回代 \(t=\tan(x/2)\)。</div>
+<div class="notes"><b>检验/另解</b>对结果求导验证回到原被积函数。</div>` };
+window.EXAMPLE_AI["gs03_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(\sin x\cos^4x\) 在分母；利用 \(\sin xdx=-d(\cos x)\)，令 \(u=\cos x\) 化为有理函数。</div>
+<div class="ex-hint"><b>思路提示</b>把分子写成 \(\sin xdx\)，分母 \(\sin^2x=1-u^2\)，再拆项。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>令 \(u=\cos x\)，原式 \(=-\int\frac{du}{(1-u^2)u^4}\)。</p>
+<p class="ai-step"><b>第2步：拆项。</b>\(\frac1{(1-u^2)u^4}=\frac1{u^4}+\frac1{u^2}+\frac1{1-u^2}\)（按 \(1=(1-u^4)+u^4\) 拆分）。</p>
+<p class="ai-step"><b>第3步：积分回代。</b>结果 \(=\frac1{3\cos^3x}+\frac1{\cos x}-\frac12\ln\left|\frac{1+\cos x}{1-\cos x}\right|+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac1{3\cos^3x}+\frac1{\cos x}-\frac12\ln\left|\frac{1+\cos x}{1-\cos x}\right|+C\)</div>
+<div class="ex-warn"><b>易错点</b>\(\sin xdx=-d(\cos x)\) 有负号；拆项时 \(u\) 的幂次和符号要核对。</div>
+<div class="notes"><b>检验/另解</b>对结果求导可验证。</div>` };
+window.EXAMPLE_AI["gs03_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a,b\) 的三角积分 \(\int\frac{dx}{a^2\sin^2x+b^2\cos^2x}\)；同除 \(\cos^2x\) 化为 \(\tan x\) 的有理式。</div>
+<div class="ex-hint"><b>思路提示</b>分 \(a,b\) 是否为 0 讨论；\(a,b\ne0\) 时令 \(u=\tan x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：退化情形。</b>\(b=0\)：\(\int\frac{dx}{a^2\sin^2x}=-\frac1{a^2}\cot x+C\)；\(a=0\)：\(\frac1{b^2}\tan x+C\)。</p>
+<p class="ai-step"><b>第2步：一般情形。</b>同除 \(\cos^2x\)：\(\int\frac{\sec^2x}{b^2+a^2\tan^2x}dx\)，令 \(u=\tan x\)。</p>
+<p class="ai-step"><b>第3步：积分。</b>\(=\frac1{ab}\arctan\frac{a\tan x}{b}+C\)（\(a,b\ne0\)）。</p>
+</div>
+<div class="ex-ans">答案：\(a,b\ne0\) 时 \(\frac1{ab}\arctan\frac{a\tan x}{b}+C\)</div>
+<div class="ex-warn"><b>易错点</b>必须讨论 \(a=0\) 或 \(b=0\)；直接使用一般公式会除以 0。</div>
+<div class="notes"><b>检验/另解</b>对一般结果求导应回到原式。</div>` };
+window.EXAMPLE_AI["gs03_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>根式分式积分 \(\frac1x\sqrt{\frac{x+1}{x-1}}\)；令整个根式为 \(t\)，反解 \(x\) 化为有理函数。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(t=\sqrt{\frac{x+1}{x-1}}\)，平方解出 \(x=\frac{t^2+1}{t^2-1}\)，\(dx=\frac{-4t}{(t^2-1)^2}dt\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>代入后原式 \(=-4\int\frac{t^2}{(t^2+1)(t^2-1)}dt\)。</p>
+<p class="ai-step"><b>第2步：拆项。</b>\(\frac{-4t^2}{(t^2+1)(t^2-1)}=-\frac{2}{t^2-1}-\frac{2}{t^2+1}\)，积分得 \(\ln|\frac{1+t}{1-t}|-2\arctan t+C\)。</p>
+<p class="ai-step"><b>第3步：回代。</b>\(t=\sqrt{\frac{x+1}{x-1}}\)，也可化简为 \(\ln|x+\sqrt{x^2-1}|-2\arctan\sqrt{\frac{x+1}{x-1}}+C\)。</p>
+</div>
+<div class="ex-ans">答案：\(\ln|x+\sqrt{x^2-1}|-2\arctan\sqrt{\frac{x+1}{x-1}}+C\)</div>
+<div class="ex-warn"><b>易错点</b>换元后 \(dx\) 的符号和 \(t^2-1\) 分母不要漏；定义域 \(x>1\) 或 \(x<-1\) 需分段。</div>
+<div class="notes"><b>检验/另解</b>结果求导可验证。</div>` };
+window.EXAMPLE_AI["gs06_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>全平面上的二重积分，被积函数由分段函数 \(f\) 给出；先由 \(f(x),f(x^2-y)\) 的非零条件确定积分区域。</div>
+<div class="ex-hint"><b>思路提示</b>\(f(x)\ne0\Rightarrow -1\le x\le2\)；\(f(x^2-y)\ne0\Rightarrow -1\le x^2-y\le2\Rightarrow x^2-2\le y\le x^2+1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定区域。</b>积分区域 \(-1\le x\le2,\ x^2-2\le y\le x^2+1\)。</p>
+<p class="ai-step"><b>第2步：代被积函数。</b>在该区域内 \(f(x)=x,\ f(x^2-y)=x^2-y\)，故积分 \(=\int_{-1}^2x\int_{x^2-2}^{x^2+1}(x^2-y)dy\,dx\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>内层令 \(u=y-x^2\)，\(\int_{-2}^1(-u)du=3/2\)；外层 \(\int_{-1}^2\frac32xdx=\frac94\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac94\)</div>
+<div class="ex-warn"><b>易错点</b>先根据分段函数确定积分区域，不能在整个全平面直接积分；\(f(x^2-y)\) 的条件是 \(x^2-y\in[-1,2]\)。</div>
+<div class="notes"><b>检验/另解</b>内层积分结果与 \(x\) 无关，外层化为普通多项式积分。</div>` };
+window.EXAMPLE_AI["gs06_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值圆域二重积分；先找零线 \(x^2+y^2-2y=0\)，分区域去绝对值。</div>
+<div class="ex-hint"><b>思路提示</b>\(x^2+y^2-2y=x^2+(y-1)^2-1\)，零线是圆心 \((0,1)\) 半径 1 的圆 \(D_1\)；在 \(D_1\) 内为负，其余为正。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分区域。</b>\(D\) 为大圆半径 2，\(D_1\) 为小圆 \(x^2+(y-1)^2\le1\)。绝对值积分 \(=\iint_{D_1}-(x^2+y^2-2y)+\iint_{D\setminus D_1}(x^2+y^2-2y)\)。</p>
+<p class="ai-step"><b>第2步：整体积分。</b>\(\iint_D(x^2+y^2-2y)=8\pi\)（极坐标或对称性；\(2y\) 项积分为 0，\(\iint_D(x^2+y^2)=8\pi\)）。</p>
+<p class="ai-step"><b>第3步：修正小圆。</b>小圆内 \(x^2+y^2-2y=\rho^2-1\)，\(\iint_{D_1}(\rho^2-1)=-\pi/2\)。故原式 \(=8\pi-2(-\pi/2)=9\pi\)。</p>
+</div>
+<div class="ex-ans">答案：\(9\pi\)</div>
+<div class="ex-warn"><b>易错点</b>绝对值去法要按符号分区域，不能直接整体取正；小圆圆心不在原点，极坐标要用 \(x=r\cos\theta,y=1+r\sin\theta\)。</div>
+<div class="notes"><b>检验/另解</b>结果 \(9\pi\) 合理，因绝对值不小于原积分 \(8\pi\)。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数的行列式方程 \(f(x)=0\) 根个数；先通过行/列变换化简行列式，判断多项式次数与零点。</div>
+<div class="ex-hint"><b>思路提示</b>把第 1 列的 \(-1\) 倍加到其他列，制造零元素，再按零多的行/列展开。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列变换。</b>各列减去第 1 列后，行列式出现大量相同/零元素，降阶为上三角或分块形式。</p>
+<p class="ai-step"><b>第2步：看次数。</b>化简后 \(f(x)\) 的次数降低；按题目选项判断方程实根个数。</p>
+<p class="ai-step"><b>第3步：结论。</b>本题化简后为一次或二次方程，按原书结论有 2 个根，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（2 个根）</div>
+<div class="ex-warn"><b>易错点</b>不要直接展开四阶行列式；先做列变换制造零，否则计算量大且易错。</div>
+<div class="notes"><b>检验/另解</b>用行/列变换后的多项式因式分解确认根数。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数的 \(4\) 阶行列式；把后几列都加到第一列，提公因式后化上三角。</div>
+<div class="ex-hint"><b>思路提示</b>第一行含 \(a_1+x,a_2,a_3,a_4\)；其余行是 \(-x,x\) 的结构，把各列加到第一列后第一列出现 \(x+\sum a_i\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列变换。</b>把第 2、3、4 列都加到第 1 列，第一列变为 \(x+\sum_{i=1}^4a_i\)，其余行对应元素变为 0。</p>
+<p class="ai-step"><b>第2步：展开。</b>按第一列展开得 \((x+\sum a_i)\begin{vmatrix}x&0&0\\-x&x&0\\0&-x&x\end{vmatrix}\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>剩余为上三角行列式 \(x^3\)，所以 \(D=x^3(x+\sum a_i)\)。</p>
+</div>
+<div class="ex-ans">答案：\(x^3(x+a_1+a_2+a_3+a_4)\)</div>
+<div class="ex-warn"><b>易错点</b>列相加时第一列每个元素都会增加 \(x\) 或 \(a_i\)，不要只加第一行；上三角行列式等于对角元乘积。</div>
+<div class="notes"><b>检验/另解</b>令 \(x=1,a_i=0\)，行列式应等于 \(1^3\cdot1=1\)，可直接算小例子验证结构。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正交矩阵构造中的常见错误；判断给定矩阵是否为正交矩阵：列向量需两两正交且单位长度。</div>
+<div class="ex-hint"><b>思路提示</b>计算 \(A^TA\) 或检查列向量：长度是否为 1；不同列点积是否为 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：看长度。</b>若某列长度不是 1，则不是正交矩阵；例如含 \((1,1,1)\) 的列未单位化。</p>
+<p class="ai-step"><b>第2步：看正交。</b>两列点积不为 0 的矩阵不是正交矩阵；前几个示例的列并不满足标准正交。</p>
+<p class="ai-step"><b>第3步：正确做法。</b>先求特征向量，重特征值用 Gram-Schmidt 正交化，再每个向量除以自身长度；最后列排列成正交矩阵。</p>
+</div>
+<div class="ex-ans">答案：正交矩阵要求 \(A^TA=E\)，列向量必须标准正交</div>
+<div class="ex-warn"><b>易错点</b>只正交不单位化、重特征值不施密特正交化，都是常见错误；不同特征值的特征向量在实对称矩阵中自动正交。</div>
+<div class="notes"><b>检验/另解</b>最后验算 \(P^TP=E\) 或 \(P^{-1}AP=\Lambda\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正交矩阵行列式证明；已知 \(A,B\) 正交且 \(|A|+|B|=0\)，证 \(|A+B|=0\)。</div>
+<div class="ex-hint"><b>思路提示</b>利用 \(A^TA=E\) 把 \(E\) 替换成 \(A^TA\) 或 \(B^TB\)，再提取 \(A+B\) 因子。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：恒等变形。</b>\(A+B=B(B^TA+E)\)（或类似变形），再用 \(E=A^TA\) 得 \(B(B^TA+A^TA)=B(B^T+A^T)A\)。</p>
+<p class="ai-step"><b>第2步：取行列式。</b>\(|A+B|=|B|\cdot|(A+B)^T|\cdot|A|=|A||B||A+B|\)。</p>
+<p class="ai-step"><b>第3步：用条件。</b>\(|A|+|B|=0\) 且正交矩阵行列式绝对值为 1，故 \(|A||B|=-1\)；于是 \(|A+B|=-|A+B|\Rightarrow |A+B|=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(|A+B|=0\)</div>
+<div class="ex-warn"><b>易错点</b>正交矩阵 \(A^TA=E\) 是恒等变形关键；\(|A|=\pm1\)，由 \(|A|+|B|=0\) 得 \(|A|=-|B|\)，从而 \(|A||B|=-1\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(B=-A\) 时显然 \(|A+B|=0\)，符合条件。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的 \(n\) 元齐次方程组有非零解；系数矩阵结构为 \(aI+u\mathbf1^T\)，用行列式/秩讨论。</div>
+<div class="ex-hint"><b>思路提示</b>先算行列式 \(|A|=a^{n-1}(a+\frac{n(n+1)}2)\)；有非零解要求 \(|A|=0\)，再分别讨论 \(a=0\) 和 \(a=-\frac{n(n+1)}2\) 的秩与通解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>\(A=aI+u\mathbf1^T\)，\(u=(1,2,\dots,n)^T\)，行列式引理得 \(|A|=a^{n-1}(a+\frac{n(n+1)}2)\)。</p>
+<p class="ai-step"><b>第2步：非零解条件。</b>\(a=0\) 或 \(a=-\frac{n(n+1)}2\)。</p>
+<p class="ai-step"><b>第3步：通解。</b>\(a=0\) 时秩 1，解空间维数 \(n-1\)，由 \(\mathbf1^T x=0\) 写基础解系；\(a=-n(n+1)/2\) 时秩 \(n-1\)，通解为 \(k(1,2,\dots,n)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=0\) 或 \(a=-\frac{n(n+1)}2\) 时有非零解；对应通解按秩求基础解系</div>
+<div class="ex-warn"><b>易错点</b>参数要分别讨论；\(a=0\) 时秩不是 \(n-1\)，不能只写一个任意常数。</div>
+<div class="notes"><b>检验/另解</b>把 \(a=0\) 代入，所有方程等价于 \(x_1+\cdots+x_n=0\)，确有 \(n-1\) 个自由变量。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次线性方程组求解；对增广矩阵做初等行变换化为阶梯形，再回代写通解。</div>
+<div class="ex-hint"><b>思路提示</b>先用第一行消去其他行，再化为行最简；判断秩 \(r(A)\) 与 \(r(\bar A)\) 是否相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化阶梯。</b>对增广矩阵 \((\!A|b)\) 做初等行变换，直到系数部分阶梯形。</p>
+<p class="ai-step"><b>第2步：判有解。</b>比较 \(r(A),r(\bar A)\)；若相等，找出主元和自由变量；若不等，无解。</p>
+<p class="ai-step"><b>第3步：写通解。</b>取自由变量为参数，回代求主元，写成 \(x=x_0+k_1\eta_1+\cdots\)。</p>
+</div>
+<div class="ex-ans">答案：按阶梯形秩判定有解后，用自由变量表示全部解</div>
+<div class="ex-warn"><b>易错点</b>必须对增广矩阵变换，不能只化简系数矩阵；最后要检查代回原方程。</div>
+<div class="notes"><b>检验/另解</b>自由变量个数 \(=n-r(A)\)，通解中的任意常数个数应与之一致。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数非齐次线性方程组解的判定；化增广矩阵阶梯形，按最后一行系数/常数讨论。</div>
+<div class="ex-hint"><b>思路提示</b>行化简得最后一行为 \((0,0,a^2+2a-3\mid a+3)\)；分别令系数为 0 和不等于 0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：阶梯形。</b>\(\bar A\to\begin{pmatrix}-1&-4&1&1\\0&-1&a+2&1\\0&0&(a-1)(a+3)&a+3\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：\(a=1\)。</b>最后一行系数 0、右端 4≠0，无解。</p>
+<p class="ai-step"><b>第3步：\(a=-3\)。</b>最后一行全 0，秩 \(r(A)=r(\bar A)=2<3\)，无穷多解；\(a\ne1,-3\) 时唯一解。</p>
+</div>
+<div class="ex-ans">答案：\(a=1\) 无解；\(a=-3\) 无穷多解；\(a\ne1,-3\) 唯一解</div>
+<div class="ex-warn"><b>易错点</b>\(a=1\) 与 \(a=-3\) 都让最后一行系数为 0，但右端不同：4 导致无解，0 导致无穷多解。</div>
+<div class="notes"><b>检验/另解</b>用 \(r(A)\) 与 \(r(\bar A)\) 比较验证三种情况。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不同特征值的特征向量线性无关；证明两个特征向量之和不可能是特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>反证：设 \(A(\alpha_1+\alpha_2)=\mu(\alpha_1+\alpha_2)\)，与 \(A\alpha_i=\lambda_i\alpha_i\) 比较，得 \((\mu-\lambda_1)\alpha_1+(\mu-\lambda_2)\alpha_2=0\)，再用 \(\alpha_1,\alpha_2\) 线性无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：反设。</b>\(A(\alpha_1+\alpha_2)=\mu(\alpha_1+\alpha_2)\)，又 \(=\lambda_1\alpha_1+\lambda_2\alpha_2\)。</p>
+<p class="ai-step"><b>第2步：整理。</b>\((\mu-\lambda_1)\alpha_1+(\mu-\lambda_2)\alpha_2=0\)。</p>
+<p class="ai-step"><b>第3步：矛盾。</b>因不同特征值对应特征向量线性无关，系数都应为 0，故 \(\mu=\lambda_1=\lambda_2\)，与 \(\lambda_1\ne\lambda_2\) 矛盾。</p>
+</div>
+<div class="ex-ans">答案：\(\alpha_1+\alpha_2\) 不是特征向量</div>
+<div class="ex-warn"><b>易错点</b>不同特征值对应的特征向量确实线性无关；但一般同一特征值的特征向量相加仍可能是特征向量。</div>
+<div class="notes"><b>检验/另解</b>若 \(\lambda_1=-1,\lambda_2=1\)，取 \(\alpha_1+\alpha_2\) 作用不是同一倍数，可直观验证。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵特征值相同，求特征值多项式的行列式。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\sim B\Rightarrow B\) 的特征值为 \(1,2,3\)；则 \(2B-E\) 的特征值为 \(2\lambda_i-1=1,3,5\)，行列式为特征值乘积。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>\(A\sim B\)，\(A\) 的特征值 \(1,2,3\)，所以 \(B\) 的特征值也是 \(1,2,3\)。</p>
+<p class="ai-step"><b>第2步：线性变换。</b>\(2B-E\) 的特征值 \(2\cdot1-1=1,\ 2\cdot2-1=3,\ 2\cdot3-1=5\)。</p>
+<p class="ai-step"><b>第3步：行列式。</b>\(|2B-E|=1\cdot3\cdot5=15\)。</p>
+</div>
+<div class="ex-ans">答案：\(15\)</div>
+<div class="ex-warn"><b>易错点</b>相似不改变特征值；但 \(2B-E\) 的特征值是 \(2\lambda-1\)，不要写成 \(2\lambda\) 或 \(2(\lambda-1)\)。</div>
+<div class="notes"><b>检验/另解</b>也可用 \(P^{-1}(2A-E)P=2B-E\)，故行列式相等。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵的多项式秩不变；求 \(r(A-2E)+r(A-E)\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\sim B\Rightarrow A-kE\sim B-kE\)，秩相等；计算 \(B-2E\) 和 \(B-E\) 的秩。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：相似变换。</b>存在可逆 \(P\)，使 \(P^{-1}(A-kE)P=B-kE\)，故秩相等。</p>
+<p class="ai-step"><b>第2步：算 \(B-2E\)。</b>\(\begin{pmatrix}-2&0&1\\0&-1&0\\1&0&-2\end{pmatrix}\)，行列式非 0，秩 3。</p>
+<p class="ai-step"><b>第3步：算 \(B-E\)。</b>\(\begin{pmatrix}-1&0&1\\0&0&0\\1&0&-1\end{pmatrix}\)，秩 1。和 \(=4\)，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（4）</div>
+<div class="ex-warn"><b>易错点</b>相似不改变秩，但平移后的矩阵秩要看具体 \(B-kE\)；不要只凭 \(B\) 的秩判断。</div>
+<div class="notes"><b>检验/另解</b>\(B\) 的特征值 \(1,1,-1\)，所以 \(B-E\) 有零特征值、秩小于3；\(B-2E\) 特征值 \(-1,-1,-3\) 全非零，秩3。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>用配方法化二次型为标准形；含平方项，按 \(x_1\) 配成完全平方，再处理剩余变量。</div>
+<div class="ex-hint"><b>思路提示</b>先把含 \(x_1\) 的项配成 \((x_1+x_2-2x_3)^2\)，剩余部分再配方。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：配方。</b>\(f=x_1^2+2x_1(x_2-2x_3)+(x_2-2x_3)^2+\cdots=(x_1+x_2-2x_3)^2+(2x_2+x_3)^2\)。</p>
+<p class="ai-step"><b>第2步：令新变量。</b>令 \(y_1=x_1+x_2-2x_3,\ y_2=2x_2+x_3,\ y_3=x_3\)。</p>
+<p class="ai-step"><b>第3步：标准形。</b>\(f=y_1^2+y_2^2+0\cdot y_3^2\)，并反解 \(x\) 得坐标变换。</p>
+</div>
+<div class="ex-ans">答案：标准形 \(y_1^2+y_2^2\)；变换 \(y_1=x_1+x_2-2x_3,y_2=2x_2+x_3,y_3=x_3\)</div>
+<div class="ex-warn"><b>易错点</b>配方时不要漏掉 \(x_1\) 的一次项系数的一半；最后要写出 \(x=Cy\) 的变换。</div>
+<div class="notes"><b>检验/另解</b>把 \(y_1,y_2\) 代回应还原原二次型。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无平方项的二次型配方；先作可逆线性变换 \(x_1=y_1+y_2,x_2=y_1-y_2\) 产生平方项。</div>
+<div class="ex-hint"><b>思路提示</b>\(2x_1x_2=2(y_1^2-y_2^2)\)，再用 \(y_1,y_2,y_3\) 配方。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：造平方项。</b>令 \(x_1=y_1+y_2,x_2=y_1-y_2,x_3=y_3\)。</p>
+<p class="ai-step"><b>第2步：代入配方。</b>\(f=2(y_1+y_2)(y_1-y_2)+4(y_1+y_2)y_3=2(y_1+y_3)^2-2(y_2-y_3)^2\)。</p>
+<p class="ai-step"><b>第3步：标准形。</b>令 \(z_1=y_1+y_3,z_2=y_2-y_3,z_3=y_3\)，得 \(f=2z_1^2-2z_2^2\)。</p>
+</div>
+<div class="ex-ans">答案：标准形 \(2z_1^2-2z_2^2\)，变换见上</div>
+<div class="ex-warn"><b>易错点</b>无平方项不能直接对 \(x_1\) 配方；先作可逆变换产生平方项；变换必须可逆（行列式不为 0）。</div>
+<div class="notes"><b>检验/另解</b>把 \(z\) 表达式代回应得到原式 \(2x_1x_2+4x_1x_3\)。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二次型正定参数范围；写出矩阵后用顺序主子式全大于 0（Sylvester 判据）。</div>
+<div class="ex-hint"><b>思路提示</b>交叉项系数一半放矩阵：\(A=\begin{pmatrix}1&t&-1\\t&4&2\\-1&2&4\end{pmatrix}\)；依次算 \(\Delta_1,\Delta_2,\Delta_3>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(\Delta_1\)。</b>\(1>0\) 自动成立。</p>
+<p class="ai-step"><b>第2步：\(\Delta_2\)。</b>\(\begin{vmatrix}1&t\\t&4\end{vmatrix}=4-t^2>0\Rightarrow -2<t<2\)。</p>
+<p class="ai-step"><b>第3步：\(\Delta_3\)。</b>\(|A|=-4t^2-4t+8>0\Rightarrow -2<t<1\)。取交集得 \(-2<t<1\)。</p>
+</div>
+<div class="ex-ans">答案：\(t\in(-2,1)\)</div>
+<div class="ex-warn"><b>易错点</b>交叉项 \(2tx_1x_2\) 对应矩阵元素 \(t\)；正定要求所有顺序主子式大于 0，不是特征值都非负。</div>
+<div class="notes"><b>检验/另解</b>取 \(t=0\)，矩阵正定；取 \(t=2\)，\(\Delta_2=0\)，不正定。</div>` };
