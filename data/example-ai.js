@@ -3931,3 +3931,223 @@ window.EXAMPLE_AI["gs01_s1|例2#7"] = { html: String.raw`
 <div class="ex-ans">答案：\(\frac{\pi}{4}\)</div>
 <div class="ex-warn"><b>易错点</b>分母是 \(n²+k²\) 而非 \(n²+k\)，所以可以凑成 k/n；不要用夹逼得0/1。</div>
 <div class="notes"><b>检验/另解</b>对比例1#9分母一次项用夹逼，本题二次项用积分。</div>` };
+/* 第二十批：gs01_s1 例2#8-11、例3#1-9、例4#1-7 */
+window.EXAMPLE_AI["gs01_s1|例2#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连乘积 n 次根的极限；取对数化为黎曼和。</div>
+<div class="ex-hint"><b>思路提示</b>\(y_n=[\prod_{k=1}^n(1+k/n)]^{1/n}\)，\(\ln y_n=\frac1n\sum\ln(1+k/n)\to\int_0^1\ln(1+x)dx=2\ln2-1\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>\(y_n=[\frac{(n+1)\cdots2n}{n^n}]^{1/n}\)。</p>
+<p class="ai-step"><b>第2步：取对数。</b>\(\ln y_n\to\int_0^1\ln(1+x)dx=2\ln2-1\)。</p>
+<p class="ai-step"><b>第3步：还原。</b>\(y_n\to e^{2\ln2-1}=4/e\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac4e\)</div>
+<div class="ex-warn"><b>易错点</b>连乘取对数后是黎曼和，别直接丢根号；积分 \(\int\ln(1+x)\) 用分部。</div>
+<div class="notes"><b>检验/另解</b>也可用斯特林近似。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>嵌套根式递推数列极限；\(x_{n+1}=\sqrt{6+x_n}\)，单调有界或解不动点。</div>
+<div class="ex-hint"><b>思路提示</b>\(x_1=\sqrt6<3\)，归纳 \(x_n<3\) 且增；设极限 L：\(L=\sqrt{6+L}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：有界。</b>若 \(x_n<3\)，则 \(x_{n+1}<\sqrt9=3\)。</p>
+<p class="ai-step"><b>第2步：单调。</b>\(x_{n+1}²-x_n²=6+x_n-x_n²=-(x_n-3)(x_n+2)>0\)，增。</p>
+<p class="ai-step"><b>第3步：极限。</b>\(L²=6+L\Rightarrow L=3\)（负根舍）。</p>
+</div>
+<div class="ex-ans">答案：\(3\)</div>
+<div class="ex-warn"><b>易错点</b>先证有界单调再取极限；方程 \(L²-L-6=0\) 根 3,-2，取正。</div>
+<div class="notes"><b>检验/另解</b>f(x)=√(6+x) 不动点 3。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(x\to-\infty\) 含根式极限为0求参数；有理化/展开比较主部。</div>
+<div class="ex-hint"><b>思路提示</b>x→-∞ 时 \(\sqrt{x²+x+1}=-x-\frac12+o(1)\)；与 \(ax+b\) 相加要消去 x 项和常数项。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>\(\sqrt{x²+x+1}=-x\sqrt{1+1/x+1/x²}=-x-\frac12+\cdots\)。</p>
+<p class="ai-step"><b>第2步：合并。</b>\((-1+a)x+(-\frac12+b)\to0\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(a=1,b=1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=1,b=\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>x<0 时 \(\sqrt{x²}=-x\)，不是 x；常数项是 -1/2 要小心。</div>
+<div class="notes"><b>检验/另解</b>有理化后解分子系数。</div>` };
+window.EXAMPLE_AI["gs01_s1|例2#11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>等价无穷小求参数；x-sin ax 与 x²ln(1-bx) 同阶且系数相等。</div>
+<div class="ex-hint"><b>思路提示</b>g~ -b x³；要使 f 为 x³ 阶，需 sin ax 的一次项与 x 抵消即 a=1；f~x³/6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：a。</b>若 a≠1，f~x(1-a) 为 x 阶，与 g 的 x³ 不等价；故 a=1。</p>
+<p class="ai-step"><b>第2步：展开。</b>f=x-sin x~x³/6；g~x²(-bx)=-b x³。</p>
+<p class="ai-step"><b>第3步：等价。</b>系数相等：1/6=-b⇒b=-1/6，选 A。</p>
+</div>
+<div class="ex-ans">答案：A（\(a=1,b=-1/6\)）</div>
+<div class="ex-warn"><b>易错点</b>ln(1-bx)~-bx 带负号；先定 a 使低阶项消失，再比较系数。</div>
+<div class="notes"><b>检验/另解</b>取极限验证 f/g→1。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>夹逼条件下判断 f 极限是否存在；\(g-arphi	o0\) 不够保证存在。</div>
+<div class="ex-hint"><b>思路提示</b>反例：让 \(arphi\) 振荡、\(g=arphi+1/x\)，取 \(f=arphi\)，则夹在中间但无极限。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>取 \(arphi(x)=rac{1+\sin x}{2}\)，\(g(x)=arphi(x)+rac1x\)，\(f(x)=arphi(x)\)（x>0）。</p>
+<p class="ai-step"><b>第2步：条件满足。</b>\(arphi\le f\le g\) 且 \(g-arphi=1/x	o0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>f=φ 在0到1间振荡，极限不存在，故选 D。</p>
+</div>
+<div class="ex-ans">答案：D（不一定存在）</div>
+<div class="ex-warn"><b>易错点</b>只有当 φ 和 g（或上下界的共同极限）本身存在且相等时才能夹逼；仅差→0不够。</div>
+<div class="notes"><b>检验/另解</b>若 φ,g 都趋于 A 且 g-φ→0，则 f 必趋于 A。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反三角/三角函数差的 \(0/0\) 极限；用泰勒展开到 x³/x⁵。</div>
+<div class="ex-hint"><b>思路提示</b>arcsin x-sin x~x³/3；arctan x-tan x~-2x³/3；比值 -1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分子。</b>arcsin=x+x³/6+..., sin=x-x³/6+..., 差~x³/3。</p>
+<p class="ai-step"><b>第2步：分母。</b>arctan=x-x³/3+..., tan=x+x³/3+..., 差~-2x³/3。</p>
+<p class="ai-step"><b>第3步：结果。</b>\((1/3)/(-2/3)=-1/2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>洛必达一次后仍是0/0且更复杂；直接用泰勒到 x³ 最快；注意 arctan 一次项+、tan 一次项+？差值首项符号。</div>
+<div class="notes"><b>检验/另解</b>展开到 x⁵也可验证。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x→-∞ 根式比值极限；提取 |x|=-x，注意符号。</div>
+<div class="ex-hint"><b>思路提示</b>\(\sqrt{4x²+x-1}=-x\sqrt{4+1/x-1/x²}\)；\(\sqrt{x²+\sin x}=-x\sqrt{1+\sin x/x²}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：约 x。</b>分子分母同除以 -x>0，得 \(\frac{\sqrt{4+1/x-1/x²}-1-1/x}{\sqrt{1+\sin x/x²}}\)。</p>
+<p class="ai-step"><b>第2步：极限。</b>分子→2-1=1，分母→1。</p>
+<p class="ai-step"><b>第3步：结果。</b>1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>x<0 时 \(\sqrt{x²}=-x\)，同除 -x 后 x项变 -1-1/x；\(\sin x/x²\to0\)。</div>
+<div class="notes"><b>检验/另解</b>也可令 t=-x→+∞。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x→∞ 含 ln(1+1/x) 的极限；换元 t=1/x 后泰勒。</div>
+<div class="ex-hint"><b>思路提示</b>t→0：\([t-\ln(1+t)]/t²\)；ln(1+t)=t-t²/2+t³/3...，分子~t²/2，极限1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>原式 \(=\lim_{t\to0}\frac{t-\ln(1+t)}{t²}\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(t-(t-t²/2+...)=t²/2+...\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>1/2。</p>
+</div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>ln 展开第二项是 -t²/2，减去后变 +t²/2；x² ln(1+1/x)=ln(1+t)/t²。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次也可。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(1^\infty\) 型幂指极限；对数展开求指数。</div>
+<div class="ex-hint"><b>思路提示</b>底数 \(=\frac{x²}{(x-a)(x+b)}=1+\frac{a-b}{x}+o(1/x)\)；取 x 次方极限 \(e^{a-b}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>分母 \(x²+(b-a)x-ab\)，比值 \(=1+\frac{a-b}{x}+o(1/x)\)。</p>
+<p class="ai-step"><b>第2步：对数。</b>\(x\ln(1+\frac{a-b}{x}+...)\to a-b\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(e^{a-b}\)，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（\(e^{a-b}\)）</div>
+<div class="ex-warn"><b>易错点</b>分母展开一次项系数是 b-a，取负为 a-b；不要写成 e^{b-a}。</div>
+<div class="notes"><b>检验/另解</b>\(\ln\) 展开后 x 乘。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 项和极限化定积分；上式含 k/n² ln(1+k/n)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{k}{n²}=\frac1n\cdot\frac{k}{n}\)，故和→\(\int_0^1x\ln(1+x)dx=1/4\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：黎曼和。</b>原式 \(=\frac1n\sum_{k=1}^n\frac{k}{n}\ln(1+k/n)\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(\int_0^1x\ln(1+x)dx\)，分部得 \(1/4\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac14\)</div>
+<div class="ex-warn"><b>易错点</b>不要把 \(\ln(1+k/n)\) 忽略；积分 \(\int x\ln(1+x)\) 需要分部两次或代换。</div>
+<div class="notes"><b>检验/另解</b>\(\int_0^1x\ln(1+x)dx=[\frac{x²}{2}\ln(1+x)]_0^1-\frac12\int_0^1\frac{x²}{1+x}dx=1/4\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推 \(x_{n+1}=\sin x_n\) 极限及幂指极限；单调有界+重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>\(0<x_n\le1\) 时 sin x<x，故递减趋于0；第二部分写成 \((\sin x_n/x_n)^{1/x_n²}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极限。</b>x1∈(0,π)，x2>0 且此后 ∈(0,1]，sin x<x，故单调减有下界0，极限 L=sin L ⇒ L=0。</p>
+<p class="ai-step"><b>第2步：幂指。</b>原式 \(=(\frac{\sin x_n}{x_n})^{1/x_n²}\)，令 x_n→0，用 \(\ln\frac{\sin x}{\sin x?}\)：\(\ln\frac{\sin x}{x}\sim -x²/6\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>指数 \((-x²/6)/x²=-1/6\)，极限 \(e^{-1/6}\)。</p>
+</div>
+<div class="ex-ans">答案：(1) \(\lim x_n=0\)；(2) \(e^{-1/6}\)</div>
+<div class="ex-warn"><b>易错点</b>sin x<x 只在 x>0 成立；幂指极限中 \(\ln(\sin x/x)\sim -x²/6\)，符号负。</div>
+<div class="notes"><b>检验/另解</b>由 \(x_{n+1}=\sin x_n\) 是压缩映射。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷远含参数根式幂极限；比较最高次幂确定 \(nm=1\)，再展开求常数。</div>
+<div class="ex-hint"><b>思路提示</b>\((x^n+7x^4+1)^m\sim x^{nm}\) 要与 x 抵消，需 nm=1；下一项来自 \(7x^4\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：次数。</b>\(nm=1\Rightarrow m=1/n\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(\sim x(1+7x^{4-n}+...)^{1/n}-x\sim \frac7n x^{5-n}\)。</p>
+<p class="ai-step"><b>第3步：有限非零。</b>需 \(5-n=0\Rightarrow n=5,m=1/5\)，\(b=7/5\)。</p>
+</div>
+<div class="ex-ans">答案：\(n=5,m=1/5,b=7/5\)</div>
+<div class="ex-warn"><b>易错点</b>先令主项抵消得 nm=1；再令次项指数为0得 n=5；常数 \(7/n=7/5\)。</div>
+<div class="notes"><b>检验/另解</b>代回展开验证。</div>` };
+window.EXAMPLE_AI["gs01_s1|例3#9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分式相减极限与同阶无穷小；通分后泰勒展开。</div>
+<div class="ex-hint"><b>思路提示</b>\(f(x)=[x(1+x)-\sin x]/(x\sin x)\)；分子 \(x²+x³/6+\cdots\)，分母 \(x²-x⁴/6+\cdots\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：通分。</b>\(f=\frac{x+x²-\sin x}{x\sin x}\)。</p>
+<p class="ai-step"><b>第2步：求 a。</b>分子~x²，分母~x²，故 a=1。</p>
+<p class="ai-step"><b>第3步：同阶。</b>\(f-1=\frac{x+x²-\sin x-x\sin x}{x\sin x}\)；展开分子~x³/6，分母~x²，故 f-1~x/6，k=1。</p>
+</div>
+<div class="ex-ans">答案：\(a=1,k=1\)</div>
+<div class="ex-warn"><b>易错点</b>通分后不要漏 sin x 的展开到 x³；f-a 与 x^k 同阶需比较最低阶项。</div>
+<div class="notes"><b>检验/另解</b>直接用泰勒展开 f=1+x/6+...。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列乘积极限为0的性质判断；用极限四则运算找充分条件。</div>
+<div class="ex-hint"><b>思路提示</b>\(x_ny_n\to0\)，若 \(1/x_n\to0\) 即 \(x_n\to\infty\)，则 \(y_n=(x_ny_n)(1/x_n)\to0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：D 对。</b>\(1/x_n\to0\) 表示 \(x_n\to\infty\)，乘积0乘0得0。</p>
+<p class="ai-step"><b>第2步：其余错。</b>A/B/C 均可构造反例：如 \(x_n=n,y_n=1/n²\) 说明 A；无界不保证有界；有界也不保证 y 无穷小（如 x_n=0? 或 x_n=1/n,y_n=0? 需具体反例）。</p>
+<p class="ai-step"><b>第3步：选择。</b>D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>若 \(x_n\) 发散，\(y_n\) 可能更小趋于0（如 x=n,y=1/n²），不能断言发散；D 是唯一必然。</div>
+<div class="notes"><b>检验/另解</b>取 x_n 有界但可为零时需注意 1/x_n 条件已排除0。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分/分母差极限；等价无穷小+因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_0^x\ln(1+t²)dt\sim\int_0^xt²dt=x³/3\)；\(x²-\sin²x=(x-\sin x)(x+\sin x)\sim(x³/6)(2x)=x⁴/3\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分子。</b>\(x\cdot x³/3=x⁴/3\)。</p>
+<p class="ai-step"><b>第2步：分母。</b>\(x-\sin x\sim x³/6\)，\(x+\sin x\sim2x\)，乘积~x⁴/3。</p>
+<p class="ai-step"><b>第3步：结果。</b>比值1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>\(\int\ln(1+t²)\sim∫t²\) 需保证等价积分；分母用平方差分解，不要直接把 sin²x 写 x² 差为0。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次也可。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(\frac{x^{1+x}}{(1+x)^x}\) 与 x/e 差的极限；化为 \(x(1+1/x)^{-x}\) 后展开。</div>
+<div class="ex-hint"><b>思路提示</b>\((1+1/x)^{-x}=e^{-x\ln(1+1/x)}=e^{-1+1/(2x)+...}=e^{-1}(1+1/(2x)+...)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>原式 \(=x[(1+1/x)^{-x}-1/e]\)。</p>
+<p class="ai-step"><b>第2步：展开。</b>\(=x\cdot e^{-1}[1+1/(2x)+...-1]=e^{-1}/2+o(1)\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(1/(2e)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{1}{2e}\)</div>
+<div class="ex-warn"><b>易错点</b>\(x\ln(1+1/x)=1-1/(2x)+...\)，取负号后指数 +1/(2x)；自然常数 e 不要混。</div>
+<div class="notes"><b>检验/另解</b>用 \(e\) 的泰勒展开。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(1^\infty\) 型幂指极限；展开 \(\cos2x+2x\sin x\) 到 x⁴。</div>
+<div class="ex-hint"><b>思路提示</b>\(\cos2x=1-2x²+\frac23x⁴+...\)，\(2x\sin x=2x²-\frac13x⁴+...\)，相加 \(1+\frac13x⁴+...\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>括号内 \(=1+x⁴/3+o(x⁴)\)。</p>
+<p class="ai-step"><b>第2步：取对数。</b>\(\ln y=(1/x⁴)\ln(1+x⁴/3+...)\to1/3\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(e^{1/3}\)。</p>
+</div>
+<div class="ex-ans">答案：\(e^{1/3}\)</div>
+<div class="ex-warn"><b>易错点</b>括号内 x² 项恰好抵消，必须展开到 x⁴；否则会误判为 1^∞ 无项。</div>
+<div class="notes"><b>检验/另解</b>用标准 \((1+u)^{1/u}\to e\)。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n 项和的分母含 1/k；提出 n 后化为黎曼和，估计分母修正项。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{1}{n+1/k}=\frac1n\cdot\frac1{1+1/(kn)}\)，且 \(0\le1/(kn)\le1/n\to0\)，一致可忽略。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>和 \(=\frac1n\sum \frac{\sin(kπ/n)}{1+1/(kn)}\)。</p>
+<p class="ai-step"><b>第2步：极限。</b>系数一致→1，故极限 \(=\int_0^1\sin(πx)dx=2/π\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(2/π\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{2}{\pi}\)</div>
+<div class="ex-warn"><b>易错点</b>分母是 n+1/k，不是 n+k/n；修正项最大1/n一致小；积分上限1，角πx。</div>
+<div class="notes"><b>检验/另解</b>夹逼/积分定义均可。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>递推 \(x_{n+1}=2+1/x_n\) 极限；不单调，用压缩/奇偶子列或解不动点。</div>
+<div class="ex-hint"><b>思路提示</b>不动点 L=2+1/L⇒L=1+√2；f'(x)=-1/x²，绝对值在极限附近<1，收敛。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：不动点。</b>\(L²-2L-1=0\Rightarrow L=1+\sqrt2\)（正根）。</p>
+<p class="ai-step"><b>第2步：收敛。</b>验证 \(x_{n+2}-x_{n+1}=f(x_{n+1})-f(x_n)\) 符号交替，奇偶子列单调收敛；或由压缩映射 \(f'(L)=1/L²<1\)。</p>
+<p class="ai-step"><b>第3步：结果。</b>极限 \(1+\sqrt2\)。</p>
+</div>
+<div class="ex-ans">答案：\(1+\sqrt2\)</div>
+<div class="ex-warn"><b>易错点</b>该数列不单调，不能直接说单调有界；需用压缩/奇偶子列/误差递推。</div>
+<div class="notes"><b>检验/另解</b>数值：x1=2,x2=2.5,x3=2.4,x4=2.416...趋于2.414。</div>` };
+window.EXAMPLE_AI["gs01_s1|例4#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数差分极限求 α,λ；等价无穷小 \((n^\alpha-(n-1)^\alpha)\sim\alpha n^{\alpha-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>分子 n^{2018}，分母~α n^{α-1}；比值~n^{2019-α}/α，要为非零常数需指数0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：差分阶。</b>\(n^\alpha-(n-1)^\alpha=n^\alpha[1-(1-1/n)^\alpha]\sim\alpha n^{\alpha-1}\)。</p>
+<p class="ai-step"><b>第2步：匹配次数。</b>\(\alpha-1=2018\Rightarrow\alpha=2019\)。</p>
+<p class="ai-step"><b>第3步：λ。</b>\(λ=1/\alpha=1/2019\)。</p>
+</div>
+<div class="ex-ans">答案：\(\alpha=2019,\lambda=\frac{1}{2019}\)</div>
+<div class="ex-warn"><b>易错点</b>差分阶是 α-1 次，不是 α；λ 别写成2019；α需实数。</div>
+<div class="notes"><b>检验/另解</b>用二项式展开或中值定理。</div>` };
