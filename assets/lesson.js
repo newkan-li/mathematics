@@ -562,13 +562,49 @@
     stats();
   }
 
+  function exampleTopic(text) {
+    if (/极限|未定式|无穷小|洛必达|泰勒|夹逼|数列/.test(text)) return "极限与连续：先判未定式/数列类型，再选等价代换、洛必达、泰勒、夹逼或单调有界。";
+    if (/导数|微分|切线|单调|极值|凹凸|拐点|中值定理/.test(text)) return "导数应用：先看函数与区间，再判断单调性、极值、凹凸或使用中值定理。";
+    if (/不定积分|定积分|变限积分|分部积分|换元积分/.test(text)) return "积分计算：先看被积函数结构，再选换元、分部、有理化或利用对称性。";
+    if (/微分方程|通解|特解|特征方程/.test(text)) return "微分方程：先判断方程类型与阶数，再求通解并用初始条件定特解。";
+    if (/行列式|矩阵|特征值|特征向量|线性方程组|向量组|二次型/.test(text)) return "线性代数：先抓定义/秩/特征值条件，再做初等变换或代入验证。";
+    if (/级数|收敛|发散|幂级数/.test(text)) return "级数：先判正项/交错/幂级数类型，再选比较、比值、根值或收敛半径公式。";
+    return "先明确已知条件与所求目标，再选对应定义、定理或公式。";
+  }
+  function exampleHint(text) {
+    if (/洛必达/.test(text)) return "先确认 0/0 或 ∞/∞ 型，再逐次求导；每次求导后先化简。";
+    if (/等价无穷小|等价代换/.test(text)) return "先看是否乘除结构；等价代换不能随意用于加减，注意条件和阶数。";
+    if (/泰勒/.test(text)) return "先确定展开点与展开到几阶，再代入化简，注意余项阶数。";
+    if (/夹逼/.test(text)) return "先找上下界，并验证两端极限相同，再夹出中间极限。";
+    if (/分部积分/.test(text)) return "按“反对幂指三”选 u 与 dv，必要时循环分部或移项。";
+    if (/换元/.test(text)) return "先看被积式/根式结构，选代换后同步换上下限或回代。";
+    if (/单调有界/.test(text)) return "先证有界，再证单调，最后设极限 a 代入递推式求解。";
+    if (/间断点/.test(text)) return "先找无定义点，再分别求左右极限，按第一/第二类分类。";
+    return "";
+  }
   function initInteractiveExamples(root) {
     if (!root) return;
     var exs = root.querySelectorAll(".ex");
-    Array.prototype.forEach.call(exs, function (ex) {
+    Array.prototype.forEach.call(exs, function (ex, exIdx) {
       var opts = Array.prototype.slice.call(ex.querySelectorAll(".ex-opt"));
       var sol = ex.querySelector(".ex-a");
       if (!sol) return;
+      var fullText = (ex.querySelector(".ex-q") ? ex.querySelector(".ex-q").textContent : "") + " " + (sol.textContent || "");
+      var head = ex.querySelector(".ex-head");
+      if (head && !ex.querySelector(".ex-type")) {
+        var tp = document.createElement("div"); tp.className = "ex-type";
+        tp.innerHTML = "<b>题型判断</b>" + A.esc(exampleTopic(fullText));
+        head.parentNode.insertBefore(tp, head.nextSibling);
+      }
+      if (!ex.querySelector(".ex-hint") && !ex.querySelector(".ex-warn")) {
+        var hh = exampleHint(fullText);
+        if (hh) {
+          var hintEl = document.createElement("div"); hintEl.className = "ex-hint";
+          hintEl.innerHTML = "<b>思路提示</b>" + A.esc(hh);
+          ex.insertBefore(hintEl, sol);
+        }
+      }
+      var directAns = Array.prototype.filter.call(ex.children, function (n) { return n.classList && n.classList.contains("ex-ans"); });
       function answerLetter() {
         var txt = sol.textContent || "";
         var m = /(?:故应选|答案选|答案为|应选|答案)\s*[（(]?\s*([A-D])\s*[）)]?/.exec(txt);
@@ -578,15 +614,18 @@
         var ans = answerLetter();
         if (!ans) return;
         ex.classList.add("ex-interactive");
-        sol.style.display = "none";
+        sol.style.display = "none"; directAns.forEach(function (a) { a.style.display = "none"; });
         var fb = document.createElement("div"); fb.className = "ex-feedback";
         var acts = document.createElement("div"); acts.className = "ex-actions";
         var show = document.createElement("button"); show.type = "button"; show.className = "ex-showbtn"; show.textContent = "查看答案与解析";
-        show.onclick = function () {
+        function toggleSol(showIt) {
           var closed = sol.style.display === "none";
-          sol.style.display = closed ? "block" : "none";
-          show.textContent = closed ? "收起解析" : "查看答案与解析";
-        };
+          var next = (showIt == null ? closed : !!showIt);
+          sol.style.display = next ? "block" : "none";
+          directAns.forEach(function (a) { a.style.display = next ? "block" : "none"; });
+          show.textContent = next ? "收起解析" : "查看答案与解析";
+        }
+        show.onclick = function () { toggleSol(); };
         acts.appendChild(show);
         opts.forEach(function (p) {
           var tag = p.querySelector(".ex-opt-tag");
@@ -598,7 +637,7 @@
             p.classList.add("sel");
             if (L === ans) {
               ex.dataset.done = "1"; p.classList.add("right"); fb.className = "ex-feedback ok"; fb.textContent = "✅ 正确！已展开解析";
-              sol.style.display = "block"; show.textContent = "收起解析";
+              sol.style.display = "block"; directAns.forEach(function (a) { a.style.display = "block"; }); show.textContent = "收起解析";
             } else {
               p.classList.add("wrong"); fb.className = "ex-feedback bad"; fb.textContent = "❌ 再想想，可以先看题干或重新选择";
             }
@@ -611,17 +650,20 @@
       }
       // 非选择题/填空/解答题：提供输入区与解析折叠，学生先写再自评
       ex.classList.add("ex-interactive");
-      sol.style.display = "none";
+      sol.style.display = "none"; directAns.forEach(function (a) { a.style.display = "none"; });
       var ta = document.createElement("textarea"); ta.className = "ex-input"; ta.rows = 3; ta.placeholder = "先写出你的答案或关键步骤，再查看解析自评";
       var acts2 = document.createElement("div"); acts2.className = "ex-actions";
       var show2 = document.createElement("button"); show2.type = "button"; show2.className = "ex-showbtn"; show2.textContent = "查看答案与解析";
       show2.onclick = function () {
         var closed = sol.style.display === "none";
         sol.style.display = closed ? "block" : "none";
+        directAns.forEach(function (a) { a.style.display = closed ? "block" : "none"; });
         show2.textContent = closed ? "收起解析" : "查看答案与解析";
       };
       acts2.appendChild(show2);
-      ex.insertBefore(ta, sol); ex.insertBefore(acts2, sol);
+      var sc = document.createElement("div"); sc.className = "ex-selfcheck";
+      sc.innerHTML = "<b>自评要点</b>① 思路方法选对了吗？② 公式/定理条件满足吗？③ 关键变形和步骤写全了吗？④ 最后检验/量级/特值检查了吗？";
+      ex.insertBefore(ta, sol); ex.insertBefore(sc, sol); ex.insertBefore(acts2, sol);
     });
   }
 
