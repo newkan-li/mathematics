@@ -7736,3 +7736,81 @@ window.EXAMPLE_AI["jc03_s2|例5"] = { html: String.raw`
 <div class="ex-ans">答案：C</div>
 <div class="ex-warn"><b>易错点</b>广义积分要求两侧都收敛；不能只看柯西主值0。</div>
 <div class="notes"><b>检验/另解</b>逐项判收敛。</div>` };
+/* 零基础 jc04 第一批11题 */
+window.EXAMPLE_AI["jc04_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明二元重极限不存在；沿不同路径极限不同。</div>
+<div class="ex-hint"><b>思路提示</b>(1) y=kx得k/(1+k²)；(2) x=y²得1/2，x=0得0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>路径y=kx，极限k/(1+k²)依赖k。</p><p class="ai-step"><b>第2步：(2)。</b>路径x=y²极限1/2；x=0极限0。</p></div>
+<div class="ex-ans">答案：两个重极限均不存在</div>
+<div class="ex-warn"><b>易错点</b>(2)沿y=kx会得0，必须选x=y²使分母同阶。</div>
+<div class="notes"><b>检验/另解</b>路径法。</div>` };
+window.EXAMPLE_AI["jc04_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求二重极限；有界乘无穷小/等价/路径判断。</div>
+<div class="ex-hint"><b>思路提示</b>(1)两项分别≤|x|,|y|→0；(2)ln(1+r²)/r²→1；(3)路径y=x得1，y=-x得0不存在。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>0。</p><p class="ai-step"><b>第2步：(2)。</b>1。</p><p class="ai-step"><b>第3步：(3)。</b>不存在。</p></div>
+<div class="ex-ans">答案：(1) 0；(2) 1；(3) 不存在</div>
+<div class="ex-warn"><b>易错点</b>(1) sin有界，乘x/y→0；(3)分母|x|+|y|不是r。</div>
+<div class="notes"><b>检验/另解</b>夹逼/等价/路径。</div>` };
+window.EXAMPLE_AI["jc04_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段二元函数连续性；按y≠0与y=0讨论。</div>
+<div class="ex-hint"><b>思路提示</b>y0≠0初等连续；(x0≠0,0)时指数衰减→0连续；(0,0)沿x=y²得e^{-y²}→1≠0不连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：y0≠0。</b>连续。</p><p class="ai-step"><b>第2步：y=0,x≠0。</b>y→0指数压过多项式，f→0连续。</p><p class="ai-step"><b>第3步：原点。</b>沿x=y²极限1，f(0,0)=0，不连续。</p></div>
+<div class="ex-ans">答案：除原点(0,0)外均连续，在(0,0)不连续</div>
+<div class="ex-warn"><b>易错点</b>指数项压过y^-2需要分类x=0与否。</div>
+<div class="notes"><b>检验/另解</b>沿特殊路径。</div>` };
+window.EXAMPLE_AI["jc04_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元函数在原点连续性；极坐标夹逼。</div>
+<div class="ex-hint"><b>思路提示</b>|f|≤r²r² cos²sin²/r³=r cos²sin²→0；f(0)=0故连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极坐标。</b>x²y²=r⁴cos²θsin²θ；分母r³。</p><p class="ai-step"><b>第2步：极限。</b>≤r→0。</p></div>
+<div class="ex-ans">答案：在(0,0)连续</div>
+<div class="ex-warn"><b>易错点</b>分母是r³不是r4；仍可夹逼。</div>
+<div class="notes"><b>检验/另解</b>极坐标。</div>` };
+window.EXAMPLE_AI["jc04_s1|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复杂乘积在一点偏导；先代入y=0化一元。</div>
+<div class="ex-hint"><b>思路提示</b>y=0：sin(y³)=0，x²+x²? z=(x²)(x+0)^{0+e^0?}=x²*x^1=x³；对x导在1=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：代y=0。</b>指数0/x²+e^0=1；z=x²*x=x³。</p><p class="ai-step"><b>第2步：求导。</b>3x²|1=3。</p></div>
+<div class="ex-ans">答案：\(3\)</div>
+<div class="ex-warn"><b>易错点</b>偏导定义先固定y=0；指数为1不是0。</div>
+<div class="notes"><b>检验/另解</b>偏导定义。</div>` };
+window.EXAMPLE_AI["jc04_s1|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元分段函数连续性/偏导存在性。</div>
+<div class="ex-hint"><b>思路提示</b>沿y=x²：xy/(x³+y²)=x³/(2x³)=1/2≠0不连续；f(x,0)=f(0,y)=0 ⇒fx(0)=fy(0)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：不连续。</b>路径y=x²极限1/2。</p><p class="ai-step"><b>第2步：偏导。</b>两坐标轴函数为0，偏导0。</p></div>
+<div class="ex-ans">答案：C（不连续，偏导数存在）</div>
+<div class="ex-warn"><b>易错点</b>分母x³+y²不同次；选y=x²匹敌。</div>
+<div class="notes"><b>检验/另解</b>路径+定义。</div>` };
+window.EXAMPLE_AI["jc04_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>可微性与$[f-f(0)]/r$极限关系。</div>
+<div class="ex-hint"><b>思路提示</b>极限0 ⇒可微(df=0)；可微未必该极限0（如f=x，差商=x/r方向依赖）。充分非必要，选A。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：充分。</b>f-f0=o(r)，满足可微定义。</p><p class="ai-step"><b>第2步：非必要。</b>f=x可微但x/r无极限。</p></div>
+<div class="ex-ans">答案：A（充分非必要条件）</div>
+<div class="ex-warn"><b>易错点</b>不是充要：可微只给线性主部，不保证线性主部为0。</div>
+<div class="notes"><b>检验/另解</b>反例f=x。</div>` };
+window.EXAMPLE_AI["jc04_s1|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断r²sin(1/r²)在原点可微性。</div>
+<div class="ex-hint"><b>思路提示</b>f=o(r)（|f|/r≤r→0），偏导0，故可微且df=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：偏导。</b>fx(0)=lim h sin(1/h²)=0；fy=0。</p><p class="ai-step"><b>第2步：定义。</b>f/r=r sin(1/r²)→0。</p></div>
+<div class="ex-ans">答案：可微，且 \(df(0,0)=0\)</div>
+<div class="ex-warn"><b>易错点</b>虽然有振荡sin，但乘r²比r高阶。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc04_s1|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象乘积在原点可微；连续性用φ(0)。</div>
+<div class="ex-hint"><b>思路提示</b>f=(x+y)φ，f(0)=0；fx(0)=fy(0)=φ(0)；余项(x+y)(φ-φ0)=o(r) ⇒可微。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：偏导。</b>√? fx(0)=lim φ(x,0)=φ(0)。</p><p class="ai-step"><b>第2步：可微。</b>|x+y|/r≤√2，φ-φ0→0。</p></div>
+<div class="ex-ans">答案：可微，\(df(0,0)=\varphi(0,0)(dx+dy)\)</div>
+<div class="ex-warn"><b>易错点</b>题目给的是全微分公式（含φ_x项），但在原点应只留φ(0)(dx+dy)；f在原点=0。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc04_s1|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>√|xy|在原点连续/偏导/可微判断。</div>
+<div class="ex-hint"><b>思路提示</b>0≤√|xy|≤r/√2→0连续；fx=fy=0；沿y=x f/r=1/√2≠0不可微。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：连续。</b>夹逼0。</p><p class="ai-step"><b>第2步：偏导存在。</b>轴函数0，偏导0。</p><p class="ai-step"><b>第3步：不可微。</b>f/r沿y=x.</p></div>
+<div class="ex-ans">答案：B（偏导存在但不可微）</div>
+<div class="ex-warn"><b>易错点</b>√|xy|/r沿y=x=1/√2，不是o(r)。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc04_s1|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合函数偏导；链式。</div>
+<div class="ex-hint"><b>思路提示</b>u=xy,v=x²-y²；z_x=f1*y+f2*(2x)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：u_x=y,v_x=2x。</b></p><p class="ai-step"><b>第2步：链式。</b>y f1+2x f2。</p></div>
+<div class="ex-ans">答案：\(y f_1'(xy,x²-y²)+2x f_2'(xy,x²-y²)\)</div>
+<div class="ex-warn"><b>易错点</b>v对x导2x；对y导-2y（若求z_y）。</div>
+<div class="notes"><b>检验/另解</b>链式。</div>` };
