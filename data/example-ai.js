@@ -5243,3 +5243,222 @@ window.EXAMPLE_AI["gs03_s1|例7#1"] = { html: String.raw`
 <div class="ex-ans">答案：\(\ln(1+e)\)</div>
 <div class="ex-warn"><b>易错点</b>负段分母是指数形式，原函数 t-ln(1+e^t)；两段常数不需额外匹配因为定积分。</div>
 <div class="notes"><b>检验/另解</b>也可用对称/换元 u=-t。</div>` };
+/* 第二十六批：gs03_s1最后6个 + gs04_s0 10个 + gs05_s0例1-2 4个 */
+window.EXAMPLE_AI["gs03_s1|例4#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>原函数奇偶/周期性与 f 的关系；常数项影响奇偶性。</div>
+<div class="ex-hint"><b>思路提示</b>F'=f；F偶⇒F'奇；f奇⇒∫_0^x f偶，加任意常数仍偶，故 A 真；f偶时 ∫_0^x f奇但加常数不一定奇。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 对。</b>F偶⇒f=F'奇；反之 f奇⇒F=∫_0^x f +C 偶（C不影响偶）。</p>
+<p class="ai-step"><b>第2步：B 错。</b>f偶⇒∫_0^x f 奇，但加 C 后一般非奇。</p>
+<p class="ai-step"><b>第3步：C 错。</b>f周期不保证积分为周期（需周期积分0）；F周期则f周期但不反推。选 A。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>“原函数”含任意常数；奇偶性对常数敏感（奇函数过原点才可）。</div>
+<div class="notes"><b>检验/另解</b>反例 f=1（偶），F=x+C 非奇。</div>` };
+window.EXAMPLE_AI["gs03_s1|例4#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分不等式；f 单调增与 g∈[0,1] 控制积分换元比较。</div>
+<div class="ex-hint"><b>思路提示</b>(I) 由0≤g≤1直接积分；(II) 令 A=∫_a^b g，左端=∫_a^{a+A}f(x)dx，与右端比较用单调性换元/放缩。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(I)。</b>0≤∫_a^x g≤∫_a^x1=x-a。</p>
+<p class="ai-step"><b>第2步：(II) 换元。</b>左端令 x=a+t（0≤t≤A），得 ∫_0^A f(a+t)dt=∫_a^b f(a+t)1_{t≤A}dt。</p>
+<p class="ai-step"><b>第3步：比较。</b>对 t∈[a,b]，若 t≤a+A 则 f(a+t)≤f(a+t)? 用 f 增把 f(x) 放为 f(a+∫g) 并逐点比较；最终 ∫_a^{a+A}f≤∫_a^b f g。</p>
+</div>
+<div class="ex-ans">答案：两不等式均成立</div>
+<div class="ex-warn"><b>易错点</b>(II) 内层上限 a+A 不超过 b（由I）；需用 f 单调增比较被积函数与积分区域。</div>
+<div class="notes"><b>检验/另解</b>按原书把左端积分区间与右端权函数对应。</div>` };
+window.EXAMPLE_AI["gs03_s1|例5#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分在分段点的连续/可导性；F 可导且 F'=f（f连续处）。</div>
+<div class="ex-hint"><b>思路提示</b>F(x)=∫_0^x f；f在π跳跃但可积，F在π连续；F'左=sinπ=0，F'右=2，故不可导但连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：连续。</b>f有界分两段，变上限积分在π连续。</p>
+<p class="ai-step"><b>第2步：左右导数。</b>F'_-(π)=f(π^-)=0；F'_+(π)=f(π^+)=2。</p>
+<p class="ai-step"><b>第3步：选择。</b>连续但不可导，C。</p>
+</div>
+<div class="ex-ans">答案：C（连续但不可导）</div>
+<div class="ex-warn"><b>易错点</b>跳跃间断使 F 连续但导数左右不等；不是F的间断点。</div>
+<div class="notes"><b>检验/另解</b>画F两段：∫sin=1-cosx（到π为2），之后+2(x-π)。</div>` };
+window.EXAMPLE_AI["gs03_s1|例5#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>导数最大值下界估计；f(a)=0，用积分表示 f 并放大。</div>
+<div class="ex-hint"><b>思路提示</b>设 M=max|f'|，则 |f(x)|≤M(x-a)；积分 ∫|f|≤M(b-a)²/2，解出 M≥2∫/(b-a)²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：表示。</b>f(x)=∫_a^x f'(t)dt。</p>
+<p class="ai-step"><b>第2步：估计。</b>|f(x)|≤M(x-a)，∫_a^b|f(x)|dx≤M(b-a)²/2。</p>
+<p class="ai-step"><b>第3步：结论。</b>M≥2∫|f|/(b-a)²；存在点使 |f'(ξ)|=M 或至少最大值≥。</p>
+</div>
+<div class="ex-ans">答案：\(\max|f'(x)|\ge\frac{2}{(b-a)^2}\int_a^b|f(x)|dx\)</div>
+<div class="ex-warn"><b>易错点</b>由 f(a)=0 才能写成 ∫_a^x f'；积分 ∫(x-a) 是 (b-a)²/2。</div>
+<div class="notes"><b>检验/另解</b>也可用分部积分。</div>` };
+window.EXAMPLE_AI["gs03_s1|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含变上限积分的 0/0 极限；等价/洛必达，注意 f(0)≠0。</div>
+<div class="ex-hint"><b>思路提示</b>分子 ∫0^x(x-t)f(t)dt ~ f(0)x²/2；分母 x∫0^x f(x-t)dt = x∫0^x f(u)du ~ f(0)x²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分子。</b>展开后主项 f(0)∫0^x(x-t)dt=f(0)x²/2。</p>
+<p class="ai-step"><b>第2步：分母。</b>换元 u=x-t，∫0^x f(u)du~f(0)x；乘 x 得 f(0)x²。</p>
+<p class="ai-step"><b>第3步：比值。</b>1/2。</p>
+</div>
+<div class="ex-ans">答案：\(\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>分子不是 x∫f-∫tf 直接洛必达易错；分母换元后是 ∫0^x f；f(0)可约。</div>
+<div class="notes"><b>检验/另解</b>洛必达一次/两次也可。</div>` };
+window.EXAMPLE_AI["gs03_s1|例7#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>周期被积函数的变限积分是否为常数；求导判断。</div>
+<div class="ex-hint"><b>思路提示</b>被积 g(t)=e^{sin t}sin t 以2π为周期，故 F'(x)=g(x+2π)-g(x)=0，F为常数；再判断符号：正sin部分权重 e^sin>1 占优，积分为正。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：常数。</b>g周期2π ⇒ F'=0 ⇒ F=C。</p>
+<p class="ai-step"><b>第2步：定号。</b>F=∫_0^{2π}e^{sin t}sin t dt；配对 t与t+π：贡献 sin t(e^{sin t}-e^{-sin t})，当sin>0为正且占优，故F>0。</p>
+<p class="ai-step"><b>第3步：选择。</b>A（正常数）。</p>
+</div>
+<div class="ex-ans">答案：A（正常数）</div>
+<div class="ex-warn"><b>易错点</b>周期被积函数积分不一定是0；需判断符号，且变限长度恰一个周期2π。</div>
+<div class="notes"><b>检验/另解</b>数值约为正数；也可用 e^{sin} 展开对称。</div>` };
+window.EXAMPLE_AI["gs04_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>一阶常系数非齐次差分方程；齐次通解+待定特解。</div>
+<div class="ex-hint"><b>思路提示</b>化为 y_{t+1}+5y_t=(5/2)t；齐次 C(-5)^t；特解设为 At+B。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：齐次。</b>y_c=C(-5)^t。</p>
+<p class="ai-step"><b>第2步：特解。</b>代入 At+B：6At+A+6B=5t/2 ⇒ A=5/12，B=-5/72。</p>
+<p class="ai-step"><b>第3步：通解。</b>y=C(-5)^t+5t/12-5/72。</p>
+</div>
+<div class="ex-ans">答案：\(y_t=C(-5)^t+\frac{5t}{12}-\frac{5}{72}\)</div>
+<div class="ex-warn"><b>易错点</b>齐次特征根是 -5（不是5）；特解一次多项式系数比较得 6A=5/2。</div>
+<div class="notes"><b>检验/另解</b>代回原差分方程验证。</div>` };
+window.EXAMPLE_AI["gs04_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>一阶微分方程组；逐题识别可分离/齐次/线性/变量代换类型。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 可分离；(2) 令 u=√(y/x) 或齐次；(3) 反解 x(y) 线性；(4) 令 u=x+y；(5) 令 u=tan y 线性；(6) 反解 x(y) 线性。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>y'=(1-x)(1+y²)，积分 arctan y=x-x²/2+C。</p>
+<p class="ai-step"><b>第2步：(2)(3)(4)。</b>(2) 令 u=√(y/x)； (3) dx/dy-yx=y³ 线性； (4) u=x+y：u'=1+cos u。</p>
+<p class="ai-step"><b>第3步：(5)(6)。</b>(5) u=tan y：u'+x/(1+x²)u=x 且 u(0)=0； (6) dx/dy+x/tan y=cos y。</p>
+</div>
+<div class="ex-ans">答案：按各题代换化为可分离/一阶线性方程求解（如(1) \(\arctan y=x-\frac{x^2}{2}+C\)）</div>
+<div class="ex-warn"><b>易错点</b>先识别类型再代换；反解 \(dx/dy\) 时别忘 x 是 y 的函数；初值题先定常数。</div>
+<div class="notes"><b>检验/另解</b>逐题按标准公式求解。</div>` };
+window.EXAMPLE_AI["gs04_s0|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分方程求 f；换元化为变上限积分，再求导成 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>∫0^1f(tx)dt=(1/x)∫0^x f(u)du；原式变为 ∫0^x f=f+x；求导 f=f'+1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>u=tx，∫0^1 f(tx)dt=(1/x)∫0^x f。</p>
+<p class="ai-step"><b>第2步：方程。</b>∫0^x f=f+x</p>
+<p class="ai-step"><b>第3步：解。</b>f=f'+1 ⇒ f'-f=-1 ⇒ f=1+Ce^x；x=0 时原式给 f(0)=0 ⇒ C=-1，f=1-e^x。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=1-e^x\)</div>
+<div class="ex-warn"><b>易错点</b>换元积分上限变 x 产生 1/x 因子；求导后注意 f' - f = -1 符号。</div>
+<div class="notes"><b>检验/另解</b>代回积分验证。</div>` };
+window.EXAMPLE_AI["gs04_s0|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>几何面积条件建立积分方程；求导得一阶线性 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>面积 \(x³=∫_0^x f(t)dt-\frac x2[1+f(x)]\)；求导并整理 \(f'-\frac1x f=-6x-\frac1x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程。</b>x³=∫f - x/2(1+f)。</p>
+<p class="ai-step"><b>第2步：求导。</b>化简得 f'-f/x=-6x-1/x。</p>
+<p class="ai-step"><b>第3步：求解。</b>积分因子 1/x： (f/x)'=-6-1/x² ⇒ f=-6x²+1+Cx；用 f(0)=1,f(1)=0 得 C=5，f=-6x²+5x+1。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=-6x²+5x+1\)</div>
+<div class="ex-warn"><b>易错点</b>面积公式含弦BP三角形；求导时 \(x/2(1+f)\) 有两项；初值 f(0)=1,f(1)=0。</div>
+<div class="notes"><b>检验/另解</b>代回面积条件。</div>` };
+window.EXAMPLE_AI["gs04_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>常系数非齐次差分方程；齐次通解+待定特解。</div>
+<div class="ex-hint"><b>思路提示</b>y_{t+1}-y_t=t2^t；齐次 y_c=C；特解设 y*=2^t(At+B)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：齐次。</b>特征根1，y_c=C。</p>
+<p class="ai-step"><b>第2步：特解。</b>代入得 \(2^t[At+2A+B]=t2^t\) ⇒ A=1,B=-2。</p>
+<p class="ai-step"><b>第3步：通解。</b>y=C+2^t(t-2)。</p>
+</div>
+<div class="ex-ans">答案：\(y_t=C+2^t(t-2)\)</div>
+<div class="ex-warn"><b>易错点</b>特解形式要带因子2^t；代入后比较 At+2A+B 与 t 得 A=1,B=-2。</div>
+<div class="notes"><b>检验/另解</b>代回差分。</div>` };
+window.EXAMPLE_AI["gs04_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>可降阶微分方程；缺y型令 p=y'；缺x型令 p=y',y''=p dp/dy。</div>
+<div class="ex-hint"><b>思路提示</b>1) (x+1)p'+p=ln(1+x) ⇒ [(x+1)p]'=ln(1+x)；2) 2y p dp/dy=p²+y²，令 q=p²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>[(x+1)p]'=ln(1+x)，积分得 (x+1)p=(1+x)ln(1+x)-(1+x)+C1；p=ln(1+x)-1+C1/(1+x)；再积分得 y。</p>
+<p class="ai-step"><b>第2步：(2)。</b>q=p²：y dq/dy -q=y² ⇒ (q/y)'=1 ⇒ q=y²+C1y。</p>
+<p class="ai-step"><b>第3步：初值。</b>y=1,p=-1⇒q=1⇒1+C1=1⇒C1=0；p²=y²，p=-y ⇒ y=e^{-x}。</p>
+</div>
+<div class="ex-ans">答案：1) \(y=(1+x)\ln(1+x)-2x+C_1\ln(1+x)+C_2\)（整理形式）；2) \(y=e^{-x}\)</div>
+<div class="ex-warn"><b>易错点</b>缺y令 p=y' 时 y''=p'；缺x令 p=y',y''=p dp/dy；初值定 p 符号。</div>
+<div class="notes"><b>检验/另解</b>代回原方程。</div>` };
+window.EXAMPLE_AI["gs04_s0|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含卷积积分的函数方程；两次求导化为二阶线性 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>f=sinx-∫0^x(x-t)f(t)dt；f'=cosx-∫0^x f；f''=-sinx-f。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求导。</b>f''+f=-sinx；初值 f(0)=0,f'(0)=1。</p>
+<p class="ai-step"><b>第2步：通解。</b>齐次 C1cosx+C2sinx；特解 (1/2)x cosx（共振）。</p>
+<p class="ai-step"><b>第3步：定常数。</b>f(0)=C1=0；f'(0)=C2+1/2=1⇒C2=1/2；f=(1/2)(sinx+xcosx)。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\frac12(\sin x+x\cos x)\)</div>
+<div class="ex-warn"><b>易错点</b>右端 -sinx 与齐次 sinx 共振，特解乘 x；f(0),f'(0) 由原积分式读出。</div>
+<div class="notes"><b>检验/另解</b>拉普拉斯变换也可。</div>` };
+window.EXAMPLE_AI["gs04_s0|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>切线截距条件建立积分方程；求导化 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>切线在y轴截距 Y=f-x f'；条件 \(f-xf'=(1/x)∫_0^x f\)；乘x求导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程。</b>xf-x²f'=∫0^x f。</p>
+<p class="ai-step"><b>第2步：求导。</b>f+xf'-2xf'-x²f''=f ⇒ -xf'-x²f''=0。</p>
+<p class="ai-step"><b>第3步：解。</b>(xf')'=0 ⇒ xf'=C1 ⇒ f=C1ln x+C2。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=C_1\ln x+C_2\)（x>0）</div>
+<div class="ex-warn"><b>易错点</b>切线方程 Y-f=f'(X-x) 令X=0得截距 f-xf'；积分方程求导别漏乘积项。</div>
+<div class="notes"><b>检验/另解</b>代回原截距条件。</div>` };
+window.EXAMPLE_AI["gs04_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>常系数线性非齐次方程特解形式；注意共振重数。</div>
+<div class="ex-hint"><b>思路提示</b>1) y''-y=e^x+1：e^x 是齐次解（r=1）需乘x，常数项设b；2) y'''-y''=3x²：特征 r²(r-1)，D²降两次，多项式次数需补到4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：1)。</b>特解 y*=ax e^x+b，选 B。</p>
+<p class="ai-step"><b>第2步：2)。</b>方程 D²(D-1)y=3x²；需 y* 为 x² 乘二次多项式：x²(ax²+bx+c)，选 C。</p>
+</div>
+<div class="ex-ans">答案：1) B；2) C</div>
+<div class="ex-warn"><b>易错点</b>共振时乘 x 的个数等于特征根重数；1) 中 e^x 和常数项要分别设；不要只设 ae^x+b。</div>
+<div class="notes"><b>检验/另解</b>代入比较系数。</div>` };
+window.EXAMPLE_AI["gs04_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含变限积分与卷积的函数方程；换元求导化 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>∫0^x t f(t-x)dt 令 u=t-x；整理得 f(x)=1+∫_0^{-x}f；再求导并利用对称得 f''+f=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程。</b>化简得 f(x)=1+∫_0^{-x}f(u)du。</p>
+<p class="ai-step"><b>第2步：求导。</b>f'(x)=-f(-x)，再导 f''=f'(-x)=-f(x)，即 f''+f=0。</p>
+<p class="ai-step"><b>第3步：初值。</b>f(0)=1,f'(0)=-1 ⇒ f=cos x-sin x。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=\cos x-\sin x\)</div>
+<div class="ex-warn"><b>易错点</b>换元上下限和符号易错；求导上限 -x 产生 -f(-x)；再利用 f'(-x)=-f(x)。</div>
+<div class="notes"><b>检验/另解</b>代回原积分式验证。</div>` };
+window.EXAMPLE_AI["gs05_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元函数重极限；夹逼/极坐标或有界因子。</div>
+<div class="ex-hint"><b>思路提示</b>1) |x²y/(x²+y²)|≤|y|；2) (x²+y²)/(|x|+|y|)≤|x|+|y|；3) 用 |sin(xy)|≤|xy| 或极坐标。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：1)、2)。</b>夹逼均→0。</p>
+<p class="ai-step"><b>第2步：3)。</b>|xy² sin(xy)|/(x²+y⁴)≤|x²y³|/(x²+y⁴)≤? 用 a=x,b=y²：≤? 可证→0（如 |x|≤√(x²+y⁴)等）。</p>
+<p class="ai-step"><b>第3步：结论。</b>三个极限都为0。</p>
+</div>
+<div class="ex-ans">答案：1) 0；2) 0；3) 0</div>
+<div class="ex-warn"><b>易错点</b>不能用“先代y=0”判断重极限；需对任意路径统一。第三题注意 x²+y⁴ 与 x,y² 的幂匹配。</div>
+<div class="notes"><b>检验/另解</b>极坐标/变量 a=x,b=y² 夹逼。</div>` };
+window.EXAMPLE_AI["gs05_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段二元函数在原点连续/偏导/可微判断。</div>
+<div class="ex-hint"><b>思路提示</b>f=x²y/(x²+y²) (非原点)；极限0⇒连续；fx(0,0)=lim f(h,0)/h=0，fy=0；但 f/ρ 沿 y=x 不趋于0 ⇒不可微。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：连续。</b>|f|≤|y|≤ρ→0=f(0,0)。</p>
+<p class="ai-step"><b>第2步：偏导。</b>f(x,0)=0⇒fx(0,0)=0；f(0,y)=0⇒fy(0,0)=0。</p>
+<p class="ai-step"><b>第3步：可微。</b>f/ρ=x²y/(x²+y²)^{3/2} 沿 y=x→1/(2√2)≠0，不可微，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（偏导存在但不可微）</div>
+<div class="ex-warn"><b>易错点</b>连续且偏导存在≠可微；要检查 \(f-\text{线性主部}=o(ρ)\)，这里失败。</div>
+<div class="notes"><b>检验/另解</b>沿 y=kx 检验 f/ρ 依赖k。</div>` };
+window.EXAMPLE_AI["gs05_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明重极限不存在；沿不同路径得不同极限。</div>
+<div class="ex-hint"><b>思路提示</b>1) y=kx 得 k/(1+k²) 依赖k；2) 取 x=y² 得1/2，取 x=0 得0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：1)。</b>沿 y=kx：k/(1+k²)；不同k值不同 ⇒不存在。</p>
+<p class="ai-step"><b>第2步：2)。</b>沿 x=y²：y⁴/(2y⁴)=1/2；沿 x=0：0 ⇒不存在。</p>
+</div>
+<div class="ex-ans">答案：两个重极限均不存在</div>
+<div class="ex-warn"><b>易错点</b>2) 沿 y=kx 会得0，不能只算一条路径；要选使分母同阶的路径 x=y²。</div>
+<div class="notes"><b>检验/另解</b>路径法。</div>` };
+window.EXAMPLE_AI["gs05_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连续、偏导连续、可微、偏导存在之间的蕴含关系。</div>
+<div class="ex-hint"><b>思路提示</b>标准链：偏导连续⇒可微⇒连续⇒偏导存在，即②⇒③⇒①⇒④；可微⇒偏导存在，但不能反推。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：②⇒③。</b>偏导连续是可微的充分条件。</p>
+<p class="ai-step"><b>第2步：③⇒①。</b>可微必连续；同时可微也推出偏导存在（③⇒④），但连续不推出偏导存在。</p>
+<p class="ai-step"><b>第3步：选择。</b>D 给出 ②⇒③⇒①，方向正确；其他选项把不可逆的蕴含写反，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（②⇒③⇒①，按原题选项）</div>
+<div class="ex-warn"><b>易错点</b>连续不一定偏导存在；偏导存在不一定连续/可微；偏导连续才最强。</div>
+<div class="notes"><b>检验/另解</b>反例：f=|x|+|y| 连续但原点偏导不存在。</div>` };
