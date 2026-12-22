@@ -284,3 +284,22 @@ html[data-theme="dark"] .mm-msg::after{background:#322c1b;border-color:#6a5a2c;c
 @media(max-width:1100px){.mm-sec{max-width:190px}.mm-stage{max-width:240px}.mm-msg{max-width:240px}}
 @media(max-width:900px){.math-motiv{padding:6px 10px;gap:7px}.mm-sec{max-width:140px;font-size:12px}.mm-stage{max-width:190px;font-size:11.5px}.mm-msg{display:none}body.has-motiv .wrap{padding-top:66px}body.has-motiv .sidebar{position:static;top:auto;max-height:none}body.has-motiv #chapter .sec,body.has-motiv #chapter h3.lh,body.has-motiv #chapter h4.lh2,body.has-motiv #chapter h5.lh3{scroll-margin-top:66px}}
 @media print{.math-motiv{display:none!important}body.has-motiv .wrap{padding-top:18px!important}}
+
+/* 例题 / 解析 层次增强 */
+.ex{padding:16px 18px 14px;margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--card);border-radius:12px}
+.ex-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.ex-badge{display:inline-flex;align-items:center;background:var(--acc);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;letter-spacing:.2px}
+.ex-sub{font-size:12px;color:var(--sub)}
+.ex-q{font-size:15px;line-height:1.9}
+.ex-q .ex-opt{display:flex;align-items:flex-start;gap:10px;margin:7px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;line-height:1.75}
+.ex-opt-tag{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--hl);color:var(--acc);font-weight:700;font-size:12.5px;flex:0 0 22px}
+.ex-a{margin-top:12px;padding:10px 12px 8px;background:var(--hl);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px}
+.ex-a-h{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 6px}
+.ex-a .solp{margin:8px 0;line-height:1.9}
+.ex-a .ex-ans{background:rgba(31,157,85,.12);border-left:3px solid var(--ok);border-radius:6px;padding:7px 10px;color:var(--ok);font-weight:600}
+.ex-ans{background:rgba(31,157,85,.12);border-left:3px solid var(--ok);border-radius:6px;padding:7px 10px;margin:8px 0;color:var(--ok);font-weight:600}
+.ex .notes{margin:10px 0 0;padding:8px 10px;background:var(--code);border:1px dashed var(--line);border-left:3px solid var(--sub);border-radius:8px;color:var(--sub);font-size:13px}
+#lesson .lh,#chapter .lh{margin-top:28px;padding-bottom:8px;font-size:18px}
+@media(max-width:600px){.ex{padding:12px 12px 10px;margin:14px 0}.ex-q{font-size:14px}.ex-q .ex-opt{padding:6px 8px}}
+.ex-hint{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-left:3px solid var(--acc);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.8}
+.ex-warn{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-left:3px solid var(--warn);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.8}

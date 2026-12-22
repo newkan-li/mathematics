@@ -250,6 +250,8 @@
   }
   function renderMarkdown(md) {
     var lines = String(md).replace(/\r/g, "").split("\n").map(function (ln) {
+      ln = ln.replace(/^\*\*\s*(例\s*\d+)\s*\*\*\s*/, "【$1】 ");
+      ln = ln.replace(/^\*\*\s*(【[^】]+】)\s*\*\*\s*/, "$1 ");
       if (/^\s*【(分析|解|证|评注|说明|证明|答案|注|解法|证法)/.test(ln)) return ln;
       var reOpt = /(?<![A-Za-z0-9_$])[（(]\s*([A-D])\s*[）)]/g, m, seen = {}, ok = true;
       while ((m = reOpt.exec(ln))) {
@@ -272,16 +274,42 @@
       var text = para.join("\n"); para = [];
       if (/^【例/.test(text)) {
         closeEx();
-        html.push('<div class="ex"><div class="ex-q">' + ih(text));
+        var me = /^【([^】]+)】\s*(.*)$/.exec(text);
+        html.push('<div class="ex"><div class="ex-head"><span class="ex-badge">' + ih(me ? me[1] : "例题") + '</span><span class="ex-sub">例题</span></div><div class="ex-q">' + ih(me ? me[2] : text));
         ex = { q: true, a: false };
         return;
       }
-      if (/^【解|^【证|^【分析/.test(text)) {
+      if (/^【(解|证|分析|证明|解法|证法|详解)/.test(text)) {
         if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
         if (ex.q) { html.push("</div>"); ex.q = false; }
-        if (ex.a) html.push('<hr class="exhr">');
-        else { html.push('<div class="ex-a">'); ex.a = true; }
-        html.push('<p class="solp">' + ih(text) + "</p>");
+        if (!ex.a) { html.push('<div class="ex-a">'); ex.a = true; }
+        var ms = /^【([^】]+)】\s*(.*)$/.exec(text);
+        var label = ms ? ms[1] : "解析";
+        var rest = ms ? ms[2] : text;
+        if (ex.labeled && ex.lastLabel) html.push('<hr class="exhr">');
+        html.push('<div class="ex-a-h">' + ih(label) + '</div><p class="' + (/故应选|故选|答案选|答案为|应选/.test(rest) ? "solp ex-ans" : "solp") + '">' + ih(rest) + "</p>");
+        ex.labeled = true; ex.lastLabel = label;
+        return;
+      }
+      if (/^【思路】/.test(text)) {
+        if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
+        html.push('<div class="ex-hint">' + ih(text.replace(/^【思路】\s*/, "💡 思路：")) + "</div>");
+        return;
+      }
+      if (/^【易错点】/.test(text)) {
+        if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
+        html.push('<div class="ex-warn">' + ih(text.replace(/^【易错点】\s*/, "⚠ 易错点：")) + "</div>");
+        return;
+      }
+      if (/^【答案】/.test(text)) {
+        if (!ex) { html.push('<div class="ex">'); ex = { q: false, a: false }; }
+        if (ex.q) { html.push("</div>"); ex.q = false; }
+        html.push('<div class="ex-ans">' + ih(text.replace(/^【答案】\s*/, "答案：")) + "</div>");
+        return;
+      }
+      if (/^[（(]\s*[A-D]\s*[）)]/.test(text)) {
+        var mo = /^[（(]\s*([A-D])\s*[）)]\s*(.*)$/.exec(text);
+        html.push('<p class="ex-opt"><span class="ex-opt-tag">' + mo[1] + '</span><span>' + ih(mo[2]) + "</span></p>");
         return;
       }
       html.push("<p>" + ih(text) + "</p>");
@@ -331,7 +359,7 @@
         html.push("<" + tag + ' class="' + cls + '">' + ih(h[2]) + "</" + tag + ">");
         continue;
       }
-      if (/^【注】/.test(t)) { fa(); quote.push(t); continue; }
+      if (/^【(注|评注|说明|易错点)】/.test(t)) { fa(); quote.push(t); continue; }
       if (/^>\s?/.test(t)) { fp(); fl(); quote.push(t.replace(/^>\s?/, "")); continue; }
       var ol = /^(\d+)[.)]\s+(.*)$/.exec(t);
       if (ol) {
@@ -347,7 +375,7 @@
         list.push(ul[1]);
         continue;
       }
-      if (para.length && /^【(例|分析|解|证|评注|说明|答案|证明|解法|证法|注)|^[（(]\s*[A-D]\s*[）)]/.test(t)) fp();
+      if (para.length && /^【(例|分析|解|证|评注|说明|答案|证明|解法|证法|注|详解|思路|易错点)|^[（(]\s*[A-D]\s*[）)]/.test(t)) fp();
       fl(); fq(); para.push(t);
     }
     fa(); closeEx();
