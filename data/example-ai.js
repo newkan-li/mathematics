@@ -7665,3 +7665,74 @@ window.EXAMPLE_AI["jc03_s1|例13"] = { html: String.raw`
 <div class="ex-ans">答案：\(\frac x2[\sin(\ln x)+\cos(\ln x)]+C\)</div>
 <div class="ex-warn"><b>易错点</b>e^t cos t积分系数1/2；回代t=lnx。</div>
 <div class="notes"><b>检验/另解</b>求导验证。</div>` };
+/* 零基础 jc03 第二批10题 */
+window.EXAMPLE_AI["jc03_s1|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>假分式不定积分；多项式除法+部分分式。</div>
+<div class="ex-hint"><b>思路提示</b>被积式=x+1+(x+2)/(x²-1)；部分分式(x+2)/(x²-1)=3/2/(x-1)-1/2/(x+1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：除法。</b>x³+x²+1=(x²-1)(x+1)+(x+2)。</p><p class="ai-step"><b>第2步：积分。</b>x²/2+x+3/2ln|x-1|-1/2ln|x+1|+C。</p></div>
+<div class="ex-ans">答案：\(\frac{x²}{2}+x+\frac32\ln|x-1|-\frac12\ln|x+1|+C\)</div>
+<div class="ex-warn"><b>易错点</b>部分分式符号；分子次数≥分母先除。</div>
+<div class="notes"><b>检验/另解</b>求导。</div>` };
+window.EXAMPLE_AI["jc03_s1|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分式积分；拆项凑微分。</div>
+<div class="ex-hint"><b>思路提示</b>1/[x(1+x^8)]=1/x-x^7/(1+x^8)；积分ln|x|-1/8ln(1+x^8)+C。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆项。</b>如上。</p><p class="ai-step"><b>第2步：积分。</b>x^7dx=1/8 d(x^8+1)。</p></div>
+<div class="ex-ans">答案：\(\ln|x|-\frac18\ln(1+x^8)+C\)</div>
+<div class="ex-warn"><b>易错点</b>1+x^8>0不加绝对值；系数1/8。</div>
+<div class="notes"><b>检验/另解</b>求导。</div>` };
+window.EXAMPLE_AI["jc03_s1|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区间定积分；奇偶性化简。</div>
+<div class="ex-hint"><b>思路提示</b>x³cos²x为奇积0；sin²xcos²x偶，化2∫0^{π/2}sin²xcos²x dx=π/8。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：去奇项。</b>x³ cos²x→0。</p><p class="ai-step"><b>第2步：偶项。</b>2∫0^{π/2}sin²cos²=π/8。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi}{8}\)</div>
+<div class="ex-warn"><b>易错点</b>sin²cos²=(1/4)sin²2x；区间减半乘2。</div>
+<div class="notes"><b>检验/另解</b>Wallis公式。</div>` };
+window.EXAMPLE_AI["jc03_s2|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称型定积分；x→π-x。</div>
+<div class="ex-hint"><b>思路提示</b>I=∫0π xsinx/(1+cos²x)；换元得2I=π∫0π sinx/(1+cos²x)=π·π/2 ⇒I=π²/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>x=π-t。</p><p class="ai-step"><b>第2步：相加。</b>I=π/2∫ sin/(1+cos²)。</p><p class="ai-step"><b>第3步：积分。</b>∫0π sin/(1+cos²)=π/2；I=π²/4。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi²}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>2I=π∫...；∫0π sin/(1+cos²)=π/2。</div>
+<div class="notes"><b>检验/另解</b>对称技巧。</div>` };
+window.EXAMPLE_AI["jc03_s2|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明奇连续函数原函数为偶。</div>
+<div class="ex-hint"><b>思路提示</b>f奇 ⇒∫_0^{-x}f(t)dt = ∫_0^x f(u)du（令t=-u）；故∫0^x f偶，加任意常数仍偶。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：F=∫0^x f+C。</b></p><p class="ai-step"><b>第2步：F(-x)。</b>∫0^{-x}f = -∫0^x f(-u)du? f(-u)=-f(u) ⇒∫0^{-x}f=∫0^x f。</p></div>
+<div class="ex-ans">答案：任一原函数 \(F(x)=\int_0^x f(t)dt+C\) 为偶函数</div>
+<div class="ex-warn"><b>易错点</b>原函数加常数不影响偶性；奇函数积分是偶。</div>
+<div class="notes"><b>检验/另解</b>换元t=-u。</div>` };
+window.EXAMPLE_AI["jc03_s2|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反常/瑕积分收敛性判断；p-积分。</div>
+<div class="ex-hint"><b>思路提示</b>1/[x(x+1)]~1/x² at∞ （收敛 since p=2>1）；at0~1/x（发散）；选D。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：∞。</b>~1/x²，收敛。</p><p class="ai-step"><b>第2步：0。</b>~1/x，发散。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>同一个函数在∞与0行为不同，分开判。</div>
+<div class="notes"><b>检验/另解</b>部分分式1/x-1/(x+1)。</div>` };
+window.EXAMPLE_AI["jc03_s2|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷区间广义积分；分部积分。</div>
+<div class="ex-hint"><b>思路提示</b>∫1∞ arctanx/x² dx；分部=π/4+∫1∞ dx/[x(1+x²)]；后者=1/2ln2 ⇒π/4+1/2ln2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分部。</b>u=arctanx,dv=x^-2 dx。</p><p class="ai-step"><b>第2步：剩余。</b>1/[x(1+x²)]分解积分=1/2ln2。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}+\frac12\ln2\)</div>
+<div class="ex-warn"><b>易错点</b>边界项0-(-π/4)=π/4；符号。</div>
+<div class="notes"><b>检验/另解</b>同前面题。</div>` };
+window.EXAMPLE_AI["jc03_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>瑕积分（x=0对数瑕点）；分部积分/极限。</div>
+<div class="ex-hint"><b>思路提示</b>∫(lnx)² dx=x[(lnx)²-2lnx+2]；x→0 xln²x→0；故0-2=-2? Wait 代入0得0，上限1得2? Actually antiderivative at1=2; at0+→0; integral=2. Check derivative: x(lnx²-2lnx+2) derivative? ok.</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：原函数。</b>x[(lnx)²-2lnx+2]。<b>第2步：代上下限。</b>1处2；0+处0；结果2。</div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>x=0是瑕点取极限；xln²x→0。</div>
+<div class="notes"><b>检验/另解</b>分部积分。</div>` };
+window.EXAMPLE_AI["jc03_s2|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数反常积分收敛性讨论；分段0与∞。</div>
+<div class="ex-hint"><b>思路提示</b>x→0 ln(1+x²)/x^p~x^{2-p}=1/x^{p-2}，收敛需p-2<1⇒p<3；x→∞ ~2lnx/x^p，收敛需p>1；故1<p<3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：0。</b>p<3。</p><p class="ai-step"><b>第2步：∞。</b>p>1。</p></div>
+<div class="ex-ans">答案：当且仅当 \(1<p<3\) 时收敛</div>
+<div class="ex-warn"><b>易错点</b>0处指数是p-2，条件<1；∞对数不影响p>1。</div>
+<div class="notes"><b>检验/另解</b>拆分(0,1)+(1,∞)。</div>` };
+window.EXAMPLE_AI["jc03_s2|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>广义积分结论判断；奇函数≠定积分一定0（需收敛）。</div>
+<div class="ex-hint"><b>思路提示</b>C：∫_-∞∞ x/(1+x²) dx 两侧各自发散（对数），不是0；其余成立。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：C错。</b>∫0∞ x/(1+x²)=∞。</p><p class="ai-step"><b>第2步：其他。</b>A高斯；B奇函数有限区间；D衰减1/x³可积且奇。</p></div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>广义积分要求两侧都收敛；不能只看柯西主值0。</div>
+<div class="notes"><b>检验/另解</b>逐项判收敛。</div>` };
