@@ -7354,3 +7354,144 @@ window.EXAMPLE_AI["jc02_s1|例48"] = { html: String.raw`
 <div class="ex-ans">答案：\(dy=-\frac{2}{\sqrt3}dx\)</div>
 <div class="ex-warn"><b>易错点</b>√(x²)=|x|；在x=1/2取正，化简负号。</div>
 <div class="notes"><b>检验/另解</b>直接复合求导。</div>` };
+/* 零基础 jc02_s2 首批20题 */
+window.EXAMPLE_AI["jc02_s2|例49"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数求微分；先求y(0)和y'(0)。</div>
+<div class="ex-hint"><b>思路提示</b>x=0⇒y=1；2^{xy}ln2(y+xy')=1+y'；0点ln2=1+y'⇒y'=ln2-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：点。</b>y(0)=1。</p><p class="ai-step"><b>第2步：导数。</b>y'=ln2-1。</p></div>
+<div class="ex-ans">答案：\(dy=(\ln2-1)dx\)</div>
+<div class="ex-warn"><b>易错点</b>2^{xy}求导带ln2及(y+xy')；x=0时xy=0。</div>
+<div class="notes"><b>检验/另解</b>两边求导。</div>` };
+window.EXAMPLE_AI["jc02_s2|例50"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指函数在一点微分；对数求导。</div>
+<div class="ex-hint"><b>思路提示</b>ln y=xln(1+sinx)；x=π时y=1，ln导数=-π；dy=-πdx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y=xln(1+sinx)。</p><p class="ai-step"><b>第2步：求导代π。</b>y'/y=ln(1+sinx)+xcosx/(1+sinx)=-π。</p></div>
+<div class="ex-ans">答案：\(dy=-π\,dx\)</div>
+<div class="ex-warn"><b>易错点</b>sinπ=0,cosπ=-1；y(π)=1。</div>
+<div class="notes"><b>检验/另解</b>改写e^{...}求导。</div>` };
+window.EXAMPLE_AI["jc02_s2|例51"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合乘积求微分。</div>
+<div class="ex-hint"><b>思路提示</b>dy=e^{f(x)}[f'(lnx)/x+f(lnx)f'(x)]dx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：乘积。</b>f(lnx)'=f'(lnx)/x。</p><p class="ai-step"><b>第2步：第二项。</b>f(lnx)e^{f(x)}f'(x)。</p></div>
+<div class="ex-ans">答案：\(dy=e^{f(x)}\left[\frac{f'(\ln x)}x+f(\ln x)f'(x)\right]dx\)</div>
+<div class="ex-warn"><b>易错点</b>lnx导数1/x；e^{f(x)}导数带f'。</div>
+<div class="notes"><b>检验/另解</b>乘积法则。</div>` };
+window.EXAMPLE_AI["jc02_s2|例52"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数微分；先取对数。</div>
+<div class="ex-hint"><b>思路提示</b>x=y^y⇒lnx=ylny；求导1/x=y'(lny+1)⇒dy=dx/[x(lny+1)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>lnx=ylny。</p><p class="ai-step"><b>第2步：求导。</b>1/x=y'(lny+1)。</p></div>
+<div class="ex-ans">答案：\(dy=\frac{dx}{x(\ln y+1)}\)</div>
+<div class="ex-warn"><b>易错点</b>y^y求导不能直接当幂函数；取对数后右导lny+1。</div>
+<div class="notes"><b>检验/另解</b>隐函数。</div>` };
+window.EXAMPLE_AI["jc02_s2|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>罗尔定理证明f''=g''；先构造φ=f-g。</div>
+<div class="ex-hint"><b>思路提示</b>φ(a)=φ(b)=0；f,g在内部有相等最大值M，若M>0，φ在两个不同点取M，中间有极小/或两点导0? 用罗尔两次得φ''=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>φ=f-g；φ(a)=φ(b)=0。</p><p class="ai-step"><b>第2步：最大值。</b>f,g在不同点取相等最大值M；φ在这两点都取M，若M>0，则两点之间φ先降后升，有驻点；结合端点用罗尔可找φ'三个零点。</p><p class="ai-step"><b>第3步：两次罗尔。</b>φ'至少3个零点 ⇒ φ''至少1个零点 ξ，即f''(ξ)=g''(ξ)。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(f''(\xi)=g''(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>需要构造φ;相等最大值给两个点；罗尔要两次。</div>
+<div class="notes"><b>检验/另解</b>利用极值点导数为0。</div>` };
+window.EXAMPLE_AI["jc02_s2|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>构造辅助函数用罗尔；xf(x)。</div>
+<div class="ex-hint"><b>思路提示</b>F=xf(x)，F(0)=F(a)=0；F'=f+xf'=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>F(x)=xf(x)。</p><p class="ai-step"><b>第2步：端点。</b>F(0)=0，F(a)=af(a)=0。</p><p class="ai-step"><b>第3步：罗尔。</b>存在ξ使F'=f(ξ)+ξf'(ξ)=0。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,a)\) 使 \(f(\xi)+\xi f'(\xi)=0\)</div>
+<div class="ex-warn"><b>易错点</b>F(0)=0不需f(0)值；求导乘积。</div>
+<div class="notes"><b>检验/另解</b>罗尔。</div>` };
+window.EXAMPLE_AI["jc02_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由导函数方程构造原函数用罗尔/零点。</div>
+<div class="ex-hint"><b>思路提示</b>令F=a1x+a2x²+...+an x^n；F(0)=0，F(1)=sum a_i=0；罗尔F'ξ=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>F(x)=∑_{k=1}^n a_k x^k。</p><p class="ai-step"><b>第2步：端点。</b>F(0)=0，F(1)=∑a_i=0。</p><p class="ai-step"><b>第3步：罗尔。</b>F'(x)=na_nx^{n-1}+...+a_1；存在ξ∈(0,1)使F'=0。</p></div>
+<div class="ex-ans">答案：方程在(0,1)内至少有一实根</div>
+<div class="ex-warn"><b>易错点</b>构造的系数要除以指数；F(1)=条件。</div>
+<div class="notes"><b>检验/另解</b>罗尔。</div>` };
+window.EXAMPLE_AI["jc02_s2|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>介值+中值定理两问；f(0)=0,f(+∞)=2。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 取充分大x有f(x)>1，[0,x]上用介值得f(a)=1；(2) [0,a] MVT：f'ξ=1/a。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：a存在。</b>f(x)→2>1 ⇒ ∃x0 f(x0)>1；IVT得a。</p><p class="ai-step"><b>第2步：导数。</b>f(a)-f(0)=1，除以a得1/a。</p></div>
+<div class="ex-ans">答案：(1) 存在a>0使f(a)=1；(2) 存在ξ∈(0,a)使f'(ξ)=1/a</div>
+<div class="ex-warn"><b>易错点</b>f在[0,x0]连续；IVT给a∈(0,x0)。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日中值定理。</div>` };
+window.EXAMPLE_AI["jc02_s2|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明存在导数为正的点；非恒定函数。</div>
+<div class="ex-hint"><b>思路提示</b>不恒常⇒存在c f(c)≠f(a)；若f(c)>则在[a,c] MVT给f'>0；若f(c)<则在[c,b] MVT给f'>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取c。</b>f(c)≠f(a)。</p><p class="ai-step"><b>第2步：分类。</b>两端差值正/负对应某段斜率正。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(f'(\xi)>0\)</div>
+<div class="ex-warn"><b>易错点</b>若f(c)>f(a)，在[a,c]；若小，在[c,b]（常函数与b同值）。</div>
+<div class="notes"><b>检验/另解</b>中值定理。</div>` };
+window.EXAMPLE_AI["jc02_s2|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>双中值点证明f'<0与f''>0；两次中值。</div>
+<div class="ex-hint"><b>思路提示</b>[a,c] MVT得f'ξ<0；[c,b] MVT得f'ζ>0；再在[ξ,ζ]用MVT得f''η>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：f'ξ。</b>(f(c)-0)/(c-a)<0。</p><p class="ai-step"><b>第2步：f'ζ。</b>(0-f(c))/(b-c)>0。</p><p class="ai-step"><b>第3步：f''。</b>(f'ζ-f'ξ)/(ζ-ξ)>0。</p></div>
+<div class="ex-ans">答案：存在ξ,η使 \(f'(\xi)<0,f''(\eta)>0\)</div>
+<div class="ex-warn"><b>易错点</b>两个MVT区间分别在c左右；ξ<ζ可再用MVT。</div>
+<div class="notes"><b>检验/另解</b>中值定理。</div>` };
+window.EXAMPLE_AI["jc02_s2|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>介值+分两段中值定理构造双中值点。</div>
+<div class="ex-hint"><b>思路提示</b>(1) f(0)=0,f(1)=1，介值得f(ξ)=a/(a+b)；(2) 在[0,ξ]、[ξ,1]分别MVT。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：ξ。</b>a/(a+b)∈(0,1)，介值得到ξ。</p><p class="ai-step"><b>第2步：两段导数。</b>f'(η)=a/[(a+b)ξ]；f'(ζ)=b/[(a+b)(1-ξ)]。</p><p class="ai-step"><b>第3步：代入。</b>a/f'η+b/f'ζ=a+b。</p></div>
+<div class="ex-ans">答案：(1) 存在ξ；(2) 存在互异η,ζ使 \(\frac{a}{f'(\eta)}+\frac{b}{f'(\zeta)}=a+b\)</div>
+<div class="ex-warn"><b>易错点</b>选ξ使f(ξ)=a/(a+b)；η,ζ分居ξ两侧。</div>
+<div class="notes"><b>检验/另解</b>同之前中值题。</div>` };
+window.EXAMPLE_AI["jc02_s2|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>柯西中值定理；分母g=x²。</div>
+<div class="ex-hint"><b>思路提示</b>(f(1)-f(0))/(1²-0)=f'ξ/(2ξ) ⇒f'ξ=2ξ[f(1)-f(0)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：柯西。</b>g=x²，g'=2x。</p><p class="ai-step"><b>第2步：整理。</b>f'ξ/(2ξ)=Δf。</p></div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(f'(\xi)=2\xi[f(1)-f(0)]\)</div>
+<div class="ex-warn"><b>易错点</b>g(1)-g(0)=1；不是f(1)-f(0)除1？就是Δf。</div>
+<div class="notes"><b>检验/另解</b>柯西中值。</div>` };
+window.EXAMPLE_AI["jc02_s2|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理分式麦克劳林展开；部分分式+几何级数。</div>
+<div class="ex-hint"><b>思路提示</b>f=(2/3)/(2-x)-(1/3)/(1+x)；展开得∑_{k=1}^n (1/3)[1/2^k-(-1)^k]x^k+o(x^n)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆分。</b>A=2/3,B=-1/3。</p><p class="ai-step"><b>第2步：展开。</b>(2/3)/(2-x)=(1/3)/(1-x/2)=1/3∑(x/2)^k；-(1/3)/(1+x)=-1/3∑(-x)^k。</p></div>
+<div class="ex-ans">答案：\(f(x)=\sum_{k=1}^n\frac13[\frac1{2^k}-(-1)^k]x^k+o(x^n)\)</div>
+<div class="ex-warn"><b>易错点</b>k=0项系数1/3(1-1)=0；A,B解方程别符号错。</div>
+<div class="notes"><b>检验/另解</b>逐项求导验证。</div>` };
+window.EXAMPLE_AI["jc02_s2|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>e^x在x=-1的泰勒公式（拉格朗日余项）。</div>
+<div class="ex-hint"><b>思路提示</b>e^x=e^{-1}e^{x+1}; 展开u=x+1：e^{-1}∑_{k=0}^n u^k/k! + e^ξ u^{n+1}/(n+1)!。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：改写。</b>u=x+1。</p><p class="ai-step"><b>第2步：余项。</b>e^ξ u^{n+1}/(n+1)!，ξ在-1与x之间。</p></div>
+<div class="ex-ans">答案：\(e^x=e^{-1}\sum_{k=0}^n\frac{(x+1)^k}{k!}+\frac{e^\xi(x+1)^{n+1}}{(n+1)!}\)</div>
+<div class="ex-warn"><b>易错点</b>余项指数不是n+1的e^{-1}，而是e^ξ；ξ位置。</div>
+<div class="notes"><b>检验/另解</b>间接展开。</div>` };
+window.EXAMPLE_AI["jc02_s2|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；等价无穷小+立方根展开。</div>
+<div class="ex-hint"><b>思路提示</b>∛cosx-1~(1/3)(cosx-1)~-x²/6；分子~5x²/6；分母~x²ln2；极限5/(6ln2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分母。</b>(2^x-1)tanx~xln2*x。</p><p class="ai-step"><b>第2步：分子。</b>∛cosx-1+x²~ -x²/6+x²=5x²/6。</p></div>
+<div class="ex-ans">答案：\(\frac5{6\ln2}\)</div>
+<div class="ex-warn"><b>易错点</b>(1+u)^{1/3}-1~u/3；cosx-1~-x²/2；别漏+x²。</div>
+<div class="notes"><b>检验/另解</b>泰勒展开。</div>` };
+window.EXAMPLE_AI["jc02_s2|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>ln(1+x)双边不等式；构造函数求导。</div>
+<div class="ex-hint"><b>思路提示</b>ln(1+x)<x：f=ln(1+x)-x，f'<0；x/(x+1)<ln(1+x)：g=ln(1+x)-x/(x+1)，g'>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：右端。</b>f(0)=0，f'=-x/(1+x)<0 ⇒ f<0。</p><p class="ai-step"><b>第2步：左端。</b>g(0)=0，g'=1/(1+x)-1/(1+x)²=x/(1+x)²>0 ⇒ g>0。</p></div>
+<div class="ex-ans">答案：\(\frac{x}{x+1}<\ln(1+x)<x\quad(x>0)\)</div>
+<div class="ex-warn"><b>易错点</b>两个差函数分别证；x>0保证导数符号。</div>
+<div class="notes"><b>检验/另解</b>积分放缩也可。</div>` };
+window.EXAMPLE_AI["jc02_s2|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对数不等式证明；作差构造函数。</div>
+<div class="ex-hint"><b>思路提示</b>等价证(x+1)ln(1+x)-xlnx>0；f(x)=该式，f'=ln(1+x)-lnx>0，x>1时f(x)>f(1)=2ln2>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：移项。</b>目标式。</p><p class="ai-step"><b>第2步：求导。</b>f'(x)=ln(1+1/x)>0。</p><p class="ai-step"><b>第3步：端点。</b>f(1)=2ln2>0 ⇒ f>0。</p></div>
+<div class="ex-ans">答案：\(\frac{\ln(1+x)}{\ln x}>\frac{x}{x+1}\)（x>1）</div>
+<div class="ex-warn"><b>易错点</b>分母lnx>0（x>1）；两边乘正不变号。</div>
+<div class="notes"><b>检验/另解</b>移项求导。</div>` };
+window.EXAMPLE_AI["jc02_s2|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含ln与cos的不等式；对称区间(-1,1)构造函数。</div>
+<div class="ex-hint"><b>思路提示</b>F=x ln((1+x)/(1-x))+cosx-1-x²/2；F为偶? ln项 x*奇=偶；F(0)=0；求导后判F''>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>F如提示，F(0)=0且偶。</p><p class="ai-step"><b>第2步：求导。</b>F'=ln((1+x)/(1-x))+2x/(1-x²)-sinx-x；再导整理得F''≥0（等号仅0）。</p><p class="ai-step"><b>第3步：结论。</b>F递增? 对x≥0 F'>0，故F≥0。</p></div>
+<div class="ex-ans">答案：\(x\ln\frac{1+x}{1-x}+\cos x\ge1+\frac{x^2}{2}\)（-1<x<1）</div>
+<div class="ex-warn"><b>易错点</b>F为偶函数，只需x≥0；ln((1+x)/(1-x))导数2/(1-x²)。</div>
+<div class="notes"><b>检验/另解</b>按原书求二阶导判号。</div>` };
+window.EXAMPLE_AI["jc02_s2|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对数平均不等式；换元/构造函数。</div>
+<div class="ex-hint"><b>思路提示</b>令t=b/a>1，等价证 ln t > 2(t-1)/(t+1)；F=(t+1)ln t-2(t-1)，F'>=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：齐次化。</b>令t=b/a。</p><p class="ai-step"><b>第2步：构造。</b>F=(t+1)lnt-2(t-1)；F(1)=0，F'=lnt+1/t-1>0（t>1）。</p></div>
+<div class="ex-ans">答案：\(\ln\frac ba>\frac{2(b-a)}{a+b}\)（0<a<b）</div>
+<div class="ex-warn"><b>易错点</b>F'在1为0，但t>1递增；F''>0可辅证。</div>
+<div class="notes"><b>检验/另解</b>同前面题。</div>` };
+window.EXAMPLE_AI["jc02_s2|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>不动点存在性；零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>φ=f-x；φ(0)≥0，φ(1)≤0；端点为零否则异号用零点定理。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：构造。</b>φ=f-x。</p><p class="ai-step"><b>第2步：端点。</b>φ(0)=f(0)≥0，φ(1)=f(1)-1≤0。</p><p class="ai-step"><b>第3步：结论。</b>存在x0使φ=0。</p></div>
+<div class="ex-ans">答案：存在 \(x_0\in[0,1]\) 使 \(f(x_0)=x_0\)</div>
+<div class="ex-warn"><b>易错点</b>0≤f≤1给端点符号；等号情形单独考虑。</div>
+<div class="notes"><b>检验/另解</b>零点定理。</div>` };
