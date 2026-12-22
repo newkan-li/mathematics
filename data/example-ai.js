@@ -2257,3 +2257,225 @@ window.EXAMPLE_AI["la02_s0|例2.28"] = { html: String.raw`
 <div class="ex-ans">答案：B（\(P_1P_2A^{-1}\)）</div>
 <div class="ex-warn"><b>易错点</b>列变换是右乘初等矩阵；取逆时顺序反转；交换矩阵的逆是自身，加 \(-1\) 倍的初等矩阵逆是加 \(+1\) 倍。</div>
 <div class="notes"><b>检验/另解</b>用 \(B^{-1}B=E\) 代入 \(B=AP_3P_1\) 验证。</div>` };
+/* 第十二批人工精讲 */
+window.EXAMPLE_AI["la01_s0|例1.24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂等矩阵 \(A^2=A\) 且 \(A\ne E\)，证明 \(|A|=0\)；反证/秩/零空间三法。</div>
+<div class="ex-hint"><b>思路提示</b>反设可逆，左乘 \(A^{-1}\) 推出 \(A=E\)；或用 \(A(A-E)=0\) 得秩不等式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：反证。</b>若 \(|A|\ne0\)，则 \(A^{-1}\) 存在；由 \(A^2=A\) 左乘 \(A^{-1}\) 得 \(A=E\)，矛盾。</p>
+<p class="ai-step"><b>第2步：备选。</b>\(A(A-E)=0\Rightarrow r(A)+r(A-E)\le n\)；因 \(A\ne E\)，\(r(A-E)\ge1\)，故 \(r(A)<n\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(r(A)<n\Rightarrow|A|=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(|A|=0\)</div>
+<div class="ex-warn"><b>易错点</b>不要漏用 \(A\ne E\)；\(A^2=A\) 的非零幂等矩阵必不可逆除非为单位阵。</div>
+<div class="notes"><b>检验/另解</b>\(A-E\ne0\) 的列向量给出 \(Ax=0\) 的非零解。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>Householder 型矩阵 \(A=E-\zeta\zeta^T\)，\(\zeta^T\zeta=1\)，证明 \(|A|=0\)。</div>
+<div class="ex-hint"><b>思路提示</b>证明 \(\zeta\) 是 \(A\) 的零特征向量：\(A\zeta=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：作用。</b>\(A\zeta=(E-\zeta\zeta^T)\zeta=\zeta-\zeta(\zeta^T\zeta)=\zeta-\zeta=0\)。</p>
+<p class="ai-step"><b>第2步：特征值。</b>\(\zeta\ne0\)，故 \(\lambda=0\) 是特征值。</p>
+<p class="ai-step"><b>第3步：结论。</b>存在零特征值 \(\Rightarrow |A|=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(|A|=0\)</div>
+<div class="ex-warn"><b>易错点</b>\(\zeta\zeta^T\) 是矩阵，\(\zeta^T\zeta=1\) 是数；作用在 \(\zeta\) 上才能约成 1。</div>
+<div class="notes"><b>检验/另解</b>\(\zeta\zeta^T\) 特征值 1,0,0，故 \(E-\zeta\zeta^T\) 特征值 0,1,1。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正交矩阵 \(AA^T=E\) 且 \(|A|<0\)，证明 \(|A+E|=0\)。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(E=AA^T\) 代入 \(|A+E|\)，提公因式并用转置行列式相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>\(|A+E|=|A+AA^T|=|A(E+A^T)|\)。</p>
+<p class="ai-step"><b>第2步：转置。</b>\(|E+A^T|=|(E+A)^T|=|E+A|\)，故 \(|A+E|=|A||E+A|\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\((1-|A|)|A+E|=0\)；因 \(|A|<0\)，\(1-|A|>0\)，故 \(|A+E|=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(|A+E|=0\)</div>
+<div class="ex-warn"><b>易错点</b>不要把 \(|A(E+A^T)|\) 写成 \(|A|+|E+A^T|\)，行列式对乘积可拆，对加法不可拆。</div>
+<div class="notes"><b>检验/另解</b>\(AA^T=E\Rightarrow |A|=\pm1\)，条件 \(|A|<0\) 得 \(|A|=-1\)，故 \(1-|A|=2\)。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(A^*=A^T\) 且 \(A\ne0\)，证明 \(A\) 可逆；用代数余子式与按行展开。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(A^*=A^T\) 得到 \(A_{ij}=a_{ij}\)；按某行展开 \(|A|=\sum a_{ij}A_{ij}=\sum a_{ij}^2>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：元素对应。</b>\(A^*=A^T\Rightarrow A_{ij}=a_{ij}\)（伴随即代数余子式转置）。</p>
+<p class="ai-step"><b>第2步：展开。</b>按第 i 行展开 \(|A|=\sum_j a_{ij}A_{ij}=\sum_j a_{ij}^2\)。</p>
+<p class="ai-step"><b>第3步：非零。</b>\(A\ne0\) 故某 \(a_{ij}\ne0\)，从而 \(|A|>0\ne0\)。</p>
+</div>
+<div class="ex-ans">答案：\(|A|\ne0\)，即 \(A\) 可逆</div>
+<div class="ex-warn"><b>易错点</b>注意 \(A^*\) 与 \(A^T\) 元素位置对应关系；若 \(A\ne0\) 至少有一个平方项为正。</div>
+<div class="notes"><b>检验/另解</b>这是“\(A^*=A^T\Rightarrow |A|\ge0\)”的典型结论。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>代数余子式的线性组合；用“异行展开为零”或构造新行列式。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 系数 1,2,3,4 正好等于第 1 列元素，\(A_{1j}\) 与 \(a_{1j}\) 相乘求和但行不同，按第1列展开为 0；(2) 构造第三行为 (1,2,0,1) 的行列式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：异行展开。</b>\(A_{12}+2A_{22}+3A_{32}+4A_{42}=\sum_i a_{i1}A_{i2}=0\)，因第2列元素替换为第1列后两列成比例。</p>
+<p class="ai-step"><b>第2步：构造行列式。</b>\(A_{31}+2A_{32}+A_{34}\) 等于把第3行换成 \((1,2,0,1)\) 后的行列式。</p>
+<p class="ai-step"><b>第3步：计算。</b>该行列式值为 96。</p>
+</div>
+<div class="ex-ans">答案：(1) 0；(2) 96</div>
+<div class="ex-warn"><b>易错点</b>注意是 \(A_{31}+2A_{32}+A_{34}\)，中间缺第3列项，所以构造行是 (1,2,0,1)。</div>
+<div class="notes"><b>检验/另解</b>直接算各代数余子式相加也为 96。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求第4行各元素余子式之和；区分余子式 \(M_{ij}\) 与代数余子式 \(A_{ij}\) 的符号。</div>
+<div class="ex-hint"><b>思路提示</b>\(M_{4j}=(-1)^{4+j}A_{4j}\)；或直接算四个三阶余子式再相加。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：逐个余子式。</b>按定义划去第4行和第 j 列，得四个三阶行列式。</p>
+<p class="ai-step"><b>第2步：计算。</b>四项分别算得并相加。</p>
+<p class="ai-step"><b>第3步：结果。</b>余子式之和为 \(-28\)。</p>
+</div>
+<div class="ex-ans">答案：\(-28\)</div>
+<div class="ex-warn"><b>易错点</b>余子式不带 \((-1)^{i+j}\) 符号，代数余子式才带；不要混成代数余子式之和。</div>
+<div class="notes"><b>检验/另解</b>转成才计算 \(M_{4j}=(-1)^j A_{4j}\)，求和再核对。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等列变换与右乘初等矩阵；求组合变换矩阵 \(Q\)。</div>
+<div class="ex-hint"><b>思路提示</b>先交换1、2列（右乘 \(P_{12}\)），再把第2列加到第3列（右乘 \(E_{23}(1)\)），故 \(Q=P_{12}E_{23}(1)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：交换列。</b>\(P_{12}=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：加列。</b>第2列加到第3列对应 \(E_{23}(1)=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：相乘。</b>\(Q=P_{12}E_{23}(1)=\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\(\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}\)）</div>
+<div class="ex-warn"><b>易错点</b>列变换是右乘，变换顺序从左到右对应矩阵从右到左？本题先 \(P_{12}\) 再 \(E_{23}\)，故 \(Q=P_{12}E_{23}\)（右乘顺序为左乘到右）。</div>
+<div class="notes"><b>检验/另解</b>用具体 A 测试两次列变换结果。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>行交换对伴随矩阵的影响；用 \(B=E_{12}A\)、\(B^*=|B|B^{-1}\) 推导。</div>
+<div class="ex-hint"><b>思路提示</b>\(B=E_{12}A\)，故 \(B^{-1}=A^{-1}E_{12}\)；\(|B|=-|A|\)，代入伴随定义。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：表示。</b>\(B=E_{12}A\)，\(E_{12}^{-1}=E_{12}\)。</p>
+<p class="ai-step"><b>第2步：逆。</b>\(B^{-1}=A^{-1}E_{12}\)。</p>
+<p class="ai-step"><b>第3步：伴随。</b>\(B^*=|B|B^{-1}=(-|A|)A^{-1}E_{12}=-A^*E_{12}\)。右乘 \(E_{12}\) 即交换 \(A^*\) 的第1、2列，故交换 \(A^*\) 的两列得到 \(-B^*\)，选 C。</p>
+</div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>交换行行列式变号；\(A^*E_{12}\) 是交换列，不是交换行；注意负号。</div>
+<div class="notes"><b>检验/另解</b>取二阶具体矩阵验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等矩阵幂与特殊矩阵乘法；先化简幂，再右乘交换矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>\(L=I+2E_{32}\)，且 \((2E_{32})^2=0\)，所以 \(L^{2000}=I+4000E_{32}\)；\(P^2=I\Rightarrow P^{2001}=P\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：左块幂。</b>\(L^{2000}=\begin{pmatrix}1&0&0\\0&1&0\\0&4000&1\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：右乘 P。</b>中间矩阵右乘 \(P\)（交换1、3列）得 \(\begin{pmatrix}3&2&1\\4&3&2\\5&4&3\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：左乘。</b>用 \(L^{2000}\) 左乘，第三行变为 \(4000\cdot\)第二行+原第三行：\((16005,12004,8003)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}3&2&1\\4&3&2\\16005&12004&8003\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(LY\) 是行变换：第三行加上 4000 倍第二行；\(P^{2001}=P\) 因为 \(P^2=I\)。</div>
+<div class="notes"><b>检验/另解</b>检查 \(L^{2000}\) 的幂零项 \(N^2=0\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵等价与秩；等价只保持秩，不保持行列式值/符号。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\sim B\Leftrightarrow r(A)=r(B)\)；满秩方阵行列式非零，降秩行列式为零。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排除 A、B。</b>等价可由数乘行得到，行列式可差任意非零倍数，不一定相等或相反。</p>
+<p class="ai-step"><b>第2步：排除 C。</b>\(|A|\ne0\Rightarrow r(A)=n\)，等价则 \(r(B)=n\)，故 \(|B|\ne0\)，不是 0。</p>
+<p class="ai-step"><b>第3步：确认 D。</b>\(|A|=0\Rightarrow r(A)<n\)，等价则 \(r(B)<n\Rightarrow|B|=0\)。</p>
+</div>
+<div class="ex-ans">答案：D（当 \(|A|=0\) 时 \(|B|=0\)）</div>
+<div class="ex-warn"><b>易错点</b>等价、相似、合同不同；等价只看秩，不要用相似/合同的性质硬套。</div>
+<div class="notes"><b>检验/另解</b>初等变换不改变秩是核心。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>解矩阵方程 \(X=XA+B\)；移项为 \(X(E-A)=B\)，右乘逆矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>\(X(E-A)=B\Rightarrow X=B(E-A)^{-1}\)；注意 \(X\) 在左，逆矩阵乘在右边。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：移项。</b>\(X-XA=B\Rightarrow X(E-A)=B\)。</p>
+<p class="ai-step"><b>第2步：求逆。</b>\(E-A=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}\)，其逆为自身。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(X=B(E-A)^{-1}=\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&-1\\-1&0\end{pmatrix}=\begin{pmatrix}-2&-1\\-4&-3\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}-2&-1\\-4&-3\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(X\) 在左，所以逆矩阵必须右乘；矩阵乘法不可交换，不能写成 \((E-A)^{-1}B\)。</div>
+<div class="notes"><b>检验/另解</b>代回 \(X=XA+B\) 验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程因式分解求 \(X\)；把方程整理成 \(PXQ=E\)。</div>
+<div class="ex-hint"><b>思路提示</b>按组提取：\(AXA-BXA+AXB-BXB=(A-B)X(A+B)=E\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：整理。</b>\(AXA-BXA+AXB-BXB=E\)。</p>
+<p class="ai-step"><b>第2步：因式分解。</b>\((A-B)XA+(A-B)XB=(A-B)X(A+B)=E\)。</p>
+<p class="ai-step"><b>第3步：求 X。</b>左边乘积等于 E，故 \(A-B,A+B\) 可逆，左乘 \((A-B)^{-1}\)、右乘 \((A+B)^{-1}\)，得 \(X=(A-B)^{-1}(A+B)^{-1}\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\((A-B)^{-1}(A+B)^{-1}\)）</div>
+<div class="ex-warn"><b>易错点</b>提取后要检查左右因式顺序：\((A-B)X(A+B)\)；求逆后顺序保持左逆在左。</div>
+<div class="notes"><b>检验/另解</b>代回原方程验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知伴随矩阵和矩阵方程求 \(B\)；先求 \(|A|\)，再化方程并用 \(A^*\) 消去 \(A\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(|A^*|=|A|^{n-1}\)，这里 \(n=4\)；方程右乘 A 得 \((A-E)B=3A\)，再左乘 \(A^*\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(|A|\)。</b>\(|A^*|=8=|A|^3\Rightarrow|A|=2\)。</p>
+<p class="ai-step"><b>第2步：化方程。</b>\(ABA^{-1}=BA^{-1}+3E\)，右乘 A：\(AB=B+3A\Rightarrow(A-E)B=3A\)。</p>
+<p class="ai-step"><b>第3步：消 A。</b>左乘 \(A^*\)：\((2E-A^*)B=6E\)，故 \(B=6(2E-A^*)^{-1}\)，代入矩阵计算得结果。</p>
+</div>
+<div class="ex-ans">答案：按 \(B=6(2E-A^*)^{-1}\) 计算，结果为 \(\begin{pmatrix}6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(|A^*|=|A|^{n-1}\) 中 \(n=4\) 不是 3；左乘 \(A^*\) 后 \(A^*A=|A|E=2E\)。</div>
+<div class="notes"><b>检验/另解</b>求出 B 后回代方程检验。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>解矩阵方程 \(AX=B\) 但 A 不可逆；按列解非齐次线性方程组。</div>
+<div class="ex-hint"><b>思路提示</b>把 X 按列分块，每一列解 \(Ax=b_j\)；对增广矩阵行化简求通解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>对 \((A|B)\) 作初等行变换，得行最简形。</p>
+<p class="ai-step"><b>第2步：按列解。</b>自由未知量取 0 得一个特解，齐次方向为 \((-3,1,0)^T\)。</p>
+<p class="ai-step"><b>第3步：写通解。</b>每一列 \(x=x_p+k(-3,1,0)^T\)，三列参数可分别取 \(k_1,k_2,k_3\)；取参数 0 得 \(X_0=\begin{pmatrix}-1&-7&4\\0&0&0\\1&2&-1\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：按列解 \(Ax=b_j\)，通解含三个自由参数；一个特解为 \(X_0=\begin{pmatrix}-1&-7&4\\0&0&0\\1&2&-1\end{pmatrix}\)（再加零空间列组合）</div>
+<div class="ex-warn"><b>易错点</b>A 不可逆，不能写 \(X=A^{-1}B\)；X 的每一列可独立取不同自由参数。</div>
+<div class="notes"><b>检验/另解</b>把特解代回 \(AX=B\) 验证。</div>` };
+window.EXAMPLE_AI["gs01_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分函数的奇偶性与单调性证明；先化简 \(F(x)=x\int_0^x f(t)dt-2\int_0^x t f(t)dt\)。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 用换元 \(t=-u\) 证明 \(F(-x)=F(x)\)；(2) 求导 \(F'(x)=\int_0^x f(t)dt+x f(x)-2xf(x)=\int_0^x f(t)dt-xf(x)\)，再用积分中值/单调性判断符号。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偶函数。</b>\(F(-x)=\int_0^{-x}(-x-2t)f(t)dt\)，令 \(t=-u\) 并利用 \(f(-u)=f(u)\)，化为 \(F(x)\)。</p>
+<p class="ai-step"><b>第2步：求导。</b>\(F'(x)=\int_0^x f(t)dt-xf(x)\)。</p>
+<p class="ai-step"><b>第3步：判号。</b>若 \(f\) 单调不增，对 \(t\in[0,x]\) 有 \(f(t)\ge f(x)\)（\(x>0\)），故 \(\int_0^x f(t)dt\ge xf(x)\)，即 \(F'(x)\ge0\)；\(x<0\) 类似（注意反向），故 \(F\) 单调不减。</p>
+</div>
+<div class="ex-ans">答案：\(F(x)\) 为偶函数；\(f\) 单调不增时 \(F(x)\) 单调不减</div>
+<div class="ex-warn"><b>易错点</b>求导时 \(x\) 出现在积分上限/被积函数中，要按乘积求导；\(x<0\) 时积分方向与不等式要小心。</div>
+<div class="notes"><b>检验/另解</b>也可用 \(f(t)-f(x)\) 的积分表示判号。</div>` };
+window.EXAMPLE_AI["gs01_s2|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数极限化为函数 \(f(x)\)，再找间断点并分类；用 \(1^\infty\) 型重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(\frac{\sin t-\sin x}{\sin x}\to0\)，指数乘以该量趋于 \(\frac{x}{\sin x}\)，故 \(f(x)=e^{x/\sin x}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极限。</b>\(\lim_{t\to x}\left(1+\frac{\sin t-\sin x}{\sin x}\right)^{\frac{x}{\sin t-\sin x}}=e^{x/\sin x}\)（\(x\ne k\pi\)）。</p>
+<p class="ai-step"><b>第2步：间断点。</b>定义域要求 \(\sin x\ne0\)，故 \(x=k\pi\) 均无定义。</p>
+<p class="ai-step"><b>第3步：分类。</b>\(x=0\) 时 \(\lim_{x\to0}e^{x/\sin x}=e\)，为可去间断点；\(x=k\pi(k\ne0)\) 时指数趋于 \(\pm\infty\)，为无穷间断点（第二类）。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=e^{x/\sin x}\)；\(x=0\) 可去，\(x=k\pi(k\ne0)\) 无穷间断点</div>
+<div class="ex-warn"><b>易错点</b>指数是 \(x/(\sin t-\sin x)\)，先凑 \((1+u)^{1/u}\to e\)；不要漏掉 \(t\to x\) 后极限为 \(x/\sin x\)。</div>
+<div class="notes"><b>检验/另解</b>用 \(\ln f\) 处理也可。</div>` };
+window.EXAMPLE_AI["gs01_s2|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(n\) 的极限定义分段函数，求分段点处间断点类型；按 \(|x|<1,>1,=1\) 分类。</div>
+<div class="ex-hint"><b>思路提示</b>\(x^{2n}\to0\)（\(|x|<1\)）、\(\to+\infty\)（\(|x|>1\)）；化简 \(f(x)=\lim \frac{x^{2n+2}-1}{x^{2n}+1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分段。</b>\(f(x)=\begin{cases}-1,&0<|x|<1,\\x^2,&|x|>1,\\0,&|x|=1.\end{cases}\)，且 \(x=0\) 无定义。</p>
+<p class="ai-step"><b>第2步：x=0。</b>\(\lim_{x\to0}f(x)=-1\)，可去间断点。</p>
+<p class="ai-step"><b>第3步：x=±1。</b>\(f(1^-)=-1,f(1^+)=1\)，跳跃；由偶函数 \(x=-1\) 也跳跃。</p>
+</div>
+<div class="ex-ans">答案：\(x=0\) 可去间断点；\(x=\pm1\) 跳跃间断点</div>
+<div class="ex-warn"><b>易错点</b>当 \(x=1\) 时 \(x^{2n}=1\) 得 \(f=0\)，与左右极限都不同；不要漏掉 \(x=-1\)。</div>
+<div class="notes"><b>检验/另解</b>画分段函数图象辅助判断。</div>` };
+window.EXAMPLE_AI["gs02_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(f\) 可导，判断 \(|f(x)|\) 在 \(x=a\) 不可导的充分条件；用定义或排除法。</div>
+<div class="ex-hint"><b>思路提示</b>若 \(f(a)=0,f'(a)\ne0\)，则左右导数异号；若 \(f(a)\ne0\)，局部符号不变，可导性同 \(f\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：B 正确。</b>\(f(a)=0,f'(a)\ne0\) 时，\(\lim_{x\to a}\frac{|f(x)|-|f(a)|}{x-a}=\lim\frac{|f(x)|}{x-a}\) 左右极限分别为 \(\pm|f'(a)|\)，不相等，故不可导。</p>
+<p class="ai-step"><b>第2步：A 错。</b>如 \(f(x)=(x-a)^2\)，\(f(a)=f'(a)=0\) 但 \(|f|=(x-a)^2\) 可导。</p>
+<p class="ai-step"><b>第3步：C、D 错。</b>\(f(a)>0\) 或 \(<0\) 时局部 \(|f|=\pm f\) 可导。</p>
+</div>
+<div class="ex-ans">答案：B（\(f(a)=0\) 且 \(f'(a)\ne0\)）</div>
+<div class="ex-warn"><b>易错点</b>关键是 \(f(a)=0\) 且导数非零，绝对值在零点“折”出尖点；仅 \(f(a)=0\) 不够。</div>
+<div class="notes"><b>检验/另解</b>画 \(y=f\) 过 x 轴且斜率非零的图象，翻折后出现尖点。</div>` };
+window.EXAMPLE_AI["gs02_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极限定义的分段函数 \(f=\lim\sqrt[n]{1+|x|^{3n}}\)，判断不可导点个数。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(\sqrt[n]{a^n+b^n}\) 型极限，比较 \(1\) 与 \(|x|^3\) 的大小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 f。</b>\(f(x)=\begin{cases}1,&|x|\le1,\\|x|^3,&|x|>1.\end{cases}\)</p>
+<p class="ai-step"><b>第2步：偶性。</b>\(f\) 为偶函数，只需看 \(x=1\)。</p>
+<p class="ai-step"><b>第3步：左右导数。</b>\(f'_-(1)=0,f'_+(1)=3\)，不相等，故 \(x=1\) 不可导；\(x=-1\) 也不可导。共两个，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（恰有两个不可导点）</div>
+<div class="ex-warn"><b>易错点</b>分段点 \(x=1\) 处两段都为 1 连续，但左右斜率不同；不要漏负半轴对称点。</div>
+<div class="notes"><b>检验/另解</b>画图：\(|x|\le1\) 水平线，外侧三次曲线。</div>` };
+window.EXAMPLE_AI["gs02_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含可去定义点的分段函数连续与可导性；确定 \(a\) 并证明 \(g'\) 连续。</div>
+<div class="ex-hint"><b>思路提示</b>连续要求 \(\lim_{x\to0}\frac{f(x)-f(0)}{x}=f'(0)\)；求导后用二阶可导与洛必达/泰勒证明 \(g'\) 在 0 连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：连续性。</b>\(\lim_{x\to0}\frac{f(x)}{x}=\frac{f(x)-f(0)}{x}\to f'(0)\)，故 \(a=f'(0)\)。</p>
+<p class="ai-step"><b>第2步：x≠0 导数。</b>\(g'(x)=\frac{xf'(x)-f(x)}{x^2}\)。</p>
+<p class="ai-step"><b>第3步：x=0 导数。</b>\(g'(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x}=\lim\frac{f(x)/x-f'(0)}{x}=\frac{f''(0)}2\)（用二阶导数定义/洛必达）。</p>
+<p class="ai-step"><b>第4步：连续性。</b>当 \(x\to0\)，用泰勒 \(f(x)=f'(0)x+\frac12f''(0)x^2+o(x^2)\) 得 \(g'(x)\to f''(0)/2=g'(0)\)，故 \(g'\) 连续。</p>
+</div>
+<div class="ex-ans">答案：(1) \(a=f'(0)\)；(2) \(g'(0)=\frac{f''(0)}2\)，且 \(g'\) 在 \(\mathbb R\) 连续</div>
+<div class="ex-warn"><b>易错点</b>\(g(0)=a=f'(0)\) 不是 \(f(0)/0\)；求 \(g'(0)\) 必须用导数定义，不能直接代入 \(x=0\) 的分式。</div>
+<div class="notes"><b>检验/另解</b>也可用洛必达法则求 \(x\to0\) 时 \(g'(x)\) 的极限。</div>` };
