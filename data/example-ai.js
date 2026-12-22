@@ -1754,16 +1754,16 @@ window.EXAMPLE_AI["la05_s0|例5.27"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>\(\Lambda\) 的对角元顺序必须与 \(P\) 的列顺序一一对应；不要写成 \(PAP^{-1}\)。</div>
 <div class="notes"><b>检验/另解</b>验证 \(A\alpha_i=i\alpha_i\)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.28"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>由方程组无穷多解求参数，再由特征值和特征向量反求矩阵 \(A\) 与高次幂。</div>
-<div class="ex-hint"><b>思路提示</b>先对增广矩阵化阶梯形，令 \(r(A)=r(\bar A)<3\) 求 \(a\)；再用 \(A=P\Lambda P^{-1}\) 求 \(A\)，\(A^{100}=P\Lambda^{100}P^{-1}\)。</div>
+<div class="ex-type"><b>题型判断</b>由方程组无穷多解与特征向量求矩阵A及高次幂；用相似对角化。</div>
+<div class="ex-hint"><b>思路提示</b>行化简得 a=-1 或0；a=-1时三特征向量线性相关不合；a=0时特征向量α1=(1,0,-1),α2=(-2,-1,1),α3=(0,3,2)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：方程组。</b>行化简得含 \(a\) 的阶梯形，令秩小于 3 确定参数 \(a\)。</p>
-<p class="ai-step"><b>第2步：构造矩阵。</b>特征向量按列组成 \(P\)，特征值 \(1,-1,0\) 组成 \(\Lambda\)，得 \(A=P\Lambda P^{-1}\)。</p>
-<p class="ai-step"><b>第3步：高次幂。</b>\(A^{100}=P\operatorname{diag}(1,1,0)P^{-1}\)（因为 \((-1)^{100}=1,0^{100}=0\)）。</p>
+<p class="ai-step"><b>第1步：求a。</b>行化简得无穷多解条件 a=0 或 -1；检验 a=-1 时α组相关，舍；故 a=0。</p>
+<p class="ai-step"><b>第2步：求A。</b>以α1,α2,α3为列组成P，\(A=P\,diag(1,-1,0)P^{-1}=\begin{pmatrix}-11&8&-12\\-3&2&-3\\8&-6&9\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：A^100。</b>\(A^{100}=P\,diag(1,1,0)P^{-1}=\begin{pmatrix}1&0&0\\3&-2&3\\2&-2&3\end{pmatrix}\)。</p>
 </div>
-<div class="ex-ans">答案：先由无穷多解求 \(a\)；再用 \(A=P\Lambda P^{-1}\)、\(A^{100}=P\Lambda^{100}P^{-1}\)</div>
-<div class="ex-warn"><b>易错点</b>0 的 100 次方为 0；负特征值 \(-1\) 的偶数次方为 1；\(P\) 的列顺序和 \(\Lambda\) 对应。</div>
-<div class="notes"><b>检验/另解</b>验证 \(A\alpha_i=\lambda_i\alpha_i\)。</div>` };
+<div class="ex-ans">答案：a=0；\(A=\begin{pmatrix}-11&8&-12\\-3&2&-3\\8&-6&9\end{pmatrix}\)；\(A^{100}=\begin{pmatrix}1&0&0\\3&-2&3\\2&-2&3\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>a=-1看似可行但特征向量相关，必须排除；A^100 中 (-1)^100=1,0^100=0。</div>
+<div class="notes"><b>检验/另解</b>验算 Aα1=α1, Aα2=-α2, Aα3=0。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.29"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>实对称矩阵 \(A\)、\(r(A)=2\)、\(A^2=A\)，求特征值。</div>
 <div class="ex-hint"><b>思路提示</b>\(A^2=A\Rightarrow\lambda^2=\lambda\Rightarrow\lambda=0\) 或 1；秩 2 说明非零特征值个数为 2（可对角化，因为实对称）。</div>
@@ -1995,16 +1995,16 @@ window.EXAMPLE_AI["la04_s0|例4.24"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>公共解要同时满足两组方程，不能分别取基相加；由(Ⅰ)两式得 x4=x2而不是 x4=-x2。</div>
 <div class="notes"><b>检验/另解</b>代入(Ⅱ)检验向量(-1,1,2,1)满足。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.33"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>矩阵多项式 \(B=f(A)\) 的特征值/特征向量；同一特征向量，特征值作多项式变换。</div>
-<div class="ex-hint"><b>思路提示</b>若 \(A\alpha=\lambda\alpha\)，则 \(B\alpha=f(\lambda)\alpha\)；\(f(\lambda)=\lambda^5-4\lambda^3+1\)。</div>
+<div class="ex-type"><b>题型判断</b>矩阵多项式B=f(A)的特征值与矩阵；实对称矩阵正交对角化。</div>
+<div class="ex-hint"><b>思路提示</b>f(λ)=λ⁵-4λ³+1；f(1)=-2,f(2)=1,f(-2)=1；α1对应B特征值-2；B=I-3P1（P1为α1方向投影）。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：特征向量。</b>\(B\alpha_1=f(1)\alpha_1=(1-4+1)\alpha_1=-2\alpha_1\)，故 \(\alpha_1\) 是 \(B\) 的特征向量（特征值 \(-2\)）。</p>
-<p class="ai-step"><b>第2步：特征值。</b>\(f(1)=-2,f(2)=32-32+1=1,f(-2)=-32+32+1=1\)。\(B\) 的特征值为 \(-2,1,1\)。</p>
-<p class="ai-step"><b>第3步：特征向量与 B。</b>\(B\) 的特征向量与 \(A\) 对应相同；由正交对角化 \(B=Q\operatorname{diag}(-2,1,1)Q^T\)（由 A 的特征向量构造 Q）求 B。</p>
+<p class="ai-step"><b>第1步：特征值。</b>B的特征值为 -2,1,1；α1对应 -2，另外两个特征向量与A的2,-2特征向量相同。</p>
+<p class="ai-step"><b>第2步：B。</b>因B=I-3·(α1α1^T/3)=I-α1α1^T，α1=(1,-1,1)，得 \(B=\begin{pmatrix}0&1&-1\\1&0&1\\-1&1&0\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：验证。</b>Bα1=(-2,2,-2)=-2α1；其余方向特征值1。</p>
 </div>
-<div class="ex-ans">答案：\(B\) 的特征值为 \(-2,1,1\)，\(\alpha_1\) 对应 \(-2\)；按 \(A\) 的特征向量正交单位化求 \(B\)</div>
-<div class="ex-warn"><b>易错点</b>不要直接把 \(A\) 代入 \(A^5-4A^3+E\) 的数值；先做特征值多项式；重特征值 1 对应两个线性无关特征向量。</div>
-<div class="notes"><b>检验/另解</b>\(B\) 是实对称矩阵，故可正交对角化。</div>` };
+<div class="ex-ans">答案：B的特征值为 -2,1,1；\(\alpha_1\) 对应 -2；\(B=\begin{pmatrix}0&1&-1\\1&0&1\\-1&1&0\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接对A数值算B；先做特征值多项式；B由谱分解写为 \(I-\alpha_1\alpha_1^T\)（因α1长度平方3）。</div>
+<div class="notes"><b>检验/另解</b>验证 B 的特征值/对称性。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.34"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>特殊 \(n\) 阶矩阵 \(A=(a-1)I+J\) 求秩；按 \(a\) 分类讨论。</div>
 <div class="ex-hint"><b>思路提示</b>\(J\) 为全 1 矩阵，\(r(J)=1\)，特征值 \(n,0,\dots,0\)；讨论 \((a-1)\) 是否为零以及 \(a+(n-1)\) 是否为零。</div>
@@ -2600,16 +2600,16 @@ window.EXAMPLE_AI["la03_s0|例3.28"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>极大无关组取原矩阵的主元列，不是行化简后矩阵的列；检查 \(\alpha_3\) 可由主元列表示。</div>
 <div class="notes"><b>检验/另解</b>\(\alpha_3\) 是 \(\alpha_1,\alpha_2\) 的线性组合。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.29"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>含参数 4 维向量组相关性；计算行列式判相关，再按参数讨论极大无关组。</div>
-<div class="ex-hint"><b>思路提示</b>\(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)，\(|A|=(a+10)a^3\)；相关 \(\Leftrightarrow |A|=0\Leftrightarrow a=0\) 或 \(a=-10\)。</div>
+<div class="ex-type"><b>题型判断</b>含参数4维向量组相关性、极大无关组及线性表出；用行列式判相关，再按参数化简。</div>
+<div class="ex-hint"><b>思路提示</b>|A|=(a+10)a³；相关 ⇔ a=0 或 a=-10。a=0 时四向量成比例；a=-10 时 α1+α2+α3+α4=0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：行列式。</b>把各列减去第 4 列等变换，得 \(|A|=(a+10)a^3\)。</p>
-<p class="ai-step"><b>第2步：相关参数。</b>\(|A|=0\Rightarrow a=0\) 或 \(a=-10\)。</p>
-<p class="ai-step"><b>第3步：极大无关组。</b>分别把 \(a=0\) 和 \(a=-10\) 代回，行化简取主元列，并把其余列用主元列表出。</p>
+<p class="ai-step"><b>第1步：相关参数。</b>|A|=(a+10)a³=0 ⇒ a=0 或 a=-10。</p>
+<p class="ai-step"><b>第2步：a=0。</b>α1=(1,1,1,1)，α2=2α1，α3=3α1，α4=4α1；极大无关组为 {α1}，其余按此表出。</p>
+<p class="ai-step"><b>第3步：a=-10。</b>α1=-α2-α3-α4；α2,α3,α4 线性无关，构成极大无关组，α1=-α2-α3-α4。</p>
 </div>
-<div class="ex-ans">答案：\(a=0\) 或 \(a=-10\) 时线性相关；再按代入后的行最简形取主元列作极大无关组</div>
-<div class="ex-warn"><b>易错点</b>\(a=0\) 时四列全相同，秩为1；\(a=-10\) 时秩为3；两种情况极大组不同，要分别讨论。</div>
-<div class="notes"><b>检验/另解</b>代回检验对应向量和是否成比例/线性相关。</div>` };
+<div class="ex-ans">答案：a=0 或 a=-10；a=0 时极大组 {α1}，α2=2α1,α3=3α1,α4=4α1；a=-10 时极大组 {α2,α3,α4}，α1=-α2-α3-α4</div>
+<div class="ex-warn"><b>易错点</b>a=-10 时四向量和为零；a=0 时四向量共线；两种情形极大组不同。</div>
+<div class="notes"><b>检验/另解</b>代 a=-10 验证 α1+α2+α3+α4=0。</div>` };
 window.EXAMPLE_AI["la03_s0|例3.30"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>向量组与其扩充组同秩，证明新增向量可由原组表出；用极大无关组。</div>
 <div class="ex-hint"><b>思路提示</b>设 (I) 的极大无关组含 r 个向量，它也是 (II) 中的 r 个线性无关向量，而 (II) 秩也为 r，故它也是 (II) 的极大无关组。</div>
