@@ -1985,16 +1985,16 @@ window.EXAMPLE_AI["la04_s0|例4.23"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>秩相等只说明零空间维数相等，不说明零空间相同；方向不能反。</div>
 <div class="notes"><b>检验/另解</b>用 \(N(A)\subseteq N(B)\Leftrightarrow r(A)\ge r(B)\) 及维数公式。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.24"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>求基础解系及两个齐次方程组的公共解；联立两方程组的系数矩阵求交。</div>
-<div class="ex-hint"><b>思路提示</b>(Ⅰ) 取自由变量 \(x_3,x_4\) 求基础解系；公共解满足两组方程，联立成一个大齐次方程组。</div>
+<div class="ex-type"><b>题型判断</b>求基础解系及两个齐次方程组的公共解；联立系数矩阵求交。</div>
+<div class="ex-hint"><b>思路提示</b>(Ⅰ) 得 x1=-x2,x4=x2，取x3自由；公共解需同时满足两组，联立后解。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：基础解系。</b>\(r(A)=2,n-r=2\)，令 \((x_3,x_4)=(1,0),(0,1)\)，得 \(\xi_1=(0,0,1,0)^T,\xi_2=(-1,1,0,1)^T\)。</p>
-<p class="ai-step"><b>第2步：公共解。</b>把 (Ⅰ)(Ⅱ) 的 4 个方程联立，对系数矩阵行化简，求出新基础解系。</p>
-<p class="ai-step"><b>第3步：结论。</b>若联立方程组的解空间非零，则存在非零公共解；解空间即所有公共解。</p>
+<p class="ai-step"><b>第1步：(Ⅰ)基础解系。</b>x2,x3自由：取(x2,x3)=(0,1)得 ξ1=(0,0,1,0)；取(1,0)得 ξ2=(-1,1,0,1)。</p>
+<p class="ai-step"><b>第2步：联立。</b>由(Ⅰ) x1=-x2,x4=x2；代入(Ⅱ)：第一式 -x2-x2+x3=0⇒x3=2x2；第二式 x2-2x2+x2=0自动成立。</p>
+<p class="ai-step"><b>第3步：公共解。</b>x2=t自由，公共解 \(t(-1,1,2,1)^T\)。</p>
 </div>
-<div class="ex-ans">答案：(Ⅰ) 基础解系：\(\xi_1=(0,0,1,0)^T,\xi_2=(-1,1,0,1)^T\)；公共解由联立两方程组求得</div>
-<div class="ex-warn"><b>易错点</b>求公共解不是分别取两组基础解系再随便相加；必须同时满足两组方程。</div>
-<div class="notes"><b>检验/另解</b>也可将 (Ⅰ) 的通解代入 (Ⅱ) 求参数。</div>` };
+<div class="ex-ans">答案：(Ⅰ)基础解系 ξ1=(0,0,1,0)^T, ξ2=(-1,1,0,1)^T；非零公共解为 \(t(-1,1,2,1)^T\)（t≠0）</div>
+<div class="ex-warn"><b>易错点</b>公共解要同时满足两组方程，不能分别取基相加；由(Ⅰ)两式得 x4=x2而不是 x4=-x2。</div>
+<div class="notes"><b>检验/另解</b>代入(Ⅱ)检验向量(-1,1,2,1)满足。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.33"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>矩阵多项式 \(B=f(A)\) 的特征值/特征向量；同一特征向量，特征值作多项式变换。</div>
 <div class="ex-hint"><b>思路提示</b>若 \(A\alpha=\lambda\alpha\)，则 \(B\alpha=f(\lambda)\alpha\)；\(f(\lambda)=\lambda^5-4\lambda^3+1\)。</div>
@@ -5191,16 +5191,16 @@ window.EXAMPLE_AI["gs03_s1|例3#4"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>关键是构造 h 并利用 0<f'<1 得 h'>0；不能用 f<x 直接比较积分。</div>
 <div class="notes"><b>检验/另解</b>取 f(x)=x/2 验证严格成立。</div>` };
 window.EXAMPLE_AI["gs03_s1|例4#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>分段半圆面积积分；用几何面积求 F 值再比较。</div>
-<div class="ex-hint"><b>思路提示</b>[0,2] 上半径为1的上半圆面积 π/2；[2,3] 下半圆半径1/2面积 -π/8；[-2,0] 下半圆直径2面积 -π/2。</div>
+<div class="ex-type"><b>题型判断</b>由半圆面积求变上限积分值；逐段算有向面积。</div>
+<div class="ex-hint"><b>思路提示</b>f在[0,2]为上半圆(半径1)，面积π/2；[2,3]下半圆(半径1/2)面积-π/8；[-2,0]下半圆(半径1)面积-π/2。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：F(3)。</b>π/2 -π/8=3π/8。</p>
-<p class="ai-step"><b>第2步：F(-2)。</b>= -∫_{-2}^0 f = -(-π/2)=π/2。</p>
-<p class="ai-step"><b>第3步：关系。</b>F(3)=3π/8=3/4 F(-2)。</p>
+<p class="ai-step"><b>第1步：F(3)。</b>\(F(3)=\fracπ2-\fracπ8=\frac{3π}{8}\)。</p>
+<p class="ai-step"><b>第2步：F(-2)。</b>\(F(-2)=-\int_{-2}^0f=-\left(-\fracπ2\right)=\fracπ2\)。</p>
+<p class="ai-step"><b>第3步：关系。</b>\(F(3)=\frac34F(-2)\)。</p>
 </div>
-<div class="ex-ans">答案：\(F(3)=\frac34F(-2)\)（选项按此形式）</div>
-<div class="ex-warn"><b>易错点</b>下半圆积分为负；F(-2) 是0到-2积分，反向变号；注意半径：直径2→r=1，直径1→r=1/2。</div>
-<div class="notes"><b>检验/另解</b>用圆面积公式 πr²/2。</div>` };
+<div class="ex-ans">答案：\(F(3)=\frac34F(-2)\)（选含此关系的选项）</div>
+<div class="ex-warn"><b>易错点</b>下半圆积分带负号；F(-2) 是0到-2积分，反向变号；半径：直径2→1，直径1→1/2。</div>
+<div class="notes"><b>检验/另解</b>用圆面积 \(S=πr²/2\)。</div>` };
 window.EXAMPLE_AI["gs03_s1|例4#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>三角换元定积分；令 x=sin t 化为有理三角。</div>
 <div class="ex-hint"><b>思路提示</b>x=sin t，dx=cos t dt，√(1-x²)=cos t；2-sin²t=1+cos²t；积分 \(-∫d(cos t)/(1+cos²t)\)。</div>
@@ -5324,16 +5324,19 @@ window.EXAMPLE_AI["gs04_s0|例1#1"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>齐次特征根是 -5（不是5）；特解一次多项式系数比较得 6A=5/2。</div>
 <div class="notes"><b>检验/另解</b>代回原差分方程验证。</div>` };
 window.EXAMPLE_AI["gs04_s0|例1#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>一阶微分方程组；逐题识别可分离/齐次/线性/变量代换类型。</div>
-<div class="ex-hint"><b>思路提示</b>(1) 可分离；(2) 令 u=√(y/x) 或齐次；(3) 反解 x(y) 线性；(4) 令 u=x+y；(5) 令 u=tan y 线性；(6) 反解 x(y) 线性。</div>
+<div class="ex-type"><b>题型判断</b>一阶微分方程混合题；逐题识别可分离/线性/变量代换类型。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 可分离；(2) 令 u=√(xy) 注意 (xy)'=2u u'；(3) 反解 x(y) 线性；(4) 令 u=x+y；(5) 令 u=tan y 线性；(6) 反解 x(y) 线性。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：(1)。</b>y'=(1-x)(1+y²)，积分 arctan y=x-x²/2+C。</p>
-<p class="ai-step"><b>第2步：(2)(3)(4)。</b>(2) 令 u=√(y/x)； (3) dx/dy-yx=y³ 线性； (4) u=x+y：u'=1+cos u。</p>
-<p class="ai-step"><b>第3步：(5)(6)。</b>(5) u=tan y：u'+x/(1+x²)u=x 且 u(0)=0； (6) dx/dy+x/tan y=cos y。</p>
+<p class="ai-step"><b>第1步：(1)。</b>y'=(1-x)(1+y²) ⇒ \(\arctan y=x-\frac{x²}{2}+C\)。</p>
+<p class="ai-step"><b>第2步：(2)。</b>(xy)'=xy'+y=2√(xy)；令 u=√(xy)，2u u'=2u ⇒ u'=1（u≠0）⇒ u=x+C，\(y=\frac{(x+C)²}{x}\)；u=0给特解y=0。</p>
+<p class="ai-step"><b>第3步：(3)。</b>dx/dy-yx=y³，积分因子 \(e^{-y²/2}\)：\(x=e^{y²/2}[\int y³e^{-y²/2}dy+C]=Ce^{y²/2}-(y²+2)\)。</p>
+<p class="ai-step"><b>第4步：(4)。</b>u=x+y，u'=1+cosu；\(\int\frac{du}{1+\cos u}=\int dx\) ⇒ \(\tan\frac{x+y}{2}=x+C\)。</p>
+<p class="ai-step"><b>第5步：(5)。</b>u=tan y：\(u'+\frac{x}{1+x²}u=x\)，积分因子 √(1+x²)；得 \(u\sqrt{1+x²}=\frac13(1+x²)^{3/2}+C\)，u(0)=0⇒C=-1/3，\(\tan y=\frac13(1+x²)-\frac{1}{3\sqrt{1+x²}}\)。</p>
+<p class="ai-step"><b>第6步：(6)。</b>反解：dx/dy+\frac{x}{\tan y}=\cos y；积分因子 sin y；\((x\sin y)'=\sin y\cos y\) ⇒ \(x\sin y=\frac12\sin²y+C\)，\(x=\frac12\sin y+C\csc y\)。</p>
 </div>
-<div class="ex-ans">答案：按各题代换化为可分离/一阶线性方程求解（如(1) \(\arctan y=x-\frac{x^2}{2}+C\)）</div>
-<div class="ex-warn"><b>易错点</b>先识别类型再代换；反解 \(dx/dy\) 时别忘 x 是 y 的函数；初值题先定常数。</div>
-<div class="notes"><b>检验/另解</b>逐题按标准公式求解。</div>` };
+<div class="ex-ans">答案：(1) \(\arctan y=x-\frac{x²}{2}+C\)；(2) \(\sqrt{xy}=x+C\)（及y=0）；(3) \(x=Ce^{y²/2}-(y²+2)\)；(4) \(\tan\frac{x+y}{2}=x+C\)；(5) \(\tan y=\frac13(1+x²)-\frac{1}{3\sqrt{1+x²}}\)；(6) \(x=\frac12\sin y+C\csc y\)</div>
+<div class="ex-warn"><b>易错点</b>(2) 需注意 u=0 特解；(3)(6) 把 x 看成 y 的函数；线性方程积分因子别漏。</div>
+<div class="notes"><b>检验/另解</b>按类型代回求导验证。</div>` };
 window.EXAMPLE_AI["gs04_s0|例1#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>积分方程求 f；换元化为变上限积分，再求导成 ODE。</div>
 <div class="ex-hint"><b>思路提示</b>∫0^1f(tx)dt=(1/x)∫0^x f(u)du；原式变为 ∫0^x f=f+x；求导 f=f'+1。</div>
