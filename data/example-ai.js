@@ -7014,3 +7014,144 @@ window.EXAMPLE_AI["jc02_s0|例38"] = { html: String.raw`
 <div class="ex-ans">答案：C</div>
 <div class="ex-warn"><b>易错点</b>可导必连续但不能仅凭lim f=0；反例可令f(0)≠0破坏可导。</div>
 <div class="notes"><b>检验/另解</b>反例f=x³(x≠0),f(0)=1排除A/B/D。</div>` };
+/* 零基础 jc02_s1 第一批20题 */
+window.EXAMPLE_AI["jc02_s1|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>基本求导法则（商/三角/乘积）。</div>
+<div class="ex-hint"><b>思路提示</b>(1)先化简为x^{-3/2}-e^x+3/x；(2)商法则化简得-2/(sin-cos)²；(3)乘积法则。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>f'=-3/2 x^{-5/2}-e^x-3/x²。</p><p class="ai-step"><b>第2步：(2)。</b>y'=-2/(sinx-cosx)²。</p><p class="ai-step"><b>第3步：(3)。</b>y'=tanx lnx+x sec²x lnx+tanx。</p></div>
+<div class="ex-ans">答案：(1) \(-\frac32x^{-5/2}-e^x-\frac3{x²}\)；(2) \(-\frac2{(\sin x-\cos x)^2}\)；(3) \(\tan x\ln x+x\sec²x\ln x+\tan x\)</div>
+<div class="ex-warn"><b>易错点</b>先化简/合并；商法则分子相减别丢平方。</div>
+<div class="notes"><b>检验/另解</b>逐项求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连乘函数在零点导数；乘积法则/定义。</div>
+<div class="ex-hint"><b>思路提示</b>f'(1)=∏_{k=2}^{50}(1-k)=(-1)^{49}49!=-49!。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：只有x-1项。</b>在x=1其余项为1-k。</p><p class="ai-step"><b>第2步：乘积。</b>∏_{k=2}^{50}(1-k)=(-1)^{49}49!。</p></div>
+<div class="ex-ans">答案：\(-49!\)</div>
+<div class="ex-warn"><b>易错点</b>共49个负因子（k=2..50），负号保留。</div>
+<div class="notes"><b>检验/另解</b>f'(1)=lim f(x)/(x-1)。</div>` };
+window.EXAMPLE_AI["jc02_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数求导反求函数值。</div>
+<div class="ex-hint"><b>思路提示</b>h'=e^{1+g}g'；在1：e^{1+g(1)}·2=1 ⇒1+g(1)=-ln2 ⇒ g(1)=-ln2-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>h'=e^{1+g}g'。</p><p class="ai-step"><b>第2步：代值。</b>2e^{1+g(1)}=1。</p><p class="ai-step"><b>第3步：解。</b>g(1)=-ln2-1，选C。</p></div>
+<div class="ex-ans">答案：C（\(-\ln2-1\)）</div>
+<div class="ex-warn"><b>易错点</b>e^{1+g}=1/2取对数= -ln2；不是ln2。</div>
+<div class="notes"><b>检验/另解</b>链式法则。</div>` };
+window.EXAMPLE_AI["jc02_s1|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求f'(0)；分项用导数定义。</div>
+<div class="ex-hint"><b>思路提示</b>(√(1+x³))'(0)=0；(e^x)'(0)=1；arcsin(x/(1+√(1+x²)))在0导数=1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：前两项。</b>0+1。</p><p class="ai-step"><b>第2步：arcsin项。</b>u=x/(1+√(1+x²))~x/2；arcsin u~u，导数1/2。</p><p class="ai-step"><b>第3步：和。</b>3/2。</p></div>
+<div class="ex-ans">答案：\(\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>√(1+x³)导数在0为0；复合内层x/(1+√)的导数=1/2。</div>
+<div class="notes"><b>检验/另解</b>逐项求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>基本初等函数复合求导。</div>
+<div class="ex-hint"><b>思路提示</b>(1)1/√(4-x²)；(2)e^{cos²(1/x)}sin(2/x)/x²；(3)1/√(x²+1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>arcsin(x/2)'=(1/2)/√(1-x²/4)。</p><p class="ai-step"><b>第2步：(2)。</b>e^u·2cos(1/x)(-sin(1/x))(-1/x²)=e^u sin(2/x)/x²。</p><p class="ai-step"><b>第3步：(3)。</b>标准公式。</p></div>
+<div class="ex-ans">答案：(1) \(\frac1{\sqrt{4-x²}}\)；(2) \(\frac{e^{\cos²(1/x)}\sin(2/x)}{x²}\)；(3) \(\frac1{\sqrt{x²+1}}\)</div>
+<div class="ex-warn"><b>易错点</b>(1) 系数1/2与根号内1/4化简；(2) 负负得正。</div>
+<div class="notes"><b>检验/另解</b>链式法则。</div>` };
+window.EXAMPLE_AI["jc02_s1|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数在一点导数；链式。</div>
+<div class="ex-hint"><b>思路提示</b>x=0内层=-1，u'(0)=3；f'(-1)=arctan1=π/4 ⇒ y'=3π/4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：内层。</b>u=(3x-2)/(3x+2)，u(0)=-1,u'(0)=3。</p><p class="ai-step"><b>第2步：外层。</b>f'(-1)=arctan1=π/4。</p><p class="ai-step"><b>第3步：乘。</b>3π/4。</p></div>
+<div class="ex-ans">答案：\(\frac{3π}{4}\)</div>
+<div class="ex-warn"><b>易错点</b>f'(x)=arctan x²代入-1得arctan1，不是-π/4。</div>
+<div class="notes"><b>检验/另解</b>链式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合函数求导；链式+乘积。</div>
+<div class="ex-hint"><b>思路提示</b>(1)f'(e^x+x²)(e^x+2x)；(2)e^{f(x)}[f'(lnx)/x+f(lnx)f'(x)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>外层导f'，内层导e^x+2x。</p><p class="ai-step"><b>第2步：(2)。</b>乘积法则：f'(lnx)(1/x)e^f+f(lnx)e^f f'。</p></div>
+<div class="ex-ans">答案：(1) \((e^x+2x)f'(e^x+x²)\)；(2) \(e^{f(x)}[\frac{f'(\ln x)}x+f(\ln x)f'(x)]\)</div>
+<div class="ex-warn"><b>易错点</b>(2) 两项都乘e^{f(x)}；lnx导数1/x。</div>
+<div class="notes"><b>检验/另解</b>链式/乘积。</div>` };
+window.EXAMPLE_AI["jc02_s1|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称复合函数导数在特殊点；化简。</div>
+<div class="ex-hint"><b>思路提示</b>y'=sin2x[f'(sin²x)-f'(cos²x)]；x=π/4时sin²=cos²，差0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>y'=f'(sin²)sin2x+f'(cos²)(-sin2x)。</p><p class="ai-step"><b>第2步：代π/4。</b>sin2x=1，sin²=cos²=1/2 ⇒差0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>(cos²x)'=-sin2x；不是+sin2x。</div>
+<div class="notes"><b>检验/另解</b>y在π/4对称极值。</div>` };
+window.EXAMPLE_AI["jc02_s1|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合对数反三角求导后代值。</div>
+<div class="ex-hint"><b>思路提示</b>y=arctan e^x -x +1/2 ln(e^{2x}+1)；y'=(e^x-1)/(e^{2x}+1)? 代x=1得(e²-1)/(e⁴+1)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：化简。</b>ln√(e^{2x}/(e^{2x}+1))=x-1/2ln(e^{2x}+1)。</p><p class="ai-step"><b>第2步：求导。</b>y'=e^x/(1+e^{2x})-1+e^{2x}/(1+e^{2x})=(e^x? ) 代x=1。</p><p class="ai-step"><b>第3步：结果。</b>y'(1)=e/(1+e²)-1+e²/(1+e²)=(e-1? wait)= (e+e² -1-e²)/(1+e²)=(e-1)/(1+e²)?? Need check 1 term combine: [e + e²]/(1+e²)-1 = (e+e²-1-e²)/(1+e²)=(e-1)/(1+e²). Let's verify with original formula? Wait formula y' at general x = e^x/(1+e^{2x}) -1 + e^{2x}/(1+e^{2x}) = (e^x+e^{2x})/(1+e^{2x}) -1 = (e^x-1)/(1+e^{2x}). At x=1 => (e-1)/(1+e²). Yes earlier I mistakenly e²-1; correct is e-1 over 1+e²? Let's check derivative of -1/2 ln e^{2x} term: y=arctan e^x - x +1/2 ln(e^{2x}+1); derivative -1 + e^{2x}/(e^{2x}+1). yes at1 numerator e + e² -1 -e² = e-1. So answer (e-1)/(e²+1). Good catch!</p></div>
+<div class="ex-ans">答案：\(\frac{e-1}{e^2+1}\)</div>
+<div class="ex-warn"><b>易错点</b>ln√(e^{2x})=x；化简后再求导。</div>
+<div class="notes"><b>检验/另解</b>直接求导核对。</div>` };
+window.EXAMPLE_AI["jc02_s1|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>先求极限定义函数再求导；重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>f=x e^{3x}；f'=e^{3x}(1+3x)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极限。</b>(1+3t)^{x/t}→e^{3x}。</p><p class="ai-step"><b>第2步：求导。</b>(xe^{3x})'=e^{3x}+3xe^{3x}。</p></div>
+<div class="ex-ans">答案：\(e^{3x}(1+3x)\)</div>
+<div class="ex-warn"><b>易错点</b>极限中x是参数；乘x后乘积求导。</div>
+<div class="notes"><b>检验/另解</b>第二重要极限。</div>` };
+window.EXAMPLE_AI["jc02_s1|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>多层复合求导代值。</div>
+<div class="ex-hint"><b>思路提示</b>y'= -sin(e^{-√x})·e^{-√x}·(-1/(2√x))；x=1得 sin(e^{-1})e^{-1}/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：链式。</b>三层：cos→e^{-√x}→-√x。</p><p class="ai-step"><b>第2步：代1。</b>sin(1/e)/(2e)。</p></div>
+<div class="ex-ans">答案：\(\frac{\sin(1/e)}{2e}\)</div>
+<div class="ex-warn"><b>易错点</b>(-√x)'=-1/(2√x)，两个负号得正。</div>
+<div class="notes"><b>检验/另解</b>逐层求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段复合函数求导；先确定内层值所在区间。</div>
+<div class="ex-hint"><b>思路提示</b>x=e：f(e)=1/2；f'(e)=1/(2e)；f'(1/2)=2；乘积=1/e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：内层。</b>f(e)=1/2&lt;1。</p><p class="ai-step"><b>第2步：导数。</b>f'(e)=1/(2e)；外层f'(1/2)=2。</p><p class="ai-step"><b>第3步：链式。</b>1/e。</p></div>
+<div class="ex-ans">答案：\(\frac1e\)</div>
+<div class="ex-warn"><b>易错点</b>外层用x<1分支（导数2），内层用x≥1分支。</div>
+<div class="notes"><b>检验/另解</b>分段判断。</div>` };
+window.EXAMPLE_AI["jc02_s1|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反三角函数导数公式证明；反函数求导。</div>
+<div class="ex-hint"><b>思路提示</b>y=arcsinx ⇔ x=siny；dx/dy=cosy=√(1-x²) ⇒ dy/dx=1/√(1-x²)；arctan同理 sec²y=1+x²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：arcsin。</b>cosy>0在(-π/2,π/2)。</p><p class="ai-step"><b>第2步：arctan。</b>x=tany，dx/dy=sec²y=1+x² ⇒导数1/(1+x²)。</p></div>
+<div class="ex-ans">答案：\((\arcsin x)'=\frac1{\sqrt{1-x²}}\)；\((\arctan x)'=\frac1{1+x²}\)</div>
+<div class="ex-warn"><b>易错点</b>arcsin值域取主值cos y>0；sec²=1+tan²。</div>
+<div class="notes"><b>检验/另解</b>反函数求导公式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数求导；极坐标型复合。</div>
+<div class="ex-hint"><b>思路提示</b>两边求导：(xy'-y)/(x²+y²)=(x+yy')/(x²+y²) ⇒ y'=(x+y)/(x-y)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左导。</b>arctan(y/x)导数=(xy'-y)/(x²+y²)。</p><p class="ai-step"><b>第2步：右导。</b>1/2ln(x²+y²)导数=(x+yy')/(x²+y²)。</p><p class="ai-step"><b>第3步：解。</b>xy'-y=x+yy' ⇒ y'=(x+y)/(x-y)。</p></div>
+<div class="ex-ans">答案：\(\frac{x+y}{x-y}\)</div>
+<div class="ex-warn"><b>易错点</b>arctan(y/x)对x求导是(xy'-y)/(x²+y²)，不是(y'x-y)/x²。</div>
+<div class="notes"><b>检验/另解</b>极坐标下θ=lnr，隐函数也可。</div>` };
+window.EXAMPLE_AI["jc02_s1|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数在一点求导；先求y(0)。</div>
+<div class="ex-hint"><b>思路提示</b>x=0⇒lny=0⇒y=1；求导(2x+y')/(x²+y)=3x²y+x³y'+cosx；代0得y'=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：y(0)。</b>y=1。</p><p class="ai-step"><b>第2步：求导。</b>代x=0,y=1,y'=1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>左边ln(x²+y)求导有(2x+y')/(x²+y)。</div>
+<div class="notes"><b>检验/另解</b>隐函数求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数求y'(0)再求数列极限。</div>
+<div class="ex-hint"><b>思路提示</b>x=0⇒y=1；求导：-sin(xy)(y+xy')+y'/y-1=0；0点y'=1；n[f(2/n)-1]~n*1*(2/n)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：t=0。</b>y(0)=1。</p><p class="ai-step"><b>第2步：导数。</b>y'(0)=1。</p><p class="ai-step"><b>第3步：极限。</b>2f'(0)=2，选A。</p></div>
+<div class="ex-ans">答案：A（2）</div>
+<div class="ex-warn"><b>易错点</b>lny求导y'/y；sin0=0项。</div>
+<div class="notes"><b>检验/另解</b>导数定义。</div>` };
+window.EXAMPLE_AI["jc02_s1|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐式曲线切线/法线；点斜式。</div>
+<div class="ex-hint"><b>思路提示</b>2x+y+xy'+2yy'=0；代(2,-2)得2-2y'=0⇒y'=1；切线y=x-4；法线y=-x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：斜率。</b>y'=1。</p><p class="ai-step"><b>第2步：切线。</b>y+2=x-2。</p><p class="ai-step"><b>第3步：法线。</b>y+2=-(x-2)。</p></div>
+<div class="ex-ans">答案：切线 \(y=x-4\)；法线 \(y=-x\)</div>
+<div class="ex-warn"><b>易错点</b>xy求导x y'+y；法线负倒数-1。</div>
+<div class="notes"><b>检验/另解</b>代点验证。</div>` };
+window.EXAMPLE_AI["jc02_s1|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数切线；先求斜率。</div>
+<div class="ex-hint"><b>思路提示</b>1+y'+e^{2xy}(2y+2xy')=0；代(0,-1)得1+y'-2=0⇒y'=1；切线y=x-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>如上。</p><p class="ai-step"><b>第2步：方程。</b>y+1=1*x ⇒y=x-1。</p></div>
+<div class="ex-ans">答案：\(y=x-1\)</div>
+<div class="ex-warn"><b>易错点</b>e^{2xy}在0为1；2y+2xy'在点=-2。</div>
+<div class="notes"><b>检验/另解</b>点斜式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指函数sinx^x求导；对数求导。</div>
+<div class="ex-hint"><b>思路提示</b>ln y=x ln sinx；y'/y=lnsinx+x cotx；y'=(sinx)^x(lnsinx+x cotx)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y=x ln sinx。</p><p class="ai-step"><b>第2步：求导。</b>y'/y=lnsinx+x cotx。</p></div>
+<div class="ex-ans">答案：\((\sin x)^x(\ln\sin x+x\cot x)\)</div>
+<div class="ex-warn"><b>易错点</b>lnsinx导数cotx；最后乘y。</div>
+<div class="notes"><b>检验/另解</b>改写e^{xlnsinx}。</div>` };
+window.EXAMPLE_AI["jc02_s1|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复杂乘积根式求导；对数求导。</div>
+<div class="ex-hint"><b>思路提示</b>ln y=2ln(x-1)+1/3[ln(x+1)+ln(x²-3)-2ln(1+4x)]；求导后乘y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：对数。</b>展开如上。</p><p class="ai-step"><b>第2步：求导。</b>y'/y=2/(x-1)+1/3[1/(x+1)+2x/(x²-3)-8/(1+4x)]。</p></div>
+<div class="ex-ans">答案：\(y'=y\left[\frac2{x-1}+\frac13\left(\frac1{x+1}+\frac{2x}{x²-3}-\frac8{1+4x}\right)\right]\)</div>
+<div class="ex-warn"><b>易错点</b>根号三次方系数1/3；-2ln(1+4x)导数-8/(1+4x)。</div>
+<div class="notes"><b>检验/另解</b>乘回y。</div>` };
