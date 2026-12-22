@@ -8514,3 +8514,53 @@ window.EXAMPLE_AI["jc02_s3|例11"] = { html: String.raw`
 <div class="ex-ans">答案：\(2\sqrt2 v_0\)</div>
 <div class="ex-warn"><b>易错点</b>l²=x²+x⁶；求导/2l；x=1时l=√2。</div>
 <div class="notes"><b>检验/另解</b>隐函数求导2l l'=2x x'+6x⁵x'。</div>` };
+/* 零基础 jc03_s3余2题+jc03_s4全5题 */
+window.EXAMPLE_AI["jc03_s3|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数曲线弧长；用参数弧长公式+对称/换元。</div>
+<div class="ex-hint"><b>思路提示</b>x'=-3c²/a cos²t sint,y'=3c²/b sin²t cost；化简后L=4/(ab)(a³-b³)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x',y'。</b>提出公因式3c² sin t cos t。</p><p class="ai-step"><b>第2步：对称。</b>0→2π分四象限乘4；令u=sin²t积分。</p><p class="ai-step"><b>第3步：结果。</b>4(a³-b³)/(ab)。</p></div>
+<div class="ex-ans">答案：\(\frac{4}{ab}(a³-b³)\)</div>
+<div class="ex-warn"><b>易错点</b>a>b>0；c²=a²-b²；对称倍数4；根号下提b²+c²sin²t。</div>
+<div class="notes"><b>检验/另解</b>b→a? 不适用c→0弧长0? 公式0。</div>` };
+window.EXAMPLE_AI["jc03_s3|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>旋轮线绕x轴旋转体体积；参数积分。</div>
+<div class="ex-hint"><b>思路提示</b>V=π∫0^{2π} y² dx=π∫0^{2π}a²(1-cost)²·a(1-cost)dt=πa³∫(1-cost)^3 dt=5π²a³。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：公式。</b>V=π∫y² dx。</p><p class="ai-step"><b>第2步：代参数。</b>dx=a(1-cost)dt。</p><p class="ai-step"><b>第3步：计算。</b>∫(1-cost)^3=5π；V=5π²a³。</p></div>
+<div class="ex-ans">答案：\(5\pi²a³\)</div>
+<div class="ex-warn"><b>易错点</b>∫0^{2π}(1-cost)^3 dt=5π（不是0）；乘πa³。</div>
+<div class="notes"><b>检验/另解</b>展开(1-cost)^3积。</div>` };
+window.EXAMPLE_AI["jc03_s4|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值核积分函数的奇偶性判断。</div>
+<div class="ex-hint"><b>思路提示</b>换元t=-u得F(-x)=∫_{-1}^1|x-sinu|f(-u)du；F奇偶性与f相同。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>t=-u。</p><p class="ai-step"><b>第2步：结论。</b>f奇⇒F奇；f偶⇒F偶；①③正确选C。</p></div>
+<div class="ex-ans">答案：C（①③）</div>
+<div class="ex-warn"><b>易错点</b>换元同时变积分上下限/绝对值；f(-u)决定奇偶。</div>
+<div class="notes"><b>检验/另解</b>取f=1偶、f=t奇验证。</div>` };
+window.EXAMPLE_AI["jc03_s4|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含x^n定积分极限；夹逼。</div>
+<div class="ex-hint"><b>思路提示</b>0≤x^n/(1+x)≤x^n；积分≤1/(n+1)→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：放缩。</b>分母1+x≥1。</p><p class="ai-step"><b>第2步：积分。</b>∫x^n=1/(n+1)。</p><p class="ai-step"><b>第3步：夹逼。</b>0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>不能用积分中值把ξ当与n无关；夹逼最稳。</div>
+<div class="notes"><b>检验/另解</b>控制收敛也可。</div>` };
+window.EXAMPLE_AI["jc03_s4|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分存在性+唯一性证明；构造辅助函数。</div>
+<div class="ex-hint"><b>思路提示</b>φ=xf(x)-∫_x^1 f；φ(0)<0,φ(1)>0 ⇒零点；φ'=xf'+2f>0（由f'>-2f/x）⇒唯一。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：存在。</b>φ连续，端点异号。</p><p class="ai-step"><b>第2步：唯一。</b>φ'=x f'(x)+2f(x)>0（因f'>-2f/x），严格增。</p></div>
+<div class="ex-ans">答案：(1) 存在ξ；(2) ξ唯一</div>
+<div class="ex-warn"><b>易错点</b>φ'(x)=f+x f'-(-? derivative -∫_x^1=+f) =2f+xf'；利用条件>0。</div>
+<div class="notes"><b>检验/另解</b>罗尔构造也可。</div>` };
+window.EXAMPLE_AI["jc03_s4|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标曲线绕x轴旋转侧面积；弧长微元。</div>
+<div class="ex-hint"><b>思路提示</b>S=2π∫0^π r sinθ √(r²+r'²)dθ；r=a(1+cosθ)，√=2a cos(θ/2)；积分→32πa²/5。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：公式。</b>2π∫ rsinθ ds。</p><p class="ai-step"><b>第2步：代r。</b>ds=2a cos(θ/2)dθ。</p><p class="ai-step"><b>第3步：积分。</b>得32πa²/5。</p></div>
+<div class="ex-ans">答案：\(\frac{32}{5}\pi a²\)</div>
+<div class="ex-warn"><b>易错点</b>极坐标弧长ds=√(r²+r'²)dθ；θ0→π。</div>
+<div class="notes"><b>检验/另解</b>原书积分计算。</div>` };
+window.EXAMPLE_AI["jc03_s4|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>旋转体容器容积与抽水做功；分段积分。</div>
+<div class="ex-hint"><b>思路提示</b>下段x²=1-y²(-1≤y≤1/2)，上段x²=2y-y²(1/2≤y≤2)；V=2π∫x²dy=9π/4；W=10³πg[∫_{-1}^{1/2}(1-y²)(2-y)dy+∫_{1/2}^2(2y-y²)(2-y)dy]=27×10³πg/8。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：容器。</b>分段写x²(y)。</p><p class="ai-step"><b>第2步：容积。</b>V=9π/4。</p><p class="ai-step"><b>第3步：做功。</b>取水层深度(2-y)，积分得W。</p></div>
+<div class="ex-ans">答案：\(V=\frac{9\pi}{4}\) m³；\(W=\frac{27\times10^3}{8}\pi g\) J</div>
+<div class="ex-warn"><b>易错点</b>容器顶部y=2；两段分界y=1/2；功微元ρgπx²(2-y)dy。</div>
+<div class="notes"><b>检验/另解</b>分段积分。</div>` };
