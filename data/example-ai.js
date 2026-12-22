@@ -7155,3 +7155,145 @@ window.EXAMPLE_AI["jc02_s1|例20"] = { html: String.raw`
 <div class="ex-ans">答案：\(y'=y\left[\frac2{x-1}+\frac13\left(\frac1{x+1}+\frac{2x}{x²-3}-\frac8{1+4x}\right)\right]\)</div>
 <div class="ex-warn"><b>易错点</b>根号三次方系数1/3；-2ln(1+4x)导数-8/(1+4x)。</div>
 <div class="notes"><b>检验/另解</b>乘回y。</div>` };
+/* 零基础 jc02_s1 第二批20题 */
+window.EXAMPLE_AI["jc02_s1|例21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复杂幂指函数求导代值；对数求导。</div>
+<div class="ex-hint"><b>思路提示</b>ln y=xlnlnx-(lnx)²；x=e时y=1/e，y'/y=1-2/e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：对数。</b>ln y=x ln(ln x)-(ln x)^2。</p><p class="ai-step"><b>第2步：求导。</b>y'/y=lnlnx+1/lnx-2lnx/x。</p><p class="ai-step"><b>第3步：代e。</b>y(e)=1/e；y'/y=1-2/e⇒(e-2)/e²。</p></div>
+<div class="ex-ans">答案：\(\frac{e-2}{e^2}\)</div>
+<div class="ex-warn"><b>易错点</b>y(e)=1/e；lnln(e)=0。</div>
+<div class="notes"><b>检验/另解</b>取对数求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数求导；先取对数化简。</div>
+<div class="ex-hint"><b>思路提示</b>y^{1/x}=x^{1/y}⇒y ln y=x ln x；求导 y'(lny+1)=lnx+1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y/x=ln x/y ⇒ yln y=xlnx。</p><p class="ai-step"><b>第2步：求导。</b>y'(lny+1)=lnx+1。</p></div>
+<div class="ex-ans">答案：\(\frac{\ln x+1}{\ln y+1}\)</div>
+<div class="ex-warn"><b>易错点</b>交叉相乘后两边都是变量；dy/dx乘(lny+1)。</div>
+<div class="notes"><b>检验/另解</b>隐函数。</div>` };
+window.EXAMPLE_AI["jc02_s1|例23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程一阶导数；dy/dt除以dx/dt。</div>
+<div class="ex-hint"><b>思路提示</b>dx/dt=t/(1+t)；dy/dt=t(3t+2)；比值=(1+t)(3t+2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分别求导。</b>dx=t/(1+t)；dy=3t²+2t。</p><p class="ai-step"><b>第2步：相除。</b>=(1+t)(3t+2)。</p></div>
+<div class="ex-ans">答案：\((t+1)(3t+2)\)</div>
+<div class="ex-warn"><b>易错点</b>t≠0时分母；约t。</div>
+<div class="notes"><b>检验/另解</b>参数求导公式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数曲线法线；先求切线斜率。</div>
+<div class="ex-hint"><b>思路提示</b>dy/dx=t；t=1点(π/4,ln√2)，切线斜率1，法线斜率-1；x+y=π/4+ln√2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：斜率。</b>dy/dx=(t/(1+t²))/(1/(1+t²))=t=1。</p><p class="ai-step"><b>第2步：法线。</b>y-1/2ln2=-(x-π/4)。</p></div>
+<div class="ex-ans">答案：\(x+y=\frac{π}{4}+\frac12\ln2\)</div>
+<div class="ex-warn"><b>易错点</b>法线斜率负倒数-1；切点y=1/2ln2。</div>
+<div class="notes"><b>检验/另解</b>点斜式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数曲线切线；t=π/2代点与斜率。</div>
+<div class="ex-hint"><b>思路提示</b>点(e^{π/2},0)；dx/dt=e^t(sin+cos)=e^{π/2}；dy/dt=e^t(cos-sin)=-e^{π/2}；斜率-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：点。</b>(e^{π/2},0)。</p><p class="ai-step"><b>第2步：斜率。</b>-1。</p><p class="ai-step"><b>第3步：方程。</b>y=-(x-e^{π/2})=-x+e^{π/2}。</p></div>
+<div class="ex-ans">答案：\(y=-x+e^{π/2}\)</div>
+<div class="ex-warn"><b>易错点</b>sin=1,cos=0；x=e^{π/2}。</div>
+<div class="notes"><b>检验/另解</b>参数求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数求导；分段点单独讨论。</div>
+<div class="ex-hint"><b>思路提示</b>x<0:1；0<x<1:4x；x>1:4；x=0左右导1与0不等不可导；x=1左右导4相等可导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：各段。</b>如上。</p><p class="ai-step"><b>第2步：分界。</b>x=0不可导；x=1可导且f'(1)=4。</p></div>
+<div class="ex-ans">答案：\(f'(x)=\begin{cases}1,&x<0\\4x,&0<x<1\\4,&x\ge1\end{cases}\)，且x=0处不可导</div>
+<div class="ex-warn"><b>易错点</b>x=1右侧4x-3导4；左段2x²-1导4x在1为4；x=0左右不等。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s1|例27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数求导；x≠0用公式，0用定义。</div>
+<div class="ex-hint"><b>思路提示</b>x≠0:2x cos(1/x)+sin(1/x)；f'(0)=lim xcos(1/x)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：非0。</b>乘积求导得2xcos(1/x)+sin(1/x)。</p><p class="ai-step"><b>第2步：0。</b>定义极限0。</p></div>
+<div class="ex-ans">答案：\(f'(x)=2x\cos\frac1x+\sin\frac1x(x\ne0)\)，\(f'(0)=0\)</div>
+<div class="ex-warn"><b>易错点</b>第2项-x² sin(1/x)*(-1/x²)=+sin(1/x)。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s1|例28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>偶函数导数奇偶性。</div>
+<div class="ex-hint"><b>思路提示</b>f偶⇒f'奇；f'(-x0)=-f'(x0)=-k ⇒ f'(x0)=k。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>由f(-x)=f(x)两边求导：-f'(-x)=f'(x)。</p><p class="ai-step"><b>第2步：结果。</b>f'(x0)=k，选A。</p></div>
+<div class="ex-ans">答案：A（k）</div>
+<div class="ex-warn"><b>易错点</b>偶函数导数是奇函数；符号反转。</div>
+<div class="notes"><b>检验/另解</b>取f=x²验证。</div>` };
+window.EXAMPLE_AI["jc02_s1|例29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>奇函数导数偶性+法线斜率。</div>
+<div class="ex-hint"><b>思路提示</b>f奇⇒f'偶；法线斜率-2/3⇒切线斜率3/2；f'(-x0)=f'(x0)=3/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：切线斜率。</b>法线平行2x+3y-1=0斜率-2/3；切线k=3/2。</p><p class="ai-step"><b>第2步：偶性。</b>f'为偶，f'(-x0)=3/2。</p></div>
+<div class="ex-ans">答案：\(\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>法线斜率负倒数：-2/3的负倒数是3/2。</div>
+<div class="notes"><b>检验/另解</b>奇偶求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>周期函数导数+差商极限。</div>
+<div class="ex-hint"><b>思路提示</b>极限=f'(1)/2=-1⇒f'(1)=-2；周期4⇒f'(5)=f'(1)=-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求f'(1)。</b>差商→f'/2。</p><p class="ai-step"><b>第2步：周期。</b>导数仍周期4；5≡1 mod4。</p></div>
+<div class="ex-ans">答案：D（-2）</div>
+<div class="ex-warn"><b>易错点</b>差商系数1/2，不是1；f'(5)=f'(1)。</div>
+<div class="notes"><b>检验/另解</b>周期函数导数周期。</div>` };
+window.EXAMPLE_AI["jc02_s1|例31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对数根式二阶导数代值；先化简。</div>
+<div class="ex-hint"><b>思路提示</b>y=1/2[ln(1-x)-ln(1+x²)]；y'=-1/[2(1-x)]-x/(1+x²)；y''(0)=-1/2-1=-3/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：化简。</b>先去根号。</p><p class="ai-step"><b>第2步：求导。</b>再导y'，代0。</p></div>
+<div class="ex-ans">答案：\(-\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>ln√u=1/2lnu；-x/(1+x²)导数在0=-1。</div>
+<div class="notes"><b>检验/另解</b>逐项求导。</div>` };
+window.EXAMPLE_AI["jc02_s1|例32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>高阶导在0；奇偶性或莱布尼茨/展开。</div>
+<div class="ex-hint"><b>思路提示</b>f=1/(1+x²)为偶函数，f'''为奇函数，故f'''(0)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：偶性。</b>f偶⇒f'奇⇒f''偶⇒f'''奇。</p><p class="ai-step"><b>第2步：代0。</b>奇函数在0有定义则值为0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>直接算容易乱；奇偶性秒杀。</div>
+<div class="notes"><b>检验/另解</b>展开1/(1+x²)=1-x²+x⁴...三次项系数0。</div>` };
+window.EXAMPLE_AI["jc02_s1|例33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由一阶导数方程递推高阶导。</div>
+<div class="ex-hint"><b>思路提示</b>f'=e^f；f''=e^f f'=e^{2f}；f'''=2e^{2f}f'=2e^{3f}；f(2)=1⇒2e³。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：二阶。</b>e^{2f}。</p><p class="ai-step"><b>第2步：三阶。</b>2e^{3f}。</p></div>
+<div class="ex-ans">答案：\(2e^3\)</div>
+<div class="ex-warn"><b>易错点</b>f'=e^f不能忘链式；每求导一次乘f'。</div>
+<div class="notes"><b>检验/另解</b>代入f(2)=1。</div>` };
+window.EXAMPLE_AI["jc02_s1|例34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n阶导数公式；xlnx从二阶起简单。</div>
+<div class="ex-hint"><b>思路提示</b>y'=lnx+1；y''=1/x；对1/x求n-2阶：y^{(10)}=8!/x^9。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(x^{-1})^{(m)}=(-1)^m m! x^{-m-1}。</b></p><p class="ai-step"><b>第2步：m=8。</b>符号正，8!/x^9。</p></div>
+<div class="ex-ans">答案：C（\(\frac{8!}{x^9}\)）</div>
+<div class="ex-warn"><b>易错点</b>10阶对应m=8；(lnx)'=1/x；符号(-1)^8=+。</div>
+<div class="notes"><b>检验/另解</b>n=2:1/x，n=10公式一致。</div>` };
+window.EXAMPLE_AI["jc02_s1|例35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>ln(1-2x)在0的n阶导数。</div>
+<div class="ex-hint"><b>思路提示</b>y^{(n)}=-(n-1)!2^n/(1-2x)^n；在0=-(n-1)!2^n。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：归纳。</b>y'=-2(1-2x)^{-1}；每求导一次乘(-1)*(n)*2? 得通式。</p><p class="ai-step"><b>第2步：代0。</b>-(n-1)!2^n。</p></div>
+<div class="ex-ans">答案：\(-(n-1)!2^n\)</div>
+<div class="ex-warn"><b>易错点</b>系数2^n，不是2；负号。</div>
+<div class="notes"><b>检验/另解</b>n=1为-2，n=2为-4。</div>` };
+window.EXAMPLE_AI["jc02_s1|例36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x²2^x高阶导在0；莱布尼茨只用x²的二阶导。</div>
+<div class="ex-hint"><b>思路提示</b>f^{(n)}(0)=C(n,2)*2*(ln2)^{n-2}=n(n-1)(ln2)^{n-2}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：莱布尼茨。</b>有效项i=2（因为x²在0低阶导为0）。</p><p class="ai-step"><b>第2步：系数。</b>C(n,2)*2=n(n-1)。</p></div>
+<div class="ex-ans">答案：\(n(n-1)(\ln2)^{n-2}\)</div>
+<div class="ex-warn"><b>易错点</b>2^x的n-2阶导在0=(ln2)^{n-2}；n≥2。</div>
+<div class="notes"><b>检验/另解</b>n=2:2，公式2*1=2。</div>` };
+window.EXAMPLE_AI["jc02_s1|例37"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x²e^x高阶导；莱布尼茨三项。</div>
+<div class="ex-hint"><b>思路提示</b>y^{(n)}=e^x[x²+2nx+n(n-1)]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>x²e^x+C(n,1)2x e^x+C(n,2)2e^x。</p><p class="ai-step"><b>第2步：整理。</b>e^x[x²+2nx+n(n-1)]。</p></div>
+<div class="ex-ans">答案：\(e^x[x²+2nx+n(n-1)]\)</div>
+<div class="ex-warn"><b>易错点</b>(x²)''=2；C(n,2)*2=n(n-1)。</div>
+<div class="notes"><b>检验/另解</b>n=1导e^x(x²+2x)，符合公式n=1给x²+2x。</div>` };
+window.EXAMPLE_AI["jc02_s1|例38"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有理分式/三角平方n阶导；部分分式/降幂。</div>
+<div class="ex-hint"><b>思路提示</b>(1)1/3[1/(x-1)-1/(x+2)]；(2)sin²x=(1-cos2x)/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>每项n阶(-1)^n n!/(x±)^{n+1}，相减乘1/3。</p><p class="ai-step"><b>第2步：(2)。</b>cos2x的n阶2^n cos(2x+nπ/2)；sin²x nth=-2^{n-1}cos(2x+nπ/2)（n≥1）。</p></div>
+<div class="ex-ans">答案：(1) \(\frac{(-1)^nn!}{3}[\frac1{(x-1)^{n+1}}-\frac1{(x+2)^{n+1}}]\)；(2) \(-2^{n-1}\cos(2x+\frac{nπ}{2})\)</div>
+<div class="ex-warn"><b>易错点</b>sin²x降幂后系数1/2导致2^{n-1}；n≥1。</div>
+<div class="notes"><b>检验/另解</b>标准公式。</div>` };
+window.EXAMPLE_AI["jc02_s1|例39"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合函数二阶导。</div>
+<div class="ex-hint"><b>思路提示</b>(1)y'= -e^{-x}f'(e^{-x})；y''=e^{-x}f'+e^{-2x}f''。
+(2)y'=f'/f；y''=(f''f-(f')²)/f²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>再乘链式(-e^{-x})产生正项。</p><p class="ai-step"><b>第2步：(2)。</b>商法则。</p></div>
+<div class="ex-ans">答案：(1) \(e^{-x}f'(e^{-x})+e^{-2x}f''(e^{-x})\)；(2) \(\frac{f''f-(f')²}{f²}\)</div>
+<div class="ex-warn"><b>易错点</b>(1)第二个f''要乘(e^{-x})²；(2)商法则符号。</div>
+<div class="notes"><b>检验/另解</b>链式/商。</div>` };
+window.EXAMPLE_AI["jc02_s1|例40"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合三角函数二阶导；链式+乘积。</div>
+<div class="ex-hint"><b>思路提示</b>y'=2xf'(x²)cos[f(x²)]；再对乘积求导得2f'cos+4x²f''cos-4x²(f')²sin（f'均x²处）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：一阶。</b>cos* f'(x²)*2x。</p><p class="ai-step"><b>第2步：二阶。</b>2f'cos +2x[2xf''cos -f' sin*2x f']。</p><p class="ai-step"><b>第3步：整理。</b>见答案。</p></div>
+<div class="ex-ans">答案：\(2f'(x²)\cos f(x²)+4x²f''(x²)\cos f(x²)-4x²[f'(x²)]²\sin f(x²)\)</div>
+<div class="ex-warn"><b>易错点</b>内层f(x²)求导2x f'；sin导数带负号；三项都别漏。</div>
+<div class="notes"><b>检验/另解</b>逐项链式。</div>` };
