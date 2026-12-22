@@ -5859,3 +5859,216 @@ window.EXAMPLE_AI["jc01_s0|例12"] = { html: String.raw`
 <div class="ex-ans">答案：\(f(x)=x\sin x\) 无界</div>
 <div class="ex-warn"><b>易错点</b>无界需存在点列使函数值超出任意 M；不能只说“sin 振荡”。</div>
 <div class="notes"><b>检验/另解</b>点列取 2nπ+π/2 是最直接。</div>` };
+/* 零基础 jc01_s1 第一批20个位置 */
+window.EXAMPLE_AI["jc01_s1|例13#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数性质判断（奇偶性/有界/周期/单调）。</div>
+<div class="ex-hint"><b>思路提示</b>|x sinx|与e^{cosx}都是偶函数，乘积为偶；f(2nπ+π/2)→∞故无界，非周期。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偶性。</b>|(-x)sin(-x)|=|-x sinx|=|x sinx|，e^{cos(-x)}=e^{cosx}，故f为偶。</p>
+<p class="ai-step"><b>第2步：排除。</b>f(2nπ+π/2)=x e→+∞，非有界/周期；也不单调。</p>
+</div>
+<div class="ex-ans">答案：D（偶函数）</div>
+<div class="ex-warn"><b>易错点</b>cos x偶、sin x奇，绝对值|x sinx|为偶；e^{cosx}为偶。</div>
+<div class="notes"><b>检验/另解</b>取±x验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>摆动指数数列极限；分奇偶子列求极限。</div>
+<div class="ex-hint"><b>思路提示</b>(-1)^n使指数在±1摆动；奇偶子列极限都为1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偶子列。</b>n偶：((n+1)/n)^1→1。</p>
+<p class="ai-step"><b>第2步：奇子列。</b>n奇：((n+1)/n)^{-1}=n/(n+1)→1。</p>
+<p class="ai-step"><b>第3步：结论。</b>两子列极限相同，原极限1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接说底数→1指数∞；必须分奇偶；(-1)^n不收敛但此处极限存在。</div>
+<div class="notes"><b>检验/另解</b>用夹逼/子列准则。</div>` };
+window.EXAMPLE_AI["jc01_s1|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明绝对值极限关系；用ε-N定义与反例。</div>
+<div class="ex-hint"><b>思路提示</b>||x_n|-|a||≤|x_n-a|；反例x_n=(-1)^n；x_n→0⇔|x_n|→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：正向。</b>由||x_n|-|a||≤|x_n-a|<ε得|x_n|→|a|。</p>
+<p class="ai-step"><b>第2步：反向不成立。</b>x_n=(-1)^n，|x_n|=1→1，但x_n无极限。</p>
+<p class="ai-step"><b>第3步：(2)。</b>|x_n|→0⇔x_n→0（因|x_n-0|=||x_n|-0|）。</p>
+</div>
+<div class="ex-ans">答案：(1)成立但反之不成立；(2)是充要条件</div>
+<div class="ex-warn"><b>易错点</b>绝对值极限相等不能确定符号；但趋于0时符号无关。</div>
+<div class="notes"><b>检验/另解</b>用定义/三角不等式。</div>` };
+window.EXAMPLE_AI["jc01_s1|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列极限与子列极限关系；找错误命题。</div>
+<div class="ex-hint"><b>思路提示</b>原数列收敛⇔奇偶子列都收敛且同极限；但只给部分/隔项子列关系不一定推出原数列。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A/B正确。</b>奇偶子列覆盖所有项；反之两子列同极限则原数列同极限。</p>
+<p class="ai-step"><b>第2步：C正确。</b>收敛数列的任意子列收敛到同一极限。</p>
+<p class="ai-step"><b>第3步：D错。</b>D中条件不能保证所有项/两子列满足，选D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>子列极限相同需能覆盖全部项（如奇偶）；只控制某些子列不够。</div>
+<div class="notes"><b>检验/另解</b>用子列准则判断。</div>` };
+window.EXAMPLE_AI["jc01_s1|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>裂项和再取n次方极限；先求和再求极限。</div>
+<div class="ex-hint"><b>思路提示</b>1/[k(k+1)]=1/k-1/(k+1)，和为1-1/(n+1)=n/(n+1)；再求(n/(n+1))^n。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：裂项。</b>和=1-1/(n+1)。</p>
+<p class="ai-step"><b>第2步：幂。</b>(n/(n+1))^n=(1+1/n)^{-n}→e^{-1}。</p>
+</div>
+<div class="ex-ans">答案：\(e^{-1}\)</div>
+<div class="ex-warn"><b>易错点</b>先裂项求和，不能直接对每项取极限；注意指数n。</div>
+<div class="notes"><b>检验/另解</b>标准极限(1+1/n)^{-n}→e^{-1}。</div>` };
+window.EXAMPLE_AI["jc01_s1|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断x→∞时极限是否存在；分左右两侧（±∞）。</div>
+<div class="ex-hint"><b>思路提示</b>x→+∞时为1；x→-∞时为-1；不相等。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：正无穷。</b>|x|/x=x/x=1。</p>
+<p class="ai-step"><b>第2步：负无穷。</b>|x|/x=(-x)/x=-1。</p>
+<p class="ai-step"><b>第3步：结论。</b>两端不同，x→∞极限不存在。</p>
+</div>
+<div class="ex-ans">答案：极限不存在</div>
+<div class="ex-warn"><b>易错点</b>x→∞包含+∞和-∞；|x|需分正负。</div>
+<div class="notes"><b>检验/另解</b>画图y=|x|/x为符号函数。</div>` };
+window.EXAMPLE_AI["jc01_s1|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明x→∞时极限不存在；左右无穷极限不相等。</div>
+<div class="ex-hint"><b>思路提示</b>arctan：-∞→-π/2，+∞→π/2；a^x分a>1与0<a<1讨论两端。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：arctan。</b>两端极限±π/2不相等，不存在。</p>
+<p class="ai-step"><b>第2步：a^x。</b>a>1：x→-∞为0，x→+∞为∞；0<a<1：x→-∞∞，x→+∞0；均不等，不存在。</p>
+</div>
+<div class="ex-ans">答案：两极限在 x→∞ 时均不存在</div>
+<div class="ex-warn"><b>易错点</b>“x→∞”需同时考察±∞；a^x分类讨论。</div>
+<div class="notes"><b>检验/另解</b>画图验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>x→∞时根式分式极限；注意|x|符号。</div>
+<div class="ex-hint"><b>思路提示</b>√(x²+1)=|x|√(1+1/x²)；x→+∞为1，x→-∞为-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：正侧。</b>x→+∞：√/x=√(1+1/x²)→1。</p>
+<p class="ai-step"><b>第2步：负侧。</b>x→-∞：√/x=-√(1+1/x²)→-1。</p>
+<p class="ai-step"><b>第3步：结论。</b>两端不等，极限不存在，选D。</p>
+</div>
+<div class="ex-ans">答案：D（不存在）</div>
+<div class="ex-warn"><b>易错点</b>√x²=|x|，x<0提出为-x；不能直接约成1。</div>
+<div class="notes"><b>检验/另解</b>画图或分侧。</div>` };
+window.EXAMPLE_AI["jc01_s1|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含e^{1/x}与|x|的0点极限；分别求左右极限。</div>
+<div class="ex-hint"><b>思路提示</b>x→0+：指数比e^{-3/x}→0，sinx/|x|→1；x→0-：e^{1/x}→0，e^{4/x}→0，比值→2，sinx/|x|→-1；总1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：右极限。</b>(2+e^{1/x})/(1+e^{4/x})→0；sinx/|x|→1；和=1。</p>
+<p class="ai-step"><b>第2步：左极限。</b>指数趋于0，比值→2；sinx/(-x)=-1；和=1。</p>
+<p class="ai-step"><b>第3步：结论。</b>左右极限同为1，极限1。</p>
+</div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>e^{1/x}在0左右行为不同；|x|右为x、左为-x。</div>
+<div class="notes"><b>检验/另解</b>分别求左右极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在分段点极限；看左右极限是否相等。</div>
+<div class="ex-hint"><b>思路提示</b>先展开f为三段；x=-1左右为1+x→0与3-x²→2；x=1左右都→2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x=-1。</b>左极限0，右极限2，不相等，极限不存在。</p>
+<p class="ai-step"><b>第2步：x=1。</b>左极限3-1=2，右极限1+1=2，极限存在为2。</p>
+</div>
+<div class="ex-ans">答案：\(\lim_{x\to-1}f(x)\) 不存在；\(\lim_{x\to1}f(x)=2\)</div>
+<div class="ex-warn"><b>易错点</b>|x|≤1中间段在x=-1右邻域使用的是3-x²，不是1+x。</div>
+<div class="notes"><b>检验/另解</b>画分段图。</div>` };
+window.EXAMPLE_AI["jc01_s1|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>反正切在无穷型分式处极限；左右不同。</div>
+<div class="ex-hint"><b>思路提示</b>x→2-:1/(x-2)→-∞, arctan→-π/2；x→2+:→+∞, arctan→π/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：左。</b>极限-π/2。</p>
+<p class="ai-step"><b>第2步：右。</b>极限π/2。</p>
+<p class="ai-step"><b>第3步：结论。</b>左右不等，极限不存在，选D。</p>
+</div>
+<div class="ex-ans">答案：D（不存在）</div>
+<div class="ex-warn"><b>易错点</b>arctan值域(-π/2,π/2)；分母左右符号决定正负无穷。</div>
+<div class="notes"><b>检验/另解</b>分左右极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断(0,+∞)上有界函数；逐项看端点/无穷远是否爆炸。</div>
+<div class="ex-hint"><b>思路提示</b>e^{1/x}在0+→∞；lnx在∞→∞；x²/(x+1)在∞→∞；arctan(1/x)∈(0,π/2)有界。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排除A/B/D。</b>三者分别在x→0+或x→+∞无界。</p>
+<p class="ai-step"><b>第2步：C有界。</b>arctan值域(-π/2,π/2)，故在(0,+∞)有界，选C。</p>
+</div>
+<div class="ex-ans">答案：C（\(\arctan(1/x)\)）</div>
+<div class="ex-warn"><b>易错点</b>arctan本身有界；勿与tan混淆。</div>
+<div class="notes"><b>检验/另解</b>0<arctan(1/x)<π/2。</div>` };
+window.EXAMPLE_AI["jc01_s1|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极限不等式性质；严格不等式取极限后可能取等。</div>
+<div class="ex-hint"><b>思路提示</b>h=f-g>0，lim h=A-B≥0（极限保号性只能保≥）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：作差。</b>h=f-g>0。</p>
+<p class="ai-step"><b>第2步：极限。</b>lim h=A-B；由h>0得A-B≥0，即A≥B。</p>
+</div>
+<div class="ex-ans">答案：B（\(A\ge B\)）</div>
+<div class="ex-warn"><b>易错点</b>严格不等式不能保持严格，如f=1/x,g=0在x→∞时f>g但极限均0。</div>
+<div class="notes"><b>检验/另解</b>极限保号性。</div>` };
+window.EXAMPLE_AI["jc01_s1|例13#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列极限保号性选择题。</div>
+<div class="ex-hint"><b>思路提示</b>取ε=|a|/2>0，充分大时|a_n-a|<|a|/2 ⇒ |a_n|>|a|/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取ε。</b>ε=|a|/2。</p>
+<p class="ai-step"><b>第2步：不等式。</b>充分大时|a_n|>|a|-|a|/2=|a|/2。</p>
+<p class="ai-step"><b>第3步：选择。</b>A正确；C、D不一定。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>极限只保证“充分大”；C/D用1/n比较无依据。</div>
+<div class="notes"><b>检验/另解</b>与之前同题思路一致。</div>` };
+window.EXAMPLE_AI["jc01_s1|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断给定开区间内有界性；看端点处极限是否∞。</div>
+<div class="ex-hint"><b>思路提示</b>f=|x|sin(x-2)/[x(x-1)(x-2)²]；(-1,0)内分母无零且端点0-处sin(-2)有限、|x|/x有界，故有界。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：端点0。</b>x→0时|f|~|sin(-2)|/(1*4)=常数，不趋于∞。</p>
+<p class="ai-step"><b>第2步：其余端点。</b>区间内无奇点；(0,1)在0+/1-无界，(1,2)/(2,3)在x→1或2无界。</p>
+<p class="ai-step"><b>第3步：选择。</b>(-1,0)有界，选A。</p>
+</div>
+<div class="ex-ans">答案：A（\((-1,0)\)）</div>
+<div class="ex-warn"><b>易错点</b>开区间有界需检查两端极限；x=1、x=2处分母零导致无界。</div>
+<div class="notes"><b>检验/另解</b>用局部有界性/极限判断。</div>` };
+window.EXAMPLE_AI["jc01_s1|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型数列极限；化函数后取对数。</div>
+<div class="ex-hint"><b>思路提示</b>tan(π/4+t)≈1+2t；t=2/n时底数≈1+4/n，故极限e⁴。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>tan(π/4+2/n)→1，且与1之差等价4/n。</p>
+<p class="ai-step"><b>第2步：取对数。</b>n ln tan(...)→n*(4/n)=4。</p>
+<p class="ai-step"><b>第3步：结果。</b>e⁴。</p>
+</div>
+<div class="ex-ans">答案：\(e^4\)</div>
+<div class="ex-warn"><b>易错点</b>tan(π/4+u)一次项是2u；u=2/n给4/n。</div>
+<div class="notes"><b>检验/另解</b>用导数/洛必达验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷小乘有界量极限。</div>
+<div class="ex-hint"><b>思路提示</b>x²→0；|4sin(1/x)-3|≤7有界，乘积极限0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：有界。</b>|4sin(1/x)-3|≤4+3=7。</p>
+<p class="ai-step"><b>第2步：乘积。</b>|x²(4sin(1/x)-3)|≤7x²→0。</p>
+</div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>sin(1/x)本身无极限，但有界；无穷小×有界=0。</div>
+<div class="notes"><b>检验/另解</b>夹逼。</div>` };
+window.EXAMPLE_AI["jc01_s1|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷小比阶；由cosx-1~-x²/2反推α(x)。</div>
+<div class="ex-hint"><b>思路提示</b>cosx-1~-x²/2=x sinα~xα，故α~-x/2：与x同阶但不等价。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>cosx-1~-x²/2。</p>
+<p class="ai-step"><b>第2步：比较。</b>x sinα(x)~xα(x)（α→0）⇒α~-x/2。</p>
+<p class="ai-step"><b>第3步：结论。</b>α/x→-1/2≠1，同阶不等价，选C。</p>
+</div>
+<div class="ex-ans">答案：C（同阶但不等价）</div>
+<div class="ex-warn"><b>易错点</b>sinα~α需α→0；由|α|<π/2且x sinα→0可推出α→0。</div>
+<div class="notes"><b>检验/另解</b>极限α/x=-1/2。</div>` };
+window.EXAMPLE_AI["jc01_s1|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由无穷小阶数关系求正整数n。</div>
+<div class="ex-hint"><b>思路提示</b>(1-cosx)ln(1+x²)~x⁴/2；x sinx^n~x^{n+1}；e^{x²}-1~x²；条件给 x⁴/2=o(x^{n+1}), x^{n+1}=o(x²) ⇒ 2<n+1<4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：各阶。</b>x⁴/2；x^{n+1}；x²。</p>
+<p class="ai-step"><b>第2步：阶关系。</b>4>n+1>2（高阶=次数大），即1<n<3。</p>
+<p class="ai-step"><b>第3步：整数。</b>n=2，选B。</p>
+</div>
+<div class="ex-ans">答案：B（n=2）</div>
+<div class="ex-warn"><b>易错点</b>“高阶”指次数更大；x^{n+1}是x^n乘x。</div>
+<div class="notes"><b>检验/另解</b>n=2验证x³阶介于x⁴与x²。</div>` };
+window.EXAMPLE_AI["jc01_s1|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>确定等价无穷小阶数k；展开/洛必达。</div>
+<div class="ex-hint"><b>思路提示</b>x-tanx~-x³/3，故k=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>tanx=x+x³/3+...，故x-tanx~-x³/3。</p>
+<p class="ai-step"><b>第2步：比较。</b>与x^k同阶⇒k=3，选C。</p>
+</div>
+<div class="ex-ans">答案：C（k=3）</div>
+<div class="ex-warn"><b>易错点</b>tanx首项x,次项x³/3；不能写成+2x³/3（那是tan-sin）。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次也可得。</div>` };
