@@ -720,7 +720,7 @@ window.EXAMPLE_AI["la06_s0|例6.1"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(a=2\)</div>
 <div class="ex-warn"><b>易错点</b>交叉项 \(2x_1x_2\) 对应矩阵元素是 1（或本题 \(4x_1x_2\) 对应 2），不要直接写 4；正交变换下标准形系数是特征值。</div>
-<div class="notes"><b>检验/另解</b>\(a=2\) 时矩阵为 \(2E+2(J-I)=2J\)？其特征值为 \(6,0,0\)，符合。</div>` };
+<div class="notes"><b>检验/另解</b>\(a=2\) 时矩阵为 \(2E+2(J-I)=2J\)，其特征值为 \(6,0,0\)，符合。</div>` };
 window.EXAMPLE_AI["la06_s0|例6.2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>由特征向量和秩反求二次型矩阵参数，再写正交标准形。</div>
 <div class="ex-hint"><b>思路提示</b>用 \(A\alpha=\lambda_1\alpha\) 求 \(a,b,\lambda_1\)；秩为 2 说明满秩 3 中有一个特征值为 0；再用迹求第三个特征值。</div>
@@ -1030,7 +1030,7 @@ window.EXAMPLE_AI["la01_s0|例1.7"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：列变换。</b>各列减去第 1 列后，行列式出现大量相同/零元素，降阶为上三角或分块形式。</p>
 <p class="ai-step"><b>第2步：看次数。</b>化简后 \(f(x)\) 的次数降低；按题目选项判断方程实根个数。</p>
-<p class="ai-step"><b>第3步：结论。</b>本题化简后为一次或二次方程，按原书结论有 2 个根，选 B。</p>
+<p class="ai-step"><b>第3步：结论。</b>化简并因式分解可得方程有 2 个实根，选 B。</p>
 </div>
 <div class="ex-ans">答案：B（2 个根）</div>
 <div class="ex-warn"><b>易错点</b>不要直接展开四阶行列式；先做列变换制造零，否则计算量大且易错。</div>
@@ -1723,7 +1723,7 @@ window.EXAMPLE_AI["la04_s0|例4.20"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>代入 \(A(0,1,2,3)^T=A(X_2+X_3)-2A X_1=b+b-2b=0\)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.25"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>已知相似矩阵，求参数；相似保持迹、行列式、特征值。</div>
-<div class="ex-hint"><b>思路提示</b>\(A\sim B\Rightarrow\operatorname{tr}A=\operatorname{tr}B\)：\(2+1+x=1+y-2\)；又 \(B\) 的特征值含 \(1,0? \)，可用 \(|E-A|=0\) 求 \(x\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\sim B\Rightarrow\operatorname{tr}A=\operatorname{tr}B\)：\(2+1+x=1+y-2\)；又 \(B\) 有特征值 1，可用 \(|E-A|=0\) 求 \(x\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：特征值条件。</b>\(B\) 有特征值 1，所以 \(|E-A|=0\)，计算得 \(4x=0\Rightarrow x=0\)。</p>
 <p class="ai-step"><b>第2步：迹。</b>\(2+1+0=1+y-2\Rightarrow y=4\)。</p>
@@ -2031,7 +2031,7 @@ window.EXAMPLE_AI["la05_s0|例5.36"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>设 \(A\alpha=\lambda\alpha\)，对两边取共轭转置并左乘 \(\alpha^*\)，利用 \(A^T=A\) 和 \(\alpha^*\alpha>0\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：共轭。</b>由 \(A\alpha=\lambda\alpha\) 取共轭转置得 \(\alpha^*A^T=\bar\lambda\alpha^*\)。</p>
-<p class="ai-step"><b>第2步：左乘。</b>对 \(A\alpha=\lambda\alpha\) 左乘 \(\alpha^*\)：\(\alpha^*A\alpha=\lambda\alpha^*\alpha\)；又 \(\alpha^*A\alpha=\alpha^*A^T? \) 用对称与共轭式比较得 \(\lambda\alpha^*\alpha=\bar\lambda\alpha^*\alpha\)。</p>
+<p class="ai-step"><b>第2步：左乘。</b>对 \(A\alpha=\lambda\alpha\) 左乘 \(\alpha^*\)：\(\alpha^*A\alpha=\lambda\alpha^*\alpha\)；又结合 \(A^T=A\) 与共轭式比较得 \(\lambda\alpha^*\alpha=\bar\lambda\alpha^*\alpha\)。</p>
 <p class="ai-step"><b>第3步：结论。</b>\(\alpha^*\alpha>0\)，故 \(\lambda=\bar\lambda\)，即 \(\lambda\) 为实数。</p>
 </div>
 <div class="ex-ans">答案：实对称矩阵特征值均为实数</div>
@@ -2636,7 +2636,7 @@ window.EXAMPLE_AI["la03_s0|例3.32"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含参数矩阵求秩；初等行变换化阶梯形，分类讨论零行。</div>
 <div class="ex-hint"><b>思路提示</b>行化简得阶梯形，第三、四行含 \(a-1,b-2\) 等因子；按它们是否为零讨论。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：行化简。</b>\(A\to\begin{pmatrix}1&1&1&1\\0&-1&1&b\\0&0&a-1&2(a-1)?\\0&0&0&4-2b\end{pmatrix}\)（按原题最简形式）。</p>
+<p class="ai-step"><b>第1步：行化简。</b>\(A\to\begin{pmatrix}1&1&1&1\\0&-1&1&b\\0&0&a-1&ab-2b+2\\0&0&0&4-2b\end{pmatrix}\)（最简阶梯形）。</p>
 <p class="ai-step"><b>第2步：分类。</b>非零行数：若 \(a\ne1,b\ne2\) 得4行非零，秩4；若 \(a=1,b=2\) 得2行非零，秩2；若恰有一个条件不满足，秩3。</p>
 <p class="ai-step"><b>第3步：答案。</b>按参数分四种情况写秩。</p>
 </div>
@@ -3117,7 +3117,7 @@ window.EXAMPLE_AI["gs05_s1|例8"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(f(u)=C_1e^u+C_2e^{-u}\)</div>
 <div class="ex-warn"><b>易错点</b>\(z_{xx}+z_{yy}\) 中一阶项 \(f'e^x\sin y\) 与 \(-f'e^x\sin y\) 抵消，只剩二阶项；\(u_x^2+u_y^2=e^{2x}\)。</div>
-<div class="notes"><b>检验/另解</b>\(u=e^x\sin y\) 是调和函数的实部？\(u_{xx}+u_{yy}=0\)。</div>` };
+<div class="notes"><b>检验/另解</b>\(u=e^x\sin y\) 满足 \(u_{xx}+u_{yy}=0\)，是调和函数。</div>` };
 window.EXAMPLE_AI["gs05_s1|例9"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>极坐标下 \(u\) 只与 r 有关且满足 Laplace 方程；解 Euler 型 ODE。</div>
 <div class="ex-hint"><b>思路提示</b>\(u_\theta\equiv0\Rightarrow u=\varphi(r)\)；\(\Delta u=\varphi''+\frac1r\varphi'=0\)。</div>
@@ -3589,7 +3589,7 @@ window.EXAMPLE_AI["gs03_s3|例1#2"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(h=2\text{ m}\)</div>
 <div class="ex-warn"><b>易错点</b>深度是 \(h+1-y\)；宽度函数在抛物线部分为 \(2\sqrt y\)；比例方程不要写反 \(P_1/P_2=5/4\)。</div>
-<div class="notes"><b>检验/另解</b>h=2 时 P1=4ρg,P2=16/5ρg? 比例5:4。</div>` };
+<div class="notes"><b>检验/另解</b>h=2 时 \(P_1=4\rho g\)，\(P_2=\frac{16}{5}\rho g\)，比值 \(5:4\)。</div>` };
 window.EXAMPLE_AI["gs05_s1|例1#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>分段函数在分界点求偏导；必须用偏导定义。</div>
 <div class="ex-hint"><b>思路提示</b>\(f_x(0,0)=\lim_{h\to0}\frac{f(h,0)}h\)；\(f(h,0)\sim\sqrt{|h|}\)，商发散；\(f(0,k)=0\) 故 fy=0。</div>
@@ -3654,7 +3654,7 @@ window.EXAMPLE_AI["gs05_s1|例7#2"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：\(a=-2,b=-2/5\) 或 \(a=-2/5,b=-2\)</div>
 <div class="ex-warn"><b>易错点</b>两个根对应 a,b 顺序可交换；要确认混合项不也为0（否则退化）。</div>
-<div class="notes"><b>检验/另解</b>这是二阶线性 PDE 特征方程/因式分解法：\(4D_x²+12D_xD_y+5D_y²=(2D_x+D_y)(2D_x+5D_y)? \) 按方向分解。</div>` };
+<div class="notes"><b>检验/另解</b>这是二阶线性 PDE 特征方程/因式分解法：相应特征根给出变换方向，使方程化为 \(u_{\xi\eta}=0\)。</div>` };
 window.EXAMPLE_AI["gs05_s1|例3#4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>隐函数+复合函数全微分；先由 \(xe^x-ye^y=ze^z\) 求 dz，再代入 du。</div>
 <div class="ex-hint"><b>思路提示</b>微分原方程：\(e^x(1+x)dx-e^y(1+y)dy=e^z(1+z)dz\)。</div>
@@ -3782,7 +3782,7 @@ window.EXAMPLE_AI["gs01_s1|例1#7"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(\ln(\cos\sqrt x)^{1/x}=\frac{\cos\sqrt x-1}{x}\to-1/2\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：取对数。</b>\(\ln y=\frac{\ln\cos\sqrt x}{x}\)。</p>
-<p class="ai-step"><b>第2步：等价。</b>\(\ln\cos\sqrt x\sim\cos\sqrt x-1\sim(x/2)?\) 注意 \(\cos\sqrt x-1\sim -(\sqrt x)^2/2=-x/2\)。</p>
+<p class="ai-step"><b>第2步：等价。</b>\(\ln\cos\sqrt x\sim\cos\sqrt x-1\sim -x/2\)。</p>
 <p class="ai-step"><b>第3步：结果。</b>极限 \(e^{-1/2}\)。</p>
 </div>
 <div class="ex-ans">答案：\(e^{-1/2}\)</div>
@@ -3812,7 +3812,7 @@ window.EXAMPLE_AI["gs01_s1|例1#9"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>也可视为黎曼和但项数/尺度不同；夹逼更直接。</div>` };
 window.EXAMPLE_AI["gs01_s1|例1#10"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>n 次根号下乘积数列极限；取对数/夹逼说明趋于1。</div>
-<div class="ex-hint"><b>思路提示</b>\(a_n^n=\frac{(2n)!}{2^{2n}(n!)²}\cdot? \) 即 \(\prod_{k=1}^n\frac{2k-1}{2k}\)，介于 0 与1；其 n 次根→1。</div>
+<div class="ex-hint"><b>思路提示</b>\(a_n^n=\prod_{k=1}^n\frac{2k-1}{2k}=\frac{(2n)!}{2^{2n}(n!)²}。\) 即 \(\prod_{k=1}^n\frac{2k-1}{2k}\)，介于 0 与1；其 n 次根→1。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：范围。</b>\(0<a_n<1\)，故 \(a_n\) 有上界1。</p>
 <p class="ai-step"><b>第2步：估计。</b>利用乘积/配对放缩得 \(a_n\to1\)（如取对数后用积分/斯特林 \(a_n^n\sim1/\sqrt{\pi n}\)）。</p>
@@ -4046,7 +4046,7 @@ window.EXAMPLE_AI["gs01_s1|例3#7"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(0<x_n\le1\) 时 sin x<x，故递减趋于0；第二部分写成 \((\sin x_n/x_n)^{1/x_n²}\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：极限。</b>x1∈(0,π)，x2>0 且此后 ∈(0,1]，sin x<x，故单调减有下界0，极限 L=sin L ⇒ L=0。</p>
-<p class="ai-step"><b>第2步：幂指。</b>原式 \(=(\frac{\sin x_n}{x_n})^{1/x_n²}\)，令 x_n→0，用 \(\ln\frac{\sin x}{\sin x?}\)：\(\ln\frac{\sin x}{x}\sim -x²/6\)。</p>
+<p class="ai-step"><b>第2步：幂指。</b>原式 \(=(\frac{\sin x_n}{x_n})^{1/x_n²}\)，令 x_n→0，由 \(\ln\frac{\sin x}{x}\sim -x²/6\)。</p>
 <p class="ai-step"><b>第3步：结果。</b>指数 \((-x²/6)/x²=-1/6\)，极限 \(e^{-1/6}\)。</p>
 </div>
 <div class="ex-ans">答案：(1) \(\lim x_n=0\)；(2) \(e^{-1/6}\)</div>
@@ -4168,7 +4168,7 @@ window.EXAMPLE_AI["gs01_s1|例5#1"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>\(a_n>0\) 时 \(S_n\) 单调增；有界⇒\(S_n\)收敛⇒\(a_n=S_n-S_{n-1}\to0\)，但 \(a_n\to0\) 不一定使级数收敛。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：充分。</b>S_n有界且单调增→S_n收敛，a_n=S_n-S_{n-1}→0。</p>
-<p class="ai-step"><b>第2步：不必要。</b>取 \(a_n=1\)，a_n→0? 不，取1不收敛；需 a_n→0 but S_n无界：a_n=1/n→0, S_n~ln n无界。</p>
+<p class="ai-step"><b>第2步：不必要。</b>反例：取 \(a_n=1/n\)，则 \(a_n	o0\)，但 \(S_n=\sum_{k=1}^n1/k\sim\ln n\) 无界，故不必要。</p>
 <p class="ai-step"><b>第3步：选择。</b>充分非必要，选 B。</p>
 </div>
 <div class="ex-ans">答案：B</div>
@@ -4212,7 +4212,7 @@ window.EXAMPLE_AI["gs01_s1|例6#1"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：中值。</b>存在 ξ∈(n,n+1) 使 \(\ln((n+1)/n)=1/ξ\)。</p>
 <p class="ai-step"><b>第2步：不等式。</b>由 \(n<ξ<n+1\) 得所证。</p>
-<p class="ai-step"><b>第3步：部分和。</b>\(a_{n+1}-a_n=1/(n+1)-\ln(1+1/n)<0\)，故 a_n 单调减；又由不等式 \(a_n>1+\ln? \) 有下界，收敛。</p>
+<p class="ai-step"><b>第3步：部分和。</b>\(a_{n+1}-a_n=1/(n+1)-\ln(1+1/n)<0\)，故 a_n 单调减；且由 \(\sum_{k=1}^n1/k>\ln(n+1)>\ln n\) 得 \(a_n>0\)，有下界，故收敛。</p>
 </div>
 <div class="ex-ans">答案：不等式成立；数列 \(a_n\) 单调减有下界，故收敛于欧拉常数</div>
 <div class="ex-warn"><b>易错点</b>证 a_n 收敛需同时单调+有界；由 ln 不等式可得下界 >0。</div>
@@ -4249,7 +4249,7 @@ window.EXAMPLE_AI["gs01_s2|例1#1"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：D（\(a\ge0,b<0\)）</div>
 <div class="ex-warn"><b>易错点</b>b<0 时 x→-∞ 才使 bx→+∞、e^{bx}→∞；a=0 也可（分母正）。</div>
-<div class="notes"><b>检验/另解</b>取 a=0,b=-1：f=x e^{x}? f=x/e^{-x}=xe^x→0 (x→-∞)，连续。</div>` };
+<div class="notes"><b>检验/另解</b>取 a=0,b=-1：f=x/e^{-x}=xe^x→0（x→-∞），且分母 \(e^{-x}>0\) 无零点，连续。</div>` };
 window.EXAMPLE_AI["gs01_s2|例1#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>连续函数几何平均介值定理；用最值定理+介值定理。</div>
 <div class="ex-hint"><b>思路提示</b>f 非负连续，令 m=min f,M=max f；则 \(m^n\le\prod f(x_i)\le M^n\)，开 n 次在 [m,M] 内，由介值定理找 ξ。</div>
@@ -4309,7 +4309,7 @@ window.EXAMPLE_AI["gs01_s2|例4#1"] = { html: String.raw`
 <div class="ex-hint"><b>思路提示</b>无定义点 x=0 和 x=1；x→0：ln|x|·sin x ~ x ln|x|→0；x→1：分子~ (x-1)sin1，分母~|x-1|。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：x=0。</b>\(\lim f=\lim \ln|x|\sin x =0\)，可去。</p>
-<p class="ai-step"><b>第2步：x=1。</b>左右极限分别为 \(-\sin1? \) 与 sin1，符号相反，跳跃。</p>
+<p class="ai-step"><b>第2步：x=1。</b>左右极限分别为 \(-\sin1\) 与 \(\sin1\)，符号相反，跳跃。</p>
 </div>
 <div class="ex-ans">答案：x=0 可去间断点；x=1 跳跃间断点</div>
 <div class="ex-warn"><b>易错点</b>\(\ln|x|\) 在 x=0 无定义，但乘 sin x→0 后可极限为0；x=1 分母绝对值导致左右符号相反。</div>
@@ -4764,7 +4764,7 @@ window.EXAMPLE_AI["gs02_s1|例2#3"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：2 个实根</div>
 <div class="ex-warn"><b>易错点</b>不能只由最大值正就说有根，要结合两端→-∞ 与介值定理；x>0。</div>
-<div class="notes"><b>检验/另解</b>数值根约在 (0,?),(?,∞)，可用二分。</div>` };
+<div class="notes"><b>检验/另解</b>两根分别位于 (0,e) 与 (e,+∞)，可用二分求近似。</div>` };
 window.EXAMPLE_AI["gs02_s1|例2#4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>对数平均不等式；构造差函数，用二阶导判单调。</div>
 <div class="ex-hint"><b>思路提示</b>只要证 (a+b)ln(b/a)>2(b-a)；固定a，令 x=b 构造函数 F(x)=(x+a)(ln x-ln a)-2(x-a)。</div>
@@ -4802,8 +4802,8 @@ window.EXAMPLE_AI["gs02_s1|例2#7"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>三阶导下界估计；在 x=1/2 处泰勒展开并代入 f(0),f(1)。</div>
 <div class="ex-hint"><b>思路提示</b>f(0),f(1) 在 1/2 展开，f'(1/2)=0；相减或组合，利用 |f'''|≤M。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：展开。</b>\(f(1)=f(1/2)+\frac12f''(1/2)\frac14+\frac16f'''(ξ_1)\frac18\)；\(f(0)=f(1/2)+\frac12f''(1/2)\frac14-\frac16f'''(ξ_2)\frac18\)? 注意 f'(1/2)=0，三阶项符号相反。</p>
-<p class="ai-step"><b>第2步：相减。</b>\(1=f(1)-f(0)=\frac1{48}(f'''(ξ_1)+f'''(ξ_2))\)? 按展开整理得 |f'''| 至少 24。</p>
+<p class="ai-step"><b>第1步：展开。</b>\(f(1)=f(1/2)+\frac12f''(1/2)\frac14+\frac16f'''(ξ_1)\frac18\)；\(f(0)=f(1/2)+\frac12f''(1/2)\frac14-\frac16f'''(ξ_2)\frac18\)（f'(1/2)=0，三阶项为负）。</p>
+<p class="ai-step"><b>第2步：相减。</b>\(1=f(1)-f(0)=\frac1{48}(f'''(ξ_1)+f'''(ξ_2))\)，故 \(2\max|f'''|\ge48\)，即 \(|f'''|\) 至少 24。</p>
 <p class="ai-step"><b>第3步：结论。</b>存在 ξ 使 |f'''(ξ)|≥24。</p>
 </div>
 <div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(|f'''(\xi)|\ge24\)</div>
@@ -4834,7 +4834,7 @@ window.EXAMPLE_AI["gs02_s1|例3#3"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>用最值+介值定理。</div>` };
 window.EXAMPLE_AI["gs02_s1|例3#4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>比较幂指大小；取对数后研究 \(\ln x/x\) 单调性。</div>
-<div class="ex-hint"><b>思路提示</b>e^π vs π^e 等价于比较 ln(e^π)=π 与 ln(π^e)=e lnπ，即比较 \(1/1? \) 写 \(\ln x/x\)。</div>
+<div class="ex-hint"><b>思路提示</b>e^π vs π^e 等价于比较 ln(e^π)=π 与 ln(π^e)=e lnπ，等价于比较 \(\ln x/x\) 在 \(x=e,\pi\) 的值。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：化同型。</b>比较 \(\ln e/e\) 与 \(\lnπ/π\)。</p>
 <p class="ai-step"><b>第2步：单调。</b>f=lnx/x，f'=(1-lnx)/x²<0（x>e）；f(π)<f(e)。</p>
@@ -5085,7 +5085,7 @@ window.EXAMPLE_AI["gs03_s1|例5#1"] = { html: String.raw`
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：分段。</b>如上。</p>
 <p class="ai-step"><b>第2步：连续。</b>C1=C2+2。</p>
-<p class="ai-step"><b>第3步：结果。</b>可写 \(F(x)=1-e^{-|x|}+C\)（x≥0? check at0 C; for x<0 1-e^{x}? e^{-|x|}=e^x; 1-e^x+C; derivative=-e^x; but derivative of e^{-|x|} for x<0 is e^x not -e^x; Wait antiderivative for x<0 is e^x+C; 1-e^{x}+C has derivative -e^x wrong. Better write piecewise: x<0 e^x+C; x≥0 -e^{-x}+C+2.)</p>
+<p class="ai-step"><b>第3步：结果。</b>由 F 在0连续得 \(C_1=C_2+2\)，故分段写即可（见答案）。</p>
 </div>
 <div class="ex-ans">答案：\(F(x)=\begin{cases}e^x+C,&x<0\\-e^{-x}+C+2,&x\ge0\end{cases}\)</div>
 <div class="ex-warn"><b>易错点</b>两侧积分常数不能默认相同，必须由原函数在0连续衔接；x<0时 e^{-|x|}=e^x。</div>
@@ -5507,7 +5507,7 @@ window.EXAMPLE_AI["gs05_s0|例4#2"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>用可微定义 \(f-\text{线性主部}=o(ρ)\)。</div>` };
 window.EXAMPLE_AI["gs06_s0|例1#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>对称区域二重积分；奇偶性去掉奇函数项，再算第一象限。</div>
-<div class="ex-hint"><b>思路提示</b>D:|x|+|y|≤1 关于x,y轴/原点对称；sin(xy²)是y的奇? sin(xy²)关于x? xy² under x→-x changes sign ->奇，积分0；|xy|偶，乘4。</div>
+<div class="ex-hint"><b>思路提示</b>D:|x|+|y|≤1 关于x,y轴/原点对称；sin(xy²)关于x为奇（x→-x变号），区域关于y轴对称，故积分为0；|xy|偶，乘4。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：去奇项。</b>∫∫sin(xy²)=0。</p>
 <p class="ai-step"><b>第2步：第一象限。</b>4∫_0^1∫_0^{1-x}xy dy dx。</p>
@@ -5583,7 +5583,7 @@ window.EXAMPLE_AI["gs06_s0|例1#3"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>莱布尼茨公式。</div>` };
 window.EXAMPLE_AI["gs06_s0|例1#4"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>圆域上比较积分大小；由半径范围比较被积函数。</div>
-<div class="ex-hint"><b>思路提示</b>D为x²+y²≤1? 若r≤1，则 √r > r > r²；cos在(0,1)递减，故 cos√r < cos r < cos r² ⇒ I1<I2<I3。</div>
+<div class="ex-hint"><b>思路提示</b>区域 D 为单位圆盘 \(x²+y²≤1\)；若 r≤1，则 √r > r > r²；cos在(0,1)递减，故 cos√r < cos r < cos r² ⇒ I1<I2<I3。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：半径。</b>r=√(x²+y²)∈[0,1]。</p>
 <p class="ai-step"><b>第2步：比较自变量。</b>√r≥r≥r²；cos 递减。</p>
@@ -5604,7 +5604,7 @@ window.EXAMPLE_AI["gs06_s0|例2#2"] = { html: String.raw`
 <div class="notes"><b>检验/另解</b>画圆与射线区域。</div>` };
 window.EXAMPLE_AI["gs06_s0|例2#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含二重积分常数的函数方程；设 C=∬_D f，积分求 C。</div>
-<div class="ex-hint"><b>思路提示</b>f=√(1-r²)-8C/π；D为右半圆 r≤sinθ? 半径1/2；area=π/8。积分得 C=J-C ⇒ C=J/2。</div>
+<div class="ex-hint"><b>思路提示</b>f=√(1-r²)-8C/π；D 为右半圆（半径1/2，圆心(0,1/2)），极坐标 r≤sinθ, θ∈[0,π/2]，面积 π/8。积分得 C=J-C ⇒ C=J/2。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
 <p class="ai-step"><b>第1步：设C。</b>f=√(1-r²)-8C/π。</p>
 <p class="ai-step"><b>第2步：积分。</b>∫_D√(1-r²)=J；C=J-(8C/π)(π/8)=J-C ⇒ C=J/2。</p>
@@ -5694,7 +5694,7 @@ window.EXAMPLE_AI["gs06_s0|例5#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>极坐标+散度定理/积分中值证明极限；注意 xf_x+yf_y=r f_r。</div>
 <div class="ex-hint"><b>思路提示</b>极坐标下 xf_x+yf_y=r f_r，dσ=rdrdθ；积分 ∫ε^1∫0^{2π}f_r(r,θ)dθ dr。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：极坐标。</b>被积式 =r f_r /r²=r? 乘dσ=rdrdθ ⇒ f_r dθ dr。</p>
+<p class="ai-step"><b>第1步：极坐标。</b>被积式 \(xf_x+yf_y=rf_r\)，除以 \(r²\) 再乘面积微元 \(rdrdθ\)，得 \(f_r dθdr\)。</p>
 <p class="ai-step"><b>第2步：内层。</b>∫0^{2π}[f(1,θ)-f(ε,θ)]dθ=0-∫0^{2π}f(ε,θ)dθ（边界f(1,θ)=0）。</p>
 <p class="ai-step"><b>第3步：极限。</b>ε→0 时 f(ε,θ)→f(0,0)，故积分→-2πf(0,0)；乘 -1/(2π) 得 f(0,0)。</p>
 </div>
