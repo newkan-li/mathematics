@@ -7495,3 +7495,32 @@ window.EXAMPLE_AI["jc02_s2|例16"] = { html: String.raw`
 <div class="ex-ans">答案：存在 \(x_0\in[0,1]\) 使 \(f(x_0)=x_0\)</div>
 <div class="ex-warn"><b>易错点</b>0≤f≤1给端点符号；等号情形单独考虑。</div>
 <div class="notes"><b>检验/另解</b>零点定理。</div>` };
+/* 零基础 jc02_s2 最后4题 */
+window.EXAMPLE_AI["jc02_s2|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>方程根个数与范围；单调性+零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>F=x/e-1-lnx；F'=(x-e)/(ex)，x=e极小/最小F(e)=-1；F(0+)=+∞,F(∞)=+∞；两根分居e两侧。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：单调。</b>(0,e)减，(e,∞)增。</p><p class="ai-step"><b>第2步：最小值。</b>F(e)=-1<0。</p><p class="ai-step"><b>第3步：两根。</b>一根(0,e)（实际(0,1)因F(1)<0），一根(e,∞)。</p></div>
+<div class="ex-ans">答案：两个实根，分别位于 (0,e) 与 (e,+∞)</div>
+<div class="ex-warn"><b>易错点</b>F(0+)与F(∞)都+∞；e处为最小负值。</div>
+<div class="notes"><b>检验/另解</b>画F图或验证F(1)<0。</div>` };
+window.EXAMPLE_AI["jc02_s2|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明方程恰有一实根；单调+两端无穷。</div>
+<div class="ex-hint"><b>思路提示</b>f=x+p+qcosx；f'=1-q sinx≥1-q>0；f(-∞)→-∞，f(+∞)→+∞。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：严格增。</b>0<q<1 ⇒ f'>0。</p><p class="ai-step"><b>第2步：存在性。</b>两端异号，零点定理给至少一根；严格增给至多一根。</p></div>
+<div class="ex-ans">答案：方程恰有一个实根</div>
+<div class="ex-warn"><b>易错点</b>f'=1-q sinx最小为1-q>0；sin在[-1,1]。</div>
+<div class="notes"><b>检验/另解</b>单调有界/零点。</div>` };
+window.EXAMPLE_AI["jc02_s2|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数零点与导函数零点关系；罗尔定理逆否。</div>
+<div class="ex-hint"><b>思路提示</b>若f有≥2零点，罗尔给f'≥1零点；故f'无零点⇒f至多1零点，选D。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：D正确。</b>反证+罗尔。</p><p class="ai-step"><b>第2步：反例。</b>A: f=x³-3x+18；B: f=(x-1)²? f'零点1, f零点1个? B says at least two no; C: f=2+sinx无零点, f'=cosx多零点；排除。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>罗尔只给“f零点多⇒f'零点多”；反推不成立。</div>
+<div class="notes"><b>检验/另解</b>罗尔定理。</div>` };
+window.EXAMPLE_AI["jc02_s2|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>有限区间/无穷区间上函数与导数有界性；拉格朗日中值定理。</div>
+<div class="ex-hint"><b>思路提示</b>在(0,δ)有限区间：f'有界则f有界（MVT从固定点）；在无穷区间f'有界不保证f有界（f=x）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：C对。</b>取x0∈(0,δ)，|f(x)|≤|f(x0)|+M|x-x0|有界。</p><p class="ai-step"><b>第2步：A错。</b>f=x在(X,∞) f'=1有界但f无界。</p><p class="ai-step"><b>第3步：B/D错。</b>f有界可导导数可无界（如sin(1/(x-a))类）；选C。</p></div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>有限区间上导数有界⇒函数有界；无穷区间不成立。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日中值定理。</div>` };
