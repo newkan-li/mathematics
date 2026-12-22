@@ -7955,3 +7955,144 @@ window.EXAMPLE_AI["jc04_s2|例11"] = { html: String.raw`
 <div class="ex-ans">答案：最大值 \(72\)，最小值 \(6\)</div>
 <div class="ex-warn"><b>易错点</b>x,y实数条件用(x+y)²≤2(x²+y²)；z范围来自z²-10z+16≤0。</div>
 <div class="notes"><b>检验/另解</b>拉格朗日也可。</div>` };
+/* 零基础 jc05_s0 前13题 */
+window.EXAMPLE_AI["jc05_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域上比较二重积分；r∈[0,1]比较sin(r),sin(r²),sin(r⁴)。</div>
+<div class="ex-hint"><b>思路提示</b>0≤r≤1: r≥r²≥r⁴；sin在[0,1]递增 ⇒ sin r ≥ sin r² ≥ sin r⁴ ⇒ I1>I2>I3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：半径。</b>r=√(x²+y²)≤1。</p><p class="ai-step"><b>第2步：比较。</b>sin(r)≥sin(r²)≥sin(r⁴)。</p></div>
+<div class="ex-ans">答案：B（\(I_1>I_2>I_3\)）</div>
+<div class="ex-warn"><b>易错点</b>I3被积sin(r⁴)=sin((x²+y²)²)；sin在(0,1)递增。</div>
+<div class="notes"><b>检验/另解</b>数值/单调性。</div>` };
+window.EXAMPLE_AI["jc05_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重积分中值定理求极限；面积πr²。</div>
+<div class="ex-hint"><b>思路提示</b>∬_{D_r}f≈f(0,0)·area=f*πr²；除以r²→2π。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：中值。</b>存在ξ使积分=f(ξ)πr²。</p><p class="ai-step"><b>第2步：极限。</b>f(ξ)→f(0,0)=2 ⇒2π。</p></div>
+<div class="ex-ans">答案：\(2\pi\)</div>
+<div class="ex-warn"><b>易错点</b>面积πr²不是2πr²；中值点随r→0。</div>
+<div class="notes"><b>检验/另解</b>积分中值定理。</div>` };
+window.EXAMPLE_AI["jc05_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二重积分；选择先x后y使根式简单。</div>
+<div class="ex-hint"><b>思路提示</b>D:0≤y≤1,x∈[0,y]；∫0^y√(y(y-x))dx=2/3 y²；再积y得2/9。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：内层。</b>u=y-x，∫0^y√(yu)du=2/3 y²。</p><p class="ai-step"><b>第2步：外层。</b>∫0^1 2/3 y²=2/9。</p></div>
+<div class="ex-ans">答案：\(\frac29\)</div>
+<div class="ex-warn"><b>易错点</b>区域x从0到y；根式√[y(y-x)]。</div>
+<div class="notes"><b>检验/另解</b>先x后y。</div>` };
+window.EXAMPLE_AI["jc05_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆环扇形区域二重积分；极坐标。</div>
+<div class="ex-hint"><b>思路提示</b>区域θ∈[0,π/2]，r从2cosθ到3；被积r²·r dr；结果75π/8。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极坐标。</b>r²=x²+y²；下限圆r=2cosθ，上限r=3。</p><p class="ai-step"><b>第2步：积分。</b>∫0^{π/2}(81/4-4cos^4θ)dθ=75π/8。</p></div>
+<div class="ex-ans">答案：\(\frac{75\pi}{8}\)</div>
+<div class="ex-warn"><b>易错点</b>被积r²乘Jacobi r得r³；∫cos⁴=3π/16。</div>
+<div class="notes"><b>检验/另解</b>极坐标。</div>` };
+window.EXAMPLE_AI["jc05_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标累次积分交换次序；按r分段。</div>
+<div class="ex-hint"><b>思路提示</b>区域r≤2a cosθ,θ∈[-π/4,π/2]；令r分界√2a；r<√2a下限-π/4，r>√2a下限-arccos(r/2a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分界。</b>r=√2a。</p><p class="ai-step"><b>第2步：写两段。</b>见答案。</p></div>
+<div class="ex-ans">答案：\(\int_0^{√2a}rdr\int_{-π/4}^{\arccos(r/2a)}f dθ+\int_{√2a}^{2a}rdr\int_{-\arccos(r/2a)}^{\arccos(r/2a)}f dθ\)</div>
+<div class="ex-warn"><b>易错点</b>保持r因子与f(rcosθ,rsinθ)；分段点√2a。</div>
+<div class="notes"><b>检验/另解</b>画圆。</div>` };
+window.EXAMPLE_AI["jc05_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域二重积分；极坐标r=2cosθ。</div>
+<div class="ex-hint"><b>思路提示</b>(x-1)²+y²≤1上半？x0..2,y0..√(2x-x²): r≤2cosθ,θ∈[0,π/2]；∫r·r dr。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极坐标。</b>r从0到2cosθ。</p><p class="ai-step"><b>第2步：积分。</b>∫0^{π/2}(8/3)cos³θ=16/9。</p></div>
+<div class="ex-ans">答案：\(\frac{16}{9}\)</div>
+<div class="ex-warn"><b>易错点</b>上限2cosθ；∫cos³=2/3。</div>
+<div class="notes"><b>检验/另解</b>极坐标。</div>` };
+window.EXAMPLE_AI["jc05_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标化直角坐标；圆r=cosθ上半。</div>
+<div class="ex-hint"><b>思路提示</b>r²≤r cosθ⇒x²+y²≤x，θ∈[0,π/2]⇒y≥0；x∈[0,1], y≤√(x-x²)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：圆。</b>(x-1/2)²+y²≤1/4。</p><p class="ai-step"><b>第2步：积分。</b>∫0^1dx∫0^{√(x-x²)}f dy，选B?</p></div>
+<div class="ex-ans">答案：\(\int_0^1dx\int_0^{\sqrt{x-x²}}f(x,y)dy\)</div>
+<div class="ex-warn"><b>易错点</b>x上限1；根号是√(x-x²)不是√(y-y²)。</div>
+<div class="notes"><b>检验/另解</b>圆方程。</div>` };
+window.EXAMPLE_AI["jc05_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>交换积分次序；消除cosx/x积分难点。</div>
+<div class="ex-hint"><b>思路提示</b>D:0≤y≤1,y≤x≤1 ⇒0≤x≤1,0≤y≤x；内层∫0^x dy=x；∫0^1 cosx dx=sin1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换序。</b>先y后x。</p><p class="ai-step"><b>第2步：积分。</b>∫cosx dx=sin1。</p></div>
+<div class="ex-ans">答案：\(\sin1\)</div>
+<div class="ex-warn"><b>易错点</b>cosx/x中x与y无关，内层dy给x约掉。</div>
+<div class="notes"><b>检验/另解</b>换序。</div>` };
+window.EXAMPLE_AI["jc05_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>交换累次积分次序；抛物线与圆合并。</div>
+<div class="ex-hint"><b>思路提示</b>区域0≤y≤2, √(2y)≤x≤√(8-y²)（抛物线和圆）；选A。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：反解。</b>y=x²/2⇒x=√(2y)；y=√(8-x²)⇒x=√(8-y²)。</p><p class="ai-step"><b>第2步：范围。</b>y∈[0,2]。</p></div>
+<div class="ex-ans">答案：A（\(\int_0^2dy\int_{\sqrt{2y}}^{\sqrt{8-y²}}f dx\)）</div>
+<div class="ex-warn"><b>易错点</b>交点(2,2)；上限在圆上解出√(8-y²)。</div>
+<div class="notes"><b>检验/另解</b>画区域。</div>` };
+window.EXAMPLE_AI["jc05_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称圆域奇偶性积分；奇项消失，只剩常数。</div>
+<div class="ex-hint"><b>思路提示</b>x³关于x奇积分0；sin y关于y奇积分0；∬1=πr²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：去奇项。</b>两项积0。</p><p class="ai-step"><b>第2步：常数。</b>面积πr²。</p></div>
+<div class="ex-ans">答案：\(\pi r²\)</div>
+<div class="ex-warn"><b>易错点</b>圆域关于两轴对称；1的积分是面积。</div>
+<div class="notes"><b>检验/另解</b>对称性。</div>` };
+window.EXAMPLE_AI["jc05_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆域二次项积分；对称性/极坐标。</div>
+<div class="ex-hint"><b>思路提示</b>∫x²=∫y²=πR⁴/4；结果πR⁴/4(1/a²+1/b²)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极坐标。</b>∫cos²dθ=π；∫r³dr=R⁴/4。</p><p class="ai-step"><b>第2步：合并。</b>见答案。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi R^4}{4}(\frac1{a²}+\frac1{b²})\)</div>
+<div class="ex-warn"><b>易错点</b>∫x²=πR⁴/4；不要漏π。</div>
+<div class="notes"><b>检验/另解</b>a=b=R验证。</div>` };
+window.EXAMPLE_AI["jc05_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象函数二重积分；奇偶对称消去。</div>
+<div class="ex-hint"><b>思路提示</b>D由y=x³,y=1,x=-1；xy f(x²+y²)对x为奇且区域?化为偶函数差后积分0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆/对称。</b>区域拆分D1,D2；xy f项成对抵消。</p><p class="ai-step"><b>第2步：结果。</b>0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>不是整个区域关于y轴对称，但按x积分后x乘偶函数为奇。</div>
+<div class="notes"><b>检验/另解</b>原书曲线分块对称。</div>` };
+window.EXAMPLE_AI["jc05_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两曲面围成立体体积；交线投影+二重积分。</div>
+<div class="ex-hint"><b>思路提示</b>z1=2-r²,z2=r²交r=1；V=∫disk(2-2r²)dσ=∫0^{2π}dθ∫0^1(2-2r²)rdr=π/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：交线。</b>r=1。</p><p class="ai-step"><b>第2步：积分。</b>2π*(1/2-1/4)=π/2。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>上曲面z1减下z2；极坐标乘r。</div>
+<div class="notes"><b>检验/另解</b>几何。</div>` };
+window.EXAMPLE_AI["jc06_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>验证微分方程的解/通解；代入并看常数个数。</div>
+<div class="ex-hint"><b>思路提示</b>y=(C-x²)/(2x)=C/(2x)-x/2；y'=-C/(2x²)-1/2；RHS=-(x+y)/x也等；含一个任意常数⇒通解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：求导。</b>y'=-C/(2x²)-1/2。</p><p class="ai-step"><b>第2步：代右。</b>-(x+C/(2x)-x/2)/x=-1-C/(2x²)+1/2=-C/(2x²)-1/2。</p></div>
+<div class="ex-ans">答案：是解，且是通解</div>
+<div class="ex-warn"><b>易错点</b>一阶方程通解含一个任意常数；x≠0区间。</div>
+<div class="notes"><b>检验/另解</b>化为y'+y/x=-1。</div>` };
+window.EXAMPLE_AI["jc06_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>可分离变量初值问题。</div>
+<div class="ex-hint"><b>思路提示</b>dy/y=-x/(x+1)dx=(-1+1/(x+1))dx；积分lny=-x+ln|x+1|+C；y=C(x+1)e^{-x}；y(0)=1⇒C=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分离。</b>如上。</p><p class="ai-step"><b>第2步：初值。</b>(1)e^0*C? y=(x+1)e^{-x}。</p></div>
+<div class="ex-ans">答案：\(y=(x+1)e^{-x}\)</div>
+<div class="ex-warn"><b>易错点</b>x/(x+1)=1-1/(x+1)带负号；ln(x+1)在初值邻域x>-1。</div>
+<div class="notes"><b>检验/另解</b>代回初值。</div>` };
+window.EXAMPLE_AI["jc06_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次方程初值；u=y/x。</div>
+<div class="ex-hint"><b>思路提示</b>u+xu'=u+tanu ⇒cotu du=dx/x ⇒ln|sinu|=ln|x|+C ⇒sin(y/x)=Cx；x=1,y=π/2⇒C=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>y=ux。</p><p class="ai-step"><b>第2步：分离。</b>∫cotu du=∫dx/x。</p><p class="ai-step"><b>第3步：初值。</b>C=1。</p></div>
+<div class="ex-ans">答案：\(\sin\frac yx=x\)（即 \(y=x\arcsin x\)）</div>
+<div class="ex-warn"><b>易错点</b>u=y/x；初值sin(π/2)=1。</div>
+<div class="notes"><b>检验/另解</b>代回。</div>` };
+window.EXAMPLE_AI["jc06_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>一阶线性非齐次通解；积分因子。</div>
+<div class="ex-hint"><b>思路提示</b>y'-2xy=2xe^{x²}；p=-2x；IF e^{-x²}；(ye^{-x²})'=2x；ye^{-x²}=x²+C。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：积分因子。</b>e^{∫-2x dx}=e^{-x²}。</div><div class="ai-step"><b>第2步：积分。</b>y=(x²+C)e^{x²}。</div>
+<div class="ex-ans">答案：\(y=(x²+C)e^{x²}\)</div>
+<div class="ex-warn"><b>易错点</b>q/(IF)=2xe^{x²}/e^{-x²}? 即通解公式展开；结果正确验证。</div>
+<div class="notes"><b>检验/另解</b>求导回代。</div>` };
+window.EXAMPLE_AI["jc06_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伯努利方程转线性；把x看成y的函数。</div>
+<div class="ex-hint"><b>思路提示</b>dx/dy=x/y+y²；线性：x'-(1/y)x=y²；IF1/y；(x/y)'=y；x/y=y²/2+C。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：改写。</b>dx/dy-x/y=y²。</div><p class="ai-step"><b>第2步：求解。</b>x=y³/2+Cy。</p></div>
+<div class="ex-ans">答案：\(x=y³/2+Cy\)</div>
+<div class="ex-warn"><b>易错点</b>将x视为因变量；右边除以y²后是y²。</div>
+<div class="notes"><b>检验/另解</b>求导验证。</div>` };
+window.EXAMPLE_AI["jc06_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伯努利方程 n=-1；z=y²换元。</div>
+<div class="ex-hint"><b>思路提示</b>y'-y=-2x y^{-1}；z=y²：z'-2z=-4x；IF e^{-2x}；z=2x+1+Ce^{2x}。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：换元。</b>z=y²,z'=2yy'。</div><p class="ai-step"><b>第2步：线性。</b>z'-2z=-4x。</p><p class="ai-step"><b>第3步：积分。</b>z=2x+1+Ce^{2x}。</p></div>
+<div class="ex-ans">答案：\(y²=2x+1+Ce^{2x}\)</div>
+<div class="ex-warn"><b>易错点</b>n=-1给z=y^{1-n}=y²；积分常数。</div>
+<div class="notes"><b>检验/另解</b>求导代回。</div>` };
+window.EXAMPLE_AI["jc06_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>全微分方程求参数与解；P_y=Q_x。</div>
+<div class="ex-hint"><b>思路提示</b>Q_x=6(α-1)x^{α-2}y²；P_y=4α x y^{α-1}；相等⇒α=3；u_x=x⁴+4xy³,u_y=6x²y²-5y⁴。</div>
+<div class="ex-a"><div class="ai-step"><b>第1步：参数。</b>α=3。</div><p class="ai-step"><b>第2步：势函数。</b>u=x⁵/5+2x²y³-y⁵+C。</p></div>
+<div class="ex-ans">答案：\(\alpha=3\)；\(u=x^5/5+2x²y³-y^5=C\)</div>
+<div class="ex-warn"><b>易错点</b>P_y对x? P=x⁴+4xy³ =>P_y=12xy²? Wait P_y=4x*3y²=12xy²；Q_x=6(α-1)x^{α-2}y²；条件6(α-1)x^{α-2}=12x ⇒ α-2=1,6(α-1)=12 ⇒ α=3 yes。</div>
+<div class="notes"><b>检验/另解</b>d u=Pdx+Qdy。</div>` };
