@@ -4588,3 +4588,224 @@ window.EXAMPLE_AI["gs02_s0|例3#6"] = { html: String.raw`
 <div class="ex-ans">答案：\(f^{(n)}(x)=-4^{n-1}\sin\left(4x+(n-1)\frac\pi2\right)\ (n\ge1)\)</div>
 <div class="ex-warn"><b>易错点</b>f'=-sin4x 的系数是 -1*4? 求导 sin²2x 链式得2sin2x cos2x*2? 结果为 -sin4x；n阶系数按 f' 是 -sin4x，n阶为 -4^{n-1}sin(4x+(n-1)π/2)。</div>
 <div class="notes"><b>检验/另解</b>n=1 给 -sin4x；n=2 给 -4cos4x。</div>` };
+/* 第二十三批：gs02_s0 例4#1-5 + gs02_s1 例1#1-7/例2#1-7/例3#1 */
+window.EXAMPLE_AI["gs02_s0|例4#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>公共切线给函数值与导数，求数列极限；用导数定义/等价增量。</div>
+<div class="ex-hint"><b>思路提示</b>在 (1,0) 公共切线：f(1)=0,f'(1)=(x²-x)'|_{1}=1；n/(n+2)-1=-2/(n+2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：条件。</b>f(1)=0,f'(1)=1。</p>
+<p class="ai-step"><b>第2步：增量。</b>\(f(\frac n{n+2})=f(1-\frac2{n+2})\sim f'(1)(-\frac2{n+2})\sim-\frac2n\)。</p>
+<p class="ai-step"><b>第3步：极限。</b>n→乘≈-2。</p>
+</div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>公共切线给的是 f'(1)=1（y=x²-x 在1的导数），不是0；增量是负的约 -2/n。</div>
+<div class="notes"><b>检验/另解</b>用 \(f(t)=f(1)+f'(1)(t-1)+o(t-1)\)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值乘积函数的不可导点个数；看每个零点因子是否为绝对值一次且其余因子非零。</div>
+<div class="ex-hint"><b>思路提示</b>\(f=(x-2)(x+1)|x+1||x-1||x|\)；候选 -1,0,1；在 -1 有 (x+1)|x+1| 可导，在0和1分别有 |x|、|x-1| 乘非零系数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x=-1。</b>含 \(t|t|\) 型（t=x+1），导数为0，可导。</p>
+<p class="ai-step"><b>第2步：x=0,1。</b>分别提出 |x| 或 |x-1|，其余因子在点非零，左右导数异号，不可导。</p>
+<p class="ai-step"><b>第3步：个数。</b>共2个，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（2个）</div>
+<div class="ex-warn"><b>易错点</b>\(t|t|\) 在0可导（导数0），而 |t| 乘非零因子不可导；别把 -1 算进去。</div>
+<div class="notes"><b>检验/另解</b>逐个计算左右导数。</div>` };
+window.EXAMPLE_AI["gs02_s0|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两曲线相切求参数；切点函数值相等且导数相等。</div>
+<div class="ex-hint"><b>思路提示</b>\(x^2=a\ln x\)，\(2x=a/x\)；第二式给 a=2x²，代入第一式求 x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：导数相等。</b>a=2x²。</p>
+<p class="ai-step"><b>第2步：函数值相等。</b>x²=2x² ln x⇒ln x=1/2⇒x=√e。</p>
+<p class="ai-step"><b>第3步：求 a。</b>a=2e，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（\(2e\)）</div>
+<div class="ex-warn"><b>易错点</b>两曲线相切条件不仅是值相等，还要切线斜率相等；a≠0，x>0。</div>
+<div class="notes"><b>检验/另解</b>切点 (√e,e)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例4#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数导数分段表达；φ(0)=0 且 φ'(0)=0。</div>
+<div class="ex-hint"><b>思路提示</b>x≠0 用链式 \(f'(φ(x))φ'(x)\)；x=0 用定义或链式，φ'(0)=lim x² sin(1/x)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：φ'(0)。</b>φ(x)/x=x² sin(1/x)→0。</p>
+<p class="ai-step"><b>第2步：链式。</b>F'(x)=f'(φ(x))φ'(x)，其中 φ'(x)=3x²sin(1/x)-x cos(1/x)（x≠0）。</p>
+<p class="ai-step"><b>第3步：x=0。</b>F'(0)=f'(0)φ'(0)=0。</p>
+</div>
+<div class="ex-ans">答案：x≠0 时 \(F'=f'(\varphi(x))(3x²\sin\frac1x-x\cos\frac1x)\)；x=0 时 \(F'(0)=0\)</div>
+<div class="ex-warn"><b>易错点</b>φ'(0)存在等于0，尽管 φ' 在0不连续；链式在0仍可用；x≠0 导数含 \(-\cos(1/x)\cdot x\) 项。</div>
+<div class="notes"><b>检验/另解</b>直接按定义求F'(0)。</div>` };
+window.EXAMPLE_AI["gs02_s0|例4#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>乘积函数在0的 n 阶导数（n>2）；Leibniz 公式，仅低阶项贡献。</div>
+<div class="ex-hint"><b>思路提示</b>u=x²，u(0)=u'(0)=0,u''(0)=2；v=ln(1+x)，v^{(m)}(0)=(-1)^{m-1}(m-1)!。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：Leibniz。</b>仅 k=2 项在0非零。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(f^{(n)}(0)=C_n^2\cdot2\cdot v^{(n-2)}(0)\)。</p>
+<p class="ai-step"><b>第3步：化简。</b>\(=n(n-1)(-1)^{n-3}(n-3)!=(-1)^{n-1}\frac{n!}{n-2}\)。</p>
+</div>
+<div class="ex-ans">答案：\((-1)^{n-1}\frac{n!}{n-2}\)</div>
+<div class="ex-warn"><b>易错点</b>只有 k=0,1,2 可能非零，但 u(0)=u'(0)=0，只有 k=2；v 的高阶导数在0的符号与阶乘。</div>
+<div class="notes"><b>检验/另解</b>n=3 时 6，直接展开 x²(x-...)=x³+... 三阶导6。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变上限积分函数单调性与极值；求导后看作偶函数/积分符号。</div>
+<div class="ex-hint"><b>思路提示</b>\(f'=2x\int_1^{x²}e^{-t²}dt\)；临界 x=0,±1；判断各区间符号。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求导。</b>两项相消得 \(f'=2x∫_1^{x²}e^{-t²}dt\)。</p>
+<p class="ai-step"><b>第2步：符号。</b>x>1: f'>0；0<x<1: f'<0；-1<x<0: f'>0；x<-1: f'<0。</p>
+<p class="ai-step"><b>第3步：极值。</b>增区间 [-1,0],[1,∞)；减 (-∞,-1],[0,1]；极大 f(0)=(1-e^{-1})/2，极小 f(±1)=0。</p>
+</div>
+<div class="ex-ans">答案：增区间 \([-1,0],[1,+\infty)\)，减区间 \((-\infty,-1],[0,1]\)；极大 \(\frac{1-e^{-1}}2\)，极小 \(0\)</div>
+<div class="ex-warn"><b>易错点</b>积分下限1，故 x²<1 时积分为负；x符号也影响 f'；f 为偶函数。</div>
+<div class="notes"><b>检验/另解</b>代 x=0 计算 f(0)=∫_1^0(0-t)e^{-t²}dt=(1-e^{-1})/2。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由微分方程判断极值/拐点；f'(0)=0，求 f''(0),f'''(0) 符号。</div>
+<div class="ex-hint"><b>思路提示</b>f''+f'^2=sin x；x=0 得 f''(0)=0；两边求导得 f'''(0)+2f'f''=cos0 ⇒ f'''(0)=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：二阶。</b>f''(0)+0=0⇒f''(0)=0。</p>
+<p class="ai-step"><b>第2步：三阶。</b>f'''(0)=1>0；f'' 在0两侧变号（左负右正）。</p>
+<p class="ai-step"><b>第3步：判断。</b>f'≈x²/2≥0 两侧（0附近），f 单调增穿过0，故不是极值；f''变号→(0,f(0))为拐点，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（拐点）</div>
+<div class="ex-warn"><b>易错点</b>f'''(0)>0 说明 f'' 变号（拐点），不说明 f'变号；f'(0)=0 但 f'≈x²/2>0 两侧。</div>
+<div class="notes"><b>检验/另解</b>Taylor：f'≈x²/2，f≈f(0)+x³/6。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数极值；令 y'=0 求驻点，用 y'' 符号判别。</div>
+<div class="ex-hint"><b>思路提示</b>方程求导；y'=0 得 y²+2xy=0 ⇒ y=-2x（y=0不满足原方程）；代回得 x=1,y=-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：驻点。</b>y'=0 并代回得唯一驻点 (1,-2)。</p>
+<p class="ai-step"><b>第2步：二阶。</b>\(y''=-(F_{xx}+2F_{xy}y'+F_{yy}y'^2)/F_y\) 在点：\(-(-4)/9=4/9>0\)。</p>
+<p class="ai-step"><b>第3步：极值。</b>极小值 y=-2。</p>
+</div>
+<div class="ex-ans">答案：在 \(x=1\) 处极小值 \(-2\)</div>
+<div class="ex-warn"><b>易错点</b>隐函数二阶导要用全微分公式或再求导，别只用一元链式；F_y=9≠0。</div>
+<div class="notes"><b>检验/另解</b>也可显式解出局部 y(x) 后展开。</div>` };
+window.EXAMPLE_AI["gs02_s1|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由二阶导极限判断极值；f''~|x|>0 两侧。</div>
+<div class="ex-hint"><b>思路提示</b>f'(0)=0，f''(x)/|x|→1>0 ⇒ 邻域 f''>0 ⇒ f' 在0附近增，左负右正；f(0)极小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：符号。</b>f''(x)>0 当 0<|x|<δ。</p>
+<p class="ai-step"><b>第2步：f'。</b>f' 在邻域严格增；f'(0)=0 ⇒ x<0时 f'<0，x>0时 f'>0。</p>
+<p class="ai-step"><b>第3步：结论。</b>f 先减后增，f(0)极小，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（极小值）</div>
+<div class="ex-warn"><b>易错点</b>f''(0) 可能=0（极限形式），但两侧 f''>0 足以判极小；不是拐点。</div>
+<div class="notes"><b>检验/另解</b>用 Taylor f(x)=f(0)+f'(0)x+o? 这里二阶不直接给。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明三角方程有根；构造原函数用罗尔定理。</div>
+<div class="ex-hint"><b>思路提示</b>令 \(f(x)=\sum \frac{a_k}{k}\sin kx\)，则 f' 就是方程左边；f(0)=f(π)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>f如上，f 在 [0,π] 连续可导。</p>
+<p class="ai-step"><b>第2步：端点。</b>f(0)=0；sin(kπ)=0 故 f(π)=0。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ∈(0,π) 使 f'(ξ)=0，即方程有实根。</p>
+</div>
+<div class="ex-ans">答案：方程在 (0,π) 内必有实根</div>
+<div class="ex-warn"><b>易错点</b>原函数系数是 \(a_k/k\)；端点 [0,π] 都使 sin kx=0。</div>
+<div class="notes"><b>检验/另解</b>这是三角多项式零点/罗尔标准构造。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数不等式证明；构造差函数，求一、二阶导判单调。</div>
+<div class="ex-hint"><b>思路提示</b>F=x²-(1+x)ln²(1+x)；F(0)=F'(0)=0；F''=2/(1+x)[x-ln(1+x)]>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：F''。</b>化简得 \(F''=\frac2{1+x}(x-\ln(1+x))\)。</p>
+<p class="ai-step"><b>第2步：符号。</b>x>0 时 x-ln(1+x)>0（因 ln(1+x)<x），故 F''>0。</p>
+<p class="ai-step"><b>第3步：单调。</b>F'(0)=0 且 F'增 ⇒ F'>0；F(0)=0 ⇒ F>0，即所证。</p>
+</div>
+<div class="ex-ans">答案：\((1+x)\ln²(1+x)<x²\)（0<x<1）</div>
+<div class="ex-warn"><b>易错点</b>需先证 F'(0)=0 再由 F''>0 推出 F'>0；\(x-\ln(1+x)>0\) 是关键放缩。</div>
+<div class="notes"><b>检验/另解</b>也可用 \(\ln(1+x)<x/\sqrt{1+x}\) 等直接放缩。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明含 f,f' 的等式；构造 \(F=xf(x)\) 用罗尔。</div>
+<div class="ex-hint"><b>思路提示</b>要证 f'+f/x=0 即 (xf)'=0；F(a)=a f(a)=ab，F(b)=b f(b)=ab。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>F(x)=x f(x)。</p>
+<p class="ai-step"><b>第2步：端点。</b>F(a)=a b，F(b)=b a，相等。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ 使 F'=f+ξf'=0，即 f'(ξ)=-f(ξ)/ξ。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=-\frac{f(\xi)}{\xi}\)</div>
+<div class="ex-warn"><b>易错点</b>构造积分因子：把 f'+f/x=0 乘 x 得 (xf)'=0；a,b同号保证可乘。</div>
+<div class="notes"><b>检验/另解</b>分析还原法：将结论乘 ξ 移项。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>双中值点 ξ,η 证明；分别用拉格朗日与柯西中值定理。</div>
+<div class="ex-hint"><b>思路提示</b>Lagrange: f'ξ=(f(b)-f(a))/(b-a)；Cauchy with g=x²: f'η/(2η)=(f(b)-f(a))/(b²-a²)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：Lagrange。</b>存在 ξ 使 f'ξ=Δf/(b-a)。</p>
+<p class="ai-step"><b>第2步：Cauchy。</b>存在 η 使 f'η/(2η)=Δf/(b²-a²)=Δf/[(b-a)(a+b)]。</p>
+<p class="ai-step"><b>第3步：合并。</b>f'ξ=(a+b)/(2η) f'η。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi,\eta\in(a,b)\) 使 \(f'(\xi)=\frac{a+b}{2\eta}f'(\eta)\)</div>
+<div class="ex-warn"><b>易错点</b>柯西中值取 g=x²，要求 g'(x)=2x≠0，故需 a,b 同号（不含0）。</div>
+<div class="notes"><b>检验/另解</b>两式都等于 Δf/(b-a) 的变形。</div>` };
+window.EXAMPLE_AI["gs02_s1|例1#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶导下界估计；在端点展开并用 \(|f''|\) 最大值。</div>
+<div class="ex-hint"><b>思路提示</b>f(a),f(b)用泰勒在 a,b 展开到中点或相互展开，f'(a)=f'(b)=0；相减放大。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>对 f(b) 在 a 处展开，或对中点展开，利用 f'(a)=f'(b)=0。</p>
+<p class="ai-step"><b>第2步：估计。</b>设 \(M=\max|f''|\)，则 \(|f(b)-f(a)|\le M (b-a)²/4\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>存在 ξ 使 \(|f''(ξ)|\ge4|f(b)-f(a)|/(b-a)²\)。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(a,b)\) 使 \(|f''(\xi)|\ge4\frac{|f(b)-f(a)|}{(b-a)^2}\)</div>
+<div class="ex-warn"><b>易错点</b>端点一阶导为0，所以一阶项消失；利用中点/相减得到1/4因子。</div>
+<div class="notes"><b>检验/另解</b>条件 f'(a)=f'(b)=0 保证端点一阶项消失，放大时用二阶余项上界 M。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程函数的极值、凹凸与拐点；先求 y'=dy/dx，再求二阶。</div>
+<div class="ex-hint"><b>思路提示</b>dy/dx=(t²-1)/(t²+1)；t=±1 驻点；y''=4t/(t²+1)³；x'=t²+1>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>dy/dx=0⇒t=±1。</p>
+<p class="ai-step"><b>第2步：二阶。</b>d²y/dx²=4t/(t²+1)³；t<0 凹向下，t>0 凹向上。</p>
+<p class="ai-step"><b>第3步：结论。</b>t=-1（x=-1）极大 y=1；t=1（x=5/3）极小 y=-1/3；拐点 t=0 即 (1/3,1/3)。</p>
+</div>
+<div class="ex-ans">答案：极大 \(y(-1)=1\)；极小 \(y(5/3)=-1/3\)；x<1/3 凹向下、x>1/3 凹向上；拐点 (1/3,1/3)</div>
+<div class="ex-warn"><b>易错点</b>x'(t)>0 保证 y(x) 单值且凹凸 t 与 x 同序；二阶参数公式别忘除以 x'(t)。</div>
+<div class="notes"><b>检验/另解</b>由 \(dy/dx=1-2/(t²+1)\) 也可看出单调性变化。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>方程实根个数；研究函数单调性与极值，结合无穷远极限/零点定理。</div>
+<div class="ex-hint"><b>思路提示</b>f=ln x - x/e +1，x>0；f'=1/x-1/e，唯一驻点 x=e；最大值 f(e)=1>0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：单调。</b>x<e 增，x>e 减；f(e)=1。</p>
+<p class="ai-step"><b>第2步：端点极限。</b>x→0+ f→-∞；x→∞ f→-∞。</p>
+<p class="ai-step"><b>第3步：个数。</b>在 (0,e) 和 (e,∞) 各一根，共2个实根。</p>
+</div>
+<div class="ex-ans">答案：2 个实根</div>
+<div class="ex-warn"><b>易错点</b>不能只由最大值正就说有根，要结合两端→-∞ 与介值定理；x>0。</div>
+<div class="notes"><b>检验/另解</b>数值根约在 (0,?),(?,∞)，可用二分。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对数平均不等式；构造差函数，用二阶导判单调。</div>
+<div class="ex-hint"><b>思路提示</b>只要证 (a+b)ln(b/a)>2(b-a)；固定a，令 x=b 构造函数 F(x)=(x+a)(ln x-ln a)-2(x-a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>F(a)=0；F'(x)=ln(x/a)+(x+a)/x-2。</p>
+<p class="ai-step"><b>第2步：二阶。</b>F''=(x-a)/x²>0（x>a）。F'(a)=0，故 F'>0。</p>
+<p class="ai-step"><b>第3步：结论。</b>F(b)>F(a)=0，即所证。</p>
+</div>
+<div class="ex-ans">答案：\(\ln\frac ba>\frac{2(b-a)}{b+a}\)（0<a<b）</div>
+<div class="ex-warn"><b>易错点</b>先通分把分母消去；F 对 x（变量 b）求导，固定 a；F'' 分子 x-a>0。</div>
+<div class="notes"><b>检验/另解</b>这是对数平均介于几何与算术平均之间的一部分。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(f'=2f/x\)；构造 \(F=f/x²\) 用罗尔。</div>
+<div class="ex-hint"><b>思路提示</b>F(1)=1/2，F(2)=2/4=1/2；F'=(x²f'-2xf)/x⁴=x(f'-2f/x)/x⁴。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：构造。</b>F(x)=f(x)/x²，x∈[1,2]。</p>
+<p class="ai-step"><b>第2步：端点。</b>F(1)=1/2；F(2)=2/4=1/2。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ 使 F'(ξ)=0 ⇒ ξ²f'(ξ)-2ξf(ξ)=0 ⇒ f'=2f/ξ。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(1,2)\) 使 \(f'(\xi)=\frac{2f(\xi)}{\xi}\)</div>
+<div class="ex-warn"><b>易错点</b>积分因子是 x^{-2}：f'-2f/x=0 ⇒ (f/x²)'=0；端点计算要用 f(1)=1/2,f(2)=2。</div>
+<div class="notes"><b>检验/另解</b>解微分方程 y'=2y/x ⇒ y/x²=常数，启发构造。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>双中值点证明；Lagrange 与 Cauchy with e^x 组合。</div>
+<div class="ex-hint"><b>思路提示</b>Lagrange：f'ξ=Δf/(b-a)；Cauchy (f,e^x)：f'η/e^η=Δf/(e^b-e^a)；联立。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：Lagrange。</b>存在 ξ 使 f'ξ=Δf/(b-a)。</p>
+<p class="ai-step"><b>第2步：Cauchy。</b>存在 η 使 f'η/e^η=Δf/(e^b-e^a)。</p>
+<p class="ai-step"><b>第3步：比较。</b>Δf 相等消去，得 \(\frac{f'ξ}{f'η}=\frac{e^b-e^a}{b-a}e^{-η}\)。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi,\eta\in(a,b)\) 使 \(\frac{f'(\xi)}{f'(\eta)}=\frac{e^b-e^a}{b-a}e^{-\eta}\)</div>
+<div class="ex-warn"><b>易错点</b>Cauchy 选取 g=e^x，g'=e^x；f'≠0保证比值；两中值点可能不同。</div>
+<div class="notes"><b>检验/另解</b>把结论改写后匹配两个中值定理表达式。</div>` };
+window.EXAMPLE_AI["gs02_s1|例2#7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三阶导下界估计；在 x=1/2 处泰勒展开并代入 f(0),f(1)。</div>
+<div class="ex-hint"><b>思路提示</b>f(0),f(1) 在 1/2 展开，f'(1/2)=0；相减或组合，利用 |f'''|≤M。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>\(f(1)=f(1/2)+\frac12f''(1/2)\frac14+\frac16f'''(ξ_1)\frac18\)；\(f(0)=f(1/2)+\frac12f''(1/2)\frac14-\frac16f'''(ξ_2)\frac18\)? 注意 f'(1/2)=0，三阶项符号相反。</p>
+<p class="ai-step"><b>第2步：相减。</b>\(1=f(1)-f(0)=\frac1{48}(f'''(ξ_1)+f'''(ξ_2))\)? 按展开整理得 |f'''| 至少 24。</p>
+<p class="ai-step"><b>第3步：结论。</b>存在 ξ 使 |f'''(ξ)|≥24。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(|f'''(\xi)|\ge24\)</div>
+<div class="ex-warn"><b>易错点</b>需在 1/2 展开到三阶，注意 (1/2)³/6=1/48；两个余项点不同，用最大界估计。</div>
+<div class="notes"><b>检验/另解</b>类似上一题二阶导下界的标准证明。</div>` };
