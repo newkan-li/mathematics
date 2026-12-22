@@ -6213,3 +6213,148 @@ window.EXAMPLE_AI["jc01_s1|例39"] = { html: String.raw`
 <div class="ex-ans">答案：\(\frac12\)</div>
 <div class="ex-warn"><b>易错点</b>1-cos 的系数1/2；n²抵消。</div>
 <div class="notes"><b>检验/另解</b>二倍角 sin²(1/(2n))。</div>` };
+/* 零基础 jc01_s1 第三批20题 */
+window.EXAMPLE_AI["jc01_s1|例40"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三组1^∞型极限；取对数/第二重要极限。</div>
+<div class="ex-hint"><b>思路提示</b>(1) (1-2x)^{4/x+3}→e^{-8}；(2) 底=1+4/(2x-1)，指数x-2→e^2；(3) (1-1/n)^{√n}→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>ln≈(4/x+3)(-2x)→-8，极限e^{-8}。</p>
+<p class="ai-step"><b>第2步：(2)。</b>ln≈(x-2)*4/(2x-1)→2，极限e²。</p>
+<p class="ai-step"><b>第3步：(3)。</b>ln≈√n*(-1/n)=-1/√n→0，极限1。</p>
+</div>
+<div class="ex-ans">答案：(1) \(e^{-8}\)；(2) \(e^2\)；(3) \(1\)</div>
+<div class="ex-warn"><b>易错点</b>1^∞取对数后指数与差值相乘；第3问指数是√n差是-1/n。</div>
+<div class="notes"><b>检验/另解</b>标准极限(1+u)^{1/u}。</div>` };
+window.EXAMPLE_AI["jc01_s1|例41"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型参数极限；展开底数一次项。</div>
+<div class="ex-hint"><b>思路提示</b>x²/[(x-a)(x+b)]=1+(a-b)/x+...；^x→e^{a-b}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>分母x²+(b-a)x-ab，比值=1+(a-b)/x+o(1/x)。</p><p class="ai-step"><b>第2步：指数。</b>x ln(...)→a-b。</p></div>
+<div class="ex-ans">答案：C（\(e^{a-b}\)）</div>
+<div class="ex-warn"><b>易错点</b>一次项系数a-b，不是b-a。</div>
+<div class="notes"><b>检验/另解</b>同例3.5。</div>` };
+window.EXAMPLE_AI["jc01_s1|例42"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>n→∞乘积与sin(1/n)极限；拆分用标准极限。</div>
+<div class="ex-hint"><b>思路提示</b>原式=[1/(1+1/n)^n]·[n sin(1/n)]→(1/e)·1=1/e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拆。</b>n^{n+1}/(n+1)^n=n/(1+1/n)^n；乘sin(1/n)再拆出n sin(1/n)。</p><p class="ai-step"><b>第2步：极限。</b>(1+1/n)^n→e；n sin(1/n)→1。</p></div>
+<div class="ex-ans">答案：\(\frac1e\)</div>
+<div class="ex-warn"><b>易错点</b>sin(1/n)~1/n，乘n后为1；分母极限e。</div>
+<div class="notes"><b>检验/另解</b>用重要极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例43"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型指数极限；取对数求导/等价。</div>
+<div class="ex-hint"><b>思路提示</b>(1+2^x)/2=1+(2^x-1)/2~1+(x ln2)/2；ln≈x ln2/2；除x→ln2/2，极限√2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：对数。</b>ln y=(1/x)ln((1+2^x)/2)。</p><p class="ai-step"><b>第2步：等价。</b>2^x-1~x ln2；ln(1+.../2)~x ln2/2。</p><p class="ai-step"><b>第3步：还原。</b>e^{ln2/2}=√2。</p></div>
+<div class="ex-ans">答案：\(\sqrt2\)</div>
+<div class="ex-warn"><b>易错点</b>2^x-1~x ln2，不是x；除以2。</div>
+<div class="notes"><b>检验/另解</b>洛必达求对数极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例44"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；等价无穷小代换。</div>
+<div class="ex-hint"><b>思路提示</b>ln(1+x)~x，1-cosx~x²/2；x*x/(x²/2)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>x ln(1+x)~x²。</p><p class="ai-step"><b>第2步：分母。</b>1-cosx~x²/2。</p><p class="ai-step"><b>第3步：比值。</b>2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>x乘ln(1+x)，多一个x；结果不是0或1。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次。</div>` };
+window.EXAMPLE_AI["jc01_s1|例45"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞·0型极限；sin(2x/(x²+1))~2x/(x²+1)。</div>
+<div class="ex-hint"><b>思路提示</b>sin u~u，u=2x/(x²+1)→0；乘x得2x²/(x²+1)→2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：等价。</b>sin(... )~2x/(x²+1)。</p><p class="ai-step"><b>第2步：极限。</b>x*2x/(x²+1)→2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>u是分式且→0；x乘2x变成2x²，最高次比2。</div>
+<div class="notes"><b>检验/另解</b>洛必达也可。</div>` };
+window.EXAMPLE_AI["jc01_s1|例46"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；等价 ln(1+x)~x，拆分主项。</div>
+<div class="ex-hint"><b>思路提示</b>分母(1+cosx)x~2x；分子3sinx~3x，x²cos(1/x)=o(x)；极限3/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分母。</b>(1+cosx)→2，ln~x，故~2x。</p><p class="ai-step"><b>第2步：分子。</b>3sinx/(2x)→3/2；x²cos(1/x)/(2x)=x cos/2→0。</p></div>
+<div class="ex-ans">答案：\(\frac32\)</div>
+<div class="ex-warn"><b>易错点</b>cos(1/x)有界，x²cos是比x高阶的项；分母记得1+cosx→2。</div>
+<div class="notes"><b>检验/另解</b>除以x后取极限。</div>` };
+window.EXAMPLE_AI["jc01_s1|例47"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0无穷小比阶；逐因子等价后约分。</div>
+<div class="ex-hint"><b>思路提示</b>sinx-tanx~-x³/2；∛(1+x²)-1~x²/3；√(1+sinx)-1~x/2；分母~x³/6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>sinx(1-1/cosx)~-x³/2。</p><p class="ai-step"><b>第2步：分母。</b>(x²/3)(x/2)=x³/6。</p><p class="ai-step"><b>第3步：比值。</b>(-1/2)/(1/6)=-3。</p></div>
+<div class="ex-ans">答案：\(-3\)</div>
+<div class="ex-warn"><b>易错点</b>sinx-tanx为负；√(1+sinx)-1~sinx/2~x/2。</div>
+<div class="notes"><b>检验/另解</b>泰勒展开。</div>` };
+window.EXAMPLE_AI["jc01_s1|例48"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；提取e并等价。</div>
+<div class="ex-hint"><b>思路提示</b>e-e^{cosx}=e(1-e^{cosx-1})，cosx-1~-x²/2，故分子~e x²/2；分母~x²/3；极限3e/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>1-e^{cosx-1}~-(cosx-1)~x²/2。</p><p class="ai-step"><b>第2步：分母。</b>∛(1+x²)-1~x²/3。</p><p class="ai-step"><b>第3步：比值。</b>e*(1/2)/(1/3)=3e/2。</p></div>
+<div class="ex-ans">答案：\(\frac{3e}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>提取e；cosx-1的符号负，但1-e^负为正。</div>
+<div class="notes"><b>检验/另解</b>等价代换。</div>` };
+window.EXAMPLE_AI["jc01_s1|例49"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；ln(1+u)~u，u=cosx-1。</div>
+<div class="ex-hint"><b>思路提示</b>ln(cosx)~cosx-1~-x²/2；除x²→-1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：写u。</b>ln[1+(cosx-1)]~cosx-1。</p><p class="ai-step"><b>第2步：代入。</b>cosx-1~-x²/2。</p></div>
+<div class="ex-ans">答案：\(-\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>ln(cos x)不是lncos等价cos；需先写1+(cos-1)。</div>
+<div class="notes"><b>检验/另解</b>洛必达。</div>` };
+window.EXAMPLE_AI["jc01_s1|例50"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明幂指型等价无穷小；化为指数再用 e^u-1~u。</div>
+<div class="ex-hint"><b>思路提示</b>(1+α)^β-1=e^{β ln(1+α)}-1~β ln(1+α)~βα（因α→0，ln(1+α)~α）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取指数。</b>(1+α)^β=e^{β ln(1+α)}。</p><p class="ai-step"><b>第2步：等价。</b>e^{u}-1~u，u=β ln(1+α)，而ln(1+α)~α，故~βα。</p></div>
+<div class="ex-ans">答案：\((1+\alpha(x))^{\beta(x)}-1\sim\alpha(x)\beta(x)\)</div>
+<div class="ex-warn"><b>易错点</b>先利用 ln(1+α)~α；需α→0且αβ→0 保证u→0。</div>
+<div class="notes"><b>检验/另解</b>换元 u=αβ。</div>` };
+window.EXAMPLE_AI["jc01_s1|例51"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型极限；化指数后展开。</div>
+<div class="ex-hint"><b>思路提示</b>底=(2+cosx)/3=1+(cosx-1)/3~1-x²/6；ln底~-x²/6；乘x后e^u-1~-x³/6；除x³→-1/6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：底。</b>(2+cosx)/3=1+(cosx-1)/3。</p><p class="ai-step"><b>第2步：对数。</b>x ln底~x*(-x²/6)=-x³/6。</p><p class="ai-step"><b>第3步：结果。</b>-1/6。</p></div>
+<div class="ex-ans">答案：\(-\frac16\)</div>
+<div class="ex-warn"><b>易错点</b>指数是x，not1/x；e^u-1~u。</div>
+<div class="notes"><b>检验/另解</b>洛必达也可。</div>` };
+window.EXAMPLE_AI["jc01_s1|例52"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式求 f(x) 极限；等价无穷小。</div>
+<div class="ex-hint"><b>思路提示</b>√(1+u)-1~u/2，u=f sin2x；e^{3x}-1~3x；比值~ (1/2 f sin2x)/(3x)~f/3=2 ⇒ f→6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>√(1+u)-1~u/2=(f sin2x)/2。</p><p class="ai-step"><b>第2步：分母。</b>e^{3x}-1~3x。</p><p class="ai-step"><b>第3步：极限。</b>sin2x~2x ⇒ 比值~f/3→2 ⇒ f→6。</p></div>
+<div class="ex-ans">答案：\(6\)</div>
+<div class="ex-warn"><b>易错点</b>根式等价系数1/2；sin2x~2x给因子2。</div>
+<div class="notes"><b>检验/另解</b>反向代f=6验证。</div>` };
+window.EXAMPLE_AI["jc01_s1|例53"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；arctanx与sinx展开到x³。</div>
+<div class="ex-hint"><b>思路提示</b>arctanx=x-x³/3+...；sinx=x-x³/6+...；差~-x³/6。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>arctan~x-x³/3；sin~x-x³/6。</p><p class="ai-step"><b>第2步：相减。</b>~(-1/3+1/6)x³=-x³/6。</p></div>
+<div class="ex-ans">答案：\(-\frac16\)</div>
+<div class="ex-warn"><b>易错点</b>arctan首项x，x³系数-1/3；sin系数-1/6。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次。</div>` };
+window.EXAMPLE_AI["jc01_s1|例54"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0极限；泰勒展开或洛必达。</div>
+<div class="ex-hint"><b>思路提示</b>e^x-e^{-x}-2x~x³/3；x-sinx~x³/6；比值2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>e^x-e^{-x}=2x+x³/3+...，减2x~x³/3。</p><p class="ai-step"><b>第2步：分母。</b>x-sinx~x³/6。</p><p class="ai-step"><b>第3步：结果。</b>2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>e^x-e^{-x}的x³项系数是1/3，来自2*x³/6。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次。</div>` };
+window.EXAMPLE_AI["jc01_s1|例55"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列幂指极限；换元x=1/n化函数极限。</div>
+<div class="ex-hint"><b>思路提示</b>n tan(1/n)=tanx/x (x=1/n→0)；原式=(tanx/x)^{1/x²}；log~(tanx/x-1)/x²~1/3；极限e^{1/3}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>x=1/n→0+。</p><p class="ai-step"><b>第2步：展开。</b>tanx/x=1+x²/3+...；ln~x²/3；除x²=1/3。</p><p class="ai-step"><b>第3步：结果。</b>e^{1/3}。</p></div>
+<div class="ex-ans">答案：\(e^{1/3}\)</div>
+<div class="ex-warn"><b>易错点</b>tanx/x-1~x²/3，不是x²/2；指数1/x²。</div>
+<div class="notes"><b>检验/另解</b>标准极限变形。</div>` };
+window.EXAMPLE_AI["jc01_s1|例56"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0根式极限；展开/有理化。</div>
+<div class="ex-hint"><b>思路提示</b>√(1+2sinx)=1+sinx-(1/2)sin²x+...；分子减x-1后~ -x²/2；分母x ln(1+x)~x²；极限-1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>√(1+u)=1+u/2-u²/8；u=2sinx≈2x-...；得1+x-(1/2)x²+o(x²)。</p><p class="ai-step"><b>第2步：分子。</b>减去x+1~ -x²/2。</p><p class="ai-step"><b>第3步：分母。</b>~x²；比值-1/2。</p></div>
+<div class="ex-ans">答案：\(-\frac12\)</div>
+<div class="ex-warn"><b>易错点</b>根号展开二次项是-u²/8，u=2sinx给-(4x²)/8=-x²/2。</div>
+<div class="notes"><b>检验/另解</b>洛必达/有理化。</div>` };
+window.EXAMPLE_AI["jc01_s1|例57"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0/0指数差极限；提因子后展开到x⁴。</div>
+<div class="ex-hint"><b>思路提示</b>e^{x²}-e^{2-2cosx}=e^{2-2cosx}(e^{x²-2+2cosx}-1)；指数差x²-2+2cosx~x⁴/12；分母x⁴；极限1/12。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开cos。</b>2-2cosx=x²-x⁴/12+...，与x²差x⁴/12。</p><p class="ai-step"><b>第2步：等价。</b>e^u-1~u~x⁴/12；e^{2-2cosx}→1。</p><p class="ai-step"><b>第3步：比值。</b>1/12。</p></div>
+<div class="ex-ans">答案：\(\frac1{12}\)</div>
+<div class="ex-warn"><b>易错点</b>需展开到x⁴；2-2cosx的x⁴系数是+1/12。</div>
+<div class="notes"><b>检验/另解</b>同前面类似题。</div>` };
+window.EXAMPLE_AI["jc01_s1|例58"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>∞/∞极限；换元u=x-π/2→0+。</div>
+<div class="ex-hint"><b>思路提示</b>tan(π/2+u)=-cotu；原式lnu/(-cotu)=-u ln u→0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>u=x-π/2→0+。</p><p class="ai-step"><b>第2步：化简。</b>tan=-cotu=-1/tanu~ -1/u。</p><p class="ai-step"><b>第3步：极限。</b>lnu/ (-1/u)= -u lnu→0。</p></div>
+<div class="ex-ans">答案：\(0\)</div>
+<div class="ex-warn"><b>易错点</b>tan(π/2+u)=-cotu；u ln u→0。</div>
+<div class="notes"><b>检验/另解</b>洛必达。</div>` };
+window.EXAMPLE_AI["jc01_s1|例59"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>0·∞极限；化为sin/cos后等价。</div>
+<div class="ex-hint"><b>思路提示</b>令t=1-x→0；1-x²~2t；tan(πx/2)=tan(π/2-πt/2)=cot(πt/2)~2/(πt)；乘积→4/π。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>x=1-t，t→0。</p><p class="ai-step"><b>第2步：等价。</b>1-x²=(1-x)(1+x)~2t；cot(πt/2)~2/(πt)。</p><p class="ai-step"><b>第3步：乘积。</b>2t*2/(πt)=4/π。</p></div>
+<div class="ex-ans">答案：\(\frac4\pi\)</div>
+<div class="ex-warn"><b>易错点</b>tan(π/2-α)=cotα，cot(πt/2)~2/(πt)。</div>
+<div class="notes"><b>检验/另解</b>洛必达/倒数化简。</div>` };
