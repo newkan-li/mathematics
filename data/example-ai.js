@@ -8308,3 +8308,60 @@ window.EXAMPLE_AI["jc08_s0|例3"] = { html: String.raw`
 <div class="ex-ans">答案：\(AX=b\)（A如上，b=(2,1,5)^T）</div>
 <div class="ex-warn"><b>易错点</b>4个未知数对应A4列；常数项在右。</div>
 <div class="notes"><b>检验/另解</b>矩阵乘法展开。</div>` };
+/* 零基础 jc08_s0 4-7,9,10,12,13 */
+window.EXAMPLE_AI["jc08_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>秩1矩阵幂等证明；ξᵀξ为数。</div>
+<div class="ex-hint"><b>思路提示</b>A²=E-(2-ξᵀξ)ξξᵀ；A²=A ⇔2-ξᵀξ=1 ⇔ξᵀξ=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：平方。</b>(ξξᵀ)²=ξ(ξᵀξ)ξᵀ。</p><p class="ai-step"><b>第2步：比较。</b>ξξᵀ≠0，系数相等得ξᵀξ=1。</p></div>
+<div class="ex-ans">答案：\(A²=A\Leftrightarrow ξ^Tξ=1\)</div>
+<div class="ex-warn"><b>易错点</b>ξᵀξ是数，ξξᵀ是矩阵；不能约矩阵。</div>
+<div class="notes"><b>检验/另解</b>秩1矩阵特征值。</div>` };
+window.EXAMPLE_AI["jc08_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三阶矩阵求逆；初等行变换/伴随。</div>
+<div class="ex-hint"><b>思路提示</b>行变换(A|E)→(E|A^{-1})；结果 [[5/2,-1,-1/2],[-1,1,0],[-1/2,0,1/2]]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：消元。</b>R2-R1,R3-R1。</p><p class="ai-step"><b>第2步：归一/回代。</b>得逆矩阵。</p></div>
+<div class="ex-ans">答案：\(A^{-1}=\begin{pmatrix}5/2&-1&-1/2\\-1&1&0\\-1/2&0&1/2\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>对称矩阵逆也对称；分数2别丢。</div>
+<div class="notes"><b>检验/另解</b>乘回E。</div>` };
+window.EXAMPLE_AI["jc08_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>循环加权置换矩阵幂；求A^n。</div>
+<div class="ex-hint"><b>思路提示</b>每乘一次沿超对角移动，n次回到原位；A^n=(a1a2...an)E。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：作用。</b>A把基向量循环移动并乘权。</p><p class="ai-step"><b>第2步：n次。</b>回到原位，总权乘积。</p></div>
+<div class="ex-ans">答案：\(A^n=a_1a_2\cdots a_n E\)</div>
+<div class="ex-warn"><b>易错点</b>a_i≠0；乘积顺序无关；A可逆。</div>
+<div class="notes"><b>检验/另解</b>n=2验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵求逆；用(A*)^{-1}=A/|A|。</div>
+<div class="ex-hint"><b>思路提示</b>下三角det=1*2*5=10；A*=10A^{-1}；(A*)^{-1}=A/10。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：det。</b>10。</p><p class="ai-step"><b>第2步：公式。</b>A/10。</p></div>
+<div class="ex-ans">答案：\(\frac1{10}\begin{pmatrix}1&0&0\\2&2&0\\3&4&5\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>(A*)^{-1}=A/|A|，不要写成|A|A^{-1}。</div>
+<div class="notes"><b>检验/另解</b>AA*=|A|E。</div>` };
+window.EXAMPLE_AI["jc08_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵多项式求逆；因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>A²-3A-2E=0；配(A+E)(A-4E)=A²-3A-4E=-2E ⇒(A+E)^{-1}=-(A-4E)/2=(4E-A)/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>(A+E)(A-4E)=A²-3A-4E。</p><p class="ai-step"><b>第2步：利用条件。</b>=2E-4E=-2E。</p></div>
+<div class="ex-ans">答案：\((A+E)^{-1}=\frac12(4E-A)\)</div>
+<div class="ex-warn"><b>易错点</b>常数配平：原式-2E，展开-4E，差-2E。</div>
+<div class="notes"><b>检验/另解</b>乘回E。</div>` };
+window.EXAMPLE_AI["jc08_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程求(A-E)^{-1}；因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>AB=2A+B ⇒AB-B=2A ⇒(A-E)B-2(A-E)=2E ⇒(A-E)(B-2E)=2E；逆=(B-2E)/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：整理。</b>AB-B-2A=0 ⇒(A-E)(B-2E)=2E。</p><p class="ai-step"><b>第2步：代入B。</b>B-2E=[[0,0,2],[0,2,0],[2,0,0]]；逆=1/2该矩阵。</p></div>
+<div class="ex-ans">答案：\(\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>配(A-E)时加2E；B-2E对角变0,2,0? B diag 2,4,2 => subtract2E gives0,2,0; off2.</div>
+<div class="notes"><b>检验/另解</b>乘回E。</div>` };
+window.EXAMPLE_AI["jc08_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵多项式求f(A)及逆；幂零结构。</div>
+<div class="ex-hint"><b>思路提示</b>A²=diag(1,0,0)，A^k=A²(k≥2)；f(A)=I+A+99A²；逆块上三角。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：幂。</b>A²=[[1,0,0],[0,0,0],[0,0,0]]。</p><p class="ai-step"><b>第2步：求和。</b>f(A)=I+A+99A²=[[101,0,0],[0,1,1],[0,0,1]]。</p><p class="ai-step"><b>第3步：逆。</b>[[1/101,0,0],[0,1,-1],[0,0,1]]。</p></div>
+<div class="ex-ans">答案：\(f(A)=\begin{pmatrix}101&0&0\\0&1&1\\0&0&1\end{pmatrix}\)；\(f(A)^{-1}=\begin{pmatrix}1/101&0&0\\0&1&-1\\0&0&1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>k=0到100共101项；A²起共99项。</div>
+<div class="notes"><b>检验/另解</b>乘回验证。</div>` };
+window.EXAMPLE_AI["jc08_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明可逆矩阵方程组唯一解；验证+唯一性。</div>
+<div class="ex-hint"><b>思路提示</b>A(A^{-1}b)=b；若Ax=b,Ay=b则A(x-y)=0，A可逆⇒x=y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：存在。</b>代x=A^{-1}b成立。</p><p class="ai-step"><b>第2步：唯一。</b>差在零空间，A可逆零空间只有0。</p></div>
+<div class="ex-ans">答案：\(x=A^{-1}b\) 是唯一解</div>
+<div class="ex-warn"><b>易错点</b>必须先说明A可逆；左右乘顺序。</div>
+<div class="notes"><b>检验/另解</b>逆矩阵定义。</div>` };
