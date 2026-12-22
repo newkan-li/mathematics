@@ -6492,3 +6492,144 @@ window.EXAMPLE_AI["jc01_s1|例78"] = { html: String.raw`
 <div class="ex-ans">答案：\(-\frac1{12}\)</div>
 <div class="ex-warn"><b>易错点</b>e^{-x²/2}的x⁴项是(+1/8)，因为 (x²/2)²/2=1/8。</div>
 <div class="notes"><b>检验/另解</b>洛必达四次也可。</div>` };
+/* 零基础 jc01_s2 第一批20题 */
+window.EXAMPLE_AI["jc01_s2|例79"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限式求参数；分子展开到x²。</div>
+<div class="ex-hint"><b>思路提示</b>ln(1+x)=x-x²/2+o(x²)；(1-a)x+(-1/2-b)x²；极限2 ⇒ a=1,b=-5/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：展开。</b>分子=(1-a)x+(-1/2-b)x²+o(x²)。</p><p class="ai-step"><b>第2步：比较。</b>1-a=0；-1/2-b=2 ⇒ a=1,b=-5/2。</p></div>
+<div class="ex-ans">答案：\(a=1,b=-\frac52\)</div>
+<div class="ex-warn"><b>易错点</b>ln(1+x)二次项是-1/2，移项后要变号。</div>
+<div class="notes"><b>检验/另解</b>代入后分子~2x²。</div>` };
+window.EXAMPLE_AI["jc01_s2|例80"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶泰勒求极限；已知f(0),f'(0),f''(0)。</div>
+<div class="ex-hint"><b>思路提示</b>f=x+x²+o(x²)；(f-x)/x²→1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：泰勒。</b>f(0)=0,f'(0)=1,f''(0)=2 ⇒ f=x+x²+o(x²)。</p><p class="ai-step"><b>第2步：极限。</b>(f-x)/x²→1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>泰勒二次项系数是f''(0)/2=1。</div>
+<div class="notes"><b>检验/另解</b>洛必达两次。</div>` };
+window.EXAMPLE_AI["jc01_s2|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>补充定义使函数连续；求可去点极限。</div>
+<div class="ex-hint"><b>思路提示</b>有理化：分子(1+x)-(1-x)=2x；分母x(√(1+x)+√(1-x))→2x*2=4x；极限1/2? Wait算。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：有理化。</b>f=2x/[x(√(1+x)+√(1-x))]=2/[√+√]。</p><p class="ai-step"><b>第2步：代0。</b>分母√1+√1=2 ⇒ 极限1。</p></div>
+<div class="ex-ans">答案：\(f(0)=1\)</div>
+<div class="ex-warn"><b>易错点</b>分子有理化得2x，约x后极限2/(1+1)=1，不是1/2。</div>
+<div class="notes"><b>检验/另解</b>等价无穷小√(1+x)~1+x/2。</div>` };
+window.EXAMPLE_AI["jc01_s2|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在分界点的连续性；求左右极限与函数值。</div>
+<div class="ex-hint"><b>思路提示</b>左：ln(1+x)/x→1；右：2sin(x/2)/x→1；f(0)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左右极限。</b>左=1，右=1（sin(x/2)~x/2）。</p><p class="ai-step"><b>第2步：比较。</b>极限1≠f(0)=2，所以在x=0不连续（可去间断点）。</p></div>
+<div class="ex-ans">答案：在x=0不连续（可去间断点）</div>
+<div class="ex-warn"><b>易错点</b>左右极限相等但函数值不同仍是可去间断点。</div>
+<div class="notes"><b>检验/另解</b>改f(0)=1即连续。</div>` };
+window.EXAMPLE_AI["jc01_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由分段连续求参数；比较左右极限。</div>
+<div class="ex-hint"><b>思路提示</b>x→0+: (1-e^{tanx})/arcsin(x/2)~(-x)/(x/2)=-2；左=a。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：右极限。</b>1-e^tan~-tan~-x；arcsin(x/2)~x/2；比值-2。</p><p class="ai-step"><b>第2步：连续。</b>a=-2。</p></div>
+<div class="ex-ans">答案：\(a=-2\)</div>
+<div class="ex-warn"><b>易错点</b>1-e^u~-u；分母arcsin(x/2)带1/2。</div>
+<div class="notes"><b>检验/另解</b>等价无穷小。</div>` };
+window.EXAMPLE_AI["jc01_s2|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数α的分段函数在0的连续性。</div>
+<div class="ex-hint"><b>思路提示</b>|x^α sin(1/x)|≤|x|^α；极限为0需α>0；α=0振荡；α<0无界。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：α>0。</b>x^α→0，乘有界sin→0=f(0)，连续。</p><p class="ai-step"><b>第2步：α≤0。</b>α=0时sin(1/x)无极限；α<0无界，均不连续。</p></div>
+<div class="ex-ans">答案：\(\alpha>0\) 时连续；\(\alpha\le0\) 时不连续</div>
+<div class="ex-warn"><b>易错点</b>α=0不属于“无穷小乘有界”；α<0不能套结论。</div>
+<div class="notes"><b>检验/另解</b>夹逼/反例。</div>` };
+window.EXAMPLE_AI["jc01_s2|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限求f(0)；等价无穷小。</div>
+<div class="ex-hint"><b>思路提示</b>1-cos[xf]~(xf)²/2；e^{x²}-1~x²；比值~f/2=1 ⇒ f(0)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分子。</b>~x²f²/2。</p><p class="ai-step"><b>第2步：分母。</b>~x²f。</p><p class="ai-step"><b>第3步：约。</b>f/2→1 ⇒ f(0)=2。</p></div>
+<div class="ex-ans">答案：\(2\)</div>
+<div class="ex-warn"><b>易错点</b>1-cos u~u²/2；分母有f因子，需f连续且极限非零。</div>
+<div class="notes"><b>检验/另解</b>代入f=2验证。</div>` };
+window.EXAMPLE_AI["jc01_s2|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>补充定义使连续；求x→1-极限。</div>
+<div class="ex-hint"><b>思路提示</b>令t=1-x→0+；1/sinπx与-1/(πt)抵消；剩1/(πx)→1/π。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：换元。</b>t=1-x，sinπx=sinπt~πt。</p><p class="ai-step"><b>第2步：消去。</b>1/sinπt -1/(πt)→0（更高小量）；1/(πx)→1/π。</p></div>
+<div class="ex-ans">答案：\(f(1)=\frac1\pi\)</div>
+<div class="ex-warn"><b>易错点</b>不能只代x=1（分母0）；需展开/换元消去1/t项。</div>
+<div class="notes"><b>检验/另解</b>洛必达泰勒展开。</div>` };
+window.EXAMPLE_AI["jc01_s2|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>连续函数运算命题判断；找错误项。</div>
+<div class="ex-hint"><b>思路提示</b>B错：1/f连续需f(x0)≠0；若f(x0)=0则无定义。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：B错。</b>如f(x)=x在0连续，但1/x在0无定义，不连续。</p><p class="ai-step"><b>第2步：其余真。</b>A反证；|f|连续；D按四则运算。</p></div>
+<div class="ex-ans">答案：B</div>
+<div class="ex-warn"><b>易错点</b>商连续需分母在点非零。</div>
+<div class="notes"><b>检验/另解</b>逐项反例/定理。</div>` };
+window.EXAMPLE_AI["jc01_s2|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数列幂指极限再用ln连续；标准极限e。</div>
+<div class="ex-hint"><b>思路提示</b>括号内=1+1/[n(1-2a)]；^n→e^{1/(1-2a)}；ln→1/(1-2a)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：化简底。</b>(n-2na+1)/(n(1-2a))=1+1/[n(1-2a)]。</p><p class="ai-step"><b>第2步：取极限。</b>^n→e^{1/(1-2a)}，ln→1/(1-2a)。</p></div>
+<div class="ex-ans">答案：\(\frac1{1-2a}\)</div>
+<div class="ex-warn"><b>易错点</b>a≠1/2；ln连续可把极限放进去。</div>
+<div class="notes"><b>检验/另解</b>第二重要极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等函数在连续点求极限；直接代入。</div>
+<div class="ex-hint"><b>思路提示</b>x=0代入：ln√9/sin1=ln3/sin1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：代入。</b>ln√(0+9)=ln3；sin(1)=sin1。</p></div>
+<div class="ex-ans">答案：\(\frac{\ln3}{\sin1}\)</div>
+<div class="ex-warn"><b>易错点</b>ln√9=ln3；sin1保持弧度。</div>
+<div class="notes"><b>检验/另解</b>初等函数连续性。</div>` };
+window.EXAMPLE_AI["jc01_s2|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断函数在定义域内连续；看分段点/无定义点。</div>
+<div class="ex-hint"><b>思路提示</b>A在定义域（不含0）连续；B在0左右sin0=0,cos0=1跳跃；C在0左右±1 vs0；D在该定义域连续。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：B/C不连续。</b>分段点极限/函数值不匹配。</p><p class="ai-step"><b>第2步：D。</b>分段表达式在分界点衔接，且处处初等，选D。</p></div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>A在x=0本就不属于定义域，因此在其定义域内可连续；题问“定义域内”不是R。</div>
+<div class="notes"><b>检验/另解</b>逐项看分段点极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数在分界点连续性；分段求左右极限。</div>
+<div class="ex-hint"><b>思路提示</b>x→0-：x²sin(1/x)→0；f(0)=1；x→0+：e^{-1/x}+1→1；左≠右。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：左极限。</b>0（x²乘有界）。</p><p class="ai-step"><b>第2步：右极限。</b>e^{-1/x}→0 ⇒ 1。</p><p class="ai-step"><b>第3步：结论。</b>左右不等，x=0为跳跃间断点；其余点连续。</p></div>
+<div class="ex-ans">答案：除x=0外连续；x=0为跳跃间断点</div>
+<div class="ex-warn"><b>易错点</b>x→0-与x→0+表达式不同；右极限是1不是0。</div>
+<div class="notes"><b>检验/另解</b>分段讨论。</div>` };
+window.EXAMPLE_AI["jc01_s2|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由连续性求参数；x=0处极限等于函数值。</div>
+<div class="ex-hint"><b>思路提示</b>sin2x~2x，e^{2ax}-1~2ax；比值→2+2a；连续要求2+2a=a ⇒ a=-2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极限。</b>(sin2x+e^{2ax}-1)/x→(2+2a)。</p><p class="ai-step"><b>第2步：相等。</b>2+2a=a ⇒ a=-2。</p></div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>e^{2ax}-1~2ax，注意2a。</div>
+<div class="notes"><b>检验/另解</b>等价无穷小。</div>` };
+window.EXAMPLE_AI["jc01_s2|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数连续求a,b关系。</div>
+<div class="ex-hint"><b>思路提示</b>x→0+：1-cos√x~x/2；/(ax)→1/(2a)；左=b；连续⇒b=1/(2a)⇒ab=1/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：右极限。</b>1/(2a)。</p><p class="ai-step"><b>第2步：相等。</b>b=1/(2a)（a≠0）⇒ab=1/2。</p></div>
+<div class="ex-ans">答案：A（\(ab=\frac12\)）</div>
+<div class="ex-warn"><b>易错点</b>1-cos√x~x/2（不是x²/2），因变量是√x。</div>
+<div class="notes"><b>检验/另解</b>取a=1,b=1/2验证。</div>` };
+window.EXAMPLE_AI["jc01_s2|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数整体连续求c；在±c衔接。</div>
+<div class="ex-hint"><b>思路提示</b>c≥0；在|c|=c处 x²+1=2/x? 2/|x| at c=2/c ⇒ c²+1=2/c ⇒ c³+c-2=0 ⇒ c=1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：衔接条件。</b>c²+1=2/c。</p><p class="ai-step"><b>第2步：解。</b>c=1为根（因式分解(c-1)(c²+c+2)=0），唯一实根1。</p></div>
+<div class="ex-ans">答案：\(1\)</div>
+<div class="ex-warn"><b>易错点</b>c≥0；c=0时右侧无穷不连续。</div>
+<div class="notes"><b>检验/另解</b>代入c=1两边2。</div>` };
+window.EXAMPLE_AI["jc01_s2|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由分段函数之和连续求参数；检查分界点x=-1与x=0。</div>
+<div class="ex-hint"><b>思路提示</b>f(x)为符号：x<0 -1,x≥0 1；x=-1左1+a，右-2 ⇒ a=-3；x=0左-1，右1-b ⇒ b=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：x=-1。</b>左侧(-1)+(2+a)=1+a；右侧-1+(-1)=-2 ⇒ a=-3。</p><p class="ai-step"><b>第2步：x=0。</b>左侧-1+0=-1；右侧1+0-b=1-b ⇒ b=2。</p></div>
+<div class="ex-ans">答案：\(a=-3,b=2\)（选项对应）</div>
+<div class="ex-warn"><b>易错点</b>g在-1和0处分段值要代入正确；f在0取1。</div>
+<div class="notes"><b>检验/另解</b>写f+g分段检查两分界点。</div>` };
+window.EXAMPLE_AI["jc01_s2|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>1^∞型分段连续求a；取对数。</div>
+<div class="ex-hint"><b>思路提示</b>ln(cosx)/x²~(-x²/2)/x²=-1/2 ⇒ 极限e^{-1/2}=a。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：取对数。</b>ln y=(1/x²)ln cosx。</p><p class="ai-step"><b>第2步：等价。</b>ln cosx~cosx-1~-x²/2。</p><p class="ai-step"><b>第3步：结果。</b>e^{-1/2}。</p></div>
+<div class="ex-ans">答案：\(a=e^{-1/2}\)</div>
+<div class="ex-warn"><b>易错点</b>极限是e^{-1/2}，不是-1/2。</div>
+<div class="notes"><b>检验/另解</b>第二重要极限。</div>` };
+window.EXAMPLE_AI["jc01_s2|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由连续性与无穷远极限求参数符号。</div>
+<div class="ex-hint"><b>思路提示</b>x→-∞需b<0使e^{bx}→∞压过x；连续需a+e^{bx}>0恒成立⇒a≥0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：极限。</b>b<0时x→-∞，e^{bx}→∞，f→0。</p><p class="ai-step"><b>第2步：连续。</b>a≥0保证分母正；故a≥0,b<0。</p></div>
+<div class="ex-ans">答案：D（\(a\ge0,b<0\)）</div>
+<div class="ex-warn"><b>易错点</b>b>0时x→-∞e^{bx}→0，f→∞/a不发散? 若a=0是x/0；不满足。</div>
+<div class="notes"><b>检验/另解</b>取a=0,b=-1验证。</div>` };
+window.EXAMPLE_AI["jc01_s2|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求间断点并分类；化简后看极限。</div>
+<div class="ex-hint"><b>思路提示</b>(1) (1-cosx)/[x²(x+1)]~1/[2(x+1)]；x=0可去(1/2)，x=-1无穷。(2) |x²-1|/(x-1)在1左右极限∓2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>x=0极限1/2（可去）；x=-1分母0分子非0（无穷）。</p><p class="ai-step"><b>第2步：(2)。</b>x→1-：-(x+1)→-2；x→1+：(x+1)→2；跳跃间断点。</p></div>
+<div class="ex-ans">答案：(1) x=0可去，x=-1无穷；(2) x=1跳跃</div>
+<div class="ex-warn"><b>易错点</b>(2) 绝对值拆成左右符号；(1) x=0、-1两处都要看。</div>
+<div class="notes"><b>检验/另解</b>分别求左右极限。</div>` };
