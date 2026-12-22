@@ -1213,7 +1213,7 @@ window.EXAMPLE_AI["la04_s0|例4.11"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>秩1矩阵幂运算化简矩阵方程；利用 \(A^2=(\beta^T\alpha)A\)。</div>
 <div class="ex-hint"><b>思路提示</b>\(A=\alpha\beta^T\), \(B=\beta^T\alpha=2\)；故 \(A²=2A\), \(A⁴=8A\), \(B²=4,B⁴=16\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：化简。</b>原方程 \(2B²A²x=A⁴x+B⁴x+\gamma\) 变为 \(8A²x=8Ax+16x+\gamma\)？代入 \(A²=2A\)：左边16Ax；整理得 \(8(A-2E)x=\gamma\)。</p>
+<p class="ai-step"><b>第1步：化简。</b>原方程 \(2B²A²x=A⁴x+B⁴x+\gamma\) 变为 8A²x=8Ax+16x+γ；代入 \(A²=2A\)：左边16Ax；整理得 \(8(A-2E)x=\gamma\)。</p>
 <p class="ai-step"><b>第2步：解方程。</b>增广矩阵行化简得特解 \((1/2,1,0)^T\)，齐次方向 \((1,2,1)^T\)。</p>
 <p class="ai-step"><b>第3步：通解。</b>\(x=(1/2,1,0)^T+t(1,2,1)^T\)。</p>
 </div>
@@ -4313,7 +4313,7 @@ window.EXAMPLE_AI["gs01_s2|例4#1"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：x=0 可去间断点；x=1 跳跃间断点</div>
 <div class="ex-warn"><b>易错点</b>\(\ln|x|\) 在 x=0 无定义，但乘 sin x→0 后可极限为0；x=1 分母绝对值导致左右符号相反。</div>
-<div class="notes"><b>检验/另解</b>用等价 \(\ln|x|\sim x-1? \) 在 x=1 附近 ln x~x-1。</div>` };
+<div class="notes"><b>检验/另解</b>用等价 \(\ln|x|\sim x-1\) 在 x=1 附近 \ln x\sim x-1。</div>` };
 window.EXAMPLE_AI["gs01_s2|例4#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>证明 f(ξ)+ξ=0；构造 F=f(x)+x，用无穷远极限变号+零点定理。</div>
 <div class="ex-hint"><b>思路提示</b>条件 f(x)/x→0 ⇒ F(x)/x→1；故 x→+∞ 时 F>0，x→-∞ 时 F<0（因除以 x 变号）。</div>
@@ -4586,7 +4586,7 @@ window.EXAMPLE_AI["gs02_s0|例3#6"] = { html: String.raw`
 <p class="ai-step"><b>第2步：n阶。</b>sin4x 每求导乘4、相位加π/2；f^{(n)}=-4^{n-1}sin(4x+(n-1)π/2)（n≥1）。</p>
 </div>
 <div class="ex-ans">答案：\(f^{(n)}(x)=-4^{n-1}\sin\left(4x+(n-1)\frac\pi2\right)\ (n\ge1)\)</div>
-<div class="ex-warn"><b>易错点</b>f'=-sin4x 的系数是 -1*4? 求导 sin²2x 链式得2sin2x cos2x*2? 结果为 -sin4x；n阶系数按 f' 是 -sin4x，n阶为 -4^{n-1}sin(4x+(n-1)π/2)。</div>
+<div class="ex-warn"><b>易错点</b>f'=-sin4x 的先化简得 f'=-sin4x；每求导一次乘4、相位加π/2，故 -4^{n-1}sin(4x+(n-1)π/2)。</div>
 <div class="notes"><b>检验/另解</b>n=1 给 -sin4x；n=2 给 -4cos4x。</div>` };
 /* 第二十三批：gs02_s0 例4#1-5 + gs02_s1 例1#1-7/例2#1-7/例3#1 */
 window.EXAMPLE_AI["gs02_s0|例4#1"] = { html: String.raw`
@@ -4687,7 +4687,7 @@ window.EXAMPLE_AI["gs02_s1|例3#1"] = { html: String.raw`
 </div>
 <div class="ex-ans">答案：B（极小值）</div>
 <div class="ex-warn"><b>易错点</b>f''(0) 可能=0（极限形式），但两侧 f''>0 足以判极小；不是拐点。</div>
-<div class="notes"><b>检验/另解</b>用 Taylor f(x)=f(0)+f'(0)x+o? 这里二阶不直接给。</div>` };
+<div class="notes"><b>检验/另解</b>用带皮亚诺余项展开并结合二阶导极限符号判断。</div>` };
 window.EXAMPLE_AI["gs02_s1|例1#3"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>证明三角方程有根；构造原函数用罗尔定理。</div>
 <div class="ex-hint"><b>思路提示</b>令 \(f(x)=\sum \frac{a_k}{k}\sin kx\)，则 f' 就是方程左边；f(0)=f(π)=0。</div>
