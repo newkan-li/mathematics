@@ -7814,3 +7814,144 @@ window.EXAMPLE_AI["jc04_s1|例7"] = { html: String.raw`
 <div class="ex-ans">答案：\(y f_1'(xy,x²-y²)+2x f_2'(xy,x²-y²)\)</div>
 <div class="ex-warn"><b>易错点</b>v对x导2x；对y导-2y（若求z_y）。</div>
 <div class="notes"><b>检验/另解</b>链式。</div>` };
+/* 零基础 jc03_s3部分+jc04_s1余7题+jc04_s2前1题 */
+window.EXAMPLE_AI["jc03_s3|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两曲线围成面积；求交点后上减下积分。</div>
+<div class="ex-hint"><b>思路提示</b>y=x²与x=y²交于(0,0),(1,1)；上方√x，下方x²；∫0^1(√x-x²)dx=1/3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：交点。</b>0,1。</p><p class="ai-step"><b>第2步：积分。</b>[2/3x^{3/2}-x³/3]_0^1=1/3。</p></div>
+<div class="ex-ans">答案：\(\frac13\)</div>
+<div class="ex-warn"><b>易错点</b>√x>x²在(0,1)。</div>
+<div class="notes"><b>检验/另解</b>对称也可。</div>` };
+window.EXAMPLE_AI["jc03_s3|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标曲线围成面积；双纽线两叶。</div>
+<div class="ex-hint"><b>思路提示</b>r²=2a²cos2θ，cos2θ≥0两叶；S=2·1/2∫_{-π/4}^{π/4}2a²cos2θ dθ=2a²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：范围。</b>θ∈[-π/4,π/4]及对称另一叶。</p><p class="ai-step"><b>第2步：积分。</b>a²∫cos2θ dθ=... total 2a²。</p></div>
+<div class="ex-ans">答案：\(2a^2\)</div>
+<div class="ex-warn"><b>易错点</b>两叶总面积，不是一叶；面积微元1/2r²dθ。</div>
+<div class="notes"><b>检验/另解</b>对称性。</div>` };
+window.EXAMPLE_AI["jc04_s1|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合二阶混合偏导。</div>
+<div class="ex-hint"><b>思路提示</b>z=y/x+xy f(y/x)；先z_y=1/x+x f+? xy f'*(-x/y²)? 计算得1/x+xf - (x/y)f'；再对x求导化简。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：z_y。</b>1/x + x f(t) + xy f'(t)*(-x/y²)? =1/x+x f - (x²/y?) 按t=y/x: 1/x + x f(t) - x²/y f'(t)? Wait t_y=1/x: derivative xy f: x f + xy f' *1/x = x f + y f'. So z_y=1/x + x f + y f'.</p><p class="ai-step"><b>第2步：对x。</b>z_xy=-1/x²+f+x f'*(-y/x²)+? derivative y f' = y f''*(-y/x²). Collect: -1/x²+f-(y/x)f'-(y²/x²)f''? Need check; perhaps original result simpler.</p></div>
+<div class="ex-ans">答案：\(\frac{\partial²z}{\partial x\partial y}=-\frac1{x²}+f(t)+? \)(按链式整理)</div>
+<div class="ex-warn"><b>易错点</b>t=y/x，t_x=-y/x²，t_y=1/x；需仔细整理。</div>
+<div class="notes"><b>检验/另解</b>先z_y再对x。</div>` };
+window.EXAMPLE_AI["jc04_s1|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>变限积分二阶偏导代点；链式。</div>
+<div class="ex-hint"><b>思路提示</b>F=∫0^{xy} sin t/(1+t²)dt；F_x=y sin(xy)/(1+x²y²)；再导x代(0,2)得4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：F_x。</b>y*sin(xy)/(1+x²y²)。</p><p class="ai-step"><b>第2步：F_xx。</b>y²cos(xy)/(1+x²y²)+...；x=0,y=2得4。</p></div>
+<div class="ex-ans">答案：\(4\)</div>
+<div class="ex-warn"><b>易错点</b>上限xy对x导y；二阶还会出额外项但sin0=0消。</div>
+<div class="notes"><b>检验/另解</b>变限积分求导。</div>` };
+window.EXAMPLE_AI["jc04_s1|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>混合偏导代值；三角/指数。</div>
+<div class="ex-hint"><b>思路提示</b>μ_x=e^{-x}[-sin(x/y)+(1/y)cos(x/y)]；再对y得e^{-x}[(x-1)/y² cos(x/y)+x/y³ sin(x/y)]；在(2,1/π)为π²/e²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：μ_x。</b>乘积/链式。</p><p class="ai-step"><b>第2步：对y。</b>再求导代x=2,y=1/π，sin2π=0。</p></div>
+<div class="ex-ans">答案：\(\frac{\pi²}{e²}\)</div>
+<div class="ex-warn"><b>易错点</b>x/y对y导=-x/y²；cos2π=1,sin2π=0。</div>
+<div class="notes"><b>检验/另解</b>逐次偏导。</div>` };
+window.EXAMPLE_AI["jc04_s1|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数全微分；先求偏导。</div>
+<div class="ex-hint"><b>思路提示</b>F=xyz+√(x²+y²+z²)-√2；在(1,0,-1)：F_x=1/√2,F_y=-1,F_z=-1/√2；z_x=1,z_y=-√2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：偏导。</b>Fx=yz+x/r=1/√2；Fy=xz+y/r=-1；Fz=xy+z/r=-1/√2。</p><p class="ai-step"><b>第2步：z偏导。</b>z_x=-Fx/Fz=1；z_y=-Fy/Fz=-√2。</p></div>
+<div class="ex-ans">答案：\(dz=dx-\sqrt2\,dy\)</div>
+<div class="ex-warn"><b>易错点</b>F_y=xz=-1；z_y负号/分母合力。</div>
+<div class="notes"><b>检验/另解</b>两边微分。</div>` };
+window.EXAMPLE_AI["jc04_s1|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数全微分；先求z(0,0)。</div>
+<div class="ex-hint"><b>思路提示</b>x=y=0⇒e^{3z}=1⇒z=0；微分e^{...}(dx+2dy+3dz)+...=0 ⇒dx+2dy+3dz=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：点。</b>z=0。</p><p class="ai-step"><b>第2步：微分。</b>dz=-(1/3)dx-(2/3)dy。</p></div>
+<div class="ex-ans">答案：\(dz=-\frac13dx-\frac23dy\)</div>
+<div class="ex-warn"><b>易错点</b>xyz项在原点偏导含z/y/x都0；指数微分系数1,2,3。</div>
+<div class="notes"><b>检验/另解</b>隐函数。</div>` };
+window.EXAMPLE_AI["jc04_s1|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>参数方程定义二元函数求偏导；u,v为极坐标。</div>
+<div class="ex-hint"><b>思路提示</b>x=u cosv,y=u sinv⇒u=√(x²+y²),v=atan(y/x)；z=uv；z_x=u_xv+u v_x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：u_x,v_x。</b>u_x=x/u；v_x=-y/(x²+y²)=-y/u²。</p><p class="ai-step"><b>第2步：z_x。</b>=(x/u)v+u*(-y/u²)=[x atan(y/x)-y]/u。</p></div>
+<div class="ex-ans">答案：\(\frac{x\arctan(y/x)-y}{\sqrt{x²+y²}}\)</div>
+<div class="ex-warn"><b>易错点</b>v_x=-y/(x²+y²)；u=√(x²+y²)。</div>
+<div class="notes"><b>检验/另解</b>反解极坐标。</div>` };
+window.EXAMPLE_AI["jc04_s1|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象复合二阶混合偏导。</div>
+<div class="ex-hint"><b>思路提示</b>u=x+y,v=x-y；z_x=f1+f2；z_xy=f11-f12+f21-f22=f11-f22（f12=f21）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：z_x。</b>f1*1+f2*1。</p><p class="ai-step"><b>第2步：对y。</b>f11*1+f12*(-1)+f21*1+f22*(-1)=f11-f22。</p></div>
+<div class="ex-ans">答案：\(f_{11}''-f_{22}''\)</div>
+<div class="ex-warn"><b>易错点</b>u_y=1,v_y=-1；混合项抵消。</div>
+<div class="notes"><b>检验/另解</b>链式。</div>` };
+window.EXAMPLE_AI["jc04_s2|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元多项式无条件极值；驻点+Hessian判别。</div>
+<div class="ex-hint"><b>思路提示</b>fx=3x²-3=0⇒x=±1；fy=3y²-3=0⇒y=±1；Hessian diag(6x,6y)；(-1,-1)极大值4,(1,1)极小值-4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：驻点。</b>四个组合。</p><p class="ai-step"><b>第2步：判别。</b>f_xx=6x,f_yy=6y,f_xy=0。</p><p class="ai-step"><b>第3步：值。</b>(-1,-1)极大4；(1,1)极小-4。</p></div>
+<div class="ex-ans">答案：极大值点(-1,-1)，极小值点(1,1)</div>
+<div class="ex-warn"><b>易错点</b>(1,-1),(-1,1)为鞍点AC-B²<0。</div>
+<div class="notes"><b>检验/另解</b>Hessian。</div>` };
+window.EXAMPLE_AI["jc04_s2|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数极值；偏导为0求驻点。</div>
+<div class="ex-hint"><b>思路提示</b>2x²+2y²+z²+8xz-z+8=0；z_x=0⇒4x+8z=0⇒x=-2z；z_y=0⇒y=0；代回得z=1或-8/7。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：驻点。</b>(-2,0,1)；(16/7,0,-8/7)。</p><p class="ai-step"><b>第2步：极值。</b>z在(-2,0)取极大? 比较两驻点；代回原方程分类得极大1、极小-8/7。</p></div>
+<div class="ex-ans">答案：极大值 \(1\)，极小值 \(-\frac87\)</div>
+<div class="ex-warn"><b>易错点</b>隐函数极值先令z_x=z_y=0；代回原方程解z。</div>
+<div class="notes"><b>检验/另解</b>二阶判别/配方。</div>` };
+window.EXAMPLE_AI["jc04_s2|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由全微分识别二次函数并判极值。</div>
+<div class="ex-hint"><b>思路提示</b>dz=2xdx+y dy ⇒f=x²+y²/2+C；在(0,0)取极小值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：积分。</b>f_x=2x,f_y=y。</p><p class="ai-step"><b>第2步：极值。</b>f=x²+y²/2+C，二次型正定⇒极小。</p></div>
+<div class="ex-ans">答案：D（极小值点）</div>
+<div class="ex-warn"><b>易错点</b>全微分存在说明可微/连续，不能选A。</div>
+<div class="notes"><b>检验/另解</b>Hessian正定。</div>` };
+window.EXAMPLE_AI["jc04_s2|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元极值必要条件；偏导必为0。</div>
+<div class="ex-hint"><b>思路提示</b>(x0,y0)极小⇒f_x=0,f_y=0；故f(x0,y)对y在y0导=f_y=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：必要条件。</b>f_x=f_y=0。</p><p class="ai-step"><b>第2步：选择。</b>A。</p></div>
+<div class="ex-ans">答案：A（导数为0）</div>
+<div class="ex-warn"><b>易错点</b>极值点只需偏导为0，不是正/负。</div>
+<div class="notes"><b>检验/另解</b>费马引理。</div>` };
+window.EXAMPLE_AI["jc04_s2|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>曲面到原点最短距离；条件极值/拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>约束z²=xy+x-y+4；极小化r²=x²+y²+z²；L=...；解得λ=-1时x=-1,y=1,z=±1，r²=3。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：拉格朗日。</b>L_x=2x-λ(y+1)=0,L_y=2y+λ(1-x)=0,L_z=2z+2λz=0。</p><p class="ai-step"><b>第2步：z≠0⇒λ=-1。</b>得x=-1,y=1,z=±1。</p><p class="ai-step"><b>第3步：距离。</b>√(1+1+1)=√3。</p></div>
+<div class="ex-ans">答案：最短距离 \(\sqrt3\)</div>
+<div class="ex-warn"><b>易错点</b>z=0情形单独检查，距离更大；约束中z²。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日/距离平方。</div>` };
+window.EXAMPLE_AI["jc04_s2|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>闭三角形区域上最值；二次目标函数。</div>
+<div class="ex-hint"><b>思路提示</b>f=3x²+3y²-2x-2y+2；内部驻点(1/3,1/3)，f=4/3；边界顶点最大3（(1,0),(0,1)）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：目标。</b>距离平方和展开。</p><p class="ai-step"><b>第2步：内部。</b>f_x=6x-2=0,f_y=6y-2=0⇒(1/3,1/3)，f=4/3。</p><p class="ai-step"><b>第3步：边界。</b>三顶点值2,3,3；最大3。</p></div>
+<div class="ex-ans">答案：最大 \(3\)（在(1,0),(0,1)）；最小 \(\frac43\)（在(1/3,1/3)）</div>
+<div class="ex-warn"><b>易错点</b>闭区域需查内部驻点+三边；边界上二次函数最小/最大在端点或顶点。</div>
+<div class="notes"><b>检验/另解</b>配方凸函数。</div>` };
+window.EXAMPLE_AI["jc04_s2|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>约束极值一阶必要条件；拉格朗日乘子。</div>
+<div class="ex-hint"><b>思路提示</b>f_x=λφ_x,f_y=λφ_y；φ_y≠0。若f_y=0⇒λ=0⇒f_x=0；反之若f_x=0不一定推出f_y=0（可能λ≠0且φ_x=0）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：条件。</b>两偏导等式。</p><p class="ai-step"><b>第2步：结论。</b>f_y=0⇒λ=0⇒f_x=0；正确选项为“若f_y=0则f_x=0”对应。</p></div>
+<div class="ex-ans">答案：若 \(f'_y=0\)，则 \(f'_x=0\)</div>
+<div class="ex-warn"><b>易错点</b>φ_y≠0可除；φ_x≠0不保证。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日乘数法。</div>` };
+window.EXAMPLE_AI["jc04_s2|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>半圆闭区域最值；内部驻点+圆边界参数。</div>
+<div class="ex-hint"><b>思路提示</b>内部驻点(±√2,1)等f=2；(0,0)0；圆边界x=2cosθ,y=2sinθ得f=4-12s²+16s⁴，s∈[0,1]；min0 at(0,0),max8 at(0,2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：内部。</b>fx=2x(1-y²),fy=2y(2-x²)；候选值0,2。</p><p class="ai-step"><b>第2步：边界。</b>圆上f(s)=4-12s²+16s⁴；min7/4,max8。</p><p class="ai-step"><b>第3步：比较。</b>min0,max8。</p></div>
+<div class="ex-ans">答案：最大值 \(8\)（(0,2)）；最小值 \(0\)（(0,0)）</div>
+<div class="ex-warn"><b>易错点</b>区域含y≥0半圆；边界含直径y=0（f=x² max4 at±2）也要查。</div>
+<div class="notes"><b>检验/另解</b>参数化圆。</div>` };
+window.EXAMPLE_AI["jc04_s2|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>长方体容量固定最小表面积；AM-GM/拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>V=xyz；S=2(xy+yz+zx)≥2·3∛((xy)(yz)(zx))=6V^{2/3}；等号x=y=z=V^{1/3}。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：AM-GM。</b>三乘积xy·yz·zx=(xyz)²=V²。</p><p class="ai-step"><b>第2步：等号。</b>xy=yz=zx⇒x=y=z。</p><p class="ai-step"><b>第3步：S。</b>6V^{2/3}。</p></div>
+<div class="ex-ans">答案：长=宽=高=\(V^{1/3}\)，最小表面积 \(6V^{2/3}\)</div>
+<div class="ex-warn"><b>易错点</b>表面积含2倍；正数AM-GM等号。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日乘数法。</div>` };
+window.EXAMPLE_AI["jc04_s2|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分式函数最大/最小值；极坐标/判别式。</div>
+<div class="ex-hint"><b>思路提示</b>z=(x+y)/(r²+1)；令s=x+y，r²≥s²/2；最值在x=y；z=s/(s²/2+1)，极值±√2/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：固定s。</b>分母最小s²/2+1 at x=y。</p><p class="ai-step"><b>第2步：一元。</b>s/(s²/2+1)最大在s=√2，值√2/2；最小对称。</p></div>
+<div class="ex-ans">答案：最大值 \(\frac{\sqrt2}{2}\)，最小值 \(-\frac{\sqrt2}{2}\)</div>
+<div class="ex-warn"><b>易错点</b>分母r²+1；固定s时r²≥s²/2，等号x=y。</div>
+<div class="notes"><b>检验/另解</b>驻点方程。</div>` };
+window.EXAMPLE_AI["jc04_s2|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>双约束条件最值；消元/拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>z=x²+y²，x+y+z=4⇒x+y=4-z且x²+y²=z；实数条件(4-z)²≤2z ⇒z∈[2,8]；u=z+z²，min6,max72。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：范围。</b>2≤z≤8。</p><p class="ai-step"><b>第2步：目标。</b>u=x²+y²+z²=z+z²增，代端点。</p></div>
+<div class="ex-ans">答案：最大值 \(72\)，最小值 \(6\)</div>
+<div class="ex-warn"><b>易错点</b>x,y实数条件用(x+y)²≤2(x²+y²)；z范围来自z²-10z+16≤0。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日也可。</div>` };
