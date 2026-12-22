@@ -8564,3 +8564,74 @@ window.EXAMPLE_AI["jc03_s4|例6"] = { html: String.raw`
 <div class="ex-ans">答案：\(V=\frac{9\pi}{4}\) m³；\(W=\frac{27\times10^3}{8}\pi g\) J</div>
 <div class="ex-warn"><b>易错点</b>容器顶部y=2；两段分界y=1/2；功微元ρgπx²(2-y)dy。</div>
 <div class="notes"><b>检验/另解</b>分段积分。</div>` };
+/* 零基础 jc09_s0 前10题 */
+window.EXAMPLE_AI["jc09_s0|例1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量由向量组表出条件；解线性方程组/秩。</div>
+<div class="ex-hint"><b>思路提示</b>α3=7α1-5α2，故span{α}=span{α1,α2}；β=aα1+bα2：a+b=2,2a+3b=5⇒a=b=1;第三坐标3+4=7⇒t=7。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：关系。</b>α3=7α1-5α2，三维组秩2。</p><p class="ai-step"><b>第2步：t。</b>β=α1+α2时t=7；此时表示不唯一。</p></div>
+<div class="ex-ans">答案：\(t=7\) 时能表出（且不唯一）；\(t\ne7\) 时不能表出</div>
+<div class="ex-warn"><b>易错点</b>span维数2，3个向量表出不唯一；t由第三分量确定。</div>
+<div class="notes"><b>检验/另解</b>增广矩阵行化简。</div>` };
+window.EXAMPLE_AI["jc09_s0|例2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数向量组表出/唯一性；按λ分类讨论秩。</div>
+<div class="ex-hint"><b>思路提示</b>A=λI+J，det=λ²(λ+3)。λ≠0,-3唯一；λ=0时β=0，无穷多表出；λ=-3时span为平面x+y+z=0，β=(0,-3,9)和6≠0不能表出。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：det。</b>λ²(λ+3)。</p><p class="ai-step"><b>第2步：分类。</b>λ常规唯一；λ=0不唯一；λ=-3不能。</p></div>
+<div class="ex-ans">答案：λ≠0,-3唯一表出；λ=0可表出但不唯一；λ=-3不能表出</div>
+<div class="ex-warn"><b>易错点</b>λ=-3时像空间是x+y+z=0；λ=0时β=0。</div>
+<div class="notes"><b>检验/另解</b>特征值/秩。</div>` };
+window.EXAMPLE_AI["jc09_s0|例3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性表出的传递性证明。</div>
+<div class="ex-hint"><b>思路提示</b>α=∑a_iβ_i，β_i=∑b_ijγ_j，代入得α=∑(∑a_i b_ij)γ_j。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：代入。</b>β_i按γ展开。</p><p class="ai-step"><b>第2步：合并。</b>α可由γ组表出。</p></div>
+<div class="ex-ans">答案：α可由γ1,γ2线性表出</div>
+<div class="ex-warn"><b>易错点</b>代入后按γ_j合并系数；表出具有传递性。</div>
+<div class="notes"><b>检验/另解</b>生成空间包含关系。</div>` };
+window.EXAMPLE_AI["jc09_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断三向量线性相关性；解齐次方程。</div>
+<div class="ex-hint"><b>思路提示</b>-2α1+α2+α3=0（检验各分量）；相关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：找关系。</b>-2α1+α2+α3=0。</p><p class="ai-step"><b>第2步：结论。</b>系数不全0⇒相关。</p></div>
+<div class="ex-ans">答案：线性相关（\(\alpha_2+\alpha_3=2\alpha_1\)）</div>
+<div class="ex-warn"><b>易错点</b>向量在R4中3个也可能相关；要实际检验。</div>
+<div class="notes"><b>检验/另解</b>矩阵秩<3。</div>` };
+window.EXAMPLE_AI["jc09_s0|例5"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断具体向量组线性相关性；行列式/维数。</div>
+<div class="ex-hint"><b>思路提示</b>(1)系数行列式=15≠0⇒无关；(2)3个2维向量必相关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>det=15，无关。</p><p class="ai-step"><b>第2步：(2)。</b>个数>维数2，相关。</p></div>
+<div class="ex-ans">答案：(1)线性无关；(2)线性相关</div>
+<div class="ex-warn"><b>易错点</b>n+1个n维向量必相关；行列式非0则无关。</div>
+<div class="notes"><b>检验/另解</b>秩判断。</div>` };
+window.EXAMPLE_AI["jc09_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由相关性求参数/判断抽象向量组；行列式与表出。</div>
+<div class="ex-hint"><b>思路提示</b>(1)det=12-2a=0⇒a=6；(2)按定义/矩阵秩讨论。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>三向量行列式0。</p><p class="ai-step"><b>第2步：(2)。</b>建立线性关系或秩。</p></div>
+<div class="ex-ans">答案：(1) \(a=6\)；(2) 按定义判断</div>
+<div class="ex-warn"><b>易错点</b>相关⇔系数行列式0；a=6代回验证。</div>
+<div class="notes"><b>检验/另解</b>行列式展开。</div>` };
+window.EXAMPLE_AI["jc09_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵乘积列向量与列空间关系。</div>
+<div class="ex-hint"><b>思路提示</b>AB的第j列=A·(B的第j列) =∑ b_ij α_i，故γ_j可由α_i线性表出。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：分列。</b>按列分块AB。</p><p class="ai-step"><b>第2步：结论。</b>γ_j∈span(α_1..α_n)。</p></div>
+<div class="ex-ans">答案：AB的列向量可由A的列向量线性表出</div>
+<div class="ex-warn"><b>易错点</b>系数来自B的第j列；不可说列空间相等（可能更小）。</div>
+<div class="notes"><b>检验/另解</b>分块乘法。</div>` };
+window.EXAMPLE_AI["jc09_s0|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象向量组线性无关判断；过渡矩阵行列式。</div>
+<div class="ex-hint"><b>思路提示</b>α1+α2,α2+α3,α3+α1的过渡矩阵行列式2≠0，故无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：矩阵。</b>C=[[1,0,1],[1,1,0],[0,1,1]]。</p><p class="ai-step"><b>第2步：det。</b>=2≠0⇒无关。</p></div>
+<div class="ex-ans">答案：\(\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_1\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>A组(α1+α2,α2+α3,α3-α1)和为0相关；系数矩阵det定结论。</div>
+<div class="notes"><b>检验/另解</b>过渡矩阵。</div>` };
+window.EXAMPLE_AI["jc09_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明组合向量组无关；中间变量/过渡矩阵。</div>
+<div class="ex-hint"><b>思路提示</b>设组合为0，整理得(a+c)α1+(a+b)α2+(b+c)α3=0；α无关⇒a+c=0,a+b=0,b+c=0⇒a=b=c=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：设组合。</b>aβ1+bβ2+cβ3=0。</p><p class="ai-step"><b>第2步：系数。</b>方程组行列式2≠0，仅零解。</p></div>
+<div class="ex-ans">答案：三向量线性无关</div>
+<div class="ex-warn"><b>易错点</b>β2=α2+α3,β3=α3+α1；整理系数要对。</div>
+<div class="notes"><b>检验/另解</b>过渡矩阵det2。</div>` };
+window.EXAMPLE_AI["jc09_s0|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性相关/无关基本定理证明；可表出性。</div>
+<div class="ex-hint"><b>思路提示</b>α组无关,加β相关：∃不全0系数使k1α1+...+ksαs+kβ=0；若k=0矛盾，故k≠0，反解β= -∑(ki/k)αi。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：相关。</b>存在非零关系。</p><p class="ai-step"><b>第2步：k≠0。</b>否则α组相关矛盾。</p><p class="ai-step"><b>第3步：表出。</b>β由α组线性表出。</p></div>
+<div class="ex-ans">答案：\(\beta\) 可由 \(\alpha_1,\dots,\alpha_s\) 线性表出</div>
+<div class="ex-warn"><b>易错点</b>必须说明β的系数不为0，否则违背α无关。</div>
+<div class="notes"><b>检验/另解</b>维数/替换定理。</div>` };
