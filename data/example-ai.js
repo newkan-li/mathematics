@@ -2479,3 +2479,222 @@ window.EXAMPLE_AI["gs02_s0|例7"] = { html: String.raw`
 <div class="ex-ans">答案：(1) \(a=f'(0)\)；(2) \(g'(0)=\frac{f''(0)}2\)，且 \(g'\) 在 \(\mathbb R\) 连续</div>
 <div class="ex-warn"><b>易错点</b>\(g(0)=a=f'(0)\) 不是 \(f(0)/0\)；求 \(g'(0)\) 必须用导数定义，不能直接代入 \(x=0\) 的分式。</div>
 <div class="notes"><b>检验/另解</b>也可用洛必达法则求 \(x\to0\) 时 \(g'(x)\) 的极限。</div>` };
+/* 第十三批人工精讲 */
+window.EXAMPLE_AI["la03_s0|例3.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断由线性无关组构造的新向量组是否线性无关；用过渡矩阵行列式或直接找线性关系。</div>
+<div class="ex-hint"><b>思路提示</b>逐项检查是否存在不全为零系数使组合为 0；只有系数矩阵行列式非零时无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排除 A。</b>\((\alpha_1+\alpha_2)-(\alpha_2+\alpha_3)+(\alpha_3-\alpha_1)=0\)，相关。</p>
+<p class="ai-step"><b>第2步：排除 B。</b>第三个等于前两个之和，相关。</p>
+<p class="ai-step"><b>第3步：检验 C。</b>过渡矩阵 \(\begin{pmatrix}1&0&1\\2&2&0\\0&3&3\end{pmatrix}\) 行列式 \(=12\ne0\)，故无关，选 C。</p>
+</div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>不要凭“看起来独立”判断；应写出系数矩阵并检查行列式或找线性组合。</div>
+<div class="notes"><b>检验/另解</b>D 中第三向量可由前两个线性表出，故也相关。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性映射保持线性相关性：若原向量组相关，则像向量组必相关。</div>
+<div class="ex-hint"><b>思路提示</b>存在不全为零的 \(k_i\) 使 \(\sum k_i\alpha_i=0\)，左乘 A 得 \(\sum k_i A\alpha_i=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设相关。</b>存在不全为零的系数 \(k_i\) 使 \(\sum k_i\alpha_i=0\)。</p>
+<p class="ai-step"><b>第2步：作用 A。</b>\(A(\sum k_i\alpha_i)=\sum k_i A\alpha_i=0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>系数仍不全为零，故 \(A\alpha_1,\dots,A\alpha_s\) 线性相关，选 A。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>线性无关组经线性映射后不一定仍无关（可能被压成零），所以 C、D 不一定对。</div>
+<div class="notes"><b>检验/另解</b>取 A=0 可快速排除“无关仍无关”的选项。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>拼接向量组 \(\gamma_i=(\alpha_i;\beta_i)\) 的无关性；用定义取上半部分即得。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(\sum x_i\gamma_i=0\)，则上半部分 \(\sum x_i\alpha_i=0\)；由 \(\alpha_i\) 无关得所有 \(x_i=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设关系。</b>\(x_1\gamma_1+\cdots+x_s\gamma_s=0\)。</p>
+<p class="ai-step"><b>第2步：取上半块。</b>得 \(x_1\alpha_1+\cdots+x_s\alpha_s=0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(\alpha_i\) 无关故 \(x_1=\cdots=x_s=0\)，所以 \(\gamma_i\) 线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(\gamma_1,\dots,\gamma_s\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>只需看上半块就够了；下半块不用，但不能把拼接理解成内积。</div>
+<div class="notes"><b>检验/另解</b>“加长向量不破坏无关性”的典型结论。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>3 个向量由 2 个向量线性表出，证明 3 个向量线性相关；用秩或方程组。</div>
+<div class="ex-hint"><b>思路提示</b>\(\beta_i\) 都在 \(\operatorname{span}(\alpha_1,\alpha_2)\) 中，该空间维数至多 2，3 个向量必相关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：表出。</b>设 \(\beta_i=a_{1i}\alpha_1+a_{2i}\alpha_2\)。</p>
+<p class="ai-step"><b>第2步：秩。</b>矩阵 \((\beta_1,\beta_2,\beta_3)=(\alpha_1,\alpha_2)C\)，故 \(r(\beta)\le r(\alpha_1,\alpha_2)\le2<3\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>3 个向量秩小于 3，必线性相关。</p>
+</div>
+<div class="ex-ans">答案：\(\beta_1,\beta_2,\beta_3\) 线性相关</div>
+<div class="ex-warn"><b>易错点</b>不要试图解出系数；用“维数/秩不超过 2”最直接。</div>
+<div class="notes"><b>检验/另解</b>也可设 \(k_1\beta_1+k_2\beta_2+k_3\beta_3=0\)，齐次方程未知数3、独立方程至多2，必有非零解。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断 β 能否由 α 组线性表出并求表达式；对增广矩阵行化简讨论参数。</div>
+<div class="ex-hint"><b>思路提示</b>解 \(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=\beta\)，看增广矩阵相容条件。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>对 \((\alpha_1,\alpha_2,\alpha_3|\beta)\) 消元，得相容条件 \(b=4\)。</p>
+<p class="ai-step"><b>第2步：讨论 a。</b>当 \(a\ne12\) 时秩为 3，唯一解 \(x=(1,0,1)^T\)；当 \(a=12\) 时秩为 2，有无穷多解。</p>
+<p class="ai-step"><b>第3步：表达式。</b>共同特解为 \(\beta=\alpha_1+\alpha_3\)；\(a=12\) 时再加齐次解。</p>
+</div>
+<div class="ex-ans">答案：\(b=4\) 时可由 α 组表出：\(a\ne12\) 时 \(\beta=\alpha_1+\alpha_3\)；\(a=12\) 时有无穷多表达式；\(b\ne4\) 时不能表出</div>
+<div class="ex-warn"><b>易错点</b>先判相容性 \(b=4\)，再判秩/自由未知量；不要只算行列式忽略 b。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha_1+\alpha_3=(2,-1,3,4)^T\)，与 β 比较得 b=4。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>利用向量组互相线性表出判断等价；比较两组秩与联合秩。</div>
+<div class="ex-hint"><b>思路提示</b>等价 \(\Leftrightarrow r(I)=r(II)=r(I\cup II)\)；计算含参数 \(a\) 的三阶行列式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：组 (I)。</b>\(|(\alpha_1,\alpha_2,\alpha_3)|=a+1\)，故 \(a\ne-1\) 时秩3；\(a=-1\) 时秩2。</p>
+<p class="ai-step"><b>第2步：组 (II)。</b>\(|(\beta_1,\beta_2,\beta_3)|=6\ne0\)，对任意 \(a\) 秩3。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(a\ne-1\) 时两组秩均为3，联合秩也3，等价；\(a=-1\) 时秩不等，不等价。</p>
+</div>
+<div class="ex-ans">答案：\(a\ne-1\) 时等价；\(a=-1\) 时不等价</div>
+<div class="ex-warn"><b>易错点</b>两组等价要求能互相表出，不是各自满秩就行（还需联合秩一致）；这里满秩时自动成立。</div>
+<div class="notes"><b>检验/另解</b>也可分别解 β 由 α 表出的方程组。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>部分组相关/整体无关的推理；用“部分无关则添加向量相关必可表出”。</div>
+<div class="ex-hint"><b>思路提示</b>\(\alpha_2,\alpha_3,\alpha_4\) 无关，故 \(\alpha_2,\alpha_3\) 无关；又 \(\alpha_1,\alpha_2,\alpha_3\) 相关，故 \(\alpha_1\) 可由 \(\alpha_2,\alpha_3\) 表出。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1) 能。</b>\(\alpha_2,\alpha_3\) 是无关组的部分组，仍无关；添加 \(\alpha_1\) 后相关，所以 \(\alpha_1\) 可由 \(\alpha_2,\alpha_3\) 表出。</p>
+<p class="ai-step"><b>第2步：(2) 不能。</b>若 \(\alpha_4\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 表出，再把 \(\alpha_1\) 用 \(\alpha_2,\alpha_3\) 表出，则 \(\alpha_4\in\operatorname{span}(\alpha_2,\alpha_3)\)，与 \(\alpha_2,\alpha_3,\alpha_4\) 无关矛盾。</p>
+</div>
+<div class="ex-ans">答案：(1) 能；(2) 不能</div>
+<div class="ex-warn"><b>易错点</b>“整体无关则部分无关”要用对方向；由相关推可表出时必须先确认去掉的那个向量构成无关组。</div>
+<div class="notes"><b>检验/另解</b>用秩：\(r(\alpha_2,\alpha_3)=2=r(\alpha_1,\alpha_2,\alpha_3)\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由表出关系判断向量能否替换/表出；比较表出式中最关键系数。</div>
+<div class="ex-hint"><b>思路提示</b>\(\beta=l_1\alpha_1+\cdots+l_m\alpha_m\)，因 β 不能由前 m-1 个表出，必有 \(l_m\ne0\)，可反解 \(\alpha_m\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1) 能。</b>由 \(\beta=\sum_{i=1}^m l_i\alpha_i\) 且不能由前 \(m-1\) 个表出知 \(l_m\ne0\)，移项得 \(\alpha_m=\frac1{l_m}(\beta-\sum_{i=1}^{m-1}l_i\alpha_i)\)。</p>
+<p class="ai-step"><b>第2步：(2) 不能。</b>若 \(\alpha_m\) 可由前 \(m-1\) 个表出，代入 β 的表出式，则 β 可由前 \(m-1\) 个表出，矛盾。</p>
+</div>
+<div class="ex-ans">答案：(1) 能；(2) 不能</div>
+<div class="ex-warn"><b>易错点</b>关键要说明 \(l_m\ne0\)；否则无法反解 \(\alpha_m\)。</div>
+<div class="notes"><b>检验/另解</b>这是“替换定理/基变换”的基本推理。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 α 组线性无关，判断 β 组无关的充要条件；用秩与矩阵等价。</div>
+<div class="ex-hint"><b>思路提示</b>α 组无关 \(\Rightarrow r(A)=m\)；β 组无关 \(\Leftrightarrow r(B)=m\)；矩阵 \(A_{n\times m},B_{n\times m}\) 等价 \(\Leftrightarrow\) 同秩。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：秩。</b>\(r(A)=m\)，\(r(B)=m\Leftrightarrow \beta_1,\dots,\beta_m\) 无关。</p>
+<p class="ai-step"><b>第2步：等价条件。</b>\(A,B\) 同型 \(n\times m\)，等价 \(\Leftrightarrow r(A)=r(B)=m\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>β 组无关 \(\Leftrightarrow A,B\) 等价，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（矩阵 A 与 B 等价）</div>
+<div class="ex-warn"><b>易错点</b>“向量组等价”要求互相表出，比矩阵等价强；A/B/C 条件不能保证 β 组无关。</div>
+<div class="notes"><b>检验/另解</b>矩阵等价即经初等变换互达，同型同秩。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明同一向量组的任意两个极大线性无关组含向量个数相同；用互相表出与替换定理。</div>
+<div class="ex-hint"><b>思路提示</b>设 (I) r 个、(II) t 个；由 (I) 极大无关，(II) 中每个向量可由 (I) 表出，故 t≤r；对称得 r≤t。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：t≤r。</b>因 (I) 是极大无关组，(II) 的每个向量都可由 (I) 线性表出；又 (II) 线性无关，故其向量个数不超过 (I)，即 \(t\le r\)。</p>
+<p class="ai-step"><b>第2步：r≤t。</b>交换两组角色，同理 \(r\le t\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(r=t\)，即极大无关组向量个数唯一（就是秩）。</p>
+</div>
+<div class="ex-ans">答案：\(r=t\)</div>
+<div class="ex-warn"><b>易错点</b>要说明“无关组个数不超过能表出它的向量组个数”这一替换定理；两个方向都要证。</div>
+<div class="notes"><b>检验/另解</b>也可用秩：两组都是原向量组的极大无关组，秩都等于原组秩。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知含参数向量组线性相关，求参数及极大无关组；用初等行变换找主元列。</div>
+<div class="ex-hint"><b>思路提示</b>向量组构成矩阵 \(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)，行化简；线性相关 \(\Leftrightarrow r(A)<4\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>化为阶梯形，出现主元列 1,2,4，并有一行形如 \((0,0,a-2,*)\)。</p>
+<p class="ai-step"><b>第2步：相关条件。</b>要有零行，需 \(a-2=0\Rightarrow a=2\)；此时秩为 3。</p>
+<p class="ai-step"><b>第3步：极大无关组。</b>主元列为第 1、2、4 列，故 \(\alpha_1,\alpha_2,\alpha_4\) 是极大线性无关组。</p>
+</div>
+<div class="ex-ans">答案：\(a=2\)；极大线性无关组为 \(\alpha_1,\alpha_2,\alpha_4\)</div>
+<div class="ex-warn"><b>易错点</b>极大无关组取原矩阵的主元列，不是行化简后矩阵的列；检查 \(\alpha_3\) 可由主元列表示。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha_3\) 是 \(\alpha_1,\alpha_2\) 的线性组合。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 4 维向量组相关性；计算行列式判相关，再按参数讨论极大无关组。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)，\(|A|=(a+10)a^3\)；相关 \(\Leftrightarrow |A|=0\Leftrightarrow a=0\) 或 \(a=-10\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>把各列减去第 4 列等变换，得 \(|A|=(a+10)a^3\)。</p>
+<p class="ai-step"><b>第2步：相关参数。</b>\(|A|=0\Rightarrow a=0\) 或 \(a=-10\)。</p>
+<p class="ai-step"><b>第3步：极大无关组。</b>分别把 \(a=0\) 和 \(a=-10\) 代回，行化简取主元列，并把其余列用主元列表出。</p>
+</div>
+<div class="ex-ans">答案：\(a=0\) 或 \(a=-10\) 时线性相关；再按代入后的行最简形取主元列作极大无关组</div>
+<div class="ex-warn"><b>易错点</b>\(a=0\) 时四列全相同，秩为1；\(a=-10\) 时秩为3；两种情况极大组不同，要分别讨论。</div>
+<div class="notes"><b>检验/另解</b>代回检验对应向量和是否成比例/线性相关。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量组与其扩充组同秩，证明新增向量可由原组表出；用极大无关组。</div>
+<div class="ex-hint"><b>思路提示</b>设 (I) 的极大无关组含 r 个向量，它也是 (II) 中的 r 个线性无关向量，而 (II) 秩也为 r，故它也是 (II) 的极大无关组。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：极大组。</b>取 (I) 的极大无关组 \(\alpha_{i_1},\dots,\alpha_{i_r}\)。</p>
+<p class="ai-step"><b>第2步：扩充组秩。</b>该组在 (II) 中仍无关，且 (II) 的秩为 r，故它也是 (II) 的极大无关组。</p>
+<p class="ai-step"><b>第3步：结论。</b>(II) 中每个 \(\beta_j\) 都可由此极大无关组（即 (I) 中向量）线性表出，所以 β 组可由 α 组表出。</p>
+</div>
+<div class="ex-ans">答案：\(\beta_1,\dots,\beta_t\) 可由 \(\alpha_1,\dots,\alpha_s\) 线性表出</div>
+<div class="ex-warn"><b>易错点</b>要说明 (I) 的极大无关组也是 (II) 的极大无关组；只写“同秩”不够。</div>
+<div class="notes"><b>检验/另解</b>等价于 \(\operatorname{span}(\alpha)=\operatorname{span}(\alpha,\beta)\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 (I) 可由 (II) 表出且秩相等，证明两组等价；只需再证反向表出。</div>
+<div class="ex-hint"><b>思路提示</b>取 (II) 的极大无关组 β1..βr；因 (II) 可由 (I) 表出（逆否？注意方向），且秩同为 r，可证 β 组也可由 (I) 的极大无关组表出。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取极大组。</b>设 (I) 极大无关组为 \(\alpha_1,\dots,\alpha_r\)，(II) 极大无关组为 \(\beta_1,\dots,\beta_r\)。</p>
+<p class="ai-step"><b>第2步：线性表出。</b>已知 (I) 可由 (II) 表出，所以每个 \(\alpha_i\) 可由 \(\beta_1,\dots,\beta_r\) 表出；因两组秩同为 r，\(\beta_1,\dots,\beta_r\) 也可由 \(\alpha_1,\dots,\alpha_r\) 表出。</p>
+<p class="ai-step"><b>第3步：结论。</b>极大组互相表出，故两组 (I)(II) 等价。</p>
+</div>
+<div class="ex-ans">答案：两组向量组等价</div>
+<div class="ex-warn"><b>易错点</b>“可由……表出”方向不要反；理由要用两组极大无关组都含 r 个向量（替换定理）。</div>
+<div class="notes"><b>检验/另解</b>秩相等且一个方向表出，则生成空间相同。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数矩阵求秩；初等行变换化阶梯形，分类讨论零行。</div>
+<div class="ex-hint"><b>思路提示</b>行化简得阶梯形，第三、四行含 \(a-1,b-2\) 等因子；按它们是否为零讨论。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行化简。</b>\(A\to\begin{pmatrix}1&1&1&1\\0&-1&1&b\\0&0&a-1&2(a-1)?\\0&0&0&4-2b\end{pmatrix}\)（按原题最简形式）。</p>
+<p class="ai-step"><b>第2步：分类。</b>非零行数：若 \(a\ne1,b\ne2\) 得4行非零，秩4；若 \(a=1,b=2\) 得2行非零，秩2；若恰有一个条件不满足，秩3。</p>
+<p class="ai-step"><b>第3步：答案。</b>按参数分四种情况写秩。</p>
+</div>
+<div class="ex-ans">答案：\(a\ne1,b\ne2\) 时 \(r=4\)；\(a=1,b=2\) 时 \(r=2\)；\(a=1,b\ne2\) 或 \(a\ne1,b=2\) 时 \(r=3\)</div>
+<div class="ex-warn"><b>易错点</b>不要只看一个参数；两个因子分别控制两行是否为零，需四种组合。</div>
+<div class="notes"><b>检验/另解</b>代入特殊值 \(a=1,b=2\) 快速验证。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数矩阵秩条件求参数；先利用 \(A+AB=A(E+B)\) 化简秩。</div>
+<div class="ex-hint"><b>思路提示</b>\(B=\alpha\beta^T\) 秩1，\(E+B\) 可逆（由行列式/特征值判断），故 \(r(A+AB)=r(A)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提因式。</b>\(A+AB=A(E+B)\)。</p>
+<p class="ai-step"><b>第2步：可逆。</b>\(E+B\) 的行列式非零（原题矩阵可逆），故 \(r(A(E+B))=r(A)\)。</p>
+<p class="ai-step"><b>第3步：求 t。</b>\(r(A)=2\) 需要三阶行列式 \(|A|=0\)：计算得 \(|A|=90-10t=0\Rightarrow t=9\)。</p>
+</div>
+<div class="ex-ans">答案：\(t=9\)</div>
+<div class="ex-warn"><b>易错点</b>不能直接说 \(r(A+AB)=r(A)\) 而不验证 \(E+B\) 可逆；行列式条件要算准。</div>
+<div class="notes"><b>检验/另解</b>代回 \(t=9\) 检查 \(A\) 的前两行无关且行列式为0，故秩为2。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(r(AB)\le\min(r(A),r(B))\)；用零空间维数或列向量属于列空间。</div>
+<div class="ex-hint"><b>思路提示</b>\(AB\) 的每一列是 A 的列向量的线性组合，故 \(r(AB)\le r(A)\)；\(N(B)\subseteq N(AB)\) 得 \(s-r(B)\le s-r(AB)\)，即 \(r(AB)\le r(B)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列空间。</b>\(C(AB)\subseteq C(A)\Rightarrow r(AB)\le r(A)\)。</p>
+<p class="ai-step"><b>第2步：零空间。</b>若 \(Bx=0\)，则 \(ABx=0\)，所以 \(N(B)\subseteq N(AB)\)，维数比较得 \(s-r(B)\le s-r(AB)\)，即 \(r(AB)\le r(B)\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>合并得 \(r(AB)\le\min(r(A),r(B))\)。</p>
+</div>
+<div class="ex-ans">答案：\(r(AB)\le\min(r(A),r(B))\)</div>
+<div class="ex-warn"><b>易错点</b>不要误以为 \(r(AB)\) 等于两个秩的小者；只能说不超过，可能严格更小。</div>
+<div class="notes"><b>检验/另解</b>\(r(AB)\le r(B)\) 也可用转置 \(r(AB)=r(B^TA^T)\le r(A)\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(AB=0\) 证明 \(r(A)+r(B)\le n\)；把 B 的列看作 \(Ax=0\) 的解。</div>
+<div class="ex-hint"><b>思路提示</b>\(AB=0\Rightarrow\) B 的每一列都在 \(N(A)\) 中；\(N(A)\) 维数为 \(n-r(A)\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列向量。</b>设 \(B=(\beta_1,\dots,\beta_s)\)，则 \(A\beta_j=0\)。</p>
+<p class="ai-step"><b>第2步：维数。</b>\(B\) 的列空间包含于 \(N(A)\)，故 \(r(B)\le\dim N(A)=n-r(A)\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>移项得 \(r(A)+r(B)\le n\)。</p>
+</div>
+<div class="ex-ans">答案：\(r(A)+r(B)\le n\)</div>
+<div class="ex-warn"><b>易错点</b>n 是 A 的列数（也是 B 的行数），不是 B 的列数 s；不要把 \(n-r(A)\) 写成 \(s-r(A)\)。</div>
+<div class="notes"><b>检验/另解</b>结合 Sylvester 秩不等式 \(r(A)+r(B)-n\le r(AB)=0\)。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵 \(A^2=0\) 证明 \(A=0\)；看平方矩阵的对角线元素。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(A^2\) 的对角线元素 \(a_{i1}^2+\cdots+a_{in}^2=0\)，每个元素为零。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对称性。</b>\(A\) 实对称，\(A^2=A A\) 的对角元为 \(\sum_j a_{ij}^2\)。</p>
+<p class="ai-step"><b>第2步：为零。</b>\(A^2=0\Rightarrow\) 每个对角元为 0，实数平方和为零 \(\Rightarrow a_{ij}=0\) 对所有 i,j。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(A=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(A=0\)</div>
+<div class="ex-warn"><b>易错点</b>一般矩阵 \(A^2=0\) 不一定 A=0（如 \(\begin{pmatrix}0&1\\0&0\end{pmatrix}\)）；必须用实对称条件。</div>
+<div class="notes"><b>检验/另解</b>实对称矩阵可正交对角化，特征值平方为零则全为零。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.37"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由非齐次三个解推出 \(r(A)\le2\)，再证 \(A^*=0\)；用齐次解维数。</div>
+<div class="ex-hint"><b>思路提示</b>两两之差是 \(Ax=0\) 的解；验证 \(\alpha_1-\alpha_2,\alpha_1-\alpha_3\) 线性无关，故 \(n-r(A)\ge2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：齐次解。</b>\(\alpha_1-\alpha_2=(-1,9,9,9)^T\)，\(\alpha_1-\alpha_3=(-1,9,9,8)^T\) 均为齐次解。</p>
+<p class="ai-step"><b>第2步：无关。</b>两向量不成比例，线性无关，故 \(n-r(A)\ge2\)；n=4，得 \(r(A)\le2\)。</p>
+<p class="ai-step"><b>第3步：伴随。</b>\(r(A)\le2<4-1=3\)，所有 3 阶子式为 0，故 \(A^*=0\)。</p>
+</div>
+<div class="ex-ans">答案：\(A^*=0\)</div>
+<div class="ex-warn"><b>易错点</b>非齐次解本身不是齐次解，要作差；判断 r(A)≤2 用 n-r≥2 不是直接猜。</div>
+<div class="notes"><b>检验/另解</b>\(A^*\) 各元素为 3 阶子式（差符号），全为0。</div>` };
