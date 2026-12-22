@@ -6887,3 +6887,130 @@ window.EXAMPLE_AI["jc02_s0|例20"] = { html: String.raw`
 <div class="ex-ans">答案：\(y=x-1\)</div>
 <div class="ex-warn"><b>易错点</b>垂直斜率负倒数：(-1)的负倒数为1。</div>
 <div class="notes"><b>检验/另解</b>点斜式。</div>` };
+/* 零基础 jc02_s0 余下18题 */
+window.EXAMPLE_AI["jc02_s0|例21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两曲线相切求参数；切点函数值与导数相等。</div>
+<div class="ex-hint"><b>思路提示</b>x0²=a ln x0；2x0=a/x0 ⇒ a=2x0²，代入得 ln x0=1/2 ⇒ x0=√e，a=2e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数。</b>a=2x0²。</p><p class="ai-step"><b>第2步：函数值。</b>x0²=2x0² ln x0 ⇒ ln x0=1/2。</p></div>
+<div class="ex-ans">答案：C（\(2e\)）</div>
+<div class="ex-warn"><b>易错点</b>ln x 定义域x>0；a≠0。</div>
+<div class="notes"><b>检验/另解</b>切点(√e,e)。</div>` };
+window.EXAMPLE_AI["jc02_s0|例22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限求f(0),f'(0)并写切线。</div>
+<div class="ex-hint"><b>思路提示</b>f连续且f/x→2 ⇒ f(0)=0,f'(0)=2；切线y=2x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：f(0)。</b>f/x→2有限且x→0 ⇒ f(0)=0。</p><p class="ai-step"><b>第2步：切线。</b>f'(0)=2；y=f(0)+f'(0)x=2x。</p></div>
+<div class="ex-ans">答案：\(y=2x\)</div>
+<div class="ex-warn"><b>易错点</b>先由连续性得f(0)=0；切线过原点。</div>
+<div class="notes"><b>检验/另解</b>导数定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求切线/法线；点在曲线上。</div>
+<div class="ex-hint"><b>思路提示</b>y'=e^x+2x，在0为1；切点(0,2)；切线y=x+2，法线斜率-1：y=-x+2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：斜率。</b>k=1。</p><p class="ai-step"><b>第2步：方程。</b>切线y-2=x；法线y-2=-x。</p></div>
+<div class="ex-ans">答案：切线 \(y=x+2\)；法线 \(y=-x+2\)</div>
+<div class="ex-warn"><b>易错点</b>法线斜率是-1/k=-1；过(0,2)。</div>
+<div class="notes"><b>检验/另解</b>导数值。</div>` };
+window.EXAMPLE_AI["jc02_s0|例24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求导数为0的点（水平切线）。</div>
+<div class="ex-hint"><b>思路提示</b>y'=3x²-3=0 ⇒ x=±1；对应y=x³-3x：(-1,2),(1,-2)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数为0。</b>x=±1。</p><p class="ai-step"><b>第2步：坐标。</b>代入曲线。</p></div>
+<div class="ex-ans">答案：\((-1,2)\) 和 \((1,-2)\)</div>
+<div class="ex-warn"><b>易错点</b>水平切线斜率为0；别只写x值。</div>
+<div class="notes"><b>检验/另解</b>导数几何意义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>割线斜率与垂直切线；垂直斜率乘积-1。</div>
+<div class="ex-hint"><b>思路提示</b>割线斜率(9-1)/(3-1)=4；切线斜率2x0=-1/4 ⇒ x0=-1/8；点(-1/8,1/64)；切线y=-x/4-1/64。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：割线。</b>k1=4。</p><p class="ai-step"><b>第2步：切线。</b>2x0=-1/4 ⇒x0=-1/8。</p><p class="ai-step"><b>第3步：方程。</b>y-1/64=-(1/4)(x+1/8)。</p></div>
+<div class="ex-ans">答案：点 \((-1/8,1/64)\)；切线 \(y=-\frac14x-\frac1{64}\)</div>
+<div class="ex-warn"><b>易错点</b>垂直斜率负倒数；y0=x0²=1/64。</div>
+<div class="notes"><b>检验/另解</b>点斜式。</div>` };
+window.EXAMPLE_AI["jc02_s0|例26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>过原点的曲线切线；设切点列方程。</div>
+<div class="ex-hint"><b>思路提示</b>切点(x0,lnx0)，斜率1/x0；过原点：-lnx0=(1/x0)(-x0)=-1 ⇒ lnx0=1,x0=e；斜率1/e；y=x/e。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：切点方程。</b>-lnx0=-1 ⇒ x0=e。</p><p class="ai-step"><b>第2步：切线。</b>y=(1/e)x。</p></div>
+<div class="ex-ans">答案：\(y=\frac{x}{e}\)</div>
+<div class="ex-warn"><b>易错点</b>切点不是(0,0)（ln0无定义）；斜率1/x0。</div>
+<div class="notes"><b>检验/另解</b>代 x=e 验证y=1。</div>` };
+window.EXAMPLE_AI["jc02_s0|例27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由差商极限求f'(1)。</div>
+<div class="ex-hint"><b>思路提示</b>[f(1)-f(1-x)]/(2x)=-1/2·[f(1-x)-f(1)]/(-x)→-1/2 f'(1)=-1 ⇒ f'(1)=2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：凑定义。</b>比值=-1/2 f'(1)。</p><p class="ai-step"><b>第2步：解。</b>=-1 ⇒ f'=2。</p></div>
+<div class="ex-ans">答案：A（2）</div>
+<div class="ex-warn"><b>易错点</b>分母2x与增量-x给系数-1/2；别得-2。</div>
+<div class="notes"><b>检验/另解</b>换元t=-x。</div>` };
+window.EXAMPLE_AI["jc02_s0|例28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>曲线与x轴相切求b²；切点在x轴且导数为0。</div>
+<div class="ex-hint"><b>思路提示</b>y'=3x²-3a²=0 ⇒ x=±a；代入y=0得b=-x³+3a²x=±2a³；b²=4a⁶。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数。</b>x=±a。</p><p class="ai-step"><b>第2步：y=0。</b>b=±2a³。</p><p class="ai-step"><b>第3步：平方。</b>4a^6。</p></div>
+<div class="ex-ans">答案：\(4a^6\)</div>
+<div class="ex-warn"><b>易错点</b>相切=同时在曲线上且导数为0；b可为正负。</div>
+<div class="notes"><b>检验/另解</b>代x=a验证。</div>` };
+window.EXAMPLE_AI["jc02_s0|例29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限求点与斜率，再写切/法线。</div>
+<div class="ex-hint"><b>思路提示</b>[3-f(1+x)]/(2x)→-1；分子→0⇒f(1)=3；[f(1+x)-3]/x→2⇒f'(1)=2；切线y=2x+1；法线y=-x/2+7/2。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：值。</b>f(1)=3。</p><p class="ai-step"><b>第2步：斜率。</b>f'(1)=2。</p><p class="ai-step"><b>第3步：方程。</b>切线y-3=2(x-1)；法线y-3=-(1/2)(x-1)。</p></div>
+<div class="ex-ans">答案：切线 \(y=2x+1\)；法线 \(y=-\frac12x+\frac72\)</div>
+<div class="ex-warn"><b>易错点</b>极限给的是-1，注意系数2使导数2；法线负倒数。</div>
+<div class="notes"><b>检验/另解</b>导数定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>微分与增量关系；可微定义。</div>
+<div class="ex-hint"><b>思路提示</b>Δy=dy+o(Δx)，故Δy-dy是比Δx高阶无穷小。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：定义。</b>Δy=f'Δx+o(Δx)=dy+o(Δx)。</p><p class="ai-step"><b>第2步：选择。</b>C。</p></div>
+<div class="ex-ans">答案：C（\(\Delta y-dy\) 是比 \(\Delta x\) 高阶的无穷小）</div>
+<div class="ex-warn"><b>易错点</b>dy与Δx同阶（f'≠0时）；误差Δy-dy才是高阶。</div>
+<div class="notes"><b>检验/另解</b>可微定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由导数定义求微分。</div>
+<div class="ex-hint"><b>思路提示</b>f'(a)=3；dy=f'(a)dx=3dx。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：导数。</b>f'(a)=3。</p><p class="ai-step"><b>第2步：微分。</b>dy=3dx。</p></div>
+<div class="ex-ans">答案：\(3dx\)</div>
+<div class="ex-warn"><b>易错点</b>微分dy=f'(a)dx，不是f'(a)。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数微分与线性主部；dy=f'(x²)2x dx。</div>
+<div class="ex-hint"><b>思路提示</b>x=-1,dx=-0.1：dy=f'(1)·2(-1)(-0.1)=0.2f'(1)=0.1 ⇒ f'(1)=0.5。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：微分。</b>dy=f'(1)·2x dx。</p><p class="ai-step"><b>第2步：代值。</b>系数0.2；0.1/0.2=0.5。</p></div>
+<div class="ex-ans">答案：D（0.5）</div>
+<div class="ex-warn"><b>易错点</b>dy与Δy线性主部相同；x²在-1的导数是2x=-2。</div>
+<div class="notes"><b>检验/另解</b>链式法则。</div>` };
+window.EXAMPLE_AI["jc02_s0|例33"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>微分dy与Δx的无穷小比阶。</div>
+<div class="ex-hint"><b>思路提示</b>dy=f'(x0)Δx=0.5Δx；dy/Δx→0.5，故同阶不等价。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：dy。</b>0.5Δx。</p><p class="ai-step"><b>第2步：比值。</b>dy/Δx→0.5（非0非1）⇒同阶。</p></div>
+<div class="ex-ans">答案：B（与Δx同阶的无穷小）</div>
+<div class="ex-warn"><b>易错点</b>等价需比值→1；同阶只需比值非零常数。</div>
+<div class="notes"><b>检验/另解</b>微分定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例34"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>凸函数增量与微分大小比较；f'>0,f''>0,Δx>0。</div>
+<div class="ex-hint"><b>思路提示</b>dy=f'Δx>0；Δy=dy+(1/2)f''(ξ)Δx²>dy；故0<dy<Δy。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：dy正。</b>f'>0,Δx>0。</p><p class="ai-step"><b>第2步：Δy更大。</b>泰勒二阶余项正。</p></div>
+<div class="ex-ans">答案：A（0<dy<Δy）</div>
+<div class="ex-warn"><b>易错点</b>f''>0给Δy>dy；Δx>0给dy>0。</div>
+<div class="notes"><b>检验/另解</b>泰勒展开。</div>` };
+window.EXAMPLE_AI["jc02_s0|例35"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数可导求参数；先连续再左右导数。</div>
+<div class="ex-hint"><b>思路提示</b>连续：1=a+b；左导数2x=2；右导数a=2 ⇒ a=2,b=-1。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：连续。</b>a+b=1。</p><p class="ai-step"><b>第2步：导数。</b>a=2。</p><p class="ai-step"><b>第3步：b。</b>-1。</p></div>
+<div class="ex-ans">答案：\(a=2,b=-1\)</div>
+<div class="ex-warn"><b>易错点</b>可导必连续；左导数用x²导2；右斜率a。</div>
+<div class="notes"><b>检验/另解</b>代回验证。</div>` };
+window.EXAMPLE_AI["jc02_s0|例36"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断分段函数在0的性质；求导数定义。</div>
+<div class="ex-hint"><b>思路提示</b>f(0)=0；差商=sin2x/x+xcos(1/x)→2+0=2，所以可导、可微、连续；不成立的是“不可导”。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：连续。</b>f→0。</p><p class="ai-step"><b>第2步：导数。</b>f'(0)=2。</p></div>
+<div class="ex-ans">答案：D（不可导）</div>
+<div class="ex-warn"><b>易错点</b>题目问“不成立的是”；A/B/C均成立。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc02_s0|例37"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含绝对值分段函数在0连续性/可导性。</div>
+<div class="ex-hint"><b>思路提示</b>x→0+ sinx/x→1；x→0- sin(-x)/x=-1；f(0)=1；左右不等，不连续，必不可导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：右。</b>1。</p><p class="ai-step"><b>第2步：左。</b>-1。</p><p class="ai-step"><b>第3步：结论。</b>跳跃间断，不连续不可导。</p></div>
+<div class="ex-ans">答案：在0不连续（跳跃），不可导</div>
+<div class="ex-warn"><b>易错点</b>|x|在0左右符号不同；f(0)=1等于右极限但不等于左极限。</div>
+<div class="notes"><b>检验/另解</b>分左右极限。</div>` };
+window.EXAMPLE_AI["jc02_s0|例38"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由可导性判断高阶无穷小条件；可导⇒连续⇒f(0)=0且f=O(x)。</div>
+<div class="ex-hint"><b>思路提示</b>若f在0可导，则f(0)=lim f=0，f(x)=f'(0)x+o(x)；f/√|x|=f'(0)x/√|x|+o(√|x|)→0，故C对。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：可导⇒连续。</b>f(0)=0。</p><p class="ai-step"><b>第2步：展开。</b>f=O(x) ⇒ f/√|x|=O(√|x|)→0。</p><p class="ai-step"><b>第3步：排除A/B。</b>它们不约束f(0)或只给o(x²)但f(0)可非0（给反例）。选C。</p></div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>可导必连续但不能仅凭lim f=0；反例可令f(0)≠0破坏可导。</div>
+<div class="notes"><b>检验/另解</b>反例f=x³(x≠0),f(0)=1排除A/B/D。</div>` };
