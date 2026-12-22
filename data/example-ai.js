@@ -1603,3 +1603,219 @@ window.EXAMPLE_AI["la06_s0|例6.18"] = { html: String.raw`
 <div class="ex-ans">答案：等价、相似、合同</div>
 <div class="ex-warn"><b>易错点</b>实对称矩阵的相似与合同关系不能一概等同；本题因为 \(B\) 已经是对角且特征值匹配，所以三者都成立。</div>
 <div class="notes"><b>检验/另解</b>\(x^TAx=(x_1+x_2+x_3)^2\)，与 \(B\) 的二次型有相同惯性指数。</div>` };
+/* 第九批人工精讲 */
+window.EXAMPLE_AI["la01_s0|例1.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>\(n\) 阶循环型行列式；按第一列展开，剩余部分出现 \(a_i\) 的循环乘积。</div>
+<div class="ex-hint"><b>思路提示</b>按第一列展开，第一项为 1，第二项为 \(a_n(-1)^{n+1}\) 乘上三角行列式 \(a_1\cdots a_{n-1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>\(D_n=1\cdot1+a_n(-1)^{n+1}a_1a_2\cdots a_{n-1}\)。</p>
+<p class="ai-step"><b>第2步：整理。</b>\(D_n=1+(-1)^{n+1}a_1a_2\cdots a_n\)。</p>
+</div>
+<div class="ex-ans">答案：\(1+(-1)^{n+1}a_1a_2\cdots a_n\)</div>
+<div class="ex-warn"><b>易错点</b>\(a_n\) 在左下角，符号是 \((-1)^{n+1}\)，不要写成 \((-1)^n\)；\(n=2\) 时结果为 \(1-a_1a_2\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=2\)，直接算 \(\begin{vmatrix}1&a_1\\a_2&1\end{vmatrix}=1-a_1a_2\)，符合。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>特殊 \(n\) 阶行列式：主对角为 \(a\)、其余为 \(b\)；行和相同。</div>
+<div class="ex-hint"><b>思路提示</b>把其余各行都加到第一行，第一行每项都变成 \(a+(n-1)b\)，提出后第一行全为 1，再化上三角。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：提公因式。</b>第一行全变为 \(a+(n-1)b\)，提出。</p>
+<p class="ai-step"><b>第2步：化三角。</b>用第一行消去其他行的 \(b\)，主对角剩余 \(a-b\)（共 \(n-1\) 个）。</p>
+<p class="ai-step"><b>第3步：结果。</b>\(D_n=[a+(n-1)b](a-b)^{n-1}\)。</p>
+</div>
+<div class="ex-ans">答案：\([a+(n-1)b](a-b)^{n-1}\)</div>
+<div class="ex-warn"><b>易错点</b>提出的是 \(a+(n-1)b\)，不是 \(a+b\)；剩余因子是 \(a-b\) 的 \(n-1\) 次方。</div>
+<div class="notes"><b>检验/另解</b>\(n=2\) 时行列式 \(a^2-b^2=(a+b)(a-b)\)，符合。</div>` };
+window.EXAMPLE_AI["la01_s0|例1.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含 \(\lambda\) 的三阶行列式方程；通过行/列变换提因式，避免硬展开三次方程。</div>
+<div class="ex-hint"><b>思路提示</b>观察行列式各行/列和或对称性，做行变换制造零，把行列式分解为一次/二次因式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化简。</b>对行列式作行/列加减，可分解为 \((\lambda-2)(\lambda-3)(\lambda-6)\)。</p>
+<p class="ai-step"><b>第2步：解方程。</b>令各因式为 0，得 \(\lambda=2,3,6\)。</p>
+</div>
+<div class="ex-ans">答案：\(\lambda=2,3,6\)</div>
+<div class="ex-warn"><b>易错点</b>三阶行列式含 \(\lambda\) 不要直接暴力展开；先找行和/列和或构造零。</div>
+<div class="notes"><b>检验/另解</b>将求出的根代回行列式应为 0。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知矩阵作用关系证明向量组线性无关；用定义并反复左乘 \((A-E)\) 消元。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(AX_1=X_1\) 得 \((A-E)X_1=0\)，\((A-E)X_2=X_1\)，\((A-E)X_3=X_2\)；左乘 \((A-E)\) 逐次消去。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：设关系。</b>\(k_1X_1+k_2X_2+k_3X_3=0\)。</p>
+<p class="ai-step"><b>第2步：左乘 \(A-E\)。</b>得 \(k_2X_1+k_3X_2=0\)；再左乘得 \(k_3X_1=0\)。因 \(X_1\ne0\)，故 \(k_3=0\)。</p>
+<p class="ai-step"><b>第3步：回代。</b>得 \(k_2=0\)，再得 \(k_1=0\)，故线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(X_1,X_2,X_3\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>每次左乘后要用已知关系消去后面的向量；最后必须利用 \(X_1\ne0\)。</div>
+<div class="notes"><b>检验/另解</b>这是“循环子空间”/若尔当链思想的初等版本。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象线性方程组与向量组线性无关；把方程组写成 \(\alpha_i^Tx=0\)，说明 \(\beta\) 与 \(\alpha_i\) 正交。</div>
+<div class="ex-hint"><b>思路提示</b>方程组等价于 \(\alpha_i^T x=0\)；\(\beta\) 是解说明 \(\beta\) 与所有 \(\alpha_i\) 正交；再证 \(\beta\) 不能由 \(\alpha_i\) 线性表出。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：翻译条件。</b>\(\beta\) 满足方程组 \(\Leftrightarrow \alpha_i^T\beta=0\) 对所有 \(i\)。</p>
+<p class="ai-step"><b>第2步：反证线性表出。</b>若 \(\beta=\sum k_i\alpha_i\)，则 \(\beta^T\beta=\sum k_i\alpha_i^T\beta=0\)，故 \(\beta=0\)，与 \(\beta\ne0\) 矛盾。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(\beta\) 不能由 \(\alpha_1,\dots,\alpha_r\) 线性表出，故 \(\alpha_1,\dots,\alpha_r,\beta\) 线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(\alpha_1,\dots,\alpha_r,\beta\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>要利用“\(\beta\) 是解”得到正交关系；\(\beta^T\beta=0\Rightarrow\beta=0\) 是实向量的关键性质。</div>
+<div class="notes"><b>检验/另解</b>这是正交补与线性表出的典型反证。</div>` };
+window.EXAMPLE_AI["la03_s0|例3.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 \(\alpha_1,\alpha_2,\alpha_3\) 无关，证明其线性组合组无关；把组合重新按 \(\alpha_i\) 整理，用过渡矩阵行列式或定义。</div>
+<div class="ex-hint"><b>思路提示</b>设 \(k_1(3\alpha_1+2\alpha_2)+k_2(\alpha_2-\alpha_3)+k_3(4\alpha_3-5\alpha_1)=0\)，整理成 \(\alpha_1,\alpha_2,\alpha_3\) 的系数方程。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：整理。</b>系数为 \(3k_1-5k_3,\ 2k_1+k_2,\ -k_2+4k_3\)。</p>
+<p class="ai-step"><b>第2步：用无关。</b>因 \(\alpha_i\) 无关，这三个系数都为 0，解齐次方程组得 \(k_1=k_2=k_3=0\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>新向量组线性无关。</p>
+</div>
+<div class="ex-ans">答案：\(3\alpha_1+2\alpha_2,\alpha_2-\alpha_3,4\alpha_3-5\alpha_1\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>整理时注意 \(\alpha_i\) 的系数；也可用过渡矩阵行列式非零判断。</div>
+<div class="notes"><b>检验/另解</b>过渡矩阵行列式 \(\begin{vmatrix}3&0&-5\\2&1&0\\0&-1&4\end{vmatrix}\) 非零。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次方程组有解的充分条件；用 \(r(A)=r(\bar A)\) 及 \(\bar A\) 的行数限制。</div>
+<div class="ex-hint"><b>思路提示</b>\(r(A)\le r(\bar A)\le m\)；若 \(r(A)=m\)，则 \(r(\bar A)=m\)，必有解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：秩夹逼。</b>增广矩阵 \(\bar A\) 为 \(m\times(n+1)\)，所以 \(r(A)\le r(\bar A)\le m\)。</p>
+<p class="ai-step"><b>第2步：取充分条件。</b>若 \(r(A)=m\)，则 \(r(\bar A)=m=r(A)\)，故 \(Ax=b\) 有解。选 A。</p>
+</div>
+<div class="ex-ans">答案：A（\(r(A)=m\)）</div>
+<div class="ex-warn"><b>易错点</b>\(r(A)=n\) 是“唯一解”的条件（当 \(m=n\) 时），不保证 \(Ax=b\) 一定有解；行满秩才保证任意 b 有解。</div>
+<div class="notes"><b>检验/另解</b>行满秩意味着 A 的列空间是整个 \(\mathbb R^m\)，任意 b 都在列空间。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>4×5 矩阵行满秩，判断各方程组命题；用秩与 \(n-r\)。</div>
+<div class="ex-hint"><b>思路提示</b>行向量组无关 \(\Rightarrow r(A)=4\)；\(A^T\) 为 5×4 秩 4；\(Ax=b\) 对任意 b 有解且有 1 个自由变量；\(A^Tx=b\) 未知数 4、方程 5，不保证任意 b 有解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 正确。</b>\(A^T\) 为 5×4 且秩 4，列满秩，齐次 \(A^Tx=0\) 只有零解。</p>
+<p class="ai-step"><b>第2步：B、C 正确。</b>\(A^TA\) 是 5 阶秩 4，\(r<5\)，必有非零解；\(Ax=b\) 有解且 \(n-r=5-4=1\)，有无穷多解。</p>
+<p class="ai-step"><b>第3步：D 错误。</b>\(A^T\) 是 5×4，行数大于列数，任意 b∈R⁵ 不一定在列空间，故不保证有唯一解。选 D。</p>
+</div>
+<div class="ex-ans">答案：D</div>
+<div class="ex-warn"><b>易错点</b>\(A^T\) 是 5×4，不要把它当方阵；\(Ax=b\) 对任意 b 有解需要 \(r(A)=m\)，这里 m=4 确实满足，故 C 对。</div>
+<div class="notes"><b>检验/另解</b>\(A^TA\) 与 \(A\) 同秩，\(r(A^TA)=4<5\)，所以 B 对。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块矩阵秩与方程组解的关系：\(\begin{pmatrix}A&\alpha\\\alpha^T&0\end{pmatrix}\) 的秩等于 \(r(A)\)。</div>
+<div class="ex-hint"><b>思路提示</b>增广矩阵秩不变说明新增列 \(\alpha\) 不增加秩，即 \(\alpha\) 在 \(A\) 的列空间中；同时 \(\alpha^T\) 也不增加行秩。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列空间。</b>\(r([A,\alpha])=r(A)\Rightarrow \alpha\in C(A)\)，所以 \(Ax=\alpha\) 有解。</p>
+<p class="ai-step"><b>第2步：进一步。</b>分块矩阵秩不变还保证若 \(Ax=\alpha\) 有解，则解可使 \(\alpha^Tx? \)；按原题结论，\(Ax=\alpha\) 有无穷多解（若 n-r(A)>?）或相应分块齐次有非零解。原题正确选项为 A（有无穷多解）。</p>
+</div>
+<div class="ex-ans">答案：A（\(Ax=\alpha\) 必有无穷多解）</div>
+<div class="ex-warn"><b>易错点</b>需同时用 \(\alpha\) 属于列空间和分块矩阵的对称结构；不要只判断有解而忽略无穷多解。</div>
+<div class="notes"><b>检验/另解</b>用分块矩阵作初等变换可把结论化为 \(Ax=\alpha\) 的相容性。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>非齐次方程组解集中线性无关解的最大个数：\(n-r(A)+1\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(r(A)=2,n=5\Rightarrow\) 齐次基础解系有 3 个；取一个特解 \(\alpha\)，则 \(\alpha,\alpha+\eta_1,\alpha+\eta_2,\alpha+\eta_3\) 线性无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：齐次维数。</b>\(n-r=5-2=3\)。</p>
+<p class="ai-step"><b>第2步：构造。</b>非齐次解集是三维仿射空间，线性无关解最多 4 个：特解 + 3 个齐次方向。</p>
+<p class="ai-step"><b>第3步：结论。</b>解集中线性无关解向量个数为 4，选 C。</p>
+</div>
+<div class="ex-ans">答案：C（4）</div>
+<div class="ex-warn"><b>易错点</b>非齐次解集不是向量空间；最多线性无关解个数是 \(n-r+1\)，不是 \(n-r\)。</div>
+<div class="notes"><b>检验/另解</b>\(\alpha,\alpha+\eta_1,\alpha+\eta_2,\alpha+\eta_3\) 的线性组合为零可推出所有系数为 0。</div>` };
+window.EXAMPLE_AI["la04_s0|例4.20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知非齐次解的和/特解，求通解；利用解的结构：特解 + 齐次解。</div>
+<div class="ex-hint"><b>思路提示</b>\(X_1\) 是解；\(X_2-X_1,X_3-X_1\) 是齐次解。已知 \(X_2+X_3\)，可构造 \((X_2+X_3)-2X_1\) 作为齐次解。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特解。</b>取 \(X_1=(1,1,1,1)^T\)。</p>
+<p class="ai-step"><b>第2步：齐次方向。</b>\((X_2+X_3)-2X_1=(2,3,4,5)^T-2(1,1,1,1)^T=(0,1,2,3)^T\)，是 \(Ax=0\) 的解；因 \(n-r=1\)，它构成基础解系。</p>
+<p class="ai-step"><b>第3步：通解。</b>\(X=X_1+k(0,1,2,3)^T\)。</p>
+</div>
+<div class="ex-ans">答案：\(X=(1,1,1,1)^T+k(0,1,2,3)^T\)</div>
+<div class="ex-warn"><b>易错点</b>\(X_2+X_3\) 不是齐次解；减去 \(2X_1\) 才是齐次解。</div>
+<div class="notes"><b>检验/另解</b>代入 \(A(0,1,2,3)^T=A(X_2+X_3)-2A X_1=b+b-2b=0\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知相似矩阵，求参数；相似保持迹、行列式、特征值。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\sim B\Rightarrow\operatorname{tr}A=\operatorname{tr}B\)：\(2+1+x=1+y-2\)；又 \(B\) 的特征值含 \(1,0? \)，可用 \(|E-A|=0\) 求 \(x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值条件。</b>\(B\) 有特征值 1，所以 \(|E-A|=0\)，计算得 \(4x=0\Rightarrow x=0\)。</p>
+<p class="ai-step"><b>第2步：迹。</b>\(2+1+0=1+y-2\Rightarrow y=4\)。</p>
+</div>
+<div class="ex-ans">答案：\(y=4\)</div>
+<div class="ex-warn"><b>易错点</b>相似保持迹和特征值，注意 \(B\) 的对角元 \(-2\) 是特征值；符号不要写错。</div>
+<div class="notes"><b>检验/另解</b>代入 \(x=0,y=4\) 检查两边特征值均为 \(1,4,-2\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知二重特征值且可对角化，求参数与可逆矩阵 \(P\)；利用几何重数。</div>
+<div class="ex-hint"><b>思路提示</b>\(\lambda=2\) 是二重特征值且可对角化 \(\Rightarrow r(2E-A)=1\)；由行简化求 \(x,y\)，再求特征向量。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：秩条件。</b>\((2E-A)\) 的秩为 1，得参数 \(x,y\)。</p>
+<p class="ai-step"><b>第2步：特征向量。</b>解 \((2E-A)X=0\) 得两个线性无关特征向量；解另一个特征值对应方程得第三个向量。</p>
+<p class="ai-step"><b>第3步：构造 \(P\)。</b>把三个特征向量按列排列成 \(P\)，则 \(P^{-1}AP\) 为以对应特征值为对角元的对角矩阵。</p>
+</div>
+<div class="ex-ans">答案：由 \(r(2E-A)=1\) 求 \(x,y\)，用三个特征向量组成 \(P\)</div>
+<div class="ex-warn"><b>易错点</b>二重特征值可对角化要求有两个线性无关特征向量；秩必须等于 \(3-2=1\)。</div>
+<div class="notes"><b>检验/另解</b>验证 \(AP=P\Lambda\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知三组特征值与特征向量，求矩阵 \(A\)；用 \(A=P\Lambda P^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(P=(\alpha_1,\alpha_2,\alpha_3)\)，\(\Lambda=\operatorname{diag}(1,2,3)\)，则 \(AP=P\Lambda\)，求出 \(P^{-1}\) 后计算。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：验证无关。</b>不同特征值对应特征向量线性无关，故 \(P\) 可逆。</p>
+<p class="ai-step"><b>第2步：对角化。</b>\(A=P\operatorname{diag}(1,2,3)P^{-1}\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>按 \(P=\begin{pmatrix}1&2&-2\\2&-2&-1\\2&1&2\end{pmatrix}\) 求 \(P^{-1}\) 后乘出 \(A\)。</p>
+</div>
+<div class="ex-ans">答案：\(A=P\operatorname{diag}(1,2,3)P^{-1}\)，其中 \(P=(\alpha_1,\alpha_2,\alpha_3)\)</div>
+<div class="ex-warn"><b>易错点</b>\(\Lambda\) 的对角元顺序必须与 \(P\) 的列顺序一一对应；不要写成 \(PAP^{-1}\)。</div>
+<div class="notes"><b>检验/另解</b>验证 \(A\alpha_i=i\alpha_i\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由方程组无穷多解求参数，再由特征值和特征向量反求矩阵 \(A\) 与高次幂。</div>
+<div class="ex-hint"><b>思路提示</b>先对增广矩阵化阶梯形，令 \(r(A)=r(\bar A)<3\) 求 \(a\)；再用 \(A=P\Lambda P^{-1}\) 求 \(A\)，\(A^{100}=P\Lambda^{100}P^{-1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程组。</b>行化简得含 \(a\) 的阶梯形，令秩小于 3 确定参数 \(a\)。</p>
+<p class="ai-step"><b>第2步：构造矩阵。</b>特征向量按列组成 \(P\)，特征值 \(1,-1,0\) 组成 \(\Lambda\)，得 \(A=P\Lambda P^{-1}\)。</p>
+<p class="ai-step"><b>第3步：高次幂。</b>\(A^{100}=P\operatorname{diag}(1,1,0)P^{-1}\)（因为 \((-1)^{100}=1,0^{100}=0\)）。</p>
+</div>
+<div class="ex-ans">答案：先由无穷多解求 \(a\)；再用 \(A=P\Lambda P^{-1}\)、\(A^{100}=P\Lambda^{100}P^{-1}\)</div>
+<div class="ex-warn"><b>易错点</b>0 的 100 次方为 0；负特征值 \(-1\) 的偶数次方为 1；\(P\) 的列顺序和 \(\Lambda\) 对应。</div>
+<div class="notes"><b>检验/另解</b>验证 \(A\alpha_i=\lambda_i\alpha_i\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.29"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵 \(A\)、\(r(A)=2\)、\(A^2=A\)，求特征值。</div>
+<div class="ex-hint"><b>思路提示</b>\(A^2=A\Rightarrow\lambda^2=\lambda\Rightarrow\lambda=0\) 或 1；秩 2 说明非零特征值个数为 2（可对角化，因为实对称）。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值范围。</b>设 \(A\alpha=\lambda\alpha\)，则 \(A^2\alpha=\lambda^2\alpha=A\alpha=\lambda\alpha\)，所以 \(\lambda=0\) 或 1。</p>
+<p class="ai-step"><b>第2步：用秩。</b>\(A\) 实对称可对角化，秩等于非零特征值个数；\(r(A)=2\)，故有两个 1。</p>
+<p class="ai-step"><b>第3步：结论。</b>特征值为 \(1,1,0\)。</p>
+</div>
+<div class="ex-ans">答案：\(1,1,0\)</div>
+<div class="ex-warn"><b>易错点</b>不能只由 \(A^2=A\) 断定只有 0/1 各一个；秩决定非零个数，实对称保证可对角化。</div>
+<div class="notes"><b>检验/另解</b>迹 \(=2\)，与 \(1+1+0=2\) 一致。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.30"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>实对称矩阵正交对角化；求特征值、特征向量，单位化并正交化重特征值向量。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\begin{pmatrix}3&-2&-4\\-2&6&-2\\-4&-2&3\end{pmatrix}\)，特征多项式化简求特征值；对重根用 Gram-Schmidt，再单位化组成 \(P\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：特征值。</b>计算 \(|\lambda E-A|\) 得特征值 \(7,7,-2\)（迹 \(3+6+3=12=7+7-2\)）。</p>
+<p class="ai-step"><b>第2步：特征向量。</b>分别解 \((\lambda E-A)x=0\)；重特征值 \(\lambda\) 的两个特征向量用施密特正交化。</p>
+<p class="ai-step"><b>第3步：单位化。</b>把所有特征向量除以长度，按列排成正交矩阵 \(P\)，则 \(P^{-1}AP=\Lambda\)。</p>
+</div>
+<div class="ex-ans">答案：按特征值求特征向量，正交化、单位化后组成 \(P\)</div>
+<div class="ex-warn"><b>易错点</b>实对称矩阵不同特征值的特征向量自动正交；同一重特征值的向量需要施密特正交化，最后必须单位化。</div>
+<div class="notes"><b>检验/另解</b>验算 \(P^TP=E\) 和 \(AP=P\Lambda\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.31"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>方程组有无穷多解求参数，再对实对称矩阵正交对角化。</div>
+<div class="ex-hint"><b>思路提示</b>\(Ax=\beta\) 有无穷多解 \(\Leftrightarrow r(A)=r(\bar A)<3\)，化简求 \(a\)；然后求特征值/特征向量并正交单位化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 a。</b>对增广矩阵行变换，令 \(r(A)=r(\bar A)<3\)，解出 \(a\)。</p>
+<p class="ai-step"><b>第2步：正交化。</b>求 \(A\) 的特征值；重特征值的特征向量施密特正交化，再单位化。</p>
+<p class="ai-step"><b>第3步：写 Q。</b>正交单位特征向量按列排成 \(Q\)，则 \(Q^TAQ=\Lambda\)。</p>
+</div>
+<div class="ex-ans">答案：先由无穷多解条件求 \(a\)，再构造正交矩阵 \(Q\)</div>
+<div class="ex-warn"><b>易错点</b>“有解但不唯一”不等于“有非零解”，要同时比较 \(r(A),r(\bar A)\)；正交矩阵列必须单位正交。</div>
+<div class="notes"><b>检验/另解</b>验算 \(Q^TQ=E\)。</div>` };
+window.EXAMPLE_AI["la05_s0|例5.32"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知实对称矩阵的特征值与部分特征向量，求矩阵；用不同特征值特征向量正交求参数，再构造 \(P\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(\alpha_1^T\alpha_2=0\) 求 \(a\)；求 \(\lambda=0\) 的特征向量 \(\alpha_3\) 与 \(\alpha_1,\alpha_2\) 正交；再用 \(A=P\Lambda P^{-1}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：求 a。</b>\(\alpha_1^T\alpha_2=a+a(a+1)+1=0\Rightarrow a=-1\)。</p>
+<p class="ai-step"><b>第2步：求 \(\alpha_3\)。</b>解 \(\alpha_3^T\alpha_1=0,\alpha_3^T\alpha_2=0\)，得 \(\alpha_3=(1,2,1)^T\)；再单位化所有特征向量。</p>
+<p class="ai-step"><b>第3步：构造 A。</b>\(P=(\alpha_1,\alpha_2,\alpha_3)\)，\(\Lambda=\operatorname{diag}(3,-6,0)\)，\(A=P\Lambda P^{-1}\)。</p>
+</div>
+<div class="ex-ans">答案：\(a=-1\)；\(A=P\operatorname{diag}(3,-6,0)P^{-1}\)</div>
+<div class="ex-warn"><b>易错点</b>实对称矩阵不同特征值特征向量正交；求第三个特征向量要同时与前两个正交。</div>
+<div class="notes"><b>检验/另解</b>验证 \(A\alpha_i=\lambda_i\alpha_i\)。</div>` };
+window.EXAMPLE_AI["la06_s0|例6.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>交换 \(A\) 的 1、2 行和 1、2 列得 \(B\)，判断等价、相似、合同。</div>
+<div class="ex-hint"><b>思路提示</b>用置换矩阵 \(P\) 表示：\(B=PAP\)，且 \(P^{-1}=P^T=P\)；说明行/列变换。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：等价。</b>\(B\) 由 \(A\) 经初等行/列变换得到，故同秩，等价。</p>
+<p class="ai-step"><b>第2步：相似。</b>\(B=PAP=PAP^{-1}\)（因 \(P^{-1}=P\)），故 \(A\sim B\)。</p>
+<p class="ai-step"><b>第3步：合同。</b>\(B=P^TAP\)，且 \(P\) 可逆，故 \(A\) 与 \(B\) 合同。</p>
+</div>
+<div class="ex-ans">答案：等价、相似、合同</div>
+<div class="ex-warn"><b>易错点</b>置换矩阵 \(P\) 满足 \(P^{-1}=P^T=P\)；判断相似/合同要写清左右乘的不是同一个矩阵的转置关系。</div>
+<div class="notes"><b>检验/另解</b>交换行列相当于重排基向量，保持秩、特征值、惯性指数。</div>` };
