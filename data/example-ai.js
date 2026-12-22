@@ -2920,3 +2920,223 @@ window.EXAMPLE_AI["gs05_s0|例5"] = { html: String.raw`
 <div class="ex-ans">答案：\(dz|_{(0,1)}=2dx-dy\)</div>
 <div class="ex-warn"><b>易错点</b>\(y-1\) 是增量 \(\Delta y\)，对应系数 \(-1\)；常数项 \(y-2\) 中的 2 用于求 \(f(0,1)=1\)，不是微分系数。</div>
 <div class="notes"><b>检验/另解</b>可微定义：\(\Delta z=A\Delta x+B\Delta y+o(\rho)\)。</div>` };
+/* 第十五批人工精讲（含同编号例题消歧） */
+window.EXAMPLE_AI["gs01_s0|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>已知 \(f(x+1)\) 的定义域求 \(f(x)\) 的定义域；复合函数定义域换元。</div>
+<div class="ex-hint"><b>思路提示</b>\(f(x+1)\) 中自变量范围是 \(0\le x\le a\)，则中间变量 \(u=x+1\) 的范围是 \([1,a+1]\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：由已知。</b>\(0\le x\le a\)。</p>
+<p class="ai-step"><b>第2步：换元。</b>\(u=x+1\Rightarrow 1\le u\le a+1\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(f(x)\) 定义域为 \([1,a+1]\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\([1,a+1]\)）</div>
+<div class="ex-warn"><b>易错点</b>定义域指的是自变量 x 的范围；这里 \(f\) 的括号内变量范围才是 \(f\) 的定义域。</div>
+<div class="notes"><b>检验/另解</b>取 \(a=1\)，\(f(x+1)\) 定义域 [0,1]，则 f 定义域 [1,2]。</div>` };
+window.EXAMPLE_AI["gs01_s0|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由复合函数 \(f[\varphi(x)]\) 求 \(\varphi(x)\)；反解并注意根式定义域。</div>
+<div class="ex-hint"><b>思路提示</b>\(e^{\varphi^2(x)}=1-x\) 且 \(\varphi\ge0\)；先取对数再开方。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：取对数。</b>\(\varphi^2(x)=\ln(1-x)\)，需要 \(1-x>0\Rightarrow x<0\)。</p>
+<p class="ai-step"><b>第2步：开方。</b>\(\varphi(x)=\sqrt{\ln(1-x)}\)（因 \(\varphi\ge0\)）。</p>
+<p class="ai-step"><b>第3步：定义域。</b>还需 \(\ln(1-x)\ge0\Rightarrow 1-x\ge1\Rightarrow x\le0\)，故定义域 \((-\infty,0]\)。</p>
+</div>
+<div class="ex-ans">答案：\(\varphi(x)=\sqrt{\ln(1-x)}\)，定义域 \((-\infty,0]\)</div>
+<div class="ex-warn"><b>易错点</b>\(\varphi\ge0\) 决定取正根；根号内非负使 x≤0，不只是 x<0。</div>
+<div class="notes"><b>检验/另解</b>\(f(\varphi)=e^{\varphi^2}=e^{\ln(1-x)}=1-x\)。</div>` };
+window.EXAMPLE_AI["gs01_s0|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数的复合 \(f[g(x)],g[f(x)]\)；按内层值所在区间分类。</div>
+<div class="ex-hint"><b>思路提示</b>\(f\) 只看括号内符号：非负取1、负取0；\(g\) 按 \(|u|<1\) 或 \(\ge1\) 分支。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：f(g(x))。</b>\(|x|<1\) 时 \(g=2-x^2>0\Rightarrow1\)；\(1\le|x|<2\) 时 \(g=|x|-2<0\Rightarrow0\)；\(|x|\ge2\) 时 \(g\ge0\Rightarrow1\)。</p>
+<p class="ai-step"><b>第2步：g(f(x))。</b>\(f(x)\) 只能取 0 或 1。若 \(x<0,f=0\Rightarrow g(0)=2\)；若 \(x\ge0,f=1\Rightarrow g(1)=-1\)（因 |1|≥1 用 \(|u|-2\)）。</p>
+</div>
+<div class="ex-ans">答案：\(f[g(x)]=\begin{cases}1,&|x|<1\text{ 或 }|x|\ge2\\0,&1\le|x|<2\end{cases}\)；\(g[f(x)]=\begin{cases}2,&x<0\\-1,&x\ge0\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>\(g(1)\) 要用 \(|u|\ge1\) 分支得 -1，不能用 \(2-u^2=1\)；分段边界要带等号检查。</div>
+<div class="notes"><b>检验/另解</b>画数轴分区间：(-∞,-2),[-2,-1),[-1,1],...逐个判断。</div>` };
+window.EXAMPLE_AI["gs01_s0|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含变上限积分的函数有界，求参数范围；分别考察 \(x\to0^+\) 与 \(x\to+\infty\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(x\to0^+\)：\(\int_0^x\ln(1+t^2)dt\sim x^3/3\)；\(x\to+\infty\)：积分 \(\sim2x\ln x\)。综合得界。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：0 附近。</b>\(f(x)\sim \frac{x^3/3}{x^\alpha}=\frac13x^{3-\alpha}\)，有界要求 \(3-\alpha\ge0\Rightarrow\alpha\le3\)。</p>
+<p class="ai-step"><b>第2步：无穷远。</b>\(\int_0^x\ln(1+t^2)dt\sim2x\ln x\)，故需 \(\alpha>1\) 才能使 \(x^{1-\alpha}\ln x\to0\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>\(1<\alpha\le3\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\((1,3]\)）</div>
+<div class="ex-warn"><b>易错点</b>\(\alpha=1\) 时 \(\sim2\ln x\) 无界；\(\alpha=3\) 时 0 附近趋于 1/3，仍有界所以端点 3 可取。</div>
+<div class="notes"><b>检验/另解</b>用洛必达/等价无穷小估计积分阶数。</div>` };
+window.EXAMPLE_AI["gs01_s0|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>函数/导数有界与区间连续的关系判断；构造反例排除。</div>
+<div class="ex-hint"><b>思路提示</b>(0,1) 是开区间，连续不一定有界（如 1/x）；但导数有界可积分控制函数增量。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：排除 A、B。</b>\(f(x)=1/x\) 在 (0,1) 连续但无界；其导数 -1/x² 也无界；仅连续不能保证有界。</p>
+<p class="ai-step"><b>第2步：确认 C。</b>若 \(|f'(x)|\le M\)，固定一点 \(x_0\)，由拉格朗日中值定理 \(|f(x)|\le|f(x_0)|+M|x-x_0|\)，故有界。</p>
+<p class="ai-step"><b>第3步：排除 D。</b>有界函数的导数不一定有界，如 \(f=\sin(1/x)\) 有界但导数无界。</p>
+</div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>开区间连续不能直接得最值定理（需闭区间）；有界函数导数可以无界。</div>
+<div class="notes"><b>检验/另解</b>用反例 \(1/x\) 与 \(\sin(1/x)\) 快速判断。</div>` };
+window.EXAMPLE_AI["gs01_s0|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由 \(f'(0)>0\) 判断局部单调/函数值大小；导数定义保号性。</div>
+<div class="ex-hint"><b>思路提示</b>\(f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x}>0\)，由极限保号性在 0 附近同号，右侧差商为正。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：定义。</b>\(\lim_{x\to0}\frac{f(x)-f(0)}{x}>0\)。</p>
+<p class="ai-step"><b>第2步：保号。</b>存在 δ>0，当 \(0<x<δ\) 时 \(\frac{f(x)-f(0)}{x}>0\)，故 \(f(x)>f(0)\)。</p>
+<p class="ai-step"><b>第3步：选择。</b>对应 C；仅一点导数正不能推出整个邻域单调，A/B 不一定。</p>
+</div>
+<div class="ex-ans">答案：C</div>
+<div class="ex-warn"><b>易错点</b>\(f'(0)>0\) 只保证局部左右函数值相对大小（右侧大、左侧小），不能保证邻域单调；D 说左侧大于 f(0) 方向反了。</div>
+<div class="notes"><b>检验/另解</b>反例 \(f(x)=x+2x^2\sin(1/x)\) 说明导数正不推出单调。</div>` };
+window.EXAMPLE_AI["gs02_s1|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>方程 \(kx+1/x^2=1\) 在正半轴有且仅有一解，求 k 的范围；分离参数看水平线与曲线交点。</div>
+<div class="ex-hint"><b>思路提示</b>\(k=\frac1x-\frac1{x^3}=g(x)\)，研究 g 在 \(x>0\) 的单调性与极值。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分离参数。</b>\(k=g(x)=\frac1x-\frac1{x^3}\)。</p>
+<p class="ai-step"><b>第2步：单调性。</b>\(g'(x)=-\frac1{x^2}+\frac3{x^4}=\frac{3-x^2}{x^4}\)，故 \(g\) 在 \((0,\sqrt3)\) 增，在 \((\sqrt3,\infty)\) 减；极大值 \(g(\sqrt3)=\frac2{3\sqrt3}\)。</p>
+<p class="ai-step"><b>第3步：交点个数。</b>\(x\to0^+,g\to-\infty\)；\(x\to\infty,g\to0^+\)。故 \(k\le0\) 时一解；\(k=\frac2{3\sqrt3}\) 时一解（切点）；\(0<k<max\) 两解；\(k>max\) 无解。</p>
+</div>
+<div class="ex-ans">答案：\(k\le0\) 或 \(k=\frac{2}{3\sqrt3}\)</div>
+<div class="ex-warn"><b>易错点</b>\(k=0\) 时方程为 \(1/x^2=1\) 在 x>0 有唯一解 x=1，所以 0 要包含；极大值处相切只有一解。</div>
+<div class="notes"><b>检验/另解</b>也可设 \(f=kx+1/x²-1\) 求导分类。</div>` };
+window.EXAMPLE_AI["gs02_s1|例7#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>积分中值型等式证明；构造 \(F=x\int_0^x f\) 用罗尔定理。</div>
+<div class="ex-hint"><b>思路提示</b>要证 \(\int_0^\xi f+\xi f(\xi)=0\)，令 \(F(x)=x\int_0^x f(t)dt\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：辅助函数。</b>\(F(x)=x\int_0^x f(t)dt\)，则 \(F(0)=0\)。</p>
+<p class="ai-step"><b>第2步：端点。</b>\(F(1)=1\cdot\int_0^1 f=0\)。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 \(\xi\in(0,1)\) 使 \(F'(\xi)=\int_0^\xi f+\xi f(\xi)=0\)，即所证。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(\int_0^\xi f(x)dx=-\xi f(\xi)\)</div>
+<div class="ex-warn"><b>易错点</b>构造的是乘积 \(x\int_0^x f\)，求导得两项；符号是加号移到右边变负。</div>
+<div class="notes"><b>检验/另解</b>对比上一例 \(\frac1x\int f\) 是另一种构造。</div>` };
+window.EXAMPLE_AI["gs02_s1|例8#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(\xi f'(\xi)+2f(\xi)=0\)；构造 \(F=x^2f(x)\) 并找两个零点。</div>
+<div class="ex-hint"><b>思路提示</b>\(F(0)=0\)；由积分中值定理得 c 使 f(c)=0，从而 \(F(c)=0\)；在 [0,c] 用罗尔。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：两个零点。</b>\(F(0)=0\)；由 \(\int_0^1 f=0\) 得存在 c∈(0,1) 使 f(c)=0，故 F(c)=0。</p>
+<p class="ai-step"><b>第2步：罗尔。</b>存在 \(\xi\in(0,c)\) 使 \(F'(\xi)=0\)。</p>
+<p class="ai-step"><b>第3步：求导。</b>\(F'=2xf+x^2f'=x(2f+xf')\)，在 \(\xi>0\) 得 \(\xi f'(\xi)+2f(\xi)=0\)。</p>
+</div>
+<div class="ex-ans">答案：存在 \(\xi\in(0,1)\) 使 \(\xi f'(\xi)+2f(\xi)=0\)</div>
+<div class="ex-warn"><b>易错点</b>需要两个不同零点才能用罗尔；积分中值定理给 c，且 c≠0 因为区间内。</div>
+<div class="notes"><b>检验/另解</b>积分中值也可写成 f(c)=(1/(1-0))∫_0^1 f=0。</div>` };
+window.EXAMPLE_AI["gs02_s1|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二阶导数非零与端点零点，证明 \(f/g=f''/g''\)；先证 g 无内点零点，再对 Wronskian 用罗尔。</div>
+<div class="ex-hint"><b>思路提示</b>(1) 若 g 在 (a,b) 有零点则 g 至少三个零点，由罗尔 g'' 有零点，矛盾；(2) 令 \(H=f'g-fg'\)，H(a)=H(b)=0，罗尔得 H'=f''g-fg''=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：(1)。</b>\(g(a)=g(b)=0\)，若内有零点 c，则 g 在 a,c,b 三处为 0；连续用两次罗尔得 g'' 有零点，与 \(g''\ne0\) 矛盾。故 g 在 (a,b) 内不为 0（实际上定号）。</p>
+<p class="ai-step"><b>第2步：(2) 构造 H。</b>\(H(x)=f'(x)g(x)-f(x)g'(x)\)。因 f(a)=g(a)=0 得 H(a)=0；同理 H(b)=0。</p>
+<p class="ai-step"><b>第3步：罗尔。</b>存在 ξ 使 \(H'(\xi)=f''(\xi)g(\xi)-f(\xi)g''(\xi)=0\)，且 g(ξ)≠0,g''(ξ)≠0，整理得 \(\frac{f(\xi)}{g(\xi)}=\frac{f''(\xi)}{g''(\xi)}\)。</p>
+</div>
+<div class="ex-ans">答案：(1) \(g(x)\ne0\) 在 (a,b)；(2) 存在 ξ 使 \(\frac{f(\xi)}{g(\xi)}=\frac{f''(\xi)}{g''(\xi)}\)</div>
+<div class="ex-warn"><b>易错点</b>(1) 中要说明三个零点导致 g'' 零点；(2) 构造 \(H=f'g-fg'\)，求导交叉项抵消；最后才能除以 g,g''。</div>
+<div class="notes"><b>检验/另解</b>这是广义罗尔/柯西中值定理的典型应用。</div>` };
+window.EXAMPLE_AI["gs02_s1|例7#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明不动点 \(f(x)=x\) 存在唯一；零点定理+罗尔（或导数不零）。</div>
+<div class="ex-hint"><b>思路提示</b>令 F=f(x)-x；F(0)=f(0)>0，F(1)=f(1)-1<0，零点定理得存在；若有两个根，罗尔得 F'=f'-1 有零点（即 f'=1），矛盾。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：存在。</b>\(F(0)=f(0)>0,F(1)=f(1)-1<0\)，由零点定理存在 c∈(0,1) 使 F(c)=0。</p>
+<p class="ai-step"><b>第2步：唯一。</b>若有两个根 c1<c2，则由罗尔存在 ξ 使 \(F'(\xi)=f'(\xi)-1=0\)，即 \(f'(\xi)=1\)，与题设 \(f'\ne1\) 矛盾。</p>
+<p class="ai-step"><b>第3步：结论。</b>方程在 (0,1) 有且仅有一个根。</p>
+</div>
+<div class="ex-ans">答案：存在唯一 \(x\in(0,1)\) 使 \(f(x)=x\)</div>
+<div class="ex-warn"><b>易错点</b>唯一性用罗尔更直接；不要只写 \(F'\ne0\) 而不说明“若有两根”的假设。</div>
+<div class="notes"><b>检验/另解</b>\(f\) 可微且 \(f'\ne1\)，F 严格单调，也说明唯一。</div>` };
+window.EXAMPLE_AI["gs02_s1|例8#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明方程在 (1,+∞) 有且仅有一个实根；单调性+极限/泰勒说明变号。</div>
+<div class="ex-hint"><b>思路提示</b>\(f''<0\Rightarrow f'\) 递减；\(f'(1)=-3<0\) 故 \(f'<0\)（x>1），f 严格递减；再用泰勒或直线界说明 \(f\to-\infty\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：单调。</b>\(f''<0\Rightarrow f'\) 在 [1,∞) 严格递减，\(f'(x)<f'(1)=-3<0\)，故 f 严格递减，最多一根。</p>
+<p class="ai-step"><b>第2步：变号。</b>由泰勒 \(f(x)=2-3(x-1)+\frac12f''(\xi)(x-1)^2<2-3(x-1)\to-\infty\)（x→∞）。</p>
+<p class="ai-step"><b>第3步：存在。</b>\(f(1)=2>0\)，\(f\to-\infty\)，由零点定理存在一根；结合单调性得唯一。</p>
+</div>
+<div class="ex-ans">答案：\(f(x)=0\) 在 \((1,+\infty)\) 有且仅有一个实根</div>
+<div class="ex-warn"><b>易错点</b>仅由 f 递减不能推出有根，必须说明从正值变到负无穷；泰勒阶数和 \(f''<0\) 用于放大负项。</div>
+<div class="notes"><b>检验/另解</b>也可用拉格朗日中值定理写 \(f(x)\le 2-3(x-1)\)。</div>` };
+window.EXAMPLE_AI["gs03_s2|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>判断广义积分发散项；逐项看瑕点/无穷远收敛性。</div>
+<div class="ex-hint"><b>思路提示</b>A 中 x=0 是瑕点且 \(\sin x\sim x\)，\(\int dx/x\) 发散；B 为 arcsin 原函数；C 高斯收敛；D 用 u=ln x。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 发散。</b>\(\sin x\sim x\)，\(\int_0^1\frac{dx}{x}\) 发散，故 A 发散。</p>
+<p class="ai-step"><b>第2步：其余收敛。</b>B 值 π；C 高斯积分收敛；D \(\int_2^\infty\frac{dx}{x\ln^2x}=\int_{\ln2}^\infty u^{-2}du\) 收敛。</p>
+<p class="ai-step"><b>第3步：选择。</b>发散的是 A。</p>
+</div>
+<div class="ex-ans">答案：A</div>
+<div class="ex-warn"><b>易错点</b>A 的积分区间关于 0 对称，不能按“奇函数积分为0”处理，因为 \(x=0\) 是瑕点，且两侧各自发散。</div>
+<div class="notes"><b>检验/另解</b>按定义拆成 \(\int_{-1}^0+\int_0^1\)，两者均发散。</div>` };
+window.EXAMPLE_AI["gs03_s2|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分段函数反常积分收敛求参数；两部分分别用 p-积分判别。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int_1^e (x-1)^{-(a-1)}dx\) 在瑕点 1 收敛要求 \(a-1<1\Rightarrow a<2\)；\(\int_e^\infty dx/(x\ln^{a+1}x)\) 用 u=ln x 收敛要求 \(a+1>1\Rightarrow a>0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：有限区间瑕积分。</b>\(\int_0^{e-1}u^{-(a-1)}du\) 收敛条件指数 \(a-1<1\Rightarrow a<2\)。</p>
+<p class="ai-step"><b>第2步：无穷区间。</b>令 \(u=\ln x\)，\(\int_1^\infty u^{-(a+1)}du\) 收敛条件 \(a+1>1\Rightarrow a>0\)。</p>
+<p class="ai-step"><b>第3步：交集。</b>\(0<a<2\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\(0<a<2\)）</div>
+<div class="ex-warn"><b>易错点</b>注意第一个指数是 \(a-1\)，条件严格小于 1；第二个指数 \(a+1\) 要求大于 1；边界值要检验。</div>
+<div class="notes"><b>检验/另解</b>分别取 a=1 收敛，a=0 或2发散验证。</div>` };
+window.EXAMPLE_AI["gs03_s2|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>无穷积分计算；分部积分后用部分分式/有理化。</div>
+<div class="ex-hint"><b>思路提示</b>\(\int\frac{\arctan x}{x^2}dx\) 分部：\(dv=x^{-2}dx\)，剩余 \(\int\frac{dx}{x(1+x²)}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：分部。</b>原式 \(=-\int_1^\infty\arctan x\,d(1/x)=-\frac{\arctan x}{x}\big|_1^\infty+\int_1^\infty\frac{dx}{x(1+x^2)}\)。</p>
+<p class="ai-step"><b>第2步：边界。</b>第一项为 \(0-(-\pi/4)=\pi/4\)。</p>
+<p class="ai-step"><b>第3步：剩余积分。</b>\(\frac1{x(1+x^2)}=\frac1x-\frac{x}{1+x^2}\)，积分得 \(\ln x-\frac12\ln(1+x^2)=\ln\frac{x}{\sqrt{1+x^2}}\)，从1到∞得 \(0-(-\frac12\ln2)=\frac12\ln2\)。总结果 \(\frac\pi4+\frac12\ln2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{\pi}{4}+\frac{1}{2}\ln2\)</div>
+<div class="ex-warn"><b>易错点</b>分部时负号要处理；有理分式拆项 \(\frac1{x(1+x²)}\) 的系数别错；上下限代入注意 ln1=0。</div>
+<div class="notes"><b>检验/另解</b>结果约为 1.131，被积函数为正，合理。</div>` };
+window.EXAMPLE_AI["gs03_s2|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含根式的无穷积分；配方后三角换元 \(x-1=\sec t\)。</div>
+<div class="ex-hint"><b>思路提示</b>分母 \((x-1)^4\sqrt{(x-1)^2-1}\)；令 \(x-1=\sec t\)，\(dx=\sec t\tan t dt\)，根号=tan t。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：换元。</b>原式 \(=\int_{\pi/3}^{\pi/2}\frac{\sec t\tan t}{\sec^4 t\tan t}dt=\int_{\pi/3}^{\pi/2}\cos^3t\,dt\)。</p>
+<p class="ai-step"><b>第2步：积分。</b>\(\int\cos^3t dt=\sin t-\frac13\sin^3t\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>在 \(\pi/2\) 处为 \(2/3\)，在 \(\pi/3\) 处为 \(\frac{\sqrt3}{2}-\frac{\sqrt3}{8}=\frac{3\sqrt3}{8}\)，结果 \(\frac23-\frac{3\sqrt3}{8}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{2}{3}-\frac{3\sqrt{3}}{8}\)</div>
+<div class="ex-warn"><b>易错点</b>换元后积分限：x=3 时 sec t=2 -> t=π/3；x→∞ 时 t→π/2；不要漏掉根号和 dx 的化简。</div>
+<div class="notes"><b>检验/另解</b>结果约为 0.017，较小但为正，合理。</div>` };
+window.EXAMPLE_AI["gs05_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>绝对值函数 \(f=|x-y|\varphi(x,y)\) 的偏导数存在性与可微性；用定义看左右差商。</div>
+<div class="ex-hint"><b>思路提示</b>偏导数存在需左右差商极限相等，要求 \(\varphi(0,0)=0\)；此时 fx=fy=0；再看可微定义。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：偏导数。</b>\(f_x(0,0)=\lim_{h\to0}\frac{|h|\varphi(h,0)}{h}\)，右极限为 \(\varphi(0,0)\)，左极限为 \(-\varphi(0,0)\)，存在需 \(\varphi(0,0)=0\)；同理 fy 需 φ(0,0)=0，且值为0。</p>
+<p class="ai-step"><b>第2步：可微。</b>当 φ(0,0)=0，\(f(x,y)-f(0,0)-0\cdot x-0\cdot y=|x-y|\varphi(x,y)\)，除以 ρ 得 \(\frac{|x-y|}{\rho}\varphi(x,y)\)。</p>
+<p class="ai-step"><b>第3步：极限。</b>\(\frac{|x-y|}{\sqrt{x^2+y^2}}\le\sqrt2\) 有界，而 \(\varphi(x,y)\to0\)，故差商→0，可微且 df=0。</p>
+</div>
+<div class="ex-ans">答案：(1) \(\varphi(0,0)=0\)；(2) 此时 \(f\) 在 (0,0) 可微，且 \(df(0,0)=0\)</div>
+<div class="ex-warn"><b>易错点</b>偏导存在要求左右极限相等，所以必须 φ(0,0)=0；可微时用有界因子乘趋于0保证。</div>
+<div class="notes"><b>检验/另解</b>\(|x-y|/\sqrt{x^2+y^2}\le\sqrt2\) 由 \((|x|+|y|)^2\le2(x²+y²)\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例8"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数偏微分方程化为常微分方程；令 \(u=e^x\sin y\) 用链式法则。</div>
+<div class="ex-hint"><b>思路提示</b>计算 \(u_x^2+u_y^2=e^{2x}\)，\(u_{xx}+u_{yy}=0\)，所以 \(z_{xx}+z_{yy}=f''(u)e^{2x}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(u_x=e^x\sin y=u,\ u_y=e^x\cos y\)。</p>
+<p class="ai-step"><b>第2步：二阶组合。</b>\(z_{xx}=f''e^{2x}\sin^2y+f'e^x\sin y\)，\(z_{yy}=f''e^{2x}\cos^2y-f'e^x\sin y\)，相加得 \(f''e^{2x}\)。</p>
+<p class="ai-step"><b>第3步：方程。</b>原方程化为 \(f''(u)e^{2x}=f(u)e^{2x}\)，即 \(f''=f\)，解 \(f(u)=C_1e^u+C_2e^{-u}\)。</p>
+</div>
+<div class="ex-ans">答案：\(f(u)=C_1e^u+C_2e^{-u}\)</div>
+<div class="ex-warn"><b>易错点</b>\(z_{xx}+z_{yy}\) 中一阶项 \(f'e^x\sin y\) 与 \(-f'e^x\sin y\) 抵消，只剩二阶项；\(u_x^2+u_y^2=e^{2x}\)。</div>
+<div class="notes"><b>检验/另解</b>\(u=e^x\sin y\) 是调和函数的实部？\(u_{xx}+u_{yy}=0\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>极坐标下 \(u\) 只与 r 有关且满足 Laplace 方程；解 Euler 型 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>\(u_\theta\equiv0\Rightarrow u=\varphi(r)\)；\(\Delta u=\varphi''+\frac1r\varphi'=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化简。</b>\(u=\varphi(r)\)，\(r=\sqrt{x^2+y^2}\)。</p>
+<p class="ai-step"><b>第2步：方程。</b>\(\varphi''+\frac1r\varphi'=0\Rightarrow(r\varphi')'=0\)。</p>
+<p class="ai-step"><b>第3步：解。</b>\(r\varphi'=C_1\Rightarrow\varphi=C_1\ln r+C_2\)。</p>
+</div>
+<div class="ex-ans">答案：\(u=C_1\ln r+C_2\)</div>
+<div class="ex-warn"><b>易错点</b>极坐标 Laplace 算子为 \(\partial_{rr}+\frac1r\partial_r+\frac1{r^2}\partial_{\theta\theta}\)；因为 \(u_\theta=0\)，最后一项为0。</div>
+<div class="notes"><b>检验/另解</b>\(\ln r=\frac12\ln(x^2+y^2)\) 是二维基本解。</div>` };
+window.EXAMPLE_AI["gs05_s1|例10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>齐次函数与 Euler 公式等价性证明；对参数 t 求导。</div>
+<div class="ex-hint"><b>思路提示</b>必要性：\(f(tx,ty)=t^nf(x,y)\) 对 t 求导后令 t=1；充分性：验证 \(\frac d{dt}[f(tx,ty)/t^n]=0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：必要性。</b>对 \(f(tx,ty)=t^nf(x,y)\) 关于 t 求导：\(xf_1(tx,ty)+yf_2(tx,ty)=nt^{n-1}f(x,y)\)，令 t=1 得 Euler 公式。</p>
+<p class="ai-step"><b>第2步：充分性。</b>设 Euler 公式成立，令 \(g(t)=f(tx,ty)/t^n\)。对 (tx,ty) 用 Euler 公式得 \(x f_x(tx,ty)+y f_y(tx,ty)=n f(tx,ty)/t\)，故 \(g'(t)=\frac{t\cdot n f(tx,ty)/t\cdot t^n-nf(tx,ty)t^{n-1}}{t^{2n}}=0\)。</p>
+<p class="ai-step"><b>第3步：常数。</b>\(g(t)=g(1)=f(x,y)\)，即 \(f(tx,ty)=t^nf(x,y)\)。</p>
+</div>
+<div class="ex-ans">答案：\(f\) 为 n 次齐次函数 \(\Leftrightarrow xf_x+yf_y=nf\)</div>
+<div class="ex-warn"><b>易错点</b>求导时把 tx,ty 视为中间变量，用链式法则；最后令 t=1 才能得到原变量处等式。</div>
+<div class="notes"><b>检验/另解</b>也可对 t 在 t=1 处求导直接得必要条件。</div>` };

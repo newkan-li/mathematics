@@ -619,6 +619,13 @@
   function initInteractiveExamples(root, lessonId) {
     if (!root) return;
     var exs = root.querySelectorAll(".ex");
+    var exOrdCounts = {};
+    Array.prototype.forEach.call(exs, function (ex) {
+      var b0 = ex.querySelector(".ex-badge");
+      var lab0 = b0 ? b0.textContent.trim() : "";
+      exOrdCounts[lab0] = (exOrdCounts[lab0] || 0) + 1;
+      ex._exOrd = exOrdCounts[lab0];
+    });
     Array.prototype.forEach.call(exs, function (ex, exIdx) {
       var opts = Array.prototype.slice.call(ex.querySelectorAll(".ex-opt"));
       var sol = ex.querySelector(".ex-a");
@@ -626,7 +633,12 @@
       var secEl = ex.closest ? ex.closest("section.sec") : null;
       var lid = lessonId || (secEl && secEl.id) || "";
       var badge = ex.querySelector(".ex-badge");
-      var manual = (window.EXAMPLE_AI && lid && badge) ? window.EXAMPLE_AI[lid + "|" + badge.textContent.trim()] : null;
+      var manual = null;
+      if (window.EXAMPLE_AI && lid && badge) {
+        var lab = badge.textContent.trim();
+        var ord = ex._exOrd || 1;
+        manual = window.EXAMPLE_AI[lid + "|" + lab + "#" + ord] || window.EXAMPLE_AI[lid + "|" + lab] || null;
+      }
       var fullText = (ex.querySelector(".ex-q") ? ex.querySelector(".ex-q").textContent : "") + " " + (sol.textContent || "");
       var head = ex.querySelector(".ex-head");
       var directAns = Array.prototype.filter.call(ex.children, function (n) { return n.classList && n.classList.contains("ex-ans"); });
