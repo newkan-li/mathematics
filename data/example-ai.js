@@ -1080,16 +1080,16 @@ window.EXAMPLE_AI["la04_s0|例4.6"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>参数要分别讨论；\(a=0\) 时秩不是 \(n-1\)，不能只写一个任意常数。</div>
 <div class="notes"><b>检验/另解</b>把 \(a=0\) 代入，所有方程等价于 \(x_1+\cdots+x_n=0\)，确有 \(n-1\) 个自由变量。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.7"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>非齐次线性方程组求解；对增广矩阵做初等行变换化为阶梯形，再回代写通解。</div>
-<div class="ex-hint"><b>思路提示</b>先用第一行消去其他行，再化为行最简；判断秩 \(r(A)\) 与 \(r(\bar A)\) 是否相等。</div>
+<div class="ex-type"><b>题型判断</b>四元非齐次线性方程组；化增广矩阵为行最简形写通解。</div>
+<div class="ex-hint"><b>思路提示</b>行最简形：\(x_1-\frac13x_5=\frac23\)，\(x_2-\frac12x_3+\frac12x_4-\frac56x_5=\frac16\)；自由变量 \(x_3,x_4,x_5\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：化阶梯。</b>对增广矩阵 \((\!A|b)\) 做初等行变换，直到系数部分阶梯形。</p>
-<p class="ai-step"><b>第2步：判有解。</b>比较 \(r(A),r(\bar A)\)；若相等，找出主元和自由变量；若不等，无解。</p>
-<p class="ai-step"><b>第3步：写通解。</b>取自由变量为参数，回代求主元，写成 \(x=x_0+k_1\eta_1+\cdots\)。</p>
+<p class="ai-step"><b>第1步：特解。</b>令自由变量为0，得 \(\alpha=(\frac23,\frac16,0,0,0)^T\)。</p>
+<p class="ai-step"><b>第2步：基础解系。</b>x3取1得 \(\xi_1=(0,\frac12,1,0,0)^T\)；x4取1得 \(\xi_2=(0,-\frac12,0,1,0)^T\)；x5取1得 \(\xi_3=(\frac13,\frac56,0,0,1)^T\)。</p>
+<p class="ai-step"><b>第3步：通解。</b>x=α+k1ξ1+k2ξ2+k3ξ3。</p>
 </div>
-<div class="ex-ans">答案：按阶梯形秩判定有解后，用自由变量表示全部解</div>
-<div class="ex-warn"><b>易错点</b>必须对增广矩阵变换，不能只化简系数矩阵；最后要检查代回原方程。</div>
-<div class="notes"><b>检验/另解</b>自由变量个数 \(=n-r(A)\)，通解中的任意常数个数应与之一致。</div>` };
+<div class="ex-ans">答案：\(x=(\frac23,\frac16,0,0,0)^T+k_1(0,\frac12,1,0,0)^T+k_2(0,-\frac12,0,1,0)^T+k_3(\frac13,\frac56,0,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>自由变量是 \(x_3,x_4,x_5\)，共3个；基础解系要代回齐次方程验证。</div>
+<div class="notes"><b>检验/另解</b>将特解与各基向量分别代入原方程。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.8"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含参数非齐次线性方程组解的判定；化增广矩阵阶梯形，按最后一行系数/常数讨论。</div>
 <div class="ex-hint"><b>思路提示</b>行化简得最后一行为 \((0,0,a^2+2a-3\mid a+3)\)；分别令系数为 0 和不等于 0。</div>
@@ -1201,27 +1201,27 @@ window.EXAMPLE_AI["la04_s0|例4.9"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>必须变换增广矩阵；参数条件要具体代入讨论，不能只写“有解”。</div>
 <div class="notes"><b>检验/另解</b>把所得特解代回原方程验证。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.10"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>非齐次方程组解的结构与秩；已知有 3 个线性无关解，推 \(n-r(A)\ge2\)。</div>
-<div class="ex-hint"><b>思路提示</b>非齐次解之差是齐次解；3 个线性无关非齐次解可构造 2 个线性无关齐次解。</div>
+<div class="ex-type"><b>题型判断</b>由多个线性无关解反推秩、参数及通解。</div>
+<div class="ex-hint"><b>思路提示</b>3个线性无关非齐次解 ⇒ 差出2个线性无关齐次解 ⇒ n-r(A)≥2；A有2阶非零子式 ⇒ r(A)=2。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：构造齐次解。</b>若 \(\alpha_1,\alpha_2,\alpha_3\) 是 \(Ax=b\) 的 3 个线性无关解，则 \(\alpha_1-\alpha_2,\alpha_2-\alpha_3\) 线性无关且属于 \(Ax=0\)。</p>
-<p class="ai-step"><b>第2步：秩条件。</b>\(n-r(A)\ge2\)，\(n=4\Rightarrow r(A)\le2\)；显然 \(A\) 有 2 阶非零子式，故 \(r(A)=2\)。</p>
-<p class="ai-step"><b>第3步：求 \(a,b\)。</b>把 \(r(A)=2\) 与增广矩阵秩一致条件代入，求 \(a,b\) 后写通解。</p>
+<p class="ai-step"><b>第1步：(I) 秩。</b>n=4，n-r≥2 ⇒ r≤2；又有2阶子式非0 ⇒ r(A)=2。</p>
+<p class="ai-step"><b>第2步：(II) 参数。</b>行化简后第三行给出 \(4-2a=0,b+4a-5=0\)，故 a=2,b=-3。</p>
+<p class="ai-step"><b>第3步：通解。</b>取 \(x_3,x_4\) 自由，得特解(2,-3,0,0)及齐次基(-2,1,1,0),(4,-5,0,1)。</p>
 </div>
-<div class="ex-ans">答案：\(r(A)=2\)；按秩条件求 \(a,b\) 后写通解</div>
-<div class="ex-warn"><b>易错点</b>非齐次解之差是齐次解，不能把 3 个非齐次解直接当 3 个齐次解。</div>
-<div class="notes"><b>检验/另解</b>通解形式 \(x=\alpha_1+k_1(\alpha_2-\alpha_1)+k_2(\alpha_3-\alpha_1)\)。</div>` };
+<div class="ex-ans">答案：(I) \(r(A)=2\)；(II) \(a=2,b=-3\)；通解 \(x=(2,-3,0,0)^T+k_1(-2,1,1,0)^T+k_2(4,-5,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>非齐次解的差是齐次解；求秩上界 \(r\le n-2\) 后还需2阶子式保证下界2。</div>
+<div class="notes"><b>检验/另解</b>代a=2,b=-3回系数矩阵秩为2。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.11"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>矩阵方程化简：利用 \(A=\alpha\beta^T\) 与 \(B=\beta^T\alpha\)；\(B\) 是数，秩一矩阵的幂满足 \(A^2=BA\)。</div>
-<div class="ex-hint"><b>思路提示</b>先算 \(B=\beta^T\alpha\)，再利用 \(A^2=BA\), \(A^4=B^3A\)；方程两边同除/整理。</div>
+<div class="ex-type"><b>题型判断</b>秩1矩阵幂运算化简矩阵方程；利用 \(A^2=(\beta^T\alpha)A\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\alpha\beta^T\), \(B=\beta^T\alpha=2\)；故 \(A²=2A\), \(A⁴=8A\), \(B²=4,B⁴=16\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：算数。</b>\(B=\beta^T\alpha=1+\frac12\cdot2=2\)；所以 \(A^2=2A\)，\(A^4=2^3A=8A\)。</p>
-<p class="ai-step"><b>第2步：化简方程。</b>\(2B^2A^2x=2\cdot4\cdot2Ax=16Ax\)；右边 \(A^4x+B^4x+\gamma=8Ax+16x+\gamma\)。</p>
-<p class="ai-step"><b>第3步：解方程。</b>化为 \(8Ax-16x=\gamma\)，即 \((8A-16E)x=\gamma\)；再按 \(\alpha,\beta,\gamma\) 具体元素求解。</p>
+<p class="ai-step"><b>第1步：化简。</b>原方程 \(2B²A²x=A⁴x+B⁴x+\gamma\) 变为 \(8A²x=8Ax+16x+\gamma\)？代入 \(A²=2A\)：左边16Ax；整理得 \(8(A-2E)x=\gamma\)。</p>
+<p class="ai-step"><b>第2步：解方程。</b>增广矩阵行化简得特解 \((1/2,1,0)^T\)，齐次方向 \((1,2,1)^T\)。</p>
+<p class="ai-step"><b>第3步：通解。</b>\(x=(1/2,1,0)^T+t(1,2,1)^T\)。</p>
 </div>
-<div class="ex-ans">答案：化简为 \((8A-16E)x=\gamma\) 后求特解/通解</div>
-<div class="ex-warn"><b>易错点</b>\(B\) 是标量不是矩阵；\(A^2=(\beta^T\alpha)A=2A\)，不要把 \(B\) 当成矩阵。</div>
-<div class="notes"><b>检验/另解</b>代回原方程检查。</div>` };
+<div class="ex-ans">答案：\(x=(\frac12,1,0)^T+t(1,2,1)^T\)（t任意）</div>
+<div class="ex-warn"><b>易错点</b>\(A^2=\alpha(\beta^T\alpha)\beta^T=2A\)；方程中 \(A⁴=8A,B⁴=16\)；最后系数矩阵要核对。</div>
+<div class="notes"><b>检验/另解</b>代回 \(8(A-2E)x=\gamma\) 验证。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.12"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>抽象方程组 \(Ax=\beta\) 的通解；没有具体矩阵，用解的结构：特解+齐次解空间。</div>
 <div class="ex-hint"><b>思路提示</b>\(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)，\(\beta=\alpha_1+\alpha_2+\alpha_3+\alpha_4\)，所以 \(x_0=(1,1,1,1)^T\) 是一个特解；\(\alpha_1=2\alpha_2-\alpha_3\) 给出齐次解 \((1,-2,1,0)^T\)。</div>
@@ -1255,27 +1255,27 @@ window.EXAMPLE_AI["la05_s0|例5.15"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>二重特征值不一定有两个特征向量；必须算几何重数 \(n-r(\lambda E-A)\)。</div>
 <div class="notes"><b>检验/另解</b>B 的 \(\lambda=1\) 只有一个线性无关特征向量，无法凑出 3 个线性无关特征向量。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.16"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>判断 \(A,B\) 是否相似：先看能否对角化，再看特征值是否相同。</div>
-<div class="ex-hint"><b>思路提示</b>\(A\) 实对称必可对角化；\(B\) 需先求特征值/特征向量个数。若 \(B\) 可对角化且与 \(A\) 特征值相同，则相似；否则不相似。</div>
+<div class="ex-type"><b>题型判断</b>判断两矩阵是否相似；比较可对角化性与特征值。</div>
+<div class="ex-hint"><b>思路提示</b>A实对称可对角化；B特征值 λ(λ-3)²，λ=3时 r(3E-B)=1=n-2，故B也可对角化；A特征值同。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：A 可对角化。</b>\(A\) 是实对称矩阵，必可正交对角化。</p>
-<p class="ai-step"><b>第2步：B 判对角化。</b>求 \(B\) 的特征值并检查重根对应特征向量个数；若不能对角化，直接不相似。</p>
-<p class="ai-step"><b>第3步：比特征值。</b>若 \(B\) 可对角化，再比较 \(A,B\) 的特征值是否一致。</p>
+<p class="ai-step"><b>第1步：B。</b>|λE-B|=λ(λ-3)²；λ=3重数2，r(3E-B)=1，有2个特征向量，B可对角化。</p>
+<p class="ai-step"><b>第2步：A。</b>A实对称必可对角化；|λE-A|=λ(λ-3)²，特征值3,3,0。</p>
+<p class="ai-step"><b>第3步：结论。</b>二者均可对角化且特征值相同，故A~B。</p>
 </div>
-<div class="ex-ans">答案：需先比较 B 可对角化性与 A/B 特征值；不同则不相</div>
-<div class="ex-warn"><b>易错点</b>相似要求同阶、同特征值、同可对角化结构；只 A 可对角化不够。</div>
-<div class="notes"><b>检验/另解</b>若二者都可对角化到同一 \(\Lambda\)，则由相似传递性相似。</div>` };
+<div class="ex-ans">答案：相似（都相似于 diag(3,3,0)）</div>
+<div class="ex-warn"><b>易错点</b>特征值相同不直接够，还要确认都可对角化（或几何重数一致）；重特征值看 r(λE-B)=n-m。</div>
+<div class="notes"><b>检验/另解</b>直接找可逆P使 P^{-1}AP=B 或均对角化到同一对角形。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.17"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的矩阵特征值有重根，判断能否相似对角化；先求特征多项式，按重根情况讨论。</div>
-<div class="ex-hint"><b>思路提示</b>特征多项式可分解为 \((\lambda-2)(\lambda^2-8\lambda+10+a)\)；分别令 \(\lambda=2\) 为重根或二次式有重根。</div>
+<div class="ex-type"><b>题型判断</b>特征值有重根时讨论能否对角化；按重根情况求 a 并检查几何重数。</div>
+<div class="ex-hint"><b>思路提示</b>特征多项式 \((λ-2)(λ²-8λ+10+a)\)；若2是重根得a=2，λ=2,2,6；否则完全平方 a=6，λ=2,4,4。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：特征多项式。</b>\(|\lambda E-A|=(\lambda-2)(\lambda^2-8\lambda+10+a)\)。</p>
-<p class="ai-step"><b>第2步：重根条件。</b>若 \(\lambda=2\) 是二次式根，则 \(4-16+10+a=0\Rightarrow a=2\)；若二次式自身重根，判别式 \(64-4(10+a)=0\Rightarrow a=6\)。</p>
-<p class="ai-step"><b>第3步：判对角化。</b>对 \(a=2\) 或 \(a=6\)，检查重根对应 \(n-r(\lambda E-A)\) 是否等于重数；相等则可对角化，否则不可。</p>
+<p class="ai-step"><b>第1步：a=2。</b>r(2E-A)=1，λ=2对应2个线性无关特征向量，可对角化。</p>
+<p class="ai-step"><b>第2步：a=6。</b>r(4E-A)=2，λ=4只有1个特征向量，不可对角化。</p>
+<p class="ai-step"><b>第3步：结论。</b>a=2时能，a=6时不能。</p>
 </div>
-<div class="ex-ans">答案：按 \(a=2\) 或 \(a=6\) 分别检查重根特征向量个数</div>
-<div class="ex-warn"><b>易错点</b>有重特征值不一定不能对角化；关键看几何重数是否等于代数重数。</div>
-<div class="notes"><b>检验/另解</b>分别代入 \(a\) 计算 \((\lambda E-A)\) 的秩。</div>` };
+<div class="ex-ans">答案：a=2 可相似对角化；a=6 不可相似对角化</div>
+<div class="ex-warn"><b>易错点</b>重根可能来自λ=2或二次因式完全平方；判断可对角化看几何重数是否等于代数重数。</div>
+<div class="notes"><b>检验/另解</b>r(λE-A)=n-m 时对应m个特征向量。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.18"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>判断矩阵能否对角化，并求可逆矩阵 \(P\)；先求特征值，再求重特征值的特征向量个数。</div>
 <div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\)：若 \(r(E-A)=3-2=1\)，则对应两个线性无关特征向量，可对角化。</div>
@@ -1733,16 +1733,16 @@ window.EXAMPLE_AI["la05_s0|例5.25"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>相似保持迹和特征值，注意 \(B\) 的对角元 \(-2\) 是特征值；符号不要写错。</div>
 <div class="notes"><b>检验/另解</b>代入 \(x=0,y=4\) 检查两边特征值均为 \(1,4,-2\)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.26"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>已知二重特征值且可对角化，求参数与可逆矩阵 \(P\)；利用几何重数。</div>
-<div class="ex-hint"><b>思路提示</b>\(\lambda=2\) 是二重特征值且可对角化 \(\Rightarrow r(2E-A)=1\)；由行简化求 \(x,y\)，再求特征向量。</div>
+<div class="ex-type"><b>题型判断</b>已知二重特征值且可对角化求参数与P；用 r(2E-A)=1。</div>
+<div class="ex-hint"><b>思路提示</b>3个线性无关特征向量⇒λ=2几何重数2⇒r(2E-A)=1，化简得 x=2,y=-2；再求特征向量。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：秩条件。</b>\((2E-A)\) 的秩为 1，得参数 \(x,y\)。</p>
-<p class="ai-step"><b>第2步：特征向量。</b>解 \((2E-A)X=0\) 得两个线性无关特征向量；解另一个特征值对应方程得第三个向量。</p>
-<p class="ai-step"><b>第3步：构造 \(P\)。</b>把三个特征向量按列排列成 \(P\)，则 \(P^{-1}AP\) 为以对应特征值为对角元的对角矩阵。</p>
+<p class="ai-step"><b>第1步：参数。</b>由 r(2E-A)=1 解得 x=2,y=-2。</p>
+<p class="ai-step"><b>第2步：特征向量。</b>λ=2：α1=(-1,1,0)^T, α2=(1,0,1)^T；λ=6：α3=(1,-2,3)^T（可缩放）。</p>
+<p class="ai-step"><b>第3步：P。</b>按列排 \(P=\begin{pmatrix}-1&1&1\\1&0&-2\\0&1&3\end{pmatrix}\)，则 \(P^{-1}AP=diag(2,2,6)\)。</p>
 </div>
-<div class="ex-ans">答案：由 \(r(2E-A)=1\) 求 \(x,y\)，用三个特征向量组成 \(P\)</div>
-<div class="ex-warn"><b>易错点</b>二重特征值可对角化要求有两个线性无关特征向量；秩必须等于 \(3-2=1\)。</div>
-<div class="notes"><b>检验/另解</b>验证 \(AP=P\Lambda\)。</div>` };
+<div class="ex-ans">答案：\(x=2,y=-2\)；可取 \(P=\begin{pmatrix}-1&1&1\\1&0&-2\\0&1&3\end{pmatrix}\)，\(P^{-1}AP=diag(2,2,6)\)</div>
+<div class="ex-warn"><b>易错点</b>二重特征值可对角化要求恰有2个线性无关特征向量；α3用(1,-2,3)即原(1/3,-2/3,1)的3倍，不影响。</div>
+<div class="notes"><b>检验/另解</b>验算 AP=P diag(2,2,6)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.27"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>已知三组特征值与特征向量，求矩阵 \(A\)；用 \(A=P\Lambda P^{-1}\)。</div>
 <div class="ex-hint"><b>思路提示</b>\(P=(\alpha_1,\alpha_2,\alpha_3)\)，\(\Lambda=\operatorname{diag}(1,2,3)\)，则 \(AP=P\Lambda\)，求出 \(P^{-1}\) 后计算。</div>
