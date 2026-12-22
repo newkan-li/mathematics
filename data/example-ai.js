@@ -2037,3 +2037,223 @@ window.EXAMPLE_AI["la05_s0|例5.36"] = { html: String.raw`
 <div class="ex-ans">答案：实对称矩阵特征值均为实数</div>
 <div class="ex-warn"><b>易错点</b>共轭转置时 \(\lambda\) 变 \(\bar\lambda\)；要用内积正定性 \(\alpha^*\alpha>0\) 才能约去。</div>
 <div class="notes"><b>检验/另解</b>实对称矩阵属于 Hermite 矩阵，特征值必为实数。</div>` };
+/* 第十一批人工精讲 */
+window.EXAMPLE_AI["la02_s0|例2.9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块对角矩阵求幂；各块分别求幂，其中 \(3I+N\) 用二项式展开，另一块找递推。</div>
+<div class="ex-hint"><b>思路提示</b>\(A=\operatorname{diag}(B,C)\)，分别求 \(B^n,C^n\)。\(B=3I+N\)（\(N^2=0\)）；\(C=\begin{pmatrix}3&9\\1&3\end{pmatrix}\) 满足 \(C^2=6C\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：上块。</b>\(B^n=\begin{pmatrix}3^n&n3^{n-1}\\0&3^n\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：下块。</b>\(C^2=6C\Rightarrow C^n=6^{n-1}C=6^{n-1}\begin{pmatrix}3&9\\1&3\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：拼回。</b>\(A^n=\begin{pmatrix}B^n&0\\0&C^n\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}3^n&n3^{n-1}&0&0\\0&3^n&0&0\\0&0&3\cdot6^{n-1}&9\cdot6^{n-1}\\0&0&6^{n-1}&3\cdot6^{n-1}\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(C^n\ne C^n\) 直接对角化；要利用 \(C^2=6C\) 降幂；\(N^n=0\)（n≥2）。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=1\) 时 \(C^0 C=C\)，符合。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.10"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂零矩阵高次幂的秩；直接计算 \(A^2,A^3\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 是上移一位的 4 阶幂零矩阵，\(A^k\) 把 1 逐渐向右上移动，直到变为零。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：计算平方。</b>\(A^2\) 仅保留第 2 条超对角线，秩为 2。</p>
+<p class="ai-step"><b>第2步：计算三次方。</b>\(A^3\) 仅第一行第四列为 1，其余为 0，秩为 1。</p>
+</div>
+<div class="ex-ans">答案：1</div>
+<div class="ex-warn"><b>易错点</b>不要凭感觉写秩；幂零矩阵每乘一次非零对角线向右上移动一格，\(A^4=0\)。</div>
+<div class="notes"><b>检验/另解</b>\(A^3\ne0,A^4=0\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程求高次幂；整理为 \(PX=XP\) 的相似关系。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(AX+2B=BA+2X\) 得 \((A-2E)X=B(A-2E)\)；验证 \(A-2E\) 可逆后 \(X\sim B\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：移项。</b>\((A-2E)X=B(A-2E)\)。</p>
+<p class="ai-step"><b>第2步：判断可逆。</b>\(|A-2E|\ne0\)，故 \(X=(A-2E)^{-1}B(A-2E)\)。</p>
+<p class="ai-step"><b>第3步：求幂。</b>\(B^4=\operatorname{diag}(1,1,0)\)，所以 \(X^4=(A-2E)^{-1}B^4(A-2E)=\operatorname{diag}(0,1,1)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(X\) 与 \(B\) 相似而非等于；求 \(X^4\) 时中间共轭矩阵抵消，不要硬乘四次。</div>
+<div class="notes"><b>检验/另解</b>相似矩阵同次幂仍相似，特征值保持。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>相似矩阵高次幂与旋转块平方；先算 \(A^2,A^{2004},B^{2004}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(A\) 含旋转块 \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)，其平方为 \(-I\)；\(B=P^{-1}AP\Rightarrow B^{2004}=P^{-1}A^{2004}P\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：平方。</b>\(A^2=\operatorname{diag}(-1,-1,1)\)。</p>
+<p class="ai-step"><b>第2步：偶次幂。</b>\(A^{2004}=(A^2)^{1002}=I\)，故 \(B^{2004}=I\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(B^{2004}-2A^2=I-2\operatorname{diag}(-1,-1,1)=\operatorname{diag}(3,3,-1)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}3&0&0\\0&3&0\\0&0&-1\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>旋转块平方是 \(-I\)，不是 \(I\)；\(2004\) 是 4 的倍数，\(B^{2004}=I\)。</div>
+<div class="notes"><b>检验/另解</b>\(A^4=I\)，故 \(A^{2004}=I\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>种群转移矩阵建模；按“新生来源于繁殖率、下一龄组来源于存活率”列方程。</div>
+<div class="ex-hint"><b>思路提示</b>第一行:各年龄组繁殖贡献；第二行:0 龄组存活 50%；第三行:10 龄组存活 25%。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：新生数。</b>繁殖率 0,200%,150% 对应系数 0,2,1.5，故第一行 \((0,2,1.5)\)。</p>
+<p class="ai-step"><b>第2步：存活数。</b>\([0,10)\) 存活 50% 进入第二龄组；\([10,20)\) 存活 25% 进入第三龄组。</p>
+<p class="ai-step"><b>第3步：写出 A。</b>\(A=\begin{pmatrix}0&2&1.5\\0.5&0&0\\0&0.25&0\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}0&2&\frac32\\ \frac12&0&0\\0&\frac14&0\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>繁殖率 200% 是系数 2，不是 200；死亡率对应存活率 \(1-q\)，第三行是 25%。</div>
+<div class="notes"><b>检验/另解</b>若各年龄组数量同乘 t，下一期均按同比例放大，矩阵各列系数含义一致。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>可逆矩阵与伴随矩阵的互逆关系推导。</div>
+<div class="ex-hint"><b>思路提示</b>由 \(AA^*=|A|E\) 两边除 \(|A|\) 得 \(A^{-1}=A^*/|A|\)；再交换 \(A\) 与 \(A^*\) 的关系。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：A 的逆。</b>\(A\frac{A^*}{|A|}=E\Rightarrow A^{-1}=\frac{A^*}{|A|}\)。</p>
+<p class="ai-step"><b>第2步：A* 的逆。</b>\(\frac{A}{|A|}A^*=E\Rightarrow (A^*)^{-1}=\frac{A}{|A|}\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\((A^*)^{-1}=(A^{-1})^*=\frac{A}{|A|}\)。</p>
+</div>
+<div class="ex-ans">答案：\(A^{-1}=\frac{A^*}{|A|},\ (A^*)^{-1}=(A^{-1})^*=\frac{A}{|A|}\)</div>
+<div class="ex-warn"><b>易错点</b>前提是 \(A\) 可逆（\(|A|\ne0\)）；不要漏掉分母 \(|A|\)。</div>
+<div class="notes"><b>检验/另解</b>由 \(A^*=|A|A^{-1}\) 直接取逆也可得到。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>数乘矩阵的伴随矩阵；利用 \((kA)^*=|kA|(kA)^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(|kA|=k^n|A|\)，\((kA)^{-1}=\frac1kA^{-1}\)，代入后合并指数。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：公式。</b>\((kA)^*=|kA|(kA)^{-1}\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(=k^n|A|\cdot\frac1kA^{-1}=k^{n-1}|A|A^{-1}\)。</p>
+<p class="ai-step"><b>第3步：识别。</b>\(=k^{n-1}A^*\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(k^{n-1}A^*\)）</div>
+<div class="ex-warn"><b>易错点</b>\(|kA|\) 的 \(k^n\) 与逆矩阵的 \(1/k\) 抵消一个，剩下 \(n-1\) 次；不要漏 \(n-1\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(A=I\)，\((kI)^*=k^{n-1}I\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵的伴随矩阵；对可逆 \(A\) 连续使用 \(A^*=|A|A^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\((A^*)^*=|A^*|(A^*)^{-1}\)；又 \(|A^*|=|A|^{n-1}\)，\((A^*)^{-1}=A/|A|\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>\(|A^*|=|A|^{n-1}\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\((A^*)^*=|A|^{n-1}\cdot\frac{A}{|A|}=|A|^{n-2}A\)。</p>
+<p class="ai-step"><b>第3步：选择。</b>选 C。</p>
+</div>
+<div class="ex-ans">答案：C（\(|A|^{n-2}A\)）</div>
+<div class="ex-warn"><b>易错点</b>指数是 \(n-2\)，不是 \(n-1\) 或 \(n+1\)；前提 \(n\ge2\) 且 \(A\) 可逆。</div>
+<div class="notes"><b>检验/另解</b>取 \(n=2\)，\(A\) 二阶，\((A^*)^*=A\)，与 \(|A|^0A=A\) 一致。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求 \((A^{-1})^*\)；利用伴随与逆关系 \((A^{-1})^*=|A^{-1}|(A^{-1})^{-1}=A/|A|\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(|A|\)，再把 \(A\) 整体除以 \(|A|\)；注意 \(A\) 前面有系数 \(1/2\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>\(|A|=\frac18\cdot(1\cdot5-3\cdot2)\cdot(\text{第3行块})=-1/4\)。</p>
+<p class="ai-step"><b>第2步：公式。</b>\((A^{-1})^*=A/|A|=-4A\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(-4\cdot\frac12\begin{pmatrix}1&3&0\\2&5&0\\1&-1&2\end{pmatrix}=-2\begin{pmatrix}1&3&0\\2&5&0\\1&-1&2\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(-2\begin{pmatrix}1&3&0\\2&5&0\\1&-1&2\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\(A\) 自带 \(1/2\) 系数，\(-4A\) 后为 \(-2\) 倍原整数矩阵；\(|A|=-1/4\) 不要算成 \(+\)。</div>
+<div class="notes"><b>检验/另解</b>用 \((A^{-1})^*=(A^*)^{-1}\) 验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>分块对角矩阵的伴随矩阵；用 \(C^*=|C|C^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(|C|=|A||B|\)，\(C^{-1}=\operatorname{diag}(A^{-1},B^{-1})\)，乘回得含 \(|B|A^*\)、\(|A|B^*\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：整体。</b>\(|C|=|A||B|\)，\(C^{-1}=\begin{pmatrix}A^{-1}&0\\0&B^{-1}\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第2步：代入。</b>\(C^*=|A||B|\begin{pmatrix}A^{-1}&0\\0&B^{-1}\end{pmatrix}=\begin{pmatrix}|B||A|A^{-1}&0\\0&|A||B|B^{-1}\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：识别。</b>\(|A|A^{-1}=A^*\)，\(|B|B^{-1}=B^*\)，得 \(\operatorname{diag}(|B|A^*,|A|B^*)\)，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（\(\begin{pmatrix}|B|A^*&0\\0&|A|B^*\end{pmatrix}\)）</div>
+<div class="ex-warn"><b>易错点</b>左上块乘的是 \(|B|\) 而不是 \(|A|\)；伴随与逆差一个 \(|A|\) 因子，别把行列式位置对调错。</div>
+<div class="notes"><b>检验/另解</b>用 \(CC^*=|C|E\) 分块乘回去检查。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>矩阵方程求行列式；利用 \(AA^*=|A|E\) 化简，再取行列式。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(|A|=-2\)，方程左乘 A、右乘 \(A^{-1}\) 化为 \((A+E)B=2E\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：化简方程。</b>\(A^*BA=2BA-4E\)，左乘 A 右乘 \(A^{-1}\)：\(-2B=2AB-4E\)，整理得 \((A+E)B=2E\)。</p>
+<p class="ai-step"><b>第2步：行列式。</b>\(|A+E||B|=|2E|=8\)。</p>
+<p class="ai-step"><b>第3步：计算。</b>\(A+E=\operatorname{diag}(2,2,-1)\)，\(|A+E|=-4\)，故 \(|B|=8/(-4)=-2\)。</p>
+</div>
+<div class="ex-ans">答案：\(-2\)</div>
+<div class="ex-warn"><b>易错点</b>\(A\) 是 3 阶矩阵，\(|2E|=2^3=8\)，不要写成 2；\(|A|=-2\) 的符号要保留。</div>
+<div class="notes"><b>检验/另解</b>也可先求 \(B=2(A+E)^{-1}\) 再取行列式。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵的秩分类证明；按 \(r(A)=n,n-1,<n-1\) 三种情况。</div>
+<div class="ex-hint"><b>思路提示</b>满秩用 \(|A^*|=|A|^{n-1}\)；低秩用所有 \(n-1\) 阶子式为 0；临界用 \(AA^*=0\) 与存在非零子式。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：\(r(A)=n\)。</b>\(|A|\ne0\Rightarrow|A^*|=|A|^{n-1}\ne0\Rightarrow r(A^*)=n\)。</p>
+<p class="ai-step"><b>第2步：\(r(A)<n-1\)。</b>所有 \(n-1\) 阶子式为 0，故代数余子式全 0，\(A^*=0\)，\(r(A^*)=0\)。</p>
+<p class="ai-step"><b>第3步：\(r(A)=n-1\)。</b>存在非零 \(n-1\) 阶子式，故 \(A^*\ne0\)，\(r(A^*)\ge1\)；又 \(AA^*=0\) 得 \(r(A)+r(A^*)\le n\)，故 \(r(A^*)\le1\)，于是 \(r(A^*)=1\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{cases}n,&r(A)=n\\1,&r(A)=n-1\\0,&r(A)<n-1\end{cases}\)</div>
+<div class="ex-warn"><b>易错点</b>临界情形要同时证“至少 1”和“至多 1”；不要漏掉存在非零代数余子式。</div>
+<div class="notes"><b>检验/另解</b>结合 \(AA^*=A^*A=|A|E\) 与 Sylvester 秩不等式。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.21"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>伴随矩阵的特征值；从 \(A\alpha=\lambda\alpha\) 和 \(A^*A=|A|E\) 推出。</div>
+<div class="ex-hint"><b>思路提示</b>\(A^*A\alpha=|A|\alpha\Rightarrow\lambda A^*\alpha=|A|\alpha\)，可逆保证 \(\lambda\ne0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：作用。</b>\(A^*A\alpha=A^*(\lambda\alpha)=\lambda A^*\alpha\)。</p>
+<p class="ai-step"><b>第2步：用恒等式。</b>\(A^*A=|A|E\)，故 \(\lambda A^*\alpha=|A|\alpha\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>因 \(\lambda\ne0\)，\(A^*\alpha=\frac{|A|}{\lambda}\alpha\)，特征值为 \(\frac{|A|}{\lambda}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac{|A|}{\lambda}\)</div>
+<div class="ex-warn"><b>易错点</b>\(A\) 可逆故特征值 \(\lambda\ne0\)，才能除以 \(\lambda\)；不要把特征值写成 \(|A|\lambda\)。</div>
+<div class="notes"><b>检验/另解</b>取 \(A=\operatorname{diag}(2,3)\)，验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.22"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求所有代数余子式之和；即求伴随矩阵 \(A^*\) 所有元素之和，用 \(A^*=|A|A^{-1}\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(|A|\)，再求 \(A^{-1}\)；所有代数余子式之和等于 \(A^*\) 所有元素之和。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>四阶循环移位矩阵 \(|A|=-\frac1{4!}=-\frac1{24}\)。</p>
+<p class="ai-step"><b>第2步：逆矩阵。</b>\(A^{-1}=\begin{pmatrix}0&0&0&4\\1&0&0&0\\0&2&0&0\\0&0&3&0\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：求和。</b>\(A^*=|A|A^{-1}\)，所有元素和 \(=-\frac1{24}(4+1+2+3)=-\frac{10}{24}=-\frac5{12}\)。</p>
+</div>
+<div class="ex-ans">答案：\(-\frac5{12}\)</div>
+<div class="ex-warn"><b>易错点</b>“所有代数余子式之和”是伴随矩阵所有元素之和，不是某一行展开；注意行列式负号。</div>
+<div class="notes"><b>检验/另解</b>直接算 16 个代数余子式也可核对。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.23"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>三阶矩阵求逆；用伴随矩阵公式 \(A^{-1}=A^*/|A|\)。</div>
+<div class="ex-hint"><b>思路提示</b>先算 \(|A|\)，再求各代数余子式，按转置位置拼成 \(A^*\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：行列式。</b>\(|A|=-1\)。</p>
+<p class="ai-step"><b>第2步：伴随矩阵。</b>代数余子式矩阵转置得 \(A^*=\begin{pmatrix}-1&4&3\\-1&5&3\\1&-6&-4\end{pmatrix}\)。</p>
+<p class="ai-step"><b>第3步：求逆。</b>\(A^{-1}=A^*/|A|=\begin{pmatrix}1&-4&-3\\1&-5&-3\\-1&6&4\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}1&-4&-3\\1&-5&-3\\-1&6&4\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>代数余子式要按“转置位置”排进 \(A^*\)；\(|A|=-1\) 除后各项变号。</div>
+<div class="notes"><b>检验/另解</b>乘回 \(AA^{-1}=E\) 验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.24"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由矩阵多项式方程求 \((A+E)^{-1}\)；拼凑因式分解。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(A^2+3A-2E=0\) 配成含 \((A+E)\) 的乘积：\((A+E)(A+2E)=4E\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>\((A+E)(A+2E)=A^2+3A+2E\)。</p>
+<p class="ai-step"><b>第2步：利用条件。</b>由 \(A^2+3A-2E=0\)，\((A+E)(A+2E)=4E\)。</p>
+<p class="ai-step"><b>第3步：求逆。</b>\((A+E)\cdot\frac14(A+2E)=E\)，故 \((A+E)^{-1}=\frac14(A+2E)\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac14(A+2E)\)</div>
+<div class="ex-warn"><b>易错点</b>配因式时右边常数要调平：展开是 \(+2E\)，原式是 \(-2E\)，相差 \(4E\)。</div>
+<div class="notes"><b>检验/另解</b>乘回 \((A+E)\cdot\frac14(A+2E)=E\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.25"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由 \(A^3=2E\) 求 \(B=(A+E)^2\) 的逆；先求 \(A+E\) 的逆再平方。</div>
+<div class="ex-hint"><b>思路提示</b>\(A^3+E=3E\) 因式分解 \((A+E)(A^2-A+E)=3E\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：因式分解。</b>\(A^3+E=3E\Rightarrow(A+E)(A^2-A+E)=3E\)。</p>
+<p class="ai-step"><b>第2步：求逆。</b>\((A+E)^{-1}=\frac13(A^2-A+E)\)。</p>
+<p class="ai-step"><b>第3步：平方。</b>\(B^{-1}=[(A+E)^2]^{-1}=[(A+E)^{-1}]^2=\frac19(A^2-A+E)^2\)。</p>
+</div>
+<div class="ex-ans">答案：\(\frac19(A^2-A+E)^2\)</div>
+<div class="ex-warn"><b>易错点</b>\(B=(A+E)^2\)，矩阵平方的逆是逆的平方；立方和公式要写对 \(A^3+E=(A+E)(A^2-A+E)\)。</div>
+<div class="notes"><b>检验/另解</b>可再展开并利用 \(A^3=2E\) 化简，但形式保留即可。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.26"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由 \(B=(E+A)^{-1}(E-A)\) 求 \((E+B)^{-1}\)；先做矩阵恒等变形，不能直接分配逆。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(E=(E+A)^{-1}(E+A)\) 写进括号，通分合并。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：通分。</b>\(E+B=(E+A)^{-1}(E+A)+(E+A)^{-1}(E-A)=(E+A)^{-1}(2E)\)。</p>
+<p class="ai-step"><b>第2步：取逆。</b>\((E+B)^{-1}=[2(E+A)^{-1}]^{-1}=\frac12(E+A)\)。</p>
+<p class="ai-step"><b>第3步：代入。</b>\(\frac12(E+A)=\begin{pmatrix}1&0&0&0\\-1&2&0&0\\0&-2&3&0\\0&0&-3&4\end{pmatrix}\)。</p>
+</div>
+<div class="ex-ans">答案：\(\begin{pmatrix}1&0&0&0\\-1&2&0&0\\0&-2&3&0\\0&0&-3&4\end{pmatrix}\)</div>
+<div class="ex-warn"><b>易错点</b>\((X+Y)^{-1}\ne X^{-1}+Y^{-1}\)；必须先把 \(E+B\) 写成乘积再取逆。</div>
+<div class="notes"><b>检验/另解</b>用数值矩阵代入验证。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.27"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明 \(E-BA\) 可逆：利用行列式恒等式化为已知可逆的 \(E-AB\)。</div>
+<div class="ex-hint"><b>思路提示</b>把 \(E-BA\) 写成 \(A^{-1}A-BA=(A^{-1}-B)A\)，再取行列式变形。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：插入 A。</b>\(E-BA=A^{-1}A-BA=(A^{-1}-B)A\)。</p>
+<p class="ai-step"><b>第2步：取行列式。</b>\(|E-BA|=|A^{-1}-B||A|=|A||A^{-1}-B|=|A(A^{-1}-B)|=|E-AB|\)。</p>
+<p class="ai-step"><b>第3步：结论。</b>\(A\) 与 \(E-AB\) 可逆，故 \(|E-AB|\ne0\)，所以 \(|E-BA|\ne0\)，\(E-BA\) 可逆。</p>
+</div>
+<div class="ex-ans">答案：\(|E-BA|=|E-AB|\ne0\)，故 \(E-BA\) 可逆</div>
+<div class="ex-warn"><b>易错点</b>插入 \(A^{-1}A\) 的左右顺序要对；\(|A^{-1}-B|\) 与 \(A\) 相乘时用 \(|XY|=|X||Y|\)。</div>
+<div class="notes"><b>检验/另解</b>更一般结论：\(AB\) 与 \(BA\) 有相同非零特征值，或 \(|E-AB|=|E-BA|\)。</div>` };
+window.EXAMPLE_AI["la02_s0|例2.28"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>初等列变换对应右乘初等矩阵，求 \(B^{-1}\)；先写 \(B=AP_3P_1\) 再取逆。</div>
+<div class="ex-hint"><b>思路提示</b>观察 B 由 A 的第1列 -1 倍加到第2列，再交换第1、3列；用初等矩阵 \(P_3,P_1\) 表示。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：列变换。</b>先把 A 的第1列 \(-1\) 倍加到第2列（右乘 \(P_3\)），再交换第1、3列（右乘 \(P_1\)），故 \(B=AP_3P_1\)。</p>
+<p class="ai-step"><b>第2步：取逆。</b>\(B^{-1}=P_1^{-1}P_3^{-1}A^{-1}\)。</p>
+<p class="ai-step"><b>第3步：初等矩阵逆。</b>\(P_1^{-1}=P_1\)，\(P_3^{-1}=P_2\)，故 \(B^{-1}=P_1P_2A^{-1}\)，选 B。</p>
+</div>
+<div class="ex-ans">答案：B（\(P_1P_2A^{-1}\)）</div>
+<div class="ex-warn"><b>易错点</b>列变换是右乘初等矩阵；取逆时顺序反转；交换矩阵的逆是自身，加 \(-1\) 倍的初等矩阵逆是加 \(+1\) 倍。</div>
+<div class="notes"><b>检验/另解</b>用 \(B^{-1}B=E\) 代入 \(B=AP_3P_1\) 验证。</div>` };
