@@ -8998,3 +8998,39 @@ window.EXAMPLE_AI["jc12_s0|例14"] = { html: String.raw`
 <div class="ex-ans">答案：A*对称且正定</div>
 <div class="ex-warn"><b>易错点</b>A正定⇒|A|>0,A^{-1}正定；利用x^TA^{-1}x>0。</div>
 <div class="notes"><b>检验/另解</b>特征值：A*特征|A|/λ_i>0。</div>` };
+/* 零基础最后5题 */
+window.EXAMPLE_AI["jc12_s0|例4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由正交变换第一列补全正交矩阵Q。</div>
+<div class="ex-hint"><b>思路提示</b>标准形y1²+3y2²⇒特征值1,3；Q第一列为λ=1单位特征向量(1/√2,1/√2)；第二列取单位正交向量(-1/√2,1/√2)或反向。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>1,3。</p><p class="ai-step"><b>第2步：第二列。</b>与(1,1)/√2正交单位：±(-1,1)/√2。</p></div>
+<div class="ex-ans">答案：\(Q=\begin{pmatrix}1/\sqrt2&-1/\sqrt2\\1/\sqrt2&1/\sqrt2\end{pmatrix}\)（第二列可反号）</div>
+<div class="ex-warn"><b>易错点</b>两列需正交单位；Q不唯一，符号可变。</div>
+<div class="notes"><b>检验/另解</b>Q^TQ=E。</div>` };
+window.EXAMPLE_AI["jc12_s0|例6"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>正交变换化二次型；重特征值需正交化。</div>
+<div class="ex-hint"><b>思路提示</b>A特征值5,5,-4；λ=5向量(-1,2,0),(-1,0,1)，正交化得(-1,2,0),(-4,-2,5)；λ=-4向量(2,1,2)。单位化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：特征值。</b>5,5,-4。</p><p class="ai-step"><b>第2步：正交化。</b>重根5的两向量施密特；单位化。</p><p class="ai-step"><b>第3步：标准形。</b>5y1²+5y2²-4y3²。</p></div>
+<div class="ex-ans">答案：标准形 \(5y_1²+5y_2²-4y_3²\)；\(Q=(\frac1{\sqrt5}(-1,2,0),\frac1{3\sqrt5}(-4,-2,5),\frac13(2,1,2))\)</div>
+<div class="ex-warn"><b>易错点</b>重特征值5的向量先正交化；最后全部单位化。</div>
+<div class="notes"><b>检验/另解</b>Q^TAQ=diag(5,5,-4)。</div>` };
+window.EXAMPLE_AI["jc12_s0|例7"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二次型秩求参数与惯性指数；矩阵秩/特征值。</div>
+<div class="ex-hint"><b>思路提示</b>A=[[5,-1,3],[-1,5,-3],[3,-3,c]]；行化简秩2⇒c=3；特征值0,4,9⇒p=2,q=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：c。</b>行化简第三行消去后需零行⇒c=3。</p><p class="ai-step"><b>第2步：惯性。</b>特征值9,4,0全非负⇒p=2,q=0。</p></div>
+<div class="ex-ans">答案：c=3；正惯性指数p=2，负惯性指数q=0</div>
+<div class="ex-warn"><b>易错点</b>秩2但有两个正特征值一个0，不是一正一负。</div>
+<div class="notes"><b>检验/另解</b>特征多项式/配方。</div>` };
+window.EXAMPLE_AI["jc12_s0|例9"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>配方法求坐标变换C使CᵀAC对角。</div>
+<div class="ex-hint"><b>思路提示</b>f=(x1-2x2)²-2(x2-x3)²；取y1=x1-2x2,y2=x2-x3,y3=x3；反解x1=y1+2y2+2y3,x2=y2+y3,x3=y3；C如答案。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：配方。</b>如上。</p><p class="ai-step"><b>第2步：反解。</b>写C列/行。</p></div>
+<div class="ex-ans">答案：\(C=\begin{pmatrix}1&2&2\\0&1&1\\0&0&1\end{pmatrix}\)，\(\Lambda=diag(1,-2,0)\)</div>
+<div class="ex-warn"><b>易错点</b>C为可逆但不必正交；CᵀAC=Λ验证。</div>
+<div class="notes"><b>检验/另解</b>代变换展开。</div>` };
+window.EXAMPLE_AI["jc05_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>对称区域二重积分；奇偶化简+分段x积分。</div>
+<div class="ex-hint"><b>思路提示</b>D关于x轴对称，展开(x+y)^3中奇y项抵消，剩x³+3xy²；y∈[0,1],x∈[√2y,√(1+y²)]；积分得14/15。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：化简。</b>只留x³+3xy²，乘2利用上半。</p><p class="ai-step"><b>第2步：积分。</b>2∫0^1∫_{√2y}^{√(1+y²)}(x³+3xy²)dxdy。</p><p class="ai-step"><b>第3步：计算。</b>分项积分得14/15。</p></div>
+<div class="ex-ans">答案：\(\frac{14}{15}\)</div>
+<div class="ex-warn"><b>易错点</b>区域上下限x从√2y到√(1+y²)，y从0到1；对称乘2。</div>
+<div class="notes"><b>检验/另解</b>直角坐标直接积分。</div>` };
