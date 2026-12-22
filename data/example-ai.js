@@ -1181,7 +1181,7 @@ window.EXAMPLE_AI["la03_s0|例3.8"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>含参数向量组线性相关，求参数；令系数行列式/矩阵秩小于向量个数。</div>
 <div class="ex-hint"><b>思路提示</b>设 \(x_1\alpha_1+x_2\alpha_2+x_3\alpha_3=0\)，对前三个分量求关系，再代入第四个分量求 \(t\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：找前三个分量的关系。</b>取 \(x=(1,-2,1)\)，检查前三个分量方程：：\(1-4+3=0,\ 3-2-1=0,\ 4-6+2=0\)。</p>
+<p class="ai-step"><b>第1步：找前三个分量的关系。</b>取 \(x=(1,-2,1)\)，检查前三个分量方程：\(1-4+3=0,\ 3-2-1=0,\ 4-6+2=0\)。</p>
 <p class="ai-step"><b>第2步：代第四分量。</b>\(-2\cdot1+t(-2)+0=0\)，解得 \(t=-1\)。</p>
 </div>
 <div class="ex-ans">答案：\(t=-1\)</div>
@@ -4075,16 +4075,16 @@ window.EXAMPLE_AI["gs01_s1|例3#9"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>通分后不要漏 sin x 的展开到 x³；f-a 与 x^k 同阶需比较最低阶项。</div>
 <div class="notes"><b>检验/另解</b>直接用泰勒展开 f=1+x/6+...。</div>` };
 window.EXAMPLE_AI["gs01_s1|例4#1"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>数列乘积极限为0的性质判断；用极限四则运算找充分条件。</div>
-<div class="ex-hint"><b>思路提示</b>\(x_ny_n\to0\)，若 \(1/x_n\to0\) 即 \(x_n\to\infty\)，则 \(y_n=(x_ny_n)(1/x_n)\to0\)。</div>
+<div class="ex-type"><b>题型判断</b>已知 x_n y_n→0 判断数列性质；逐项构造反例。</div>
+<div class="ex-hint"><b>思路提示</b>A：y_n 可取0收敛；B：两者可都无界但乘积→0；C：x有界时 y 可取常数；D：1/x_n→0 即 x_n→∞，乘积极限给出 y_n→0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：D 对。</b>\(1/x_n\to0\) 表示 \(x_n\to\infty\)，乘积0乘0得0。</p>
-<p class="ai-step"><b>第2步：其余错。</b>A：取 x_n=n,y_n=0，x_n发散但y_n收敛；B：取 x_{2k}=2k,y_{2k}=0，x_{2k-1}=1/(2k-1)²,y_{2k-1}=2k-1，则x_ny_n→0但两者都无界；C：取 x_n=1/n²,y_n=1，x有界但y不趋于0。</p>
-<p class="ai-step"><b>第3步：选择。</b>D。</p>
+<p class="ai-step"><b>第1步：排除 A。</b>取 x_n=n（发散），y_n=0（收敛），x_ny_n=0。</p>
+<p class="ai-step"><b>第2步：排除 B、C。</b>B：偶数项 x_{2k}=2k,y_{2k}=0；奇数项 x_{2k-1}=1/(2k-1)²,y_{2k-1}=2k-1，则乘积→0但x、y均无界。C：取 x_n=1/n²,y_n=1，则乘积→0但y不趋于0。</p>
+<p class="ai-step"><b>第3步：D 对。</b>1/x_n→0 ⇒ |x_n|→∞；y_n=(x_ny_n)·(1/x_n)→0。</p>
 </div>
 <div class="ex-ans">答案：D</div>
-<div class="ex-warn"><b>易错点</b>若 \(x_n\) 发散，\(y_n\) 可能更小趋于0（如 x=n,y=1/n²），不能断言发散；D 是唯一必然。</div>
-<div class="notes"><b>检验/另解</b>取 x_n 有界但可为零时需注意 1/x_n 条件已排除0。</div>` };
+<div class="ex-warn"><b>易错点</b>无界≠发散；有界不能推出另一因子无穷小；D 中需用 \(1/x_n\to0\) 与乘积极限。</div>
+<div class="notes"><b>检验/另解</b>逐项反例验证 A/B/C。</div>` };
 window.EXAMPLE_AI["gs01_s1|例4#2"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>变上限积分/分母差极限；等价无穷小+因式分解。</div>
 <div class="ex-hint"><b>思路提示</b>\(\int_0^x\ln(1+t²)dt\sim\int_0^xt²dt=x³/3\)；\(x²-\sin²x=(x-\sin x)(x+\sin x)\sim(x³/6)(2x)=x⁴/3\)。</div>
