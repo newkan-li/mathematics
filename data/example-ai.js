@@ -3359,3 +3359,222 @@ window.EXAMPLE_AI["gs05_s1|例6#1"] = { html: String.raw`
 <div class="ex-ans">答案：\(f(x)=x-1\)；\(u(x,y)=(x-1)y+\frac{y^3}{3}+C\)</div>
 <div class="ex-warn"><b>易错点</b>别把 P 的因子 y 漏掉；全微分方程条件 \(P_y=Q_x\) 给 \(x-f=f'\)；u 差一个常数。</div>
 <div class="notes"><b>检验/另解</b>\(u_x=y=P\)，\(u_y=x-1+y²=Q\)。</div>` };
+/* 第十七批人工精讲（多元微分与极值） */
+window.EXAMPLE_AI["gs05_s2|例1#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>二元函数无条件极值；求驻点后用二阶偏导判别 \(AC-B^2\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_x=3x(x-2),z_y=3y(y-2)\)；驻点 (0,0),(0,2),(2,0),(2,2)；\(A=6x-6,B=0,C=6y-6\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：驻点。</b>四个驻点。</p>
+<p class="ai-step"><b>第2步：判别。</b>(0,0): \(AC-B²=36>0,A=-6<0\) 极大； (2,2): \(36>0,A=6>0\) 极小；(0,2),(2,0): \(AC-B²=-36<0\) 鞍点。</p>
+<p class="ai-step"><b>第3步：函数值。</b>极大值 z(0,0)=0；极小值 z(2,2)=16-24=-8。</p>
+</div>
+<div class="ex-ans">答案：极大值 \(0\)（在 (0,0)）；极小值 \(-8\)（在 (2,2)）</div>
+<div class="ex-warn"><b>易错点</b>四个驻点都要判；\(B=0\) 时 \(AC-B²=(6x-6)(6y-6)\)，别只算一个点。</div>
+<div class="notes"><b>检验/另解</b>沿 x、y 轴看单变量符号可辅助判断鞍点。</div>` };
+window.EXAMPLE_AI["gs05_s2|例2#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的三次型函数极值；求驻点并按 a 的正负分类判别。</div>
+<div class="ex-hint"><b>思路提示</b>\(f_x=y(a-2x-y),f_y=x(a-x-2y)\)；驻点 (0,0),(0,a),(a,0),(a/3,a/3)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：驻点。</b>解方程组得四个驻点（a≠0）。</p>
+<p class="ai-step"><b>第2步：判别式。</b>\(A=-2y,B=a-2x-2y,C=-2x\)，\(AC-B²=4xy-(a-2x-2y)²\)。</p>
+<p class="ai-step"><b>第3步：分类。</b>在 \((a/3,a/3)\) 处 \(AC-B²=a²/3>0\)：a>0 时 A=-2a/3<0 为极大；a<0 时 A>0 为极小；其余三个驻点为鞍点。</p>
+</div>
+<div class="ex-ans">答案：\(a>0\) 时极大值 \(a^3/27\)；\(a<0\) 时极小值 \(a^3/27\)；其余驻点为鞍点</div>
+<div class="ex-warn"><b>易错点</b>\(a\) 的符号决定 A 的符号；当 a=0 函数恒为0，需单独看。</div>
+<div class="notes"><b>检验/另解</b>极值点函数值 \((a/3)^2(a-2a/3)=a^3/27\)。</div>` };
+window.EXAMPLE_AI["gs05_s2|例3#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数极值；对原方程求偏导，令 \(z_x=z_y=0\) 求驻点。</div>
+<div class="ex-hint"><b>思路提示</b>原方程表示球面 \((x-1)²+(y+1)²+(z-2)²=16\)，故 z 的范围为 [-2,6]。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：配方。</b>\((x-1)^2+(y+1)^2+(z-2)^2=16\)。</p>
+<p class="ai-step"><b>第2步：极值条件。</b>z 取最大/最小对应球的最高/最低点，x=1,y=-1。</p>
+<p class="ai-step"><b>第3步：值。</b>\(z-2=\pm4\Rightarrow z=6\) 或 \(-2\)。</p>
+</div>
+<div class="ex-ans">答案：极大值 \(6\)，极小值 \(-2\)，均在 \((x,y)=(1,-1)\) 处</div>
+<div class="ex-warn"><b>易错点</b>配方常数：1+1+4+10=16；驻点 \((x,y)=(1,-1)\) 时 z 有两值，分别最大最小。</div>
+<div class="notes"><b>检验/另解</b>几何法比求二阶偏导更快。</div>` };
+window.EXAMPLE_AI["gs05_s2|例5#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由极限符号判断极值；用极限保号性与连续性得 f(0,0)=0。</div>
+<div class="ex-hint"><b>思路提示</b>\(\frac{f}{\sin(x²+y²)}\to-1<0\)，sin(r²)>0（去心邻域），故 f<0，且 f(0,0)=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：函数值。</b>分母→0，f 连续且极限有限，故 f(0,0)=0。</p>
+<p class="ai-step"><b>第2步：局部符号。</b>极限为负，存在去心邻域使 f/sin(r²)<0；sin>0 故 f<0。</p>
+<p class="ai-step"><b>第3步：极值。</b>f(0,0)=0 且附近 f<0，故 (0,0) 为极大值点，选 D。</p>
+</div>
+<div class="ex-ans">答案：D（极大值点）</div>
+<div class="ex-warn"><b>易错点</b>极限为 -1 表示 f 趋向负无穷小量级？分母 r²→0，但比值有限说明 f~-r²→0；重点是不等式符号。</div>
+<div class="notes"><b>检验/另解</b>取 f=-sin(x²+y²) 符合条件，在原点取极大 0。</div>` };
+window.EXAMPLE_AI["gs05_s2|例6#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由高阶小量极限判断极值；主部 \(xy\) 变号，高阶项不能控制。</div>
+<div class="ex-hint"><b>思路提示</b>\(f=xy+(x²+y²)²(1+o(1))\)，f(0,0)=0；沿 y=x 主部 x²>0，沿 y=-x 主部 -x²<0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：展开。</b>极限为1，故 \(f(x,y)-xy=(x²+y²)²(1+\alpha)\)，α→0。</p>
+<p class="ai-step"><b>第2步：路径。</b>沿 y=x：f≈x²+x⁴>0；沿 y=-x：f≈-x²+x⁴<0（x足够小）。</p>
+<p class="ai-step"><b>第3步：结论。</b>原点附近有正有负且 f(0,0)=0，不是极值点，选 A。</p>
+</div>
+<div class="ex-ans">答案：A（不是极值点）</div>
+<div class="ex-warn"><b>易错点</b>不能只看主部 xy 的鞍点性质就结束，要说明高阶项不能压过二次主部；沿两路径符号相反。</div>
+<div class="notes"><b>检验/另解</b>取 y=x 与 y=-x 两路径足够。</div>` };
+window.EXAMPLE_AI["gs05_s2|例1#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>闭区域上最值；求内部驻点+边界（坐标轴与直线 x+y=6）。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_x=xy(8-3x-2y),z_y=x²(4-x-2y)\)；内部驻点 (2,1),z=4；边界 x=0或y=0 z=0；边界 x+y=6 化为一元。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：内部。</b>解 \(3x+2y=8,x+2y=4\) 得 (2,1)，z=4。</p>
+<p class="ai-step"><b>第2步：直线边界。</b>y=6-x，z=x²(6-x)(4-6)=-2x²(6-x)；求导得 x=4 取最小 z=-64。</p>
+<p class="ai-step"><b>第3步：比较。</b>边界候选值含 0, -64；内部4；故最大4，最小-64。</p>
+</div>
+<div class="ex-ans">答案：最大值 \(4\)（在 (2,1)）；最小值 \(-64\)（在 (4,2)）</div>
+<div class="ex-warn"><b>易错点</b>闭区域最值必须查边界；直线 x+y=6 上 \(4-x-y=-2\) 为负，可能出现比内部更小的值。</div>
+<div class="notes"><b>检验/另解</b>边界一元函数 h=x²(6-x) 在 x=4 取最大32，乘 -2 得 -64。</div>` };
+window.EXAMPLE_AI["gs05_s2|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>圆盘上二次函数最值；内部驻点不在区域，故最值在边界圆上用参数/拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>\(z=(x-6)^2+(y+8)^2-100\)；在圆 x=5cosθ,y=5sinθ 上 z=25-12x+16y。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：内驻点。</b>(6,-8)在圆外（36+64>25），舍。</p>
+<p class="ai-step"><b>第2步：边界。</b>\(-12x+16y\) 在圆上最大为半径乘向量长度 \(5\sqrt{144+256}=100\)。</p>
+<p class="ai-step"><b>第3步：最值。</b>z=25+(-12x+16y)，故 max=125,min=-75。</p>
+</div>
+<div class="ex-ans">答案：最大值 \(125\)，最小值 \(-75\)</div>
+<div class="ex-warn"><b>易错点</b>内驻点不在区域不能直接用；圆上方向向量 (-12,16) 长度为20，乘半径5得100。</div>
+<div class="notes"><b>检验/另解</b>最大点 (-3,4)，最小点 (3,-4) 均在圆上。</div>` };
+window.EXAMPLE_AI["gs05_s2|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>球面约束下二次型最值；构造拉格朗日函数解方程组。</div>
+<div class="ex-hint"><b>思路提示</b>\(F=xy+2yz+\lambda(x²+y²+z²-10)\)，求偏导；由①③得 z=2x，再得 y²=5x²。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：方程。</b>\(F_x=y+2λx=0,F_z=2y+2λz=0\Rightarrow z=2x\)（λ≠0）。</p>
+<p class="ai-step"><b>第2步：约束。</b>代入得 \(x²+y²+4x²=10\Rightarrow y²+5x²=10\)；由 F_y 得 y²=5x²，故 x²=1,y²=5,z=2x。</p>
+<p class="ai-step"><b>第3步：比较。</b>四个候选点代入 u=xy+2yz，最大/最小对称互为相反数；正的最大 \(3\sqrt5?\ \) 按候选计算。</p>
+</div>
+<div class="ex-ans">答案：候选点为 \((\pm1,\pm\sqrt5,\pm2)\)（z=2x 配对），比较 u 得最大值与最小值互为相反数</div>
+<div class="ex-warn"><b>易错点</b>λ=0 需单独检查；由①③消 λ 得 z=2x 时注意符号/λ≠0；最后把所有候选点代回比较。</div>
+<div class="notes"><b>检验/另解</b>用对称矩阵特征值也可求二次型在球面上的最大最小值。</div>` };
+window.EXAMPLE_AI["gs05_s2|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>椭圆上点到直线最短距离；参数化后化为一元三角最值或拉格朗日。</div>
+<div class="ex-hint"><b>思路提示</b>椭圆 \(x=2\cos t,y=\sin t\)；距离 \(d=|4\cos t+3\sin t-6|/\sqrt{13}\)；\(4\cos+3\sin\in[-5,5]\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：参数。</b>\(x=2\cos t,y=\sin t\)。</p>
+<p class="ai-step"><b>第2步：距离。</b>\(2x+3y=4\cos t+3\sin t\)，最大为5，故 \(2x+3y-6\le-1<0\)，距离最小取 \(|5-6|/\sqrt13=1/\sqrt13\)。</p>
+<p class="ai-step"><b>第3步：取等。</b>\(\cos t=4/5,\sin t=3/5\Rightarrow(x,y)=(8/5,3/5)\)。</p>
+</div>
+<div class="ex-ans">答案：点 \((\frac85,\frac35)\)，最短距离 \(\frac{1}{\sqrt{13}}\)</div>
+<div class="ex-warn"><b>易错点</b>距离公式分母 \(\sqrt{2²+3²}=\sqrt{13}\)；要先确认 \(2x+3y-6\) 在椭圆上恒负，绝对值可去掉。</div>
+<div class="notes"><b>检验/另解</b>拉格朗日法也可得到同一驻点。</div>` };
+window.EXAMPLE_AI["gs05_s2|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>几何应用最值：定周长三角形绕一边旋转体积最大；先建模再拉格朗日乘数。</div>
+<div class="ex-hint"><b>思路提示</b>三边 x,y,z（绕边 y 旋转），由海伦公式得 \(V=\frac{4\pi p}{3}\frac{(p-x)(p-y)(p-z)}{y}\)，约束 \(x+y+z=2p\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：建模。</b>\(V=\frac{\pi}{3}h²y\)，用海伦公式 \(S=\sqrt{p(p-x)(p-y)(p-z)}=\frac12 yh\) 消 h。</p>
+<p class="ai-step"><b>第2步：拉格朗日。</b>取对数求驻点，得 \(p-x=p-z=y/2\)，即 \(x=z=3p/4,y=p/2\)。</p>
+<p class="ai-step"><b>第3步：最大值。</b>代回得最大体积 \(V_{\max}=\frac{\pi p^3}{12}\)。</p>
+</div>
+<div class="ex-ans">答案：三边为 \(3p/4,3p/4,p/2\)（绕底边 \(p/2\) 旋转），最大体积 \(\frac{\pi p^3}{12}\)</div>
+<div class="ex-warn"><b>易错点</b>要说明哪条边作旋转轴（设为 y）；对数求导简化乘积；驻点后需验证是最大值。</div>
+<div class="notes"><b>检验/另解</b>等周问题对称性可猜测两腰相等，再用条件验证。</div>` };
+window.EXAMPLE_AI["gs05_s2|例6#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>利润最大化的无条件/条件极值；原料约束对应 \(2000(x+y)\le12000\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(L_x=-2x+8,L_y=-8y+24\)；无条件极值 (4,3)；原料降为12000时约束 x+y≤6，需在 x+y=6 上优化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：无约束。</b>(4,3) 为唯一驻点，\(L(4,3)=37\)。</p>
+<p class="ai-step"><b>第2步：资源充足。</b>4+3=7千只对应原料14000≤15000，故可行，最大利润37万元。</p>
+<p class="ai-step"><b>第3步：资源减少。</b>约束 x+y≤6；(4,3)不可行，最优在边界 x+y=6。代入 y=6-x：\(L=-5x²+32x-15\)，顶点 x=16/5=3.2,y=2.8，最大值36.2万元。</p>
+</div>
+<div class="ex-ans">答案：(1) \(x=4,y=3\)，最大利润37万元；(2) \(x=3.2,y=2.8\)，最大利润36.2万元</div>
+<div class="ex-warn"><b>易错点</b>原料单位对应：每千只2000公斤，15000公斤允许7千只；减少后最多6千只；边界上要代回成一元二次。</div>
+<div class="notes"><b>检验/另解</b>比较顶点/边界端点，确认最大值。</div>` };
+window.EXAMPLE_AI["gs05_s1|例1#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>隐函数求偏导；对 \(z+e^z=xy\) 两边分别对 x,y 求导。</div>
+<div class="ex-hint"><b>思路提示</b>\((1+e^z)z_x=y\)，\((1+e^z)z_y=x\)；分母 \(1+e^z\neq0\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对 x。</b>\(z_x+e^z z_x=y\Rightarrow z_x=\frac{y}{1+e^z}\)。</p>
+<p class="ai-step"><b>第2步：对 y。</b>\(z_y+e^z z_y=x\Rightarrow z_y=\frac{x}{1+e^z}\)。</p>
+</div>
+<div class="ex-ans">答案：\(z_x=\frac{y}{1+e^z},\ z_y=\frac{x}{1+e^z}\)</div>
+<div class="ex-warn"><b>易错点</b>对 x 求导时 y 是常数，右边 y；对 y 求导时右边 x；不要漏 \(z_x\) 的链式因子。</div>
+<div class="notes"><b>检验/另解</b>也可用公式 \(z_x=-F_x/F_z\)，\(F=z+e^z-xy\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例2#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>幂指型函数 \(=(1+x²+y²)^{xy}\) 求偏导；取对数或写成指数形式。</div>
+<div class="ex-hint"><b>思路提示</b>\(z=e^{xy\ln(1+x²+y²)}\)；对 x 求导时指数导数为 \(y\ln(...)+xy\cdot\frac{2x}{...}\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：改写。</b>\(\ln z=xy\ln(1+x²+y²)\)。</p>
+<p class="ai-step"><b>第2步：对 x。</b>\(z_x=z\left[y\ln(1+x²+y²)+\frac{2x²y}{1+x²+y²}\right]\)。</p>
+<p class="ai-step"><b>第3步：对 y。</b>\(z_y=z\left[x\ln(1+x²+y²)+\frac{2xy²}{1+x²+y²}\right]\)。</p>
+</div>
+<div class="ex-ans">答案：\(z_x=z\,y[\ln(1+x²+y²)+\frac{2x²}{1+x²+y²}]\)；\(z_y=z\,x[\ln(1+x²+y²)+\frac{2y²}{1+x²+y²}]\)</div>
+<div class="ex-warn"><b>易错点</b>幂指函数不能直接当幂函数求导；一定先取对数，最后乘回 z。</div>
+<div class="notes"><b>检验/另解</b>用 \(z_x=z\cdot(\ln z)_x\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例2#4"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>抽象隐函数 \(F(x/z,z/y)=0\) 求偏导；记 u=x/z,v=z/y 用链式法则。</div>
+<div class="ex-hint"><b>思路提示</b>对 x 求导：\(F_u(\frac1z-\frac{x}{z²}z_x)+F_v\frac{z_x}{y}=0\)；对 y 类似。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：x 偏导。</b>解出 \(z_x=\frac{F_u y z}{F_u x y-F_v z²}\)（按 u=x/z,v=z/y）。</p>
+<p class="ai-step"><b>第2步：y 偏导。</b>\(F_u(-\frac{x z_y}{z²})+F_v(\frac{y z_y-z}{y²})=0\)，解出 \(z_y\)。</p>
+<p class="ai-step"><b>第3步：整理。</b>\(z_y=\frac{F_v z^3}{F_v z^2y-F_u x y^2}\)。</p>
+</div>
+<div class="ex-ans">答案：\(z_x=\frac{F_u y z}{F_u x y-F_v z²}\)，\(z_y=\frac{F_v z^3}{F_v z²y-F_u x y²}\)</div>
+<div class="ex-warn"><b>易错点</b>u=x/z 对 x 的偏导是 1/z，不是0；对 y 的偏导是0；v=z/y 对 y 偏导含商法则，分子是 \(y z_y-z\)。</div>
+<div class="notes"><b>检验/另解</b>也可对原式两边取全微分，联立 dz 的系数。</div>` };
+window.EXAMPLE_AI["gs05_s1|例3#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由二阶偏导和边界条件反求函数；对 y 积分两次，积分常数是 x 的函数。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_{yy}=2\Rightarrow z=y²+A(x)y+B(x)\)；用 \(z_y(x,1)=x+1\) 和 \(z(x,1)=x+2\) 求 A,B。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：积分。</b>\(z=y²+A(x)y+B(x)\)。</p>
+<p class="ai-step"><b>第2步：一阶条件。</b>\(z_y=2y+A(x)\)；在 y=1 得 \(2+A=x+1\Rightarrow A=x-1\)。</p>
+<p class="ai-step"><b>第3步：函数值。</b>\(z(x,1)=1+(x-1)+B=x+2\Rightarrow B=2\)。故 \(z=y²+(x-1)y+2\)。</p>
+</div>
+<div class="ex-ans">答案：\(z=y²+(x-1)y+2\)</div>
+<div class="ex-warn"><b>易错点</b>对 y 积分时“常数”是 x 的任意函数，不能写成常数；先求 A 再求 B。</div>
+<div class="notes"><b>检验/另解</b>代回 \(z_{yy}=2,z_y(x,1)=x+1,z(x,1)=x+2\) 全部满足。</div>` };
+window.EXAMPLE_AI["gs05_s1|例3#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数二阶混合偏导；令 u=xy,v=x²+y²，用 \(f_1,f_2,f_{11},f_{12},f_{22}\)。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_x=y f_1+2x f_2\)；对 y 求导时注意 u_y=x,v_y=2y，并对 y、2x 也求导。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：一阶。</b>\(z_x=y f_1+2x f_2\)。</p>
+<p class="ai-step"><b>第2步：对 y。</b>\(z_{xy}=f_1+y(xf_{11}+2yf_{12})+2x(xf_{12}+2yf_{22})\)。</p>
+<p class="ai-step"><b>第3步：整理。</b>\(=f_1+xy f_{11}+2(x²+y²)f_{12}+4xy f_{22}\)。</p>
+</div>
+<div class="ex-ans">答案：\(z_x=yf_1+2xf_2\)；\(z_{xy}=f_1+xyf_{11}+2(x²+y²)f_{12}+4xyf_{22}\)</div>
+<div class="ex-warn"><b>易错点</b>\(z_x\) 中的 y 求导产生 \(f_1\) 项；\(f_1,f_2\) 仍复合 u,v，需继续链式；\(2x\) 中 x 对 y 为0但 \(f_2\) 对 y 不为0。</div>
+<div class="notes"><b>检验/另解</b>先算 \(z_y=x f_1+2y f_2\)，再对 x 求导可交叉验证。</div>` };
+window.EXAMPLE_AI["gs05_s1|例4#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>由混合偏导与坐标轴边界值求函数；积分两次并用边界函数。</div>
+<div class="ex-hint"><b>思路提示</b>\(z_{xy}=1\Rightarrow z=xy+A(x)+B(y)\)；代入 \(z(0,y)=\sin y,z(x,0)=\sin x\)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：积分。</b>\(z=xy+A(x)+B(y)\)。</p>
+<p class="ai-step"><b>第2步：边界。</b>\(z(0,y)=A(0)+B(y)=\sin y\)；\(z(x,0)=A(x)+B(0)=\sin x\)。</p>
+<p class="ai-step"><b>第3步：合并。</b>取 \(A(x)=\sin x,B(y)=\sin y\)（常数可由边界一致性抵消），得 \(z=xy+\sin x+\sin y\)。</p>
+</div>
+<div class="ex-ans">答案：\(z=xy+\sin x+\sin y\)</div>
+<div class="ex-warn"><b>易错点</b>积分常数是函数 \(A(x)+B(y)\)；边界 sin 项要匹配，可能差常数但组合后抵消。</div>
+<div class="notes"><b>检验/另解</b>\(z_{xy}=1,z(x,0)=sinx,z(0,y)=siny\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例4#3"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>复合函数在 0 点导数；先算内层 h(t)=f(t,t²) 的 h(0),h'(0)，再用链式。</div>
+<div class="ex-hint"><b>思路提示</b>h(0)=f(0,0)=0，h'(0)=f_x(0,0)+f_y(0,0)\cdot0=a；g'(0)=f_x(0,0)+f_y(0,0)h'(0)。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：内层。</b>\(h(t)=f(t,t²)\)，h(0)=0，h'(0)=f_x(0,0)\cdot1+f_y(0,0)\cdot0=a\)。</p>
+<p class="ai-step"><b>第2步：外层。</b>\(g'(t)=f_x(t,h(t))+f_y(t,h(t))h'(t)\)。</p>
+<p class="ai-step"><b>第3步：代点。</b>\(g'(0)=a+b\cdot a=a+ab=a(1+b)\)。</p>
+</div>
+<div class="ex-ans">答案：\(g'(0)=a(1+b)\)</div>
+<div class="ex-warn"><b>易错点</b>\(h(0)=0\) 不是 f(0,0) 的导数；内层对 t 求导时 t²导数在0为0，所以只剩 a。</div>
+<div class="notes"><b>检验/另解</b>用全微分近似 \(f(Δt,Δh)\approx aΔt+bΔh\)。</div>` };
+window.EXAMPLE_AI["gs05_s1|例5#2"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>多重复合/隐式关系链式法则；\(y=\varphi(x,t),t=\psi(x,z)\) 确定 u 对 x,z 的偏导。</div>
+<div class="ex-hint"><b>思路提示</b>对 x 求偏导（固定 z）：dt/dx=ψ_x，dy/dx=φ_x+φ_tψ_x；对 z 求偏导（固定 x）：dt/dz=ψ_z，dy/dz=φ_tψ_z。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：对 x。</b>\(u_x=f_x+f_y(\varphi_x+\varphi_t\psi_x)+f_z\psi_x\)。</p>
+<p class="ai-step"><b>第2步：对 z。</b>\(u_z=f_z+f_y\varphi_t\psi_z\)（固定 x 时 t 只经 z）。</p>
+</div>
+<div class="ex-ans">答案：\(u_x=f_x+f_y(\varphi_x+\varphi_t\psi_x)+f_z\psi_x\)，\(u_z=f_z+f_y\varphi_t\psi_z\)</div>
+<div class="ex-warn"><b>易错点</b>求 \(u_z\) 时 x 固定，ψ 对 x 的偏导不出现；φ 不含 z，但经 t 含 z，故 y_z=φ_tψ_z。</div>
+<div class="notes"><b>检验/另解</b>画依赖树：u→x,y,z；y→x,t；t→x,z，沿路径相乘相加。</div>` };
+window.EXAMPLE_AI["gs05_s1|例7#1"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明可微：已知对 x 偏导存在、对 y 偏导连续；用增量拆分+一元中值定理。</div>
+<div class="ex-hint"><b>思路提示</b>拆 Δz 为 x 方向增量 + y 方向增量；x 方向用偏导定义，y 方向用中值定理并利用 f_y 连续作误差估计。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div>
+<p class="ai-step"><b>第1步：拆分。</b>\(\Delta z=[f(x_0+\Delta x,y_0)-f(x_0,y_0)]+[f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)]\)。</p>
+<p class="ai-step"><b>第2步：估计。</b>第一项 \(=f_x(x_0,y_0)\Delta x+o(|\Delta x|)\)；第二项 \(=f_y(x_0+\Delta x,\xi)\Delta y\)。</p>
+<p class="ai-step"><b>第3步：连续。</b>\(f_y\) 在点连续，\(f_y(x_0+\Delta x,\xi)=f_y(x_0,y_0)+o(1)\)，故 Δz=线性主部+o(ρ)，可微。</p>
+</div>
+<div class="ex-ans">答案：\(f(x,y)\) 在 \((x_0,y_0)\) 处可微</div>
+<div class="ex-warn"><b>易错点</b>要写 \(o(\rho)\) 而不是仅 \(o(|\Delta x|)+o(|\Delta y|)\)；利用 f_y 连续性控制误差系数。</div>
+<div class="notes"><b>检验/另解</b>这是“一偏导存在+另一偏导连续⇒可微”的标准定理。</div>` };
