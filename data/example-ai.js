@@ -8635,3 +8635,74 @@ window.EXAMPLE_AI["jc09_s0|例10"] = { html: String.raw`
 <div class="ex-ans">答案：\(\beta\) 可由 \(\alpha_1,\dots,\alpha_s\) 线性表出</div>
 <div class="ex-warn"><b>易错点</b>必须说明β的系数不为0，否则违背α无关。</div>
 <div class="notes"><b>检验/另解</b>维数/替换定理。</div>` };
+/* 零基础 jc09_s0 后10题 */
+window.EXAMPLE_AI["jc09_s0|例11"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>线性相关等价于某向量可由其余表出；证明定理。</div>
+<div class="ex-hint"><b>思路提示</b>相关给非零关系，取k_i≠0移项即表出；反之表出式移项得非零关系。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：相关⇒表出。</b>取非零系数k_i，解出α_i。</p><p class="ai-step"><b>第2步：表出⇒相关。</b>α_i-∑c_jα_j=0系数-1非零。</p></div>
+<div class="ex-ans">答案：相关 ⇔ 至少一个向量可由其余线性表出</div>
+<div class="ex-warn"><b>易错点</b>相关时不一定每个都能表出，是“至少一个”。</div>
+<div class="notes"><b>检验/另解</b>定义。</div>` };
+window.EXAMPLE_AI["jc09_s0|例12"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>拼接（加长）向量组无关性等价。</div>
+<div class="ex-hint"><b>思路提示</b>若α组相关，系数使α组合0 ⇒γ组合0；若γ相关，上半块α组合0 ⇒α相关。故γ无关⇔α无关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：γ相关⇒α相关。</b>取上半块。</p><p class="ai-step"><b>第2步：α相关⇒γ相关。</b>整块组合为0。</p></div>
+<div class="ex-ans">答案：\(\gamma_1,\dots,\gamma_s\) 线性无关 ⇔ \(\alpha_1,\dots,\alpha_s\) 线性无关</div>
+<div class="ex-warn"><b>易错点</b>β部分不参与判断；加长不改变相关性。</div>
+<div class="notes"><b>检验/另解</b>投影映射。</div>` };
+window.EXAMPLE_AI["jc09_s0|例13"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求极大线性无关组/秩；矩阵行化简找主元列。</div>
+<div class="ex-hint"><b>思路提示</b>以向量为列矩阵RREF主元列1,2,4；极大组α1,α2,α4；α3=3α1+α2，α5=α2+2α4。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：行化简。</b>主元列1,2,4。</p><p class="ai-step"><b>第2步：表出。</b>由RREF读其余列。</p></div>
+<div class="ex-ans">答案：极大组 \(\alpha_1,\alpha_2,\alpha_4\)，秩3；\(\alpha_3=3α1+α2,\alpha_5=α2+2α4\)</div>
+<div class="ex-warn"><b>易错点</b>极大组取原矩阵主元列；不是化简后矩阵的列。</div>
+<div class="notes"><b>检验/另解</b>列关系保持。</div>` };
+window.EXAMPLE_AI["jc09_s0|例14"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>向量组扩充/删减后的秩与相关性。</div>
+<div class="ex-hint"><b>思路提示</b>组(I)⊂(II)；若(I)无关则(II)可能相关；若(I)相关则(II)必相关；秩非减。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：包含。</b>(I)可由(II)表出 ⇒r(I)≤r(II)。</p><p class="ai-step"><b>第2步：相关传递。</b>相关组加向量仍相关。</p></div>
+<div class="ex-ans">答案：按包含关系：r(I)≤r(II)；相关⇒扩充组相关</div>
+<div class="ex-warn"><b>易错点</b>反过来不一定：扩充组相关，原组可能无关。</div>
+<div class="notes"><b>检验/另解</b>秩/定义。</div>` };
+window.EXAMPLE_AI["jc09_s0|例15"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>含参数矩阵的秩；行化简/行列式。</div>
+<div class="ex-hint"><b>思路提示</b>(1)按行化简令非零行数; (2)对称矩阵A=kJ? 特征值k+3,k,k,k；按秩条件分类。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：行化简。</b>化阶梯形看非零行数。</p><p class="ai-step"><b>第2步：分类。</b>由指定秩反解参数；注意k=1或k=-3退化。</p></div>
+<div class="ex-ans">答案：按秩条件解得参数（(2)中k特征值分析）</div>
+<div class="ex-warn"><b>易错点</b>先化行阶梯再讨论；对称矩阵k=1和k=-3秩特殊。</div>
+<div class="notes"><b>检验/另解</b>特征值/行列式。</div>` };
+window.EXAMPLE_AI["jc09_s0|例16"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>证明AB=E_m时r(A)=r(B)=m；秩夹逼。</div>
+<div class="ex-hint"><b>思路提示</b>m=r(E)=r(AB)≤r(A)≤m ⇒r(A)=m；同理r(B)=m。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：A。</b>AB=E⇒m≤r(A)≤m。</p><p class="ai-step"><b>第2步：B。</b>r(AB)≤r(B)≤m ⇒r(B)=m。</p></div>
+<div class="ex-ans">答案：\(r(A)=r(B)=m\)</div>
+<div class="ex-warn"><b>易错点</b>A m×n,B n×m；秩≤m两边夹。</div>
+<div class="notes"><b>检验/另解</b>秩不等式。</div>` };
+window.EXAMPLE_AI["jc09_s0|例17"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>表出关系与秩、个数比较证明。</div>
+<div class="ex-hint"><b>思路提示</b>(I)可由(II)表出 ⇒极大组(I)可由(II)极大组表出 ⇒r(I)≤r(II)；若s>t则s>r(I) ⇒(I)相关。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：(1)。</b>极大组替换/r(I)≤r(II)。</p><p class="ai-step"><b>第2步：(2)。</b>s>t≥r(I) ⇒s>r(I)相关。</p></div>
+<div class="ex-ans">答案：(1) \(r(I)\le r(II)\)；(2) 若s>t则(I)线性相关</div>
+<div class="ex-warn"><b>易错点</b>(I)可被(II)表出是方向r(I)≤r(II)；别反。</div>
+<div class="notes"><b>检验/另解</b>替换定理。</div>` };
+window.EXAMPLE_AI["jc09_s0|例18"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>求与两向量都正交的单位向量；叉积。</div>
+<div class="ex-hint"><b>思路提示</b>α=α1×α2=(-8,4,-2)；单位化÷2√21=(-4,2,-1)/√21；±两个。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：叉积。</b>解方程或叉积得(-8,4,-2)。</p><p class="ai-step"><b>第2步：单位化。</b>±(-4,2,-1)/√21。</p></div>
+<div class="ex-ans">答案：\(\pm\frac1{\sqrt{21}}(-4,2,-1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>单位向量有正反两个方向；模√84=2√21。</div>
+<div class="notes"><b>检验/另解</b>叉积/内积。</div>` };
+window.EXAMPLE_AI["jc09_s0|例19"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>两两正交非零向量组线性无关证明。</div>
+<div class="ex-hint"><b>思路提示</b>设∑k_iα_i=0；与α_j作内积 ⇒k_j||α_j||²=0 ⇒k_j=0。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：内积。</b>正交项消去。</p><p class="ai-step"><b>第2步：非零。</b>||α_j||²>0 ⇒k_j=0。</p></div>
+<div class="ex-ans">答案：两两正交的非零向量组线性无关</div>
+<div class="ex-warn"><b>易错点</b>必须非零；零向量与所有向量正交会破坏。</div>
+<div class="notes"><b>检验/另解</b>Gram-Schmidt基础。</div>` };
+window.EXAMPLE_AI["jc09_s0|例20"] = { html: String.raw`
+<div class="ex-type"><b>题型判断</b>Gram-Schmidt正交规范化。</div>
+<div class="ex-hint"><b>思路提示</b>β1=(1,1,1)；β2=α2-(α2·β1/3)β1=(-1/3,2/3,-1/3)；β3=α3-...=(-2,0,2)。单位化。</div>
+<div class="ex-a"><div class="ex-a-h">分步精讲</div><p class="ai-step"><b>第1步：正交化。</b>β1,β2,β3如上。</p><p class="ai-step"><b>第2步：单位化。</b>e1=(1,1,1)/√3；e2=(-1,2,-1)/√6；e3=(-1,0,1)/√2。</p></div>
+<div class="ex-ans">答案：\(\gamma_1=\frac1{\sqrt3}(1,1,1)^T,\gamma_2=\frac1{\sqrt6}(-1,2,-1)^T,\gamma_3=\frac1{\sqrt2}(-1,0,1)^T\)</div>
+<div class="ex-warn"><b>易错点</b>β2/β3先正交再单位化；投影系数用内积/模方。</div>
+<div class="notes"><b>检验/另解</b>正交性点积验证。</div>` };
