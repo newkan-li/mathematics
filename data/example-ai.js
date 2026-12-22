@@ -893,16 +893,16 @@ window.EXAMPLE_AI["la05_s0|例5.8"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>行和相同推出的是行向量方向的特征值；列和相同则对应左特征向量，不要混。</div>
 <div class="notes"><b>检验/另解</b>取 \(A=5E\)，确实特征值全为 5，符合。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.9"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>用伴随矩阵关系求 \(A^*\) 的特征值：若 \(A\) 可逆，\(A^*=|A|A^{-1}\)，特征值为 \(|A|/\lambda\)。</div>
-<div class="ex-hint"><b>思路提示</b>先求 \(A\) 的特征值/行列式，再转换为 \(A^*\) 的特征值；题目已给 \(A^*\)，也可直接求其特征多项式。</div>
+<div class="ex-type"><b>题型判断</b>由伴随矩阵特征多项式求特征值/特征向量；直接对 A* 解齐次方程。</div>
+<div class="ex-hint"><b>思路提示</b>A*已知；|λE-A*|=(λ-9)²(λ-1)；λ=9解(9E-A*)x=0，λ=1解(E-A*)x=0。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：求 \(A\) 的特征值。</b>由 \(A=\begin{pmatrix}2&2&1\\2&5&2\\3&6&4\end{pmatrix}\) 算出 \(|A|=1\)，\(A^*\) 的特征多项式为 \((\lambda-9)^2(\lambda-1)\)，所以 \(A^*\) 的特征值为 \(9,9,1\)。</p>
-<p class="ai-step"><b>第2步：求特征向量。</b>对 \(\lambda=9\) 解 \((9E-A^*)x=0\)，对 \(\lambda=1\) 解 \((E-A^*)x=0\)，得到各自基础解系。</p>
-<p class="ai-step"><b>第3步：结论。</b>特征向量分别解 \((9E-A^*)x=0\) 与 \((E-A^*)x=0\)；重特征值对应两个线性无关向量。</p>
+<p class="ai-step"><b>第1步：特征值。</b>\(A^*=\begin{pmatrix}8&-2&-1\\-2&5&-2\\-3&-6&6\end{pmatrix}\)，特征值 9,9,1。</p>
+<p class="ai-step"><b>第2步：λ=9。</b>(9E-A*)x=0 得基础解系 α1=(-2,1,0)^T, α2=(-1,0,1)^T，特征向量 k1α1+k2α2（不全0）。</p>
+<p class="ai-step"><b>第3步：λ=1。</b>(E-A*)x=0 得 α3=(1,2,3)^T，特征向量 k3α3（k3≠0）。</p>
 </div>
-<div class="ex-ans">答案：\(A^*\) 特征值 \(9,9,1\)，对应特征向量由 \((9E-A^*)x=0\)、\((E-A^*)x=0\) 求得</div>
-<div class="ex-warn"><b>易错点</b>\(A^*\) 的特征值不是 \(\lambda/|A|\)，而是 \(|A|/\lambda\)；前提 \(\lambda\ne0\) 且 A 可逆。</div>
-<div class="notes"><b>检验/另解</b>利用 \(A^*(A-\lambda I)?\) 或 \(AA^*=|A|E\) 对照。</div>` };
+<div class="ex-ans">答案：特征值 9,9,1；对应特征向量分别为 \(k_1(-2,1,0)^T+k_2(-1,0,1)^T\) 与 \(k_3(1,2,3)^T\)</div>
+<div class="ex-warn"><b>易错点</b>重特征值9对应两个线性无关向量，系数不能同时为0；λ=1向量k3≠0。</div>
+<div class="notes"><b>检验/另解</b>也可先求 A 特征值1,1,9再由 |A|/λ 转换。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.10"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>相似变换与伴随矩阵的特征值平移：\(B=P^{-1}A^*P\)，\(B+2E\) 的特征值为 \(A^*\) 特征值加 2，特征向量作 \(P^{-1}\) 变换。</div>
 <div class="ex-hint"><b>思路提示</b>先把 \(A=E+C\)，其中 \(C\) 秩 1，求 \(A\) 的特征值；再用 \(A^*=|A|A^{-1}\) 求 \(A^*\) 的特征值，最后用相似和平移。</div>
@@ -1069,16 +1069,15 @@ window.EXAMPLE_AI["la03_s0|例3.6"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>正交矩阵 \(A^TA=E\) 是恒等变形关键；\(|A|=\pm1\)，由 \(|A|+|B|=0\) 得 \(|A|=-|B|\)，从而 \(|A||B|=-1\)。</div>
 <div class="notes"><b>检验/另解</b>取 \(B=-A\) 时显然 \(|A+B|=0\)，符合条件。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.6"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>含参数 \(a\) 的 \(n\) 元齐次方程组有非零解；系数矩阵结构为 \(aI+u\mathbf1^T\)，用行列式/秩讨论。</div>
-<div class="ex-hint"><b>思路提示</b>先算行列式 \(|A|=a^{n-1}(a+\frac{n(n+1)}2)\)；有非零解要求 \(|A|=0\)，再分别讨论 \(a=0\) 和 \(a=-\frac{n(n+1)}2\) 的秩与通解。</div>
+<div class="ex-type"><b>题型判断</b>含参数n阶齐次方程组有非零解；系数和/秩分析求参数与通解。</div>
+<div class="ex-hint"><b>思路提示</b>行变换后 B 的第一行组合得 \(a+\frac{n(n+1)}2\)；非零解条件 a=0 或 a=-n(n+1)/2。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：行列式。</b>\(A=aI+u\mathbf1^T\)，\(u=(1,2,\dots,n)^T\)，行列式引理得 \(|A|=a^{n-1}(a+\frac{n(n+1)}2)\)。</p>
-<p class="ai-step"><b>第2步：非零解条件。</b>\(a=0\) 或 \(a=-\frac{n(n+1)}2\)。</p>
-<p class="ai-step"><b>第3步：通解。</b>\(a=0\) 时秩 1，解空间维数 \(n-1\)，由 \(\mathbf1^T x=0\) 写基础解系；\(a=-n(n+1)/2\) 时秩 \(n-1\)，通解为 \(k(1,2,\dots,n)^T\)。</p>
+<p class="ai-step"><b>第1步：a=0。</b>系数矩阵秩1，同解方程为 x1+...+xn=0；基础解系 η1=(-1,1,0..),...,η_{n-1}=(-1,0,..,1)，通解为线性组合。</p>
+<p class="ai-step"><b>第2步：a=-n(n+1)/2。</b>此时秩 n-1，同解方程为 -2x1+x2=0,...,-nx1+xn=0；基础解系 η=(1,2,...,n)^T，通解 kη。</p>
 </div>
-<div class="ex-ans">答案：\(a=0\) 或 \(a=-\frac{n(n+1)}2\) 时有非零解；对应通解按秩求基础解系</div>
-<div class="ex-warn"><b>易错点</b>参数要分别讨论；\(a=0\) 时秩不是 \(n-1\)，不能只写一个任意常数。</div>
-<div class="notes"><b>检验/另解</b>把 \(a=0\) 代入，所有方程等价于 \(x_1+\cdots+x_n=0\)，确有 \(n-1\) 个自由变量。</div>` };
+<div class="ex-ans">答案：a=0 或 \(a=-\frac{n(n+1)}2\)；a=0 通解 \(k_1(-1,1,0,\dots)^T+\cdots\)；a=-n(n+1)/2 通解 \(k(1,2,\dots,n)^T\)</div>
+<div class="ex-warn"><b>易错点</b>a=0 时秩为1，基础解系有n-1个；另一情形秩为n-1，只有1个基向量。</div>
+<div class="notes"><b>检验/另解</b>用系数行列式含因子 \(a^n(a+\frac{n(n+1)}2)\) 也可看出参数。</div>` };
 window.EXAMPLE_AI["la04_s0|例4.7"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>四元非齐次线性方程组；化增广矩阵为行最简形写通解。</div>
 <div class="ex-hint"><b>思路提示</b>行最简形：\(x_1-\frac13x_5=\frac23\)，\(x_2-\frac12x_3+\frac12x_4-\frac56x_5=\frac16\)；自由变量 \(x_3,x_4,x_5\)。</div>
@@ -1277,16 +1276,16 @@ window.EXAMPLE_AI["la05_s0|例5.17"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>重根可能来自λ=2或二次因式完全平方；判断可对角化看几何重数是否等于代数重数。</div>
 <div class="notes"><b>检验/另解</b>r(λE-A)=n-m 时对应m个特征向量。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.18"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>判断矩阵能否对角化，并求可逆矩阵 \(P\)；先求特征值，再求重特征值的特征向量个数。</div>
-<div class="ex-hint"><b>思路提示</b>特征值 \(1,1,-2\)；\(\lambda=1\) 重数 2，计算 \(r(E-A)\)：若 \(r(E-A)=3-2=1\)，则对应两个线性无关特征向量，可对角化。</div>
+<div class="ex-type"><b>题型判断</b>判断矩阵能否对角化并求P；先求特征值，再求重特征值特征向量。</div>
+<div class="ex-hint"><b>思路提示</b>|λE-A|=(λ-1)²(λ+2)；λ=1解(E-A)x=0得α1=(-2,1,0),α2=(0,0,1)；λ=-2得α3=(-5,1,3)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：特征值。</b>\(|\lambda E-A|=(\lambda-1)^2(\lambda+2)\)，\(\lambda=1,1,-2\)。</p>
-<p class="ai-step"><b>第2步：\(\lambda=1\)。</b>解 \((E-A)x=0\)，若基础解系含 2 个向量则可对角化；代入可验证 \(A\) 可对角化。</p>
-<p class="ai-step"><b>第3步：构造 \(P\)。</b>把两个 \(\lambda=1\) 的特征向量和一个 \(\lambda=-2\) 的特征向量按列排成 \(P\)，则 \(P^{-1}AP=\operatorname{diag}(1,1,-2)\)。</p>
+<p class="ai-step"><b>第1步：特征值。</b>1,1,-2。</p>
+<p class="ai-step"><b>第2步：特征向量。</b>λ=1有两个线性无关特征向量；λ=-2有一个；共3个线性无关。</p>
+<p class="ai-step"><b>第3步：P。</b>\(P=\begin{pmatrix}-2&0&-5\\1&0&1\\0&1&3\end{pmatrix}\)，\(P^{-1}AP=diag(1,1,-2)\)。</p>
 </div>
-<div class="ex-ans">答案：可对角化；\(P\) 由对应三个线性无关特征向量按列组成</div>
-<div class="ex-warn"><b>易错点</b>重特征值必须找出足够多的线性无关特征向量；\(P\) 的列顺序要与对角元顺序对应。</div>
-<div class="notes"><b>检验/另解</b>验证 \(AP=P\Lambda\)。</div>` };
+<div class="ex-ans">答案：可对角化；\(P=\begin{pmatrix}-2&0&-5\\1&0&1\\0&1&3\end{pmatrix}\)，对角形 diag(1,1,-2)</div>
+<div class="ex-warn"><b>易错点</b>特征向量按列排，顺序要与对角元对应；重特征值必须找出两个独立向量。</div>
+<div class="notes"><b>检验/另解</b>验算 AP=PΛ。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.19"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>特殊 \(n\) 阶矩阵 \(A\)：对角元 1、非对角元 b；写成 \(B+(1-b)E\)，其中 \(B\) 秩一。</div>
 <div class="ex-hint"><b>思路提示</b>\(B=bJ\)，\(J\) 全 1 矩阵，秩 1，特征值 \(nb,0,\dots,0\)；故 \(A\) 特征值为 \(1-b+nb=1+(n-1)b\) 和 \(1-b\)（\(n-1\) 重）。</div>
@@ -1777,26 +1776,26 @@ window.EXAMPLE_AI["la05_s0|例5.29"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>不能只由 \(A^2=A\) 断定只有 0/1 各一个；秩决定非零个数，实对称保证可对角化。</div>
 <div class="notes"><b>检验/另解</b>迹 \(=2\)，与 \(1+1+0=2\) 一致。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.30"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>实对称矩阵正交对角化；求特征值、特征向量，单位化并正交化重特征值向量。</div>
-<div class="ex-hint"><b>思路提示</b>\(A=\begin{pmatrix}3&-2&-4\\-2&6&-2\\-4&-2&3\end{pmatrix}\)，特征多项式化简求特征值；对重根用 Gram-Schmidt，再单位化组成 \(P\)。</div>
+<div class="ex-type"><b>题型判断</b>实对称矩阵正交对角化；求特征向量、重根施密特正交化、单位化。</div>
+<div class="ex-hint"><b>思路提示</b>特征值7,7,-2；λ=7得α1=(-1,2,0),α2=(-1,0,1)，正交化得(-1,2,0),(-4,-2,5)；λ=-2得α3=(2,1,2)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：特征值。</b>计算 \(|\lambda E-A|\) 得特征值 \(7,7,-2\)（迹 \(3+6+3=12=7+7-2\)）。</p>
-<p class="ai-step"><b>第2步：特征向量。</b>分别解 \((\lambda E-A)x=0\)；重特征值 \(\lambda\) 的两个特征向量用施密特正交化。</p>
-<p class="ai-step"><b>第3步：单位化。</b>把所有特征向量除以长度，按列排成正交矩阵 \(P\)，则 \(P^{-1}AP=\Lambda\)。</p>
+<p class="ai-step"><b>第1步：正交化。</b>β1=(-1,2,0)；β2=α2-(α2·β1/5)β1=(-4/5,-2/5,1)，取(-4,-2,5)。</p>
+<p class="ai-step"><b>第2步：单位化。</b>β1/√5，β2/√45=β2/(3√5)，β3=(2,1,2)/3。</p>
+<p class="ai-step"><b>第3步：P。</b>按列排列单位特征向量，\(P^TAP=diag(7,7,-2)\)。</p>
 </div>
-<div class="ex-ans">答案：按特征值求特征向量，正交化、单位化后组成 \(P\)</div>
-<div class="ex-warn"><b>易错点</b>实对称矩阵不同特征值的特征向量自动正交；同一重特征值的向量需要施密特正交化，最后必须单位化。</div>
-<div class="notes"><b>检验/另解</b>验算 \(P^TP=E\) 和 \(AP=P\Lambda\)。</div>` };
+<div class="ex-ans">答案：\(P=\begin{pmatrix}-\frac1{\sqrt5}&-\frac4{3\sqrt5}&\frac23\\\frac2{\sqrt5}&-\frac2{3\sqrt5}&\frac13\\0&\frac5{3\sqrt5}&\frac23\end{pmatrix}\)，\(P^{-1}AP=diag(7,7,-2)\)</div>
+<div class="ex-warn"><b>易错点</b>重特征值7的两个特征向量需施密特正交化；最后全部单位化；单位化后列顺序对应特征值顺序。</div>
+<div class="notes"><b>检验/另解</b>验算 \(P^TP=E\) 与 \(AP=PΛ\)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.31"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>方程组有无穷多解求参数，再对实对称矩阵正交对角化。</div>
-<div class="ex-hint"><b>思路提示</b>\(Ax=\beta\) 有无穷多解 \(\Leftrightarrow r(A)=r(\bar A)<3\)，化简求 \(a\)；然后求特征值/特征向量并正交单位化。</div>
+<div class="ex-type"><b>题型判断</b>方程组有无穷多解求参数a，再对实对称矩阵正交对角化。</div>
+<div class="ex-hint"><b>思路提示</b>行化简增广矩阵，令秩<3且相容得a=-2；A特征值3,-3,0；特征向量分别为(-1,0,1),(1,-2,1),(1,1,1)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：求 a。</b>对增广矩阵行变换，令 \(r(A)=r(\bar A)<3\)，解出 \(a\)。</p>
-<p class="ai-step"><b>第2步：正交化。</b>求 \(A\) 的特征值；重特征值的特征向量施密特正交化，再单位化。</p>
-<p class="ai-step"><b>第3步：写 Q。</b>正交单位特征向量按列排成 \(Q\)，则 \(Q^TAQ=\Lambda\)。</p>
+<p class="ai-step"><b>第1步：求a。</b>行化简得第三行 \((a-1)(a+2)x_3=a+2\)；无穷多解需 a=-2，此时秩2且相容。</p>
+<p class="ai-step"><b>第2步：特征值/向量。</b>a=-2：A特征值3,-3,0；对应特征向量互相正交：α1=(-1,0,1), α2=(1,-2,1), α3=(1,1,1)。</p>
+<p class="ai-step"><b>第3步：Q。</b>单位化按列排 Q，\(Q^TAQ=diag(3,-3,0)\)。</p>
 </div>
-<div class="ex-ans">答案：先由无穷多解条件求 \(a\)，再构造正交矩阵 \(Q\)</div>
-<div class="ex-warn"><b>易错点</b>“有解但不唯一”不等于“有非零解”，要同时比较 \(r(A),r(\bar A)\)；正交矩阵列必须单位正交。</div>
+<div class="ex-ans">答案：a=-2；\(Q=\begin{pmatrix}-\frac1{\sqrt2}&\frac1{\sqrt6}&\frac1{\sqrt3}\\0&-\frac2{\sqrt6}&\frac1{\sqrt3}\\\frac1{\sqrt2}&\frac1{\sqrt6}&\frac1{\sqrt3}\end{pmatrix}\)，\(Q^TAQ=diag(3,-3,0)\)</div>
+<div class="ex-warn"><b>易错点</b>无穷多解需 r(A)=r(Ā)<3，a=-2；正交矩阵列要单位正交，特征向量对应特征值3,-3,0。</div>
 <div class="notes"><b>检验/另解</b>验算 \(Q^TQ=E\)。</div>` };
 window.EXAMPLE_AI["la05_s0|例5.32"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>已知实对称矩阵的特征值与部分特征向量，求矩阵；用不同特征值特征向量正交求参数，再构造 \(P\)。</div>
@@ -3287,16 +3286,16 @@ window.EXAMPLE_AI["gs03_s1|例11#1"] = { html: String.raw`
 <div class="ex-warn"><b>易错点</b>注意 \(f'(x)=\arcsin((x-1)^2)\) 不是 \((\arcsin(x-1))^2\)；换元 \(u=1-x\) 变积分限。</div>
 <div class="notes"><b>检验/另解</b>\(\int\arcsin v dv=v\arcsin v+\sqrt{1-v²}+C\)。</div>` };
 window.EXAMPLE_AI["gs03_s1|例11#2"] = { html: String.raw`
-<div class="ex-type"><b>题型判断</b>含绝对值核的积分函数凸性与最小值；求导两次。</div>
-<div class="ex-hint"><b>思路提示</b>把 F 拆成 \(\int_{-a}^x(x-t)f+\int_x^a(t-x)f\)，求导得 \(F'=\int_{-a}^x f-\int_x^a f\)，\(F''=2f(x)>0\)。</div>
+<div class="ex-type"><b>题型判断</b>含绝对值核的积分函数凸性、最小值及由最小值反求 f；两次求导与 ODE。</div>
+<div class="ex-hint"><b>思路提示</b>\(F'=∫_{-a}^xf-∫_x^af\)，\(F''=2f>0\)；\(F'(0)=0\)（f偶）⇒ x=0 最小；\(F(0)=2∫_0^a t f(t)dt=f(a)-a²-1\)。</div>
 <div class="ex-a"><div class="ex-a-h">分步精讲</div>
-<p class="ai-step"><b>第1步：凸性。</b>\(F''(x)=2f(x)>0\)，曲线严格凹向上（凸）；</p>
-<p class="ai-step"><b>第2步：最小值。</b>由 f 为偶函数，\(F'(0)=\int_{-a}^0f-\int_0^a f=0\)；F''>0 故 x=0 为唯一极小值点，也是最小值点。</p>
-<p class="ai-step"><b>第3步：求 f。</b>最小值 \(F(0)=2\int_0^a t f(t)dt=f(a)-a²-1\)；对 a 求导得 \(2af=f'-2a\)，解 ODE 得 \(f(a)=Ce^{a²}-1\)（由正性确定常数范围）。</p>
+<p class="ai-step"><b>第1步：凸。</b>\(F''=2f(x)>0\)，曲线凹向上（凸）。</p>
+<p class="ai-step"><b>第2步：最小。</b>f偶 ⇒ \(F'(0)=0\)；F'增 ⇒ 唯一驻点 x=0，为最小值点。</p>
+<p class="ai-step"><b>第3步：求 f。</b>\(F(0)=2∫_0^a t f(t)dt=f(a)-a²-1\)；对 a 求导：\(2af=f'-2a\Rightarrow f'-2af=2a\)，解 \(f=Ce^{a²}-1\)；令 a=0 得 f(0)=1⇒C=2。</p>
 </div>
-<div class="ex-ans">答案：(1) \(F''=2f>0\)；(2) \(x=0\) 处最小；(3) \(f(t)=Ce^{t²}-1\)（由原条件确定 C）</div>
-<div class="ex-warn"><b>易错点</b>拆绝对值时积分区间分界在 t=x；求导时 x 出现在积分限和被积函数，注意抵消；最小值表达式求导是对参数 a。</div>
-<div class="notes"><b>检验/另解</b>\(F(x)\) 关于 x 偶函数，也直接说明 x=0 是驻点。</div>` };
+<div class="ex-ans">答案：f(t)=2e^{t²}-1</div>
+<div class="ex-warn"><b>易错点</b>“凹”这里指 \(F''>0\)；由 \(F(0)=0\) 得 f(0)=1 才定出 C=2，不能漏初始条件。</div>
+<div class="notes"><b>检验/另解</b>代回：2∫_0^a t(2e^{t²}-1)dt=2e^{a²}-a²-2=f(a)-a²-1。</div>` };
 window.EXAMPLE_AI["gs03_s3|例1#1"] = { html: String.raw`
 <div class="ex-type"><b>题型判断</b>变上限积分定义分段函数，再求与 x 轴围成面积；先去绝对值写分段式。</div>
 <div class="ex-hint"><b>思路提示</b>\(1-|t|\) 在 t=0 分界，在 t=±1 变号；求 f(x) 分段表达式后积分到零点。</div>
